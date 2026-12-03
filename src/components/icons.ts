@@ -8,6 +8,12 @@
  */
 import { ArrowDownIcon } from '@phosphor-icons/react/dist/ssr/ArrowDown';
 import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
+import { ArrowsDownUpIcon } from '@phosphor-icons/react/dist/ssr/ArrowsDownUp';
+import { GraphIcon } from '@phosphor-icons/react/dist/ssr/Graph';
+import { HashIcon } from '@phosphor-icons/react/dist/ssr/Hash';
+import { PlantIcon } from '@phosphor-icons/react/dist/ssr/Plant';
+import { StackIcon } from '@phosphor-icons/react/dist/ssr/Stack';
+import { TreeStructureIcon } from '@phosphor-icons/react/dist/ssr/TreeStructure';
 import { ArrowCounterClockwiseIcon } from '@phosphor-icons/react/dist/ssr/ArrowCounterClockwise';
 import { ArrowUUpLeftIcon } from '@phosphor-icons/react/dist/ssr/ArrowUUpLeft';
 import { BookOpenIcon } from '@phosphor-icons/react/dist/ssr/BookOpen';
@@ -46,6 +52,13 @@ export const ICONS = {
   down: ArrowDownIcon,
   /** A link that goes on to somewhere (Open this lesson). */
   go: ArrowRightIcon,
+  // Topic categories, beside their headings on Home
+  'cat-foundations': PlantIcon,
+  'cat-linear': StackIcon,
+  'cat-hashing': HashIcon,
+  'cat-trees': TreeStructureIcon,
+  'cat-graphs': GraphIcon,
+  'cat-algorithms': ArrowsDownUpIcon,
   /** The narrow top bar's menu for everything that doesn't fit. */
   more: DotsThreeIcon,
   // Lesson player

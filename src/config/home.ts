@@ -1,5 +1,7 @@
-/** Home (F-101): the bubble sort the hero plays on a loop. */
+/** Home (F-101): the hero's bubble sort, and the topic list's layout. */
 export const home = {
+  /** A category with this many topics or fewer gets wide cards, two to a row (art beside text). */
+  wideCardsUpTo: 2,
   preview: {
     /** The lesson and chapter "Open this lesson" goes to. */
     topicId: 'bubble-sort',

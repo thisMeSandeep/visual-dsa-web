@@ -192,6 +192,7 @@ export function ComponentsScreen() {
             <TopicCard
               topicId="stack"
               title="Stack"
+              summary="A short sentence about the topic."
               subtitle="6 chapters"
               glyph="stack"
               category="linear"
@@ -203,6 +204,7 @@ export function ComponentsScreen() {
             <TopicCard
               topicId="queue"
               title="Queue"
+              summary="A short sentence about the topic."
               subtitle="5 chapters"
               glyph="queue"
               category="linear"
@@ -213,6 +215,7 @@ export function ComponentsScreen() {
           <li>
             <TopicCard
               {...topic('avl-tree')}
+              summary="A short sentence about the topic."
               subtitle="6 chapters"
               status={{ kind: 'done' }}
               href="#bst"

@@ -273,12 +273,20 @@
     --hero-scrim-soft: rgba(6, 28, 88, 0.3);
     --glass-blur: 12px;
     --hero-shade-blur: 48px;
+    /* How far the hero's foot fades over the top of the meadow below it. */
+    --hero-fade: 6rem;
+    /* Home's topic list over the pastel meadow (section 7): a veil over the picture (none in
+       light; deep in dark, so the cards' dark surfaces sit on a dim meadow) and the cards' frost. */
+    --meadow-veil: transparent;
+    --meadow-card: color-mix(in oklab, var(--color-surface-raised) 86%, transparent);
   }
   :root[data-theme='dark'] {
     color-scheme: dark;
     --hero-image-filter: brightness(0.78) saturate(0.95);
     --hero-scrim: rgba(4, 16, 52, 0.6);
     --hero-scrim-soft: rgba(4, 16, 52, 0.4);
+    --meadow-veil: rgba(22, 24, 20, 0.84);
+    --meadow-card: color-mix(in oklab, var(--color-surface-raised) 90%, transparent);
   }
 
   /* -----------------------------------------------------------------------------------------------
@@ -678,6 +686,22 @@
   background-color: var(--hero-scrim);
   border-radius: var(--radius-full);
   filter: blur(var(--hero-shade-blur));
+}
+/* The hero's foot fades out over the top of the meadow (hero-fade on the hero, hero-overlap on
+   the list, pulled up under it), so the two pictures blend with no seam. */
+@utility hero-fade {
+  mask-image: linear-gradient(180deg, black calc(100% - var(--hero-fade)), transparent);
+}
+@utility hero-overlap {
+  margin-top: calc(-1 * var(--hero-fade));
+}
+/* Home's topic list: meadow-veil dims the meadow picture (in dark); meadow-card, frosted cards. */
+@utility meadow-veil {
+  background-color: var(--meadow-veil);
+}
+@utility meadow-card {
+  background-color: var(--meadow-card);
+  backdrop-filter: blur(var(--glass-blur));
 }
 @utility glass {
   background-color: var(--color-glass);

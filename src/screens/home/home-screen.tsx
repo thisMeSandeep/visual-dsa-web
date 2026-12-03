@@ -1,7 +1,10 @@
 import Image from 'next/image';
 
 import heroMeadow from '@/assets/images/hero-meadow.webp';
+import meadowFrame from '@/assets/images/meadow-frame.webp';
 import { Icon } from '@/components/icon';
+import { CATEGORY_TEXT_CLASS } from '@/components/topic-glyph';
+import { config } from '@/config';
 import { CATEGORY_LABELS } from '@/content/schema';
 import { TOPICS, topicsByCategory } from '@/content/registry';
 
@@ -52,7 +55,7 @@ export function HomeScreen() {
       <section
         id="home-hero"
         aria-labelledby="home-title"
-        className="relative isolate -mt-top-bar flex min-h-svh flex-col overflow-hidden bg-hero-sky text-on-image text-shadow-on-image"
+        className="hero-fade relative isolate z-10 -mt-top-bar flex min-h-svh flex-col overflow-hidden bg-hero-sky text-on-image text-shadow-on-image"
       >
         <Image
           src={heroMeadow}
@@ -93,37 +96,61 @@ export function HomeScreen() {
         </div>
         <a
           href="#topics"
-          className="glass mx-auto mb-6 flex min-h-touch items-center gap-2 rounded-full border-hairline border-glass-line px-4 text-label font-medium text-on-image focus-visible:outline-on-image"
+          className="glass mx-auto mb-28 flex min-h-touch items-center gap-2 rounded-full border-hairline border-glass-line px-4 text-label font-medium text-on-image focus-visible:outline-on-image"
         >
           <Icon name="down" size="xs" />
           See all {TOPICS.length} topics
         </a>
       </section>
-      <div
-        id="topics"
-        className="mx-auto flex max-w-content scroll-mt-top-bar flex-col gap-14 px-4 py-12 sm:px-6 md:py-16"
-      >
-        {groups.map(({ category, topics }) => (
-          <section
-            key={category}
-            aria-labelledby={`category-${category}`}
-            className="flex flex-col gap-5"
-          >
-            <div className="flex items-baseline justify-between gap-4 border-b-hairline border-line pb-3">
-              <h2 id={`category-${category}`} className="text-headline">
-                {CATEGORY_LABELS[category]}
-              </h2>
-              <p className="text-label text-muted">{plural(topics.length)}</p>
-            </div>
-            <ul className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-              {topics.map((topic) => (
-                <li key={topic.id}>
-                  <HomeTopicCard topic={topic} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+      {/* The meadow carries on from the hero's path: it rises with the page until it meets the
+          top, then stays put (sticky, in the same grid cell as the list) while the list scrolls
+          over it. */}
+      <div id="topics" className="hero-overlap relative isolate grid scroll-mt-top-bar">
+        <div aria-hidden className="sticky top-0 -z-10 col-start-1 row-start-1 h-svh self-start">
+          <div className="relative size-full">
+            <Image
+              src={meadowFrame}
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-top"
+            />
+            <div className="meadow-veil absolute inset-0" />
+          </div>
+        </div>
+        <div className="col-start-1 row-start-1 mx-auto flex w-full max-w-content flex-col gap-14 px-6 pt-32 pb-16 sm:px-10 md:pt-40 md:pb-24">
+          {groups.map(({ category, topics }) => {
+            const wide = topics.length <= config.home.wideCardsUpTo;
+            return (
+              <section
+                key={category}
+                aria-labelledby={`category-${category}`}
+                className="flex flex-col gap-5"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <h2 id={`category-${category}`} className="flex items-center gap-3 text-headline">
+                    <span className={CATEGORY_TEXT_CLASS[category]}>
+                      <Icon name={`cat-${category}`} size="md" weight="duotone" />
+                    </span>
+                    {CATEGORY_LABELS[category]}
+                  </h2>
+                  <p className="text-label text-muted">{plural(topics.length)}</p>
+                </div>
+                <ul
+                  className={`grid gap-4 sm:gap-5 ${
+                    wide ? 'lg:grid-cols-2' : 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
+                  }`}
+                >
+                  {topics.map((topic) => (
+                    <li key={topic.id}>
+                      <HomeTopicCard topic={topic} wide={wide} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
       </div>
     </>
   );

@@ -111,6 +111,7 @@ describe('cards', () => {
         <TopicCard
           topicId="stack"
           title="Stack"
+          summary="Last in, first out."
           subtitle="6 chapters"
           glyph="stack"
           category="linear"
