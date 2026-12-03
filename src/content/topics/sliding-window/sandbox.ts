@@ -22,7 +22,7 @@ export const sandbox = [
         id: 'mixed',
         label: 'Mixed',
         input: { values: ['2', '1', '5', '1', '3', '2', '8', '1'], k: 3 },
-        hint: 'A window of 3. Tap **Max sum**, or **Max of each** to watch the deque.',
+        hint: 'A window of 3. Run **Max sum**, or **Max of each** to watch the deque.',
       },
       {
         id: 'rising',
@@ -60,7 +60,7 @@ export const sandbox = [
         id: 'repeats',
         label: 'Repeats',
         input: { values: ['1', '2', '3', '1', '2', '3', '2', '2'] },
-        hint: 'Find the longest run with no repeated number. Tap **Longest**.',
+        hint: 'Find the longest run with no repeated number. Run **Longest**.',
       },
       {
         id: 'far',

@@ -1,0 +1,455 @@
+'use client';
+
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+
+import { Button } from '@/components/button';
+import { IconButton, IconLink } from '@/components/icon-button';
+import { RichText } from '@/components/rich-text';
+import { Scrubber } from '@/components/scrubber';
+import { SegmentedControl } from '@/components/segmented-control';
+import { TextField } from '@/components/text-field';
+import { config } from '@/config';
+import type { ShortcutId } from '@/config/shortcuts';
+import { captionSegments, captionText } from '@/content/captions';
+import { isTopicId, TOPIC_SANDBOXES } from '@/content/registry';
+import type { SandboxConfig, TopicMeta } from '@/content/schema';
+import { createRng } from '@/engine/core/rng';
+import { restingStep, STRUCTURES } from '@/engine/lesson/structures';
+import {
+  applyOperation,
+  canUndo,
+  loadPreset,
+  reset,
+  startSession,
+  undo,
+  type RestStep,
+  type SandboxSession,
+} from '@/engine/sandbox/session';
+import { useHotkeys } from '@/hooks/use-hotkeys';
+import { useMounted } from '@/hooks/use-mounted';
+import { useSettings } from '@/stores/settings';
+import {
+  playerActions,
+  useCanGoBack,
+  useCanGoForward,
+  useCurrentStep,
+  usePlayer,
+  usePlayerStatus,
+  useStepIndex,
+  useStepNumber,
+  useTotalSteps,
+} from '@/stores/use-player';
+import { OperationCounters } from '@/viz/operation-counters';
+import { Visualization } from '@/viz/visualization';
+
+import { ShortcutsDialog } from '../lesson/shortcuts-dialog';
+import { FIELDS, readFields, toolFields, type FieldId } from './fields';
+import { SliderRow } from './slider-row';
+
+const keys = config.shortcuts;
+const SANDBOX_SHORTCUTS: readonly ShortcutId[] = [
+  'playPause',
+  'prev',
+  'next',
+  'first',
+  'last',
+  'undo',
+  'help',
+];
+const UNDONE = 'Undone: back to before the last change.';
+
+type Operation = SandboxConfig['operations'][number];
+type Preset = SandboxConfig['presets'][number];
+type Texts = Partial<Record<FieldId, string>>;
+
+const plainCaption = (text: string) =>
+  captionSegments(text)
+    .map((segment) => segment.text)
+    .join('');
+
+/** What a preset puts in the field its primary action reads: an expression or a sort's numbers. */
+function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
+  const input = preset.input as { expression?: unknown; values?: unknown } | undefined;
+  if (primary?.input === 'expression' && typeof input?.expression === 'string') {
+    return { expression: input.expression };
+  }
+  if (primary?.input === 'values' && Array.isArray(input?.values)) {
+    return { values: input.values.join(' ') };
+  }
+  return {};
+}
+
+/**
+ * Play mode (F-601–F-603, F-605, F-606): run any operation on a live structure. A topic can have
+ * several tools (the Stack has the stack and the bracket checker); a switch at the top of the
+ * dock picks one, starting it fresh. Client-only: the random values and the saved speed belong
+ * to this browser.
+ */
+export function SandboxScreen({ topic }: { topic: TopicMeta }) {
+  const tools = isTopicId(topic.id) ? TOPIC_SANDBOXES[topic.id] : undefined;
+  const [toolId, setToolId] = useState(tools?.[0]?.id);
+  const tool = tools?.find((item) => item.id === toolId) ?? tools?.[0];
+  const mounted = useMounted();
+  if (!tools || !tool || !mounted) {
+    return (
+      <div className="flex h-dvh flex-col bg-background text-ink">
+        <SandboxTopBar topic={topic} />
+        {mounted ? (
+          <p className="p-6 text-body text-ink-2">This topic has no sandbox yet.</p>
+        ) : null}
+      </div>
+    );
+  }
+  return (
+    <Playground key={tool.id} topic={topic} sandbox={tool} tools={tools} onToolChange={setToolId} />
+  );
+}
+
+function SandboxTopBar({
+  topic,
+  actions,
+}: {
+  topic: TopicMeta;
+  actions?: { canUndo: boolean; onUndo: () => void; onReset: () => void; onShortcuts: () => void };
+}) {
+  const base = `/topic/${topic.id}`;
+  return (
+    <header className="flex h-top-bar shrink-0 items-center gap-1 border-b-hairline border-line px-2">
+      <IconLink href={base} icon="back" label={`Back to ${topic.title}`} />
+      <div className="min-w-0 flex-1 px-1">
+        <h1 className="truncate text-body font-bold">{topic.title}</h1>
+        <p className="truncate text-label text-mode-sandbox-ink">Sandbox</p>
+      </div>
+      {actions ? (
+        <>
+          <IconButton
+            icon="undo"
+            label="Undo"
+            shortcut={keys.undo.label}
+            disabled={!actions.canUndo}
+            onClick={actions.onUndo}
+          />
+          <IconButton icon="reset" label="Reset" onClick={actions.onReset} />
+          {/* A phone has back for the lesson, and no keyboard for shortcuts. */}
+          <div className="hidden items-center gap-1 md:flex">
+            <IconLink href={`${base}/learn`} icon="learn" label="Lesson" />
+            <IconButton
+              icon="shortcuts"
+              label="Keyboard shortcuts"
+              shortcut={keys.help.label}
+              onClick={actions.onShortcuts}
+            />
+          </div>
+        </>
+      ) : null}
+    </header>
+  );
+}
+
+function Playground({
+  topic,
+  sandbox,
+  tools,
+  onToolChange,
+}: {
+  topic: TopicMeta;
+  sandbox: SandboxConfig;
+  tools: readonly SandboxConfig[];
+  onToolChange: (toolId: string) => void;
+}) {
+  // validate:content checks the structure, its operations and every preset.
+  const definition = STRUCTURES[sandbox.structure]!;
+  const firstPreset = sandbox.presets[0]!;
+  const build = (preset: Preset) => definition.create(preset.input, `presets.${preset.id}`);
+  const restWith =
+    (caption: string): RestStep<unknown> =>
+    (model) =>
+      restingStep(definition, model, { text: caption });
+
+  // A slider operation (Big O's n) gets its own row; the rest are buttons, the first primary.
+  const slider = sandbox.operations.find((operation) => operation.input === 'slider');
+  const buttons = sandbox.operations.filter((operation) => operation !== slider);
+  const primary = buttons[0];
+  const fields = toolFields(sandbox.operations.map((operation) => operation.input));
+
+  const [preset, setPreset] = useState<Preset>(firstPreset);
+  const [session, setSession] = useState<SandboxSession<unknown>>(() =>
+    startSession(build(firstPreset), restWith(firstPreset.hint)),
+  );
+  const [texts, setTexts] = useState<Texts>(() => ({
+    from: config.graph.labels[0],
+    ...presetTexts(primary, firstPreset),
+  }));
+  const [problems, setProblems] = useState<Texts>({});
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [rng] = useState(() => createRng(Date.now()));
+
+  const speed = useSettings((state) => state.defaultSpeed);
+  const player = usePlayer(session.steps, 0, speed);
+  const actions = playerActions(player);
+  const step = useCurrentStep(player);
+  const status = usePlayerStatus(player);
+  const index = useStepIndex(player);
+  const number = useStepNumber(player);
+  const total = useTotalSteps(player);
+  const canBack = useCanGoBack(player);
+  const canForward = useCanGoForward(player);
+  // Each operation's trace plays from its first step.
+  useEffect(() => {
+    if (session.steps.length > 1) playerActions(player).play();
+  }, [player, session.steps]);
+
+  const setText = (id: FieldId, text: string) => {
+    setTexts((current) => ({ ...current, [id]: text }));
+    setProblems((current) => ({ ...current, [id]: undefined }));
+  };
+
+  /** Runs an operation with what the fields hold, or with `given` input (the slider's). */
+  const run = (operation: Operation, given?: Record<string, unknown>) => {
+    const read = readFields(operation.input, texts);
+    if (!read.ok) {
+      setProblems((current) => ({ ...current, ...read.problems }));
+      return;
+    }
+    const used = new Set(Object.keys(read.input));
+    setTexts((current) => {
+      const next = { ...current };
+      for (const id of fields) if (FIELDS[id].clearsAfterRun && used.has(id)) next[id] = '';
+      return next;
+    });
+    setProblems({});
+    const input = operation.input ? { ...read.input, ...given } : undefined;
+    const result = definition.operations[operation.id]!(session.model, input, 'sandbox');
+    setSession(applyOperation(session, result));
+  };
+
+  const choosePreset = (id: string) => {
+    const next = sandbox.presets.find((option) => option.id === id);
+    if (!next) return;
+    setPreset(next);
+    setSession(loadPreset(session, build(next), restWith(next.hint)));
+    setTexts((current) => ({ ...current, ...presetTexts(primary, next) }));
+    setProblems({});
+  };
+  const undoLast = () => setSession(undo(session, restWith(UNDONE)));
+  const resetAll = () => setSession(reset(session, restWith(preset.hint)));
+
+  useHotkeys({
+    prev: actions.prev,
+    next: actions.next,
+    playPause: () => (player.getState().status === 'playing' ? actions.pause() : actions.play()),
+    first: () => actions.seek(0),
+    last: () => actions.seek(player.getState().steps.length - 1),
+    undo: undoLast,
+    help: () => setShortcutsOpen(true),
+  });
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (primary) run(primary);
+  };
+
+  const playing = status === 'playing';
+  const ended = status === 'ended';
+  const stats = sandbox.stats.map((stat) => ({
+    label: stat.label,
+    value: String(step?.scene.meta?.[stat.key] ?? '–'),
+  }));
+  const caption = step ? captionText(step.caption) : '';
+
+  return (
+    <div className="flex h-dvh flex-col bg-background text-ink">
+      <SandboxTopBar
+        topic={topic}
+        actions={{
+          canUndo: canUndo(session),
+          onUndo: undoLast,
+          onReset: resetAll,
+          onShortcuts: () => setShortcutsOpen(true),
+        }}
+      />
+      {/* The dock sits beside the canvas from md up; under it on a phone, where the page
+          scrolls and the canvas keeps a least height. */}
+      <main className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 pt-3 pb-safe-bottom md:flex-row md:overflow-hidden md:px-6">
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div className="flex min-h-8 flex-wrap items-center gap-x-4 gap-y-2">
+            <ul aria-label="Stats" className="flex flex-wrap gap-2">
+              {stats.map((stat) => (
+                <li
+                  key={stat.label}
+                  className="flex h-7 items-center gap-1.5 rounded-full border-hairline border-line bg-surface-raised px-3"
+                >
+                  <span className="text-label text-muted">{stat.label}</span>
+                  <span className="font-mono text-index text-ink tabular-nums">{stat.value}</span>
+                </li>
+              ))}
+            </ul>
+            {step ? (
+              <OperationCounters
+                counters={step.counters}
+                previous={session.steps[index - 1]?.counters}
+                className="min-w-0 flex-1"
+              />
+            ) : null}
+          </div>
+          <div className="relative min-h-canvas-stacked min-w-0 flex-1 overflow-hidden rounded-xl bg-surface md:min-h-0">
+            {step ? (
+              <Visualization
+                scene={step.scene}
+                speed={speed}
+                label={step.a11y}
+                onRestart={resetAll}
+              />
+            ) : null}
+          </div>
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center gap-4">
+              {total > 1 ? (
+                <Scrubber current={number} total={total} onSeek={actions.seek} className="flex-1" />
+              ) : (
+                <span className="h-touch flex-1" />
+              )}
+              <span className="font-mono text-index text-muted tabular-nums" aria-hidden>
+                {number} / {total}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3 md:flex-nowrap">
+              <p className="order-first flex min-h-14 basis-full items-center text-body text-ink-2 md:order-none md:basis-0 md:flex-1">
+                <span>
+                  <RichText text={caption} />
+                </span>
+              </p>
+              <div className="mx-auto flex items-center gap-4 md:order-first md:mx-0">
+                <IconButton
+                  label="Previous step"
+                  shortcut={keys.prev.label}
+                  icon="step-back"
+                  variant="step"
+                  disabled={!canBack}
+                  onClick={actions.prev}
+                />
+                <IconButton
+                  label={playing ? 'Pause' : ended ? 'Replay' : 'Play'}
+                  icon={playing ? 'pause' : ended ? 'reset' : 'play'}
+                  variant="play"
+                  shortcut={keys.playPause.label}
+                  disabled={total < 2}
+                  onClick={playing ? actions.pause : actions.play}
+                />
+                <IconButton
+                  label="Next step"
+                  shortcut={keys.next.label}
+                  icon="step-forward"
+                  variant="step"
+                  disabled={!canForward}
+                  onClick={actions.next}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form
+          aria-label="Sandbox controls"
+          onSubmit={submit}
+          noValidate
+          className="flex shrink-0 flex-col gap-4 rounded-xl border-hairline border-line-strong bg-surface-raised p-4 md:w-dock md:self-start md:overflow-y-auto"
+        >
+          {tools.length > 1 ? (
+            <Group label="Tool">
+              <SegmentedControl
+                label="Tool"
+                options={tools.map((item) => ({ value: item.id, label: item.label }))}
+                value={sandbox.id}
+                onChange={onToolChange}
+              />
+            </Group>
+          ) : null}
+          <Group label="Starting state">
+            <SegmentedControl
+              label="Starting state"
+              wrap
+              options={sandbox.presets.map((option) => ({ value: option.id, label: option.label }))}
+              value={preset.id}
+              onChange={choosePreset}
+            />
+          </Group>
+          {slider?.range ? (
+            <SliderRow
+              label={slider.label}
+              value={Number(step?.scene.meta?.[slider.range.param] ?? slider.range.min)}
+              range={slider.range}
+              onSettle={(value) => run(slider, { [slider.range!.param]: value })}
+            />
+          ) : null}
+          {fields.length > 0 ? (
+            <div className="grid grid-cols-2 items-start gap-3">
+              {fields.map((id) => {
+                const spec = FIELDS[id];
+                const random = spec.random;
+                return (
+                  <TextField
+                    key={id}
+                    label={spec.label}
+                    placeholder={spec.placeholder}
+                    value={texts[id] ?? ''}
+                    onChange={(event) => setText(id, event.target.value)}
+                    error={problems[id]}
+                    inputMode={spec.inputMode}
+                    autoComplete="off"
+                    autoCorrect="off"
+                    autoCapitalize="off"
+                    spellCheck={false}
+                    accessory={
+                      random ? (
+                        <IconButton
+                          icon="random"
+                          label={id === 'values' ? 'Random numbers' : 'Random value'}
+                          tooltip={false}
+                          onClick={() => setText(id, random(rng))}
+                        />
+                      ) : undefined
+                    }
+                    className={spec.wide || fields.length === 1 ? 'col-span-2' : ''}
+                  />
+                );
+              })}
+            </div>
+          ) : null}
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-2">
+            {buttons.map((operation) => (
+              <Button
+                key={operation.id}
+                label={operation.label}
+                variant={operation === primary ? 'primary' : 'tinted'}
+                size="compact"
+                type={operation === primary ? 'submit' : 'button'}
+                {...(operation === primary ? {} : { onClick: () => run(operation) })}
+              />
+            ))}
+          </div>
+        </form>
+      </main>
+      {/* Read after each step: what the caption says, then what the drawing shows. */}
+      <p aria-live="polite" aria-atomic className="sr-only">
+        {step ? `${plainCaption(caption)} ${step.a11y}` : ''}
+      </p>
+      <ShortcutsDialog
+        open={shortcutsOpen}
+        onOpenChange={setShortcutsOpen}
+        available={SANDBOX_SHORTCUTS}
+      />
+    </div>
+  );
+}
+
+function Group({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-label font-medium text-ink-2" aria-hidden>
+        {label}
+      </p>
+      {children}
+    </div>
+  );
+}

@@ -22,7 +22,7 @@ export const sandbox = [
         id: 'three',
         label: 'n = 3',
         input: { n: 3 },
-        hint: 'n = 3. Tap **Factorial** to watch 3 frames pile up and come off again.',
+        hint: 'n = 3. Run **Factorial** to watch 3 frames pile up and come off again.',
       },
       {
         id: 'four',

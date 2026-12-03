@@ -19,7 +19,7 @@ export const sandbox = [
         id: 'mixed',
         label: 'Mixed',
         input: { values: ['29', '10', '14', '37', '13', '5', '42', '21'] },
-        hint: 'Eight numbers in no order. Tap **Sort**, or type your own: 2 to 12 numbers.',
+        hint: 'Eight numbers in no order. Run **Sort**, or type your own: 2 to 12 numbers.',
       },
       {
         id: 'reversed',

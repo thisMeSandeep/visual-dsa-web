@@ -8,7 +8,7 @@ describe('parseValue', () => {
   });
 
   it('explains what is wrong', () => {
-    expect(parseValue('')).toEqual({ ok: false, problem: 'Type a number first, or tap Random.' });
+    expect(parseValue('')).toEqual({ ok: false, problem: 'Type a number first, or use Random.' });
     expect(parseValue('abc')).toEqual({ ok: false, problem: 'Use a number, like 42.' });
     expect(parseValue('4.5')).toEqual({ ok: false, problem: '4.5 isn’t a whole number.' });
     expect(parseValue('120')).toEqual({ ok: false, problem: '120 is outside the range 0–99.' });

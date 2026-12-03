@@ -292,6 +292,7 @@
   /* Named sizes: h-top-bar, min-h-touch, max-w-content… */
   --spacing-touch: 2.75rem; /* 44px: the smallest target for a finger */
   --spacing-top-bar: 3.5rem; /* top bar, medium and wide screens */
+  --spacing-canvas-stacked: 20rem; /* least canvas height when the sandbox dock sits under it */
   --spacing-tab-bar: 4rem; /* floating tab bar, below md */
   /* The tab bar's gap from the bottom edge, above the home indicator on notched phones. */
   --spacing-tab-bar-gap: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
@@ -306,6 +307,7 @@
   --container-dialog: 32rem; /* centred dialogs */
   --container-dialog-wide: 48rem; /* dialogs holding a document (the reference sheet) */
   --container-panel: 24rem; /* side panels (the lesson's chapter list) */
+  --container-dock: 21rem; /* the sandbox's controls beside the canvas (md and up) */
 
   /* Breakpoints (Plan.md §4.1): narrow below md, medium md–lg, wide lg and up */
   --breakpoint-*: initial;

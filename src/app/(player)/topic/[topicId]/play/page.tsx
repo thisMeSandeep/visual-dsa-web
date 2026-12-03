@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { getTopicMeta, topicStaticParams } from '@/content/registry';
-import { SandboxScreen } from '@/screens/routes';
+import { SandboxScreen } from '@/screens/sandbox/sandbox-screen';
 
 export const dynamicParams = false;
 export const generateStaticParams = topicStaticParams;

@@ -8,10 +8,6 @@ import { PlaceholderScreen } from './placeholder-screen';
  * folder under src/screens/, by the step named in its note.
  */
 
-export function SandboxScreen({ topic }: { topic: TopicMeta }) {
-  return <PlaceholderScreen title={`${topic.title} sandbox`} note="The sandbox (Phase 4)." />;
-}
-
 export function TopicQuizScreen({ topic }: { topic: TopicMeta }) {
   return <PlaceholderScreen title={`${topic.title} quiz`} note="The topic quiz (Phase 5)." />;
 }

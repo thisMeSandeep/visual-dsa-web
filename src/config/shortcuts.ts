@@ -1,5 +1,5 @@
 /**
- * Lesson keyboard shortcuts (W-101). `keys` are KeyboardEvent.key values (letters lower-case;
+ * Lesson and sandbox keyboard shortcuts (W-101). `keys` are KeyboardEvent.key values (letters lower-case;
  * Shift and Caps Lock are ignored for them); `label` is how the key is shown in tooltips and the
  * shortcuts dialog. A shortcut works only on screens that give it an action.
  */
@@ -15,6 +15,7 @@ export const shortcuts = {
   code: { keys: ['k'], label: 'K', description: 'Show or hide the code' },
   reference: { keys: ['r'], label: 'R', description: 'Reference sheet' },
   legend: { keys: ['l'], label: 'L', description: 'Colour legend' },
+  undo: { keys: ['u'], label: 'U', description: 'Undo the last change' },
   help: { keys: ['?'], label: '?', description: 'Keyboard shortcuts' },
 } as const satisfies Record<
   string,

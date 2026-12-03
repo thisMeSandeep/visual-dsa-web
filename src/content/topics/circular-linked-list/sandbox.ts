@@ -38,7 +38,7 @@ export const sandbox = [
         id: 'turns',
         label: 'Take turns',
         input: { values: ['3', '14', '15', '9', '26'] },
-        hint: 'Tap **Next turn** again and again: the head goes round the circle forever.',
+        hint: 'Run **Next turn** again and again: the head goes round the circle forever.',
       },
     ],
     stats: [

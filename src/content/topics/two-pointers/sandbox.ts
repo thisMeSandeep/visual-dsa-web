@@ -20,13 +20,13 @@ export const sandbox = [
         id: 'sorted',
         label: 'Sorted',
         input: { values: ['1', '3', '4', '6', '8', '11', '14', '17'] },
-        hint: 'Sorted. Type a target such as 20 and tap **Pair sum**.',
+        hint: 'Sorted. Type a target such as 20 and run **Pair sum**.',
       },
       {
         id: 'repeats',
         label: 'Repeats',
         input: { values: ['1', '1', '2', '3', '3', '3', '4', '5', '5'] },
-        hint: 'Sorted, with repeats. Tap **Remove repeats** to pack the unique values at the front.',
+        hint: 'Sorted, with repeats. Run **Remove repeats** to pack the unique values at the front.',
       },
       {
         id: 'unsorted',

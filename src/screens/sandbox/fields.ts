@@ -1,0 +1,176 @@
+/**
+ * The dock's text fields (F-601): which ones a sandbox input kind needs, and how each one's text
+ * becomes operation input. Pure, so the rules are tested without the screen.
+ */
+import { config } from '@/config';
+import type { SANDBOX_INPUTS } from '@/content/schema';
+import type { Rng } from '@/engine/core/rng';
+
+import { parseExpression } from './expression-input';
+import { parseIndex } from './index-input';
+import { parseKey } from './key-input';
+import { parseNode } from './node-input';
+import { parseTarget, parseValue } from './value-input';
+import { parseValues, randomValues } from './values-input';
+
+export type SandboxInput = (typeof SANDBOX_INPUTS)[number];
+
+export type FieldId =
+  'from' | 'to' | 'index' | 'target' | 'key' | 'value' | 'expression' | 'values';
+
+/** A field's text read as operation input, or what's wrong with it. */
+export type FieldRead =
+  { ok: true; input: Record<string, unknown> } | { ok: false; problem: string };
+
+export type FieldSpec = {
+  label: string;
+  placeholder: string;
+  /** The on-screen keyboard a phone shows. */
+  inputMode: 'numeric' | 'text';
+  /** Width in the dock: a short code or a whole row. */
+  wide: boolean;
+  read: (text: string) => FieldRead;
+  /** Fills the field with something valid. */
+  random?: (rng: Rng) => string;
+  /** A value is used up by its operation; an index, a key or an expression stays to run again. */
+  clearsAfterRun?: boolean;
+};
+
+const { min, max } = config.engine.valueRange;
+
+const as =
+  <Parsed extends { ok: boolean; problem?: string }>(
+    parse: (text: string) => Parsed,
+    pick: (parsed: Parsed & { ok: true }) => Record<string, unknown>,
+  ) =>
+  (text: string): FieldRead => {
+    const parsed = parse(text);
+    return parsed.ok
+      ? { ok: true, input: pick(parsed as Parsed & { ok: true }) }
+      : { ok: false, problem: parsed.problem ?? '' };
+  };
+
+export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
+  from: {
+    label: 'From',
+    placeholder: 'A',
+    inputMode: 'text',
+    wide: false,
+    read: as(parseNode, (parsed) => ({ from: parsed.node })),
+  },
+  to: {
+    label: 'To',
+    placeholder: 'E',
+    inputMode: 'text',
+    wide: false,
+    read: as(parseNode, (parsed) => ({ to: parsed.node })),
+  },
+  index: {
+    label: 'Index',
+    placeholder: '0',
+    inputMode: 'numeric',
+    wide: false,
+    read: as(parseIndex, (parsed) => ({ index: parsed.index })),
+  },
+  target: {
+    label: 'Node',
+    placeholder: 'Value in the list',
+    inputMode: 'numeric',
+    wide: false,
+    read: as(parseTarget, (parsed) => ({ target: parsed.value })),
+  },
+  key: {
+    label: 'Key',
+    placeholder: 'Ann',
+    inputMode: 'text',
+    wide: false,
+    read: as(parseKey, (parsed) => ({ key: parsed.key })),
+  },
+  value: {
+    label: `Value (${min}–${max})`,
+    placeholder: `${min}–${max}`,
+    inputMode: 'numeric',
+    wide: false,
+    read: as(parseValue, (parsed) => ({ value: parsed.value })),
+    random: (rng) => String(rng.int(min, max)),
+    clearsAfterRun: true,
+  },
+  expression: {
+    label: 'Expression',
+    placeholder: '(1+2)*3',
+    inputMode: 'text',
+    wide: true,
+    read: as(parseExpression, (parsed) => ({ expression: parsed.expression })),
+  },
+  values: {
+    label: 'Numbers',
+    placeholder: '5 3 8 1',
+    inputMode: 'text',
+    wide: true,
+    read: as(parseValues, (parsed) => ({ values: parsed.values })),
+    random: randomValues,
+  },
+};
+
+/**
+ * The fields an input kind reads, in dock order. Exhaustive: a new kind in SANDBOX_INPUTS fails
+ * typecheck here until the dock supports it.
+ */
+export function fieldsFor(input: SandboxInput | undefined): readonly FieldId[] {
+  switch (input) {
+    case undefined:
+    case 'slider':
+      return [];
+    case 'value':
+      return ['value'];
+    case 'index':
+      return ['index'];
+    case 'index-value':
+      return ['index', 'value'];
+    case 'target-value':
+      return ['target', 'value'];
+    case 'key':
+      return ['key'];
+    case 'key-value':
+      return ['key', 'value'];
+    case 'expression':
+      return ['expression'];
+    case 'values':
+      return ['values'];
+    case 'node':
+      return ['from'];
+    case 'node-node':
+      return ['from', 'to'];
+    default: {
+      const unhandled: never = input;
+      throw new Error(`No dock fields for "${String(unhandled)}"`);
+    }
+  }
+}
+
+const ORDER = Object.keys(FIELDS) as FieldId[];
+
+/** Every field a tool's operations read, once each, in dock order. */
+export const toolFields = (inputs: readonly (SandboxInput | undefined)[]): FieldId[] => {
+  const used = new Set(inputs.flatMap(fieldsFor));
+  return ORDER.filter((id) => used.has(id));
+};
+
+export type ReadResult =
+  | { ok: true; input: Record<string, unknown> }
+  | { ok: false; problems: Partial<Record<FieldId, string>> };
+
+/** Reads every field an operation needs, so all their problems show at once. */
+export function readFields(
+  input: SandboxInput | undefined,
+  texts: Partial<Record<FieldId, string>>,
+): ReadResult {
+  const read: Record<string, unknown> = {};
+  const problems: Partial<Record<FieldId, string>> = {};
+  for (const id of fieldsFor(input)) {
+    const result = FIELDS[id].read(texts[id] ?? '');
+    if (result.ok) Object.assign(read, result.input);
+    else problems[id] = result.problem;
+  }
+  return Object.keys(problems).length > 0 ? { ok: false, problems } : { ok: true, input: read };
+}

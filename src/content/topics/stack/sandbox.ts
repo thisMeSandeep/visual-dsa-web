@@ -53,13 +53,13 @@ export const sandbox = [
         id: 'balanced',
         label: 'Balanced',
         input: { expression: '((5+3)+1)(2+9)' },
-        hint: 'Every bracket has a partner. Tap **Check** to watch the stack match them.',
+        hint: 'Every bracket has a partner. Run **Check** to watch the stack match them.',
       },
       {
         id: 'unbalanced',
         label: 'Unbalanced',
         input: { expression: '(()' },
-        hint: 'One bracket never closes. Tap **Check** to see where it fails.',
+        hint: 'One bracket never closes. Run **Check** to see where it fails.',
       },
     ],
     stats: [

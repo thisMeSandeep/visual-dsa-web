@@ -2,7 +2,7 @@ import type { SandboxConfig } from '../../schema';
 
 /**
  * Insertion Sort Play mode (ALGORITHM-CATALOG §8 "Sandbox (all sorts)"): type 2–12 numbers or
- * tap Random, then sort them. Presets are the catalog's starting arrays.
+ * use Random, then sort them. Presets are the catalog's starting arrays.
  */
 export const sandbox = [
   {
@@ -16,7 +16,7 @@ export const sandbox = [
         id: 'mixed',
         label: 'Mixed',
         input: { values: ['29', '10', '14', '37', '13', '5', '42', '21'] },
-        hint: 'Eight numbers in no order. Tap **Sort**, or type your own: 2 to 12 numbers.',
+        hint: 'Eight numbers in no order. Run **Sort**, or type your own: 2 to 12 numbers.',
       },
       {
         id: 'reversed',

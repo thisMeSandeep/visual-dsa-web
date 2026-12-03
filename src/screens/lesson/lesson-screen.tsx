@@ -91,7 +91,6 @@ const plainCaption = (text: string) =>
     .map((segment) => segment.text)
     .join('');
 
-/** Copies the page's URL (which carries `?step=`); true while the done tick shows. */
 /** This page's URL opened at `step` (1-based), the chapter shortcut dropped. */
 function stepUrl(step: number): URL {
   const url = new URL(window.location.href);
@@ -100,6 +99,7 @@ function stepUrl(step: number): URL {
   return url;
 }
 
+/** Copies a link to `step`; `result` shows the done tick or the failure for a moment. */
 function useCopyLink(step: number) {
   const [result, setResult] = useState<'copied' | 'failed' | null>(null);
   useEffect(() => {

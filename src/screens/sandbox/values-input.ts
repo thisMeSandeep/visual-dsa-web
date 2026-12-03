@@ -14,7 +14,7 @@ const ValuesTextSchema = z
   .pipe(
     z
       .array(z.string().regex(/^-?\d+(\.\d+)?$/, 'Use numbers only, like 5 3 8 1.'))
-      .min(1, 'Type some numbers first, like 5 3 8 1, or tap Random.')
+      .min(1, 'Type some numbers first, like 5 3 8 1, or use Random.')
       .min(minItems, `Type at least ${minItems} numbers, so there’s something to sort.`)
       .max(maxItems, `That’s too many to draw: at most ${maxItems} numbers.`),
   );

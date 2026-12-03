@@ -13,7 +13,7 @@ describe('parseValues', () => {
   it('explains an empty, short, long or out-of-range list', () => {
     expect(parseValues('  ')).toEqual({
       ok: false,
-      problem: 'Type some numbers first, like 5 3 8 1, or tap Random.',
+      problem: 'Type some numbers first, like 5 3 8 1, or use Random.',
     });
     expect(parseValues('4')).toMatchObject({
       ok: false,

@@ -6,7 +6,7 @@ import { checkValue } from '@/engine/core/limits';
 const ValueTextSchema = z
   .string()
   .trim()
-  .min(1, 'Type a number first, or tap Random.')
+  .min(1, 'Type a number first, or use Random.')
   .regex(/^-?\d+(\.\d+)?$/, 'Use a number, like 42.');
 
 export type ParsedValue = { ok: true; value: string } | { ok: false; problem: string };

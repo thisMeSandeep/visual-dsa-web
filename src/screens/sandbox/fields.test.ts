@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+
+import { SANDBOX_INPUTS } from '@/content/schema';
+
+import { fieldsFor, readFields, toolFields } from './fields';
+
+describe('sandbox fields', () => {
+  it('knows the fields of every input kind', () => {
+    for (const input of SANDBOX_INPUTS) expect(() => fieldsFor(input)).not.toThrow();
+    expect(fieldsFor('key-value')).toEqual(['key', 'value']);
+    expect(fieldsFor('node-node')).toEqual(['from', 'to']);
+    expect(fieldsFor(undefined)).toEqual([]);
+  });
+
+  it('lists a tool’s fields once each, in dock order', () => {
+    expect(toolFields(['value', 'index-value', 'index', undefined])).toEqual(['index', 'value']);
+  });
+
+  it('reads an operation’s fields into its input', () => {
+    expect(readFields('index-value', { index: '2', value: '7' })).toEqual({
+      ok: true,
+      input: { index: 2, value: '7' },
+    });
+  });
+
+  it('reports every bad field at once', () => {
+    const result = readFields('key-value', { key: '', value: 'abc' });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(Object.keys(result.problems).sort()).toEqual(['key', 'value']);
+  });
+});
