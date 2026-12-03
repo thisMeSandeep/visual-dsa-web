@@ -4,6 +4,12 @@ import type { Scene } from '@/engine/core/types';
 
 import { CanvasErrorBoundary } from './canvas/canvas-error-boundary';
 import { RENDERERS } from './renderers/registry';
+import type { RendererProps } from './renderers/types';
+
+/** Throws inside the error boundary: a scene whose renderer doesn't exist yet. */
+function MissingRenderer({ scene }: RendererProps): never {
+  throw new Error(`No renderer for "${scene.renderer}" scenes`);
+}
 
 export type VisualizationProps = {
   scene: Scene;
@@ -24,7 +30,7 @@ export function Visualization({
   onZoomChange,
   onRestart,
 }: VisualizationProps) {
-  const Renderer = RENDERERS[scene.renderer];
+  const Renderer = RENDERERS[scene.renderer] ?? MissingRenderer;
   return (
     <CanvasErrorBoundary {...(onRestart ? { onRestart } : {})}>
       {/* Keyed by renderer, so a new kind of drawing starts at the fit (zoom resets). */}

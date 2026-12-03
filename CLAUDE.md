@@ -2,7 +2,7 @@
 
 An independent web app that teaches data structures and algorithms through step-by-step animated visualisations. Each topic has **Learn** (guided lesson), **Play** (sandbox) and **Practice** (quizzes). It started from a one-time copy of the mobile app's platform-free code (`../visual-dsa`) and owns that code from then on. It has no backend, database or auth: everything a learner saves stays in their browser.
 
-**Status:** Phases 0–4 and Steps 5.1–5.4 are done. Work proceeds one step at a time from `docs/Implementation-plan.md`. Find the current step by comparing `git log` with the plan's commit messages.
+**Status:** Phases 0–5 are done. Work proceeds one step at a time from `docs/Implementation-plan.md`. Find the current step by comparing `git log` with the plan's commit messages.
 
 @AGENTS.md
 
@@ -56,6 +56,7 @@ bun run format         # Prettier (format:check in CI)
 bun run test           # Vitest, once (test:watch to keep it running). Never `bun test`.
 bun run highlight      # Shiki → src/content/generated/code-tokens.json (also runs on install, dev, build)
 bun run validate:content  # check every topic, lesson, quiz and reference sheet
+bun run e2e            # Playwright in Chromium, Firefox, WebKit (builds and serves out/ on :4173)
 bun add <pkg>          # add a dependency
 ```
 

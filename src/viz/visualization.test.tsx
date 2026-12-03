@@ -1,19 +1,22 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { RENDERER_IDS } from '@/engine/core/renderer';
-
 import { CanvasErrorBoundary } from './canvas/canvas-error-boundary';
-import { PlaceholderRenderer } from './renderers/placeholder';
 import { RENDERERS } from './renderers/registry';
 import { StackRenderer } from './renderers/stack/renderer';
+import { Visualization } from './visualization';
 
 describe('renderer registry', () => {
-  it('has a component for every renderer id, and the real stack renderer', () => {
-    for (const id of RENDERER_IDS) expect(RENDERERS[id]).toBeDefined();
+  it('maps ids to renderers', () => {
     expect(RENDERERS.stack).toBe(StackRenderer);
-    expect(RENDERERS.queue).not.toBe(PlaceholderRenderer);
-    expect(RENDERERS.tree).not.toBe(PlaceholderRenderer);
+  });
+
+  it('fails inside the error boundary for a renderer that doesn’t exist', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <Visualization scene={{ renderer: 'dp-table', elements: [] } as never} label="A table" />,
+    );
+    expect(screen.getByText('This step couldn’t be drawn.')).toBeDefined();
   });
 });
 

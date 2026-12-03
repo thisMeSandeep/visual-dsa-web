@@ -10,6 +10,8 @@ export const player = {
   defaultSpeed: 1,
   /** How long "Copy link to this step" shows its done tick. */
   copiedMs: 2000,
+  /** How long the step must stay put before it's written into the URL (Safari rate-limits). */
+  urlSyncMs: 300,
   /** Autoplay stops at the last step of each chapter, so a chapter never runs into the next. */
   pauseAtChapterEnd: true,
   /** Swiping the canvas left/right steps forward/back (F-202). */

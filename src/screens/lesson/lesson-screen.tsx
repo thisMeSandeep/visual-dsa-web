@@ -92,7 +92,15 @@ const plainCaption = (text: string) =>
     .join('');
 
 /** Copies the page's URL (which carries `?step=`); true while the done tick shows. */
-function useCopyLink() {
+/** This page's URL opened at `step` (1-based), the chapter shortcut dropped. */
+function stepUrl(step: number): URL {
+  const url = new URL(window.location.href);
+  url.searchParams.delete('chapter');
+  url.searchParams.set('step', String(step));
+  return url;
+}
+
+function useCopyLink(step: number) {
   const [result, setResult] = useState<'copied' | 'failed' | null>(null);
   useEffect(() => {
     if (!result) return;
@@ -100,7 +108,7 @@ function useCopyLink() {
     return () => clearTimeout(timer);
   }, [result]);
   const copy = () => {
-    navigator.clipboard.writeText(window.location.href).then(
+    navigator.clipboard.writeText(stepUrl(step).href).then(
       () => setResult('copied'),
       () => setResult('failed'),
     );
@@ -152,7 +160,7 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
   const [referenceOpen, setReferenceOpen] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
-  const link = useCopyLink();
+  const link = useCopyLink(index + 1);
   const changeSpeed = (next: number) => {
     actions.setSpeed(next);
     setDefaultSpeed(next);
@@ -173,19 +181,22 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
   });
   const swipe = useSwipeSteps({ enabled: !zoomed, onNext: actions.next, onPrev: actions.prev });
 
-  // Each step: save the position (resume, F-104), complete the chapter on its last step, and
-  // mirror the step into the URL so a reload or a shared link opens here.
+  // Each step: save the position (resume, F-104) and complete the chapter on its last step.
   useEffect(() => {
     const position = positionAt(lesson, index);
     if (!position) return;
     const { savePosition, completeChapter } = useProgress.getState();
     savePosition(topic.id, position);
     if (isChapterEnd(lesson, index)) completeChapter(topic.id, position.chapterId);
-    const url = new URL(window.location.href);
-    url.searchParams.delete('chapter');
-    url.searchParams.set('step', String(index + 1));
-    window.history.replaceState(null, '', url);
   }, [index, lesson, topic.id]);
+
+  // Mirror the step into the URL so a reload opens here, once stepping settles: Safari throws
+  // after 100 history.replaceState calls in 10 seconds, which a held arrow key reaches.
+  useEffect(() => {
+    const write = () => window.history.replaceState(null, '', stepUrl(index + 1));
+    const timer = setTimeout(write, config.player.urlSyncMs);
+    return () => clearTimeout(timer);
+  }, [index]);
 
   const playing = status === 'playing';
   const ended = status === 'ended';

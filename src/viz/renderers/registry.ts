@@ -1,12 +1,13 @@
 /**
- * Renderer id → component (docs/tech-stack.md §6.1). Typed over every RendererId, so a new id in
- * the engine fails typecheck until it has a component here.
+ * Renderer id → component (docs/tech-stack.md §6.1). Some engine ids (table, forest, dp-table,
+ * grid, buckets) have no renderer yet because no lesson uses them: a scene with one fails inside
+ * the canvas's error boundary, and both `lessons-have-renderers.test.ts` and the e2e lesson sweep
+ * fail before such a lesson could ship.
  */
 import type { ComponentType } from 'react';
 
 import type { RendererId } from '@/engine/core/renderer';
 
-import { PlaceholderRenderer } from './placeholder';
 import { AnalogyRenderer } from './analogy/renderer';
 import { ArrayRenderer } from './array/renderer';
 import { CallStackRenderer } from './call-stack/renderer';
@@ -19,7 +20,7 @@ import { StackRenderer } from './stack/renderer';
 import { TreeRenderer } from './tree/renderer';
 import type { RendererProps } from './types';
 
-export const RENDERERS: Record<RendererId, ComponentType<RendererProps>> = {
+export const RENDERERS: Partial<Record<RendererId, ComponentType<RendererProps>>> = {
   stack: StackRenderer,
   array: ArrayRenderer,
   'linked-list': LinkedListRenderer,
@@ -29,10 +30,5 @@ export const RENDERERS: Record<RendererId, ComponentType<RendererProps>> = {
   analogy: AnalogyRenderer,
   tree: TreeRenderer,
   graph: GraphRenderer,
-  table: PlaceholderRenderer,
   'call-stack': CallStackRenderer,
-  forest: PlaceholderRenderer,
-  'dp-table': PlaceholderRenderer,
-  grid: PlaceholderRenderer,
-  buckets: PlaceholderRenderer,
 };

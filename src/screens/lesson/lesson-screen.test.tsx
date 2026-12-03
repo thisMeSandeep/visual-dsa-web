@@ -1,7 +1,8 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TooltipProvider } from '@/components/tooltip';
+import { config } from '@/config';
 import { getTopicMeta, TOPIC_REFERENCES } from '@/content/registry';
 import { getLesson } from '@/hooks/use-lesson';
 import { EMPTY_PROGRESS, useProgress } from '@/stores/progress';
@@ -52,9 +53,20 @@ describe('LessonScreen', () => {
   it('opens at ?step=, steps forward, and mirrors the step into the URL and progress', () => {
     open('step=3');
     expect(counter()).toBe(`3 / ${total}`);
-    fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
-    expect(counter()).toBe(`4 / ${total}`);
-    expect(window.location.search).toBe('?step=4');
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
+      expect(counter()).toBe(`4 / ${total}`);
+      // The URL follows once stepping settles, not on every press (Safari rate-limits it).
+      fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
+      act(() => vi.advanceTimersByTime(config.player.urlSyncMs - 1));
+      expect(window.location.search).toBe('');
+      act(() => vi.advanceTimersByTime(1));
+      expect(window.location.search).toBe('?step=5');
+      fireEvent.click(screen.getByRole('button', { name: 'Previous step' }));
+    } finally {
+      vi.useRealTimers();
+    }
     expect(useProgress.getState().topics.stack?.last).toEqual({
       chapterId: lesson.chapters[0]!.id,
       offset: 3,
