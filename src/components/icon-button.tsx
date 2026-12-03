@@ -17,7 +17,11 @@ const VARIANTS = {
   /** Outlined 56: previous and next step. */
   step: { box: 'size-14 border-control border-line-strong', icon: 'md', weight: 'regular' },
   /** Solid accent 72: play and pause, the largest control on the lesson screen. */
-  play: { box: 'size-18 bg-primary text-on-primary', icon: 'lg', weight: 'fill' },
+  play: {
+    box: 'size-18 border-hairline border-transparent border-t-on-primary/25 bg-primary text-on-primary',
+    icon: 'lg',
+    weight: 'fill',
+  },
 } as const satisfies Record<string, { box: string; icon: IconSize; weight: IconWeight }>;
 
 export type IconButtonVariant = keyof typeof VARIANTS;

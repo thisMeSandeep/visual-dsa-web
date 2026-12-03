@@ -1,11 +1,16 @@
+import { SiteFooter } from '@/components/site-footer';
 import { SiteNav } from '@/components/site-nav';
 
-/** Every page outside the focused flows (lesson, sandbox, quiz): the site's top bar. */
+/**
+ * Every page outside the focused flows (lesson, sandbox, quiz): the site's top bar and footer.
+ * The page fills at least the screen, so a short page keeps the footer at the bottom.
+ */
 export default function SiteLayout({ children }: LayoutProps<'/'>) {
   return (
-    <>
+    <div className="flex min-h-svh flex-col">
       <SiteNav />
-      <main>{children}</main>
-    </>
+      <main className="flex-1">{children}</main>
+      <SiteFooter />
+    </div>
   );
 }

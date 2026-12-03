@@ -26,6 +26,16 @@ export const CATEGORY_TEXT_CLASS: Record<TopicCategory, string> = {
   algorithms: 'text-cat-algorithms-ink',
 };
 
+/** A soft wash of each category's colour, behind a topic's drawing on its card. */
+export const CATEGORY_SOFT_CLASS: Record<TopicCategory, string> = {
+  foundations: 'bg-cat-foundations/10',
+  linear: 'bg-cat-linear/10',
+  hashing: 'bg-cat-hashing/10',
+  trees: 'bg-cat-trees/10',
+  graphs: 'bg-cat-graphs/10',
+  algorithms: 'bg-cat-algorithms/10',
+};
+
 const isGlyphName = (name: string): name is GlyphName =>
   (GLYPH_NAMES as readonly string[]).includes(name);
 

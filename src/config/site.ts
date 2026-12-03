@@ -6,4 +6,10 @@ export const site = {
   /** Every other page's title: `%s` is the page's own title. */
   titleTemplate: '%s – Visual DSA',
   description: 'Data structures and algorithms, step by step.',
+  /** Who made the site, credited in the footer with a link to their X profile. */
+  author: {
+    name: 'Sandeep Singh',
+    /** Placeholder: swap in the real profile URL. */
+    xUrl: 'https://x.com/your-handle',
+  },
 } as const;

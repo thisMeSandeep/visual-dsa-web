@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 
 import { Button } from '@/components/button';
 import { IconButton, IconLink } from '@/components/icon-button';
+import { HomeLink } from '@/components/site-nav';
 import { RichText } from '@/components/rich-text';
 import { Scrubber } from '@/components/scrubber';
 import { SegmentedControl } from '@/components/segmented-control';
@@ -130,7 +131,7 @@ function SandboxTopBar({
   const base = `/topic/${topic.id}`;
   return (
     <header className="flex h-top-bar shrink-0 items-center gap-1 border-b-hairline border-line px-2">
-      <IconLink href={base} icon="back" label={`Back to ${topic.title}`} />
+      <HomeLink />
       <div className="min-w-0 flex-1 px-1">
         <h1 className="truncate text-body font-bold">{topic.title}</h1>
         <p className="truncate text-label text-mode-sandbox-ink">Sandbox</p>
@@ -145,9 +146,9 @@ function SandboxTopBar({
             onClick={actions.onUndo}
           />
           <IconButton icon="reset" label="Reset" onClick={actions.onReset} />
-          {/* A phone has back for the lesson, and no keyboard for shortcuts. */}
+          <IconLink href={`${base}/learn`} icon="learn" label="Lesson" />
+          {/* A phone has no keyboard for shortcuts. */}
           <div className="hidden items-center gap-1 md:flex">
-            <IconLink href={`${base}/learn`} icon="learn" label="Lesson" />
             <IconButton
               icon="shortcuts"
               label="Keyboard shortcuts"

@@ -11,6 +11,7 @@ import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 import { ArrowsDownUpIcon } from '@phosphor-icons/react/dist/ssr/ArrowsDownUp';
 import { GraphIcon } from '@phosphor-icons/react/dist/ssr/Graph';
 import { HashIcon } from '@phosphor-icons/react/dist/ssr/Hash';
+import { CubeIcon } from '@phosphor-icons/react/dist/ssr/Cube';
 import { PaletteIcon } from '@phosphor-icons/react/dist/ssr/Palette';
 import { PlantIcon } from '@phosphor-icons/react/dist/ssr/Plant';
 import { WaveSineIcon } from '@phosphor-icons/react/dist/ssr/WaveSine';
@@ -93,6 +94,7 @@ export const ICONS = {
   // Tabs
   learn: BookOpenIcon,
   practice: GraduationCapIcon,
+  sandbox: CubeIcon,
   progress: ChartLineUpIcon,
   settings: GearIcon,
   // Settings: theme

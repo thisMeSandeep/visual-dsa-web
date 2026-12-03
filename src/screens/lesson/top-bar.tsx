@@ -2,6 +2,7 @@
 
 import { IconButton, IconLink } from '@/components/icon-button';
 import { Menu, MenuItem, MenuLink, MenuRadioGroup, MenuSeparator } from '@/components/menu';
+import { HomeLink } from '@/components/site-nav';
 import { config } from '@/config';
 import type { TopicMeta } from '@/content/schema';
 
@@ -11,7 +12,7 @@ const keys = config.shortcuts;
 export type LessonTopBarProps = {
   topic: TopicMeta;
   chapterTitle: string;
-  /** Leave out while the player is loading: only back and the title show. */
+  /** Leave out while the player is loading: only the home link and the title show. */
   player?: {
     speed: number;
     onSpeed: (speed: number) => void;
@@ -28,7 +29,7 @@ export type LessonTopBarProps = {
 };
 
 /**
- * Back, the topic and chapter, then the lesson's actions. Below `md` only chapters stays out;
+ * The site's mark (Home), the topic and chapter, then the lesson's actions. Below `md` only chapters stays out;
  * speed, reference, sandbox and practice move into "More".
  */
 export function LessonTopBar({ topic, chapterTitle, player }: LessonTopBarProps) {
@@ -39,7 +40,7 @@ export function LessonTopBar({ topic, chapterTitle, player }: LessonTopBarProps)
   ] as const;
   return (
     <header className="flex h-top-bar shrink-0 items-center gap-1 border-b-hairline border-line px-2">
-      <IconLink href={base} icon="back" label={`Back to ${topic.title}`} />
+      <HomeLink />
       <div className="min-w-0 flex-1 px-1">
         <h1 className="truncate text-body font-bold">{topic.title}</h1>
         <p className="min-h-5 truncate text-label text-muted">{chapterTitle}</p>

@@ -5,8 +5,9 @@ import { Icon, type IconWeight } from './icon';
 import type { IconName } from './icons';
 
 const VARIANTS = {
-  /** Solid accent: the one main action on a screen. */
-  primary: 'bg-primary text-on-primary',
+  /** Solid accent: the one main action on a screen. A faint light rim along the top edge gives the
+   * fill a lit, pressed-metal edge without a shadow or gradient. */
+  primary: 'border-hairline border-transparent border-t-on-primary/25 bg-primary text-on-primary',
   /** Accent tint: secondary actions next to a primary one (Pop, Peek). */
   tinted: 'bg-primary-soft text-primary',
   /** Mode buttons on the Topic screen. */

@@ -1,18 +1,18 @@
-import Image from 'next/image';
+// TRIAL (pictures off): restore these with the commented blocks below.
+// import Image from 'next/image';
 
-import heroMeadow from '@/assets/images/hero-meadow.webp';
+// import heroMeadow from '@/assets/images/hero-meadow.webp';
 import { Icon } from '@/components/icon';
-import { OverMeadow } from '@/components/meadow-backdrop';
+// import { OverMeadow } from '@/components/meadow-backdrop';
 import { CATEGORY_TEXT_CLASS } from '@/components/topic-glyph';
-import { config } from '@/config';
-import { CATEGORY_LABELS } from '@/content/schema';
+import { CATEGORY_BLURBS, CATEGORY_LABELS } from '@/content/schema';
 import { TOPICS, topicsByCategory } from '@/content/registry';
 
+import { ContinueRow } from './continue-row';
 import { HeroActions } from './hero-actions';
 import { HeroBubbleSort } from './hero-bubble-sort';
 import { HomeTopicCard } from './home-topic-card';
-
-const plural = (count: number) => `${count} ${count === 1 ? 'topic' : 'topics'}`;
+import { StepMarker, StepProgress } from './path-progress';
 
 /** Three short strokes above the headline, like a hand-drawn "look". */
 function Sparkle({ className }: { className: string }) {
@@ -55,8 +55,11 @@ export function HomeScreen() {
       <section
         id="home-hero"
         aria-labelledby="home-title"
-        className="hero-fade relative isolate z-10 -mt-top-bar flex min-h-svh flex-col overflow-hidden bg-hero-sky text-on-image text-shadow-on-image"
+        className="flex min-h-hero flex-col p-2 text-on-image"
       >
+        {/* The hero is a blue panel with slightly rounded corners, inset from the window's edges. */}
+        <div className="relative isolate flex flex-1 flex-col overflow-hidden rounded-xl bg-hero-sky">
+          {/* TRIAL (pictures off): the hero's meadow and its scrim.
         <Image
           src={heroMeadow}
           alt=""
@@ -66,78 +69,100 @@ export function HomeScreen() {
           className="hero-image -z-20 object-cover object-right-bottom md:object-bottom"
         />
         <div aria-hidden className="hero-scrim absolute inset-0 -z-10" />
-        <div className="mx-auto grid w-full max-w-content flex-1 content-center items-center gap-10 px-4 pt-24 pb-10 sm:px-6 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col gap-5 lg:col-span-7">
-            <h1
-              id="home-title"
-              className="relative text-display font-bold text-balance md:text-hero"
-            >
-              <Sparkle className="absolute -top-7 -left-6 hidden size-8 text-hero-highlight md:block" />
-              <span className="lg:block">Watch algorithms work,</span>{' '}
-              <span className="lg:block">
-                <span className="relative inline-block text-hero-highlight">
-                  one step
-                  <Squiggle className="absolute inset-x-0 -bottom-1.5 h-3 w-full" />
-                </span>{' '}
-                at a time
-              </span>
-            </h1>
-            <p className="max-w-prose text-body text-pretty md:text-caption">
-              {TOPICS.length} topics, from arrays to Dijkstra. Each lesson draws the structure and
-              moves it while you read why.
-            </p>
-            <div className="pt-3">
-              <HeroActions first={TOPICS[0]!} />
+        */}
+          <div className="mx-auto grid w-full max-w-content flex-1 content-center items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-12">
+            <div className="flex flex-col gap-5 lg:col-span-7">
+              <h1
+                id="home-title"
+                className="relative text-display font-bold text-balance md:text-hero"
+              >
+                <Sparkle className="absolute -top-7 -left-6 hidden size-8 text-hero-highlight md:block" />
+                <span className="lg:block">Watch algorithms work,</span>{' '}
+                <span className="lg:block">
+                  <span className="relative inline-block text-hero-highlight">
+                    one step
+                    <Squiggle className="absolute inset-x-0 -bottom-1.5 h-3 w-full" />
+                  </span>{' '}
+                  at a time
+                </span>
+              </h1>
+              <p className="max-w-prose text-body text-pretty md:text-caption">
+                {TOPICS.length} topics, from arrays to Dijkstra. Each lesson draws the structure and
+                moves it while you read why.
+              </p>
+              <div className="pt-3">
+                <HeroActions first={TOPICS[0]!} />
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <HeroBubbleSort />
             </div>
           </div>
-          <div className="lg:col-span-5">
-            <HeroBubbleSort />
-          </div>
+          <a
+            href="#topics"
+            className="glass mx-auto mb-28 flex min-h-touch items-center gap-2 rounded-full border-hairline border-glass-line px-4 text-label font-medium text-on-image focus-visible:outline-on-image"
+          >
+            <Icon name="down" size="xs" />
+            See all {TOPICS.length} topics
+          </a>
         </div>
-        <a
-          href="#topics"
-          className="glass mx-auto mb-28 flex min-h-touch items-center gap-2 rounded-full border-hairline border-glass-line px-4 text-label font-medium text-on-image focus-visible:outline-on-image"
-        >
-          <Icon name="down" size="xs" />
-          See all {TOPICS.length} topics
-        </a>
       </section>
       {/* The meadow carries on from the hero's path, and stays put while the list scrolls. */}
-      <OverMeadow id="topics" className="hero-overlap scroll-mt-top-bar">
-        <div className="mx-auto flex w-full max-w-content flex-col gap-14 px-6 pt-32 pb-16 sm:px-10 md:pt-40 md:pb-24">
-          {groups.map(({ category, topics }) => {
-            const wide = topics.length <= config.home.wideCardsUpTo;
-            return (
-              <section
-                key={category}
-                aria-labelledby={`category-${category}`}
-                className="flex flex-col gap-5"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <h2 id={`category-${category}`} className="flex items-center gap-3 text-headline">
-                    <span className={CATEGORY_TEXT_CLASS[category]}>
-                      <Icon name={`cat-${category}`} size="md" weight="duotone" />
-                    </span>
-                    {CATEGORY_LABELS[category]}
-                  </h2>
-                  <p className="text-label text-muted">{plural(topics.length)}</p>
-                </div>
-                <ul
-                  className={`grid gap-4 sm:gap-5 ${
-                    wide ? 'lg:grid-cols-2' : 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
-                  }`}
-                >
-                  {topics.map((topic) => (
-                    <li key={topic.id}>
-                      <HomeTopicCard topic={topic} wide={wide} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
+      {/* TRIAL (pictures off): the topic list without the pastel meadow behind it.
+      <OverMeadow id="topics" className="hero-overlap scroll-mt-top-bar"> */}
+      <div id="topics" className="scroll-mt-top-bar">
+        <div className="mx-auto flex w-full max-w-content flex-col gap-16 px-6 pt-14 pb-16 sm:px-10 md:pt-20 md:pb-24">
+          <ContinueRow />
+          {/* The learning path: the categories in curriculum order, one numbered step each, joined
+              by a line. Each step's name, blurb and progress stay in view beside its topics. */}
+          <ol aria-label="Learning path" className="flex flex-col">
+            {groups.map(({ category, topics }, index) => {
+              const last = index === groups.length - 1;
+              return (
+                <li key={category} className="flex gap-4 sm:gap-8">
+                  <div className="relative flex w-9 shrink-0 flex-col items-center">
+                    {last ? null : (
+                      <span
+                        aria-hidden
+                        className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-line-strong"
+                      />
+                    )}
+                    <StepMarker step={index + 1} topics={topics} />
+                  </div>
+                  <section
+                    aria-labelledby={`category-${category}`}
+                    className={`grid min-w-0 flex-1 gap-6 lg:grid-cols-12 lg:gap-10 ${last ? '' : 'pb-16'}`}
+                  >
+                    <div className="flex flex-col gap-2 lg:sticky lg:top-24 lg:col-span-3 lg:self-start">
+                      <h2
+                        id={`category-${category}`}
+                        className="flex min-h-9 items-center gap-2.5 text-headline"
+                      >
+                        <span className={CATEGORY_TEXT_CLASS[category]}>
+                          <Icon name={`cat-${category}`} size="md" weight="duotone" />
+                        </span>
+                        {CATEGORY_LABELS[category]}
+                      </h2>
+                      <p className="text-body-sm text-pretty text-ink-2">
+                        {CATEGORY_BLURBS[category]}
+                      </p>
+                      <StepProgress topics={topics} />
+                    </div>
+                    <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:col-span-9">
+                      {topics.map((topic) => (
+                        <li key={topic.id}>
+                          <HomeTopicCard topic={topic} />
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                </li>
+              );
+            })}
+          </ol>
         </div>
-      </OverMeadow>
+      </div>
+      {/* </OverMeadow> */}
     </>
   );
 }

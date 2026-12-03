@@ -17,8 +17,9 @@ function useSavedTopic(topicId: string) {
 }
 
 /**
- * Start, Continue or Review (F-104), with a line saying where it leads. Full width, and the line
- * keeps its height, so nothing moves when saved progress arrives after load.
+ * Start, Continue or Review (F-104) beside Sandbox and Practice, one row of pills, with a line
+ * saying where the first leads. The line keeps its height, so nothing moves when saved progress
+ * arrives after load.
  */
 export function TopicActions({ topic }: { topic: TopicMeta }) {
   const saved = useSavedTopic(topic.id);
@@ -44,25 +45,32 @@ export function TopicActions({ topic }: { topic: TopicMeta }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-2">
+      {/* A phone: the main action full width, the other two side by side under it. */}
+      <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
         <Button
           label={primary.label}
           icon="play"
           iconWeight="fill"
+          size="lg"
           href={primary.href}
-          className="w-full"
+          className="col-span-2"
         />
-        <p className="min-h-5 text-label text-muted">{primary.line}</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <Button label="Sandbox" variant="sandbox" size="compact" href={`/topic/${topic.id}/play`} />
+        <Button
+          label="Sandbox"
+          icon="sandbox"
+          variant="secondary"
+          size="lg"
+          href={`/topic/${topic.id}/play`}
+        />
         <Button
           label="Practice"
-          variant="practice"
-          size="compact"
+          icon="practice"
+          variant="secondary"
+          size="lg"
           href={`/topic/${topic.id}/practice`}
         />
       </div>
+      <p className="min-h-5 text-label text-muted">{primary.line}</p>
     </div>
   );
 }

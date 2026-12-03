@@ -51,8 +51,7 @@ export function HeroBubbleSort() {
   const topic = getTopicMeta(topicId);
   const chapter = topic?.chapters.find((item) => item.id === chapterId);
   return (
-    <div className="relative isolate flex flex-col gap-5 text-on-image text-shadow-on-image">
-      <div aria-hidden className="hero-shade absolute -inset-x-6 -inset-y-8 -z-10" />
+    <div className="relative isolate flex flex-col gap-5 text-on-image">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-label">
         <p>
           <span className="font-bold text-on-image">{topic?.title}</span> · {chapter?.title}

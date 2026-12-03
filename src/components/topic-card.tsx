@@ -6,6 +6,7 @@ import type { TopicStatus } from '@/hooks/use-topic-status';
 import { Icon } from './icon';
 import { ProgressBar } from './progress-bar';
 import { TopicArt } from './topic-art';
+import { CATEGORY_SOFT_CLASS } from './topic-glyph';
 
 export type TopicCardProps = {
   topicId: string;
@@ -49,7 +50,9 @@ export function TopicCard({
         wide ? 'flex-col sm:flex-row sm:items-center' : 'flex-col'
       }`}
     >
-      <div className={`aspect-8/5 shrink-0 rounded-lg bg-surface p-2 ${wide ? 'sm:w-48' : ''}`}>
+      <div
+        className={`aspect-8/5 shrink-0 rounded-lg p-2 ${CATEGORY_SOFT_CLASS[category]} ${wide ? 'sm:w-48' : ''}`}
+      >
         <TopicArt topicId={topicId} category={category} glyph={glyph} />
       </div>
       <div className="flex flex-1 flex-col gap-1 px-1 pb-1">

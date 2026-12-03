@@ -7,7 +7,7 @@ import { useTopicStatus, type TopicStatus } from '@/hooks/use-topic-status';
 import { chapterCount } from '@/utils/format';
 
 /** A topic card whose status line fills in from saved progress after hydration. */
-export function HomeTopicCard({ topic, wide }: { topic: TopicMeta; wide: boolean }) {
+export function HomeTopicCard({ topic }: { topic: TopicMeta }) {
   const mounted = useMounted();
   const saved = useTopicStatus(topic);
   const fresh: TopicStatus = { kind: 'progress', done: 0, total: topic.chapters.length };
@@ -20,8 +20,7 @@ export function HomeTopicCard({ topic, wide }: { topic: TopicMeta; wide: boolean
       glyph={topic.glyph}
       category={topic.category}
       status={mounted ? saved : fresh}
-      href={`/topic/${topic.id}/learn`}
-      wide={wide}
+      href={`/topic/${topic.id}`}
     />
   );
 }

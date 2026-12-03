@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
 
 import { config } from '@/config';
+
+import { Tooltip } from './tooltip';
 
 type Section = { href: string; label: string; matches: (path: string) => boolean };
 
@@ -31,8 +32,7 @@ const SECTIONS: readonly Section[] = [
 /**
  * The site's logo, the app icon's binary tree: an orange root over four hollow nodes. Redrawn
  * from the icon (1024 units) with thicker strokes, because at nav size the icon's own lines would
- * fall under a pixel. Lines take the text colour (ink, or white over the Home picture); the root is
- * the "look here" orange.
+ * fall under a pixel. Lines take the text colour; the root is the "look here" orange.
  */
 export function SiteMark({ className = '' }: { className?: string }) {
   return (
@@ -52,74 +52,48 @@ export function SiteMark({ className = '' }: { className?: string }) {
   );
 }
 
-/**
- * Whether the top bar is over Home's hero picture: true at the top of Home, false once the hero
- * has scrolled up past the bar, and on every other page.
- */
-function useOverHero(home: boolean, bar: React.RefObject<HTMLElement | null>) {
-  const [over, setOver] = useState(true);
-  useEffect(() => {
-    const hero = home ? document.getElementById('home-hero') : null;
-    if (!hero) return;
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() =>
-        setOver(hero.getBoundingClientRect().bottom > (bar.current?.offsetHeight ?? 0)),
-      );
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, [home, bar]);
-  return home && over;
-}
-
-/** The section links: pills, the current one solid. Glass over the Home picture. */
+/** The section links: pills, the current one solid. */
 const LINK = {
   base: 'pressable flex h-9 items-center rounded-full px-4 text-body-sm font-medium pointer-coarse:h-11 max-sm:px-3',
-  image: {
-    current: 'bg-on-image text-on-image-ink text-shadow-none focus-visible:outline-on-image',
-    other: 'glass text-on-image hover:bg-glass-strong focus-visible:outline-on-image',
-  },
-  page: { current: 'bg-ink text-background', other: 'tint text-ink-2 hover:text-ink' },
+  current: 'bg-ink text-background',
+  other: 'tint text-ink-2 hover:text-ink',
 } as const;
 
 /**
+ * The site's mark as a link Home, for the focused players' top bars (lesson, sandbox), which have
+ * no site nav. It replaces a back arrow, whose target (the topic page) learners didn't expect.
+ */
+export function HomeLink() {
+  return (
+    <Tooltip text="Home">
+      <Link
+        href="/"
+        aria-label="Visual DSA home"
+        className="pressable tint inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink"
+      >
+        <SiteMark className="size-7" />
+      </Link>
+    </Tooltip>
+  );
+}
+
+/**
  * The site's top bar, at every width: the logo on the left, the three sections as pills on the
- * right. On Home it lies see-through over the hero's picture, and turns solid once you scroll
- * past it.
+ * right. Solid on every page; Home's hero is a panel below it.
  */
 export function SiteNav() {
   const pathname = usePathname();
   const current = SECTIONS.find((section) => section.matches(pathname));
-  const bar = useRef<HTMLElement>(null);
-  const overImage = useOverHero(pathname === '/', bar);
-  const look = overImage ? LINK.image : LINK.page;
 
   return (
-    <header
-      ref={bar}
-      className={`sticky top-0 z-30 border-b-hairline transition-colors duration-press ${
-        overImage
-          ? 'border-transparent text-on-image text-shadow-on-image'
-          : 'border-line bg-background text-ink'
-      }`}
-    >
+    <header className="sticky top-0 z-30 border-b-hairline border-line bg-background text-ink">
       <nav
         aria-label="Main"
         className="mx-auto flex h-top-bar max-w-content items-center justify-between gap-6 px-4 sm:px-6"
       >
         <Link
           href="/"
-          className={`flex min-h-touch items-center gap-2.5 rounded-sm text-body font-bold tracking-tight ${
-            overImage ? 'focus-visible:outline-on-image' : ''
-          }`}
+          className="flex min-h-touch items-center gap-2.5 rounded-sm text-body font-bold tracking-tight"
         >
           <SiteMark />
           <span className="max-sm:sr-only">{config.site.name}</span>
@@ -132,7 +106,7 @@ export function SiteNav() {
                 <Link
                   href={section.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`${LINK.base} ${active ? look.current : look.other}`}
+                  className={`${LINK.base} ${active ? LINK.current : LINK.other}`}
                 >
                   {section.label}
                 </Link>

@@ -39,6 +39,17 @@ export const CATEGORY_LABELS: Record<TopicCategory, string> = {
   algorithms: 'Algorithms',
 };
 
+/** One line under each category on Home's learning path: what the step covers. */
+export const CATEGORY_BLURBS: Record<TopicCategory, string> = {
+  foundations:
+    'Start here: how to measure what an algorithm costs, and how a function can call itself.',
+  linear: 'Data in a row: arrays, linked lists, stacks and queues.',
+  hashing: 'Find anything in about one step, by turning each key into a position.',
+  trees: 'Data that branches: traversals, search trees, heaps and staying balanced.',
+  graphs: 'Points and links: walk them, put them in order, find the shortest route.',
+  algorithms: 'Searching and sorting, and two patterns for working through an array.',
+};
+
 export const PRIORITIES = ['P0', 'P1', 'P2'] as const;
 
 /** True when every item's `id` is different. */

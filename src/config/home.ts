@@ -1,7 +1,7 @@
 /** Home (F-101): the hero's bubble sort, and the topic list's layout. */
 export const home = {
-  /** A category with this many topics or fewer gets wide cards, two to a row (art beside text). */
-  wideCardsUpTo: 2,
+  /** Topics in Home's "Pick up where you left off" row: started ones first, then the next ones. */
+  continueMax: 3,
   preview: {
     /** The lesson and chapter "Open this lesson" goes to. */
     topicId: 'bubble-sort',

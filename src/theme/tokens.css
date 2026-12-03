@@ -25,17 +25,17 @@
 @theme static {
   --color-*: initial;
 
-  /* Neutrals: cream paper and charcoal ink, never pure white or black */
-  --color-background: #faf8f4;
-  --color-surface: #f0ece4;
-  --color-surface-raised: #fffdf9;
-  --color-line: #e5e0d6;
-  --color-line-strong: #ddd7cc;
-  --color-line-input: #8f877b;
-  --color-edge: #b5aea2;
-  --color-ink: #22201c;
-  --color-ink-2: #4a463f;
-  --color-muted: #6e685f;
+  /* Neutrals: cool greys, no warm tint, on par with dark; never pure white or black */
+  --color-background: #f8f8f8;
+  --color-surface: #efefef;
+  --color-surface-raised: #fdfdfd;
+  --color-line: #e4e4e4;
+  --color-line-strong: #d9d9d9;
+  --color-line-input: #8a8a8a;
+  --color-edge: #b0b0b0;
+  --color-ink: #171717;
+  --color-ink-2: #404040;
+  --color-muted: #666666;
 
   /* Act: the chosen accent (section 2) */
   --color-primary: var(--accent-cobalt-primary);
@@ -80,18 +80,18 @@
   --color-mode-practice-soft: rgba(118, 80, 216, 0.1);
 
   /* Overlays: behind drawers and side panels */
-  --color-scrim: rgba(34, 32, 28, 0.4);
+  --color-scrim: rgba(23, 23, 23, 0.4);
 
   /* Interaction (web): tints laid over a control on hover and while pressed */
-  --color-hover: rgba(34, 32, 28, 0.05);
-  --color-pressed: rgba(34, 32, 28, 0.09);
+  --color-hover: rgba(23, 23, 23, 0.05);
+  --color-pressed: rgba(23, 23, 23, 0.09);
 
   /* On the Home hero's picture (the same in both themes: the picture is always a bright day):
      text, the highlighted words, frosted glass for controls laid on it, and the sky shown while
      the picture loads. */
-  --color-on-image: #fffdf9;
-  --color-on-image-2: rgba(255, 253, 249, 0.88);
-  --color-on-image-ink: #22201c; /* dark text on light controls laid on the picture */
+  --color-on-image: #fdfdfd;
+  --color-on-image-2: rgba(253, 253, 253, 0.88);
+  --color-on-image-ink: #171717; /* dark text on light controls laid on the picture */
   --color-hero-highlight: #ffd23f;
   --color-glass: rgba(255, 255, 255, 0.14);
   --color-glass-strong: rgba(255, 255, 255, 0.28);
@@ -103,7 +103,7 @@
   --color-code-name: #1f5f9e;
   --color-code-string: #256b41;
   --color-code-number: #9a5800;
-  --color-code-comment: #6e685f;
+  --color-code-comment: #666666;
 
   /* Growth curves (Big O chart): a sequential ramp, fastest class first. One hue (OKLCH 262),
      light to dark: slower classes are darker. Checked with the dataviz skill's validator. */
@@ -146,10 +146,10 @@
   --accent-ocean-primary-track: rgba(17, 112, 140, 0.18);
 
   /* Graphite: charcoal, the quietest */
-  --accent-graphite-primary: #3a3732;
-  --accent-graphite-on-primary: #fbf8f2;
-  --accent-graphite-primary-soft: rgba(58, 55, 50, 0.08);
-  --accent-graphite-primary-track: rgba(58, 55, 50, 0.16);
+  --accent-graphite-primary: #333333;
+  --accent-graphite-on-primary: #f8f8f8;
+  --accent-graphite-primary-soft: rgba(51, 51, 51, 0.08);
+  --accent-graphite-primary-track: rgba(51, 51, 51, 0.16);
 }
 
 /* -------------------------------------------------------------------------------------------------
@@ -157,17 +157,17 @@
  * ---------------------------------------------------------------------------------------------- */
 @layer theme {
   :root[data-theme='dark'] {
-    /* Neutrals */
-    --color-background: #1a1917;
-    --color-surface: #24221f;
-    --color-surface-raised: #2b2925; /* a step above surface, so cards read as layers */
-    --color-line: #34312c;
-    --color-line-strong: #3a3631;
-    --color-line-input: #6b655c;
-    --color-edge: #6b655c;
-    --color-ink: #eee9e0;
-    --color-ink-2: #cfc9bf;
-    --color-muted: #a29c92;
+    /* Neutrals: true charcoal greys, no warm tint; a step lighter per layer */
+    --color-background: #161616;
+    --color-surface: #1d1d1d;
+    --color-surface-raised: #242424; /* a step above surface, so cards read as layers */
+    --color-line: #2b2b2b;
+    --color-line-strong: #353535;
+    --color-line-input: #6b6b6b;
+    --color-edge: #6b6b6b;
+    --color-ink: #f2f2f2;
+    --color-ink-2: #c2c2c2;
+    --color-muted: #929292;
 
     /* Look here now */
     --color-signal: #ff8044;
@@ -175,13 +175,13 @@
     --color-signal-soft: rgba(255, 128, 68, 0.16);
 
     /* Correct / done */
-    --color-success: #4cc07a;
-    --color-success-ink: #4cc07a;
-    --color-success-soft: rgba(76, 192, 122, 0.18);
+    --color-success: #3fcf8e;
+    --color-success-ink: #3fcf8e;
+    --color-success-soft: rgba(63, 207, 142, 0.16);
 
     /* Error */
-    --color-danger: #ff7a70;
-    --color-danger-soft: rgba(255, 122, 112, 0.18);
+    --color-danger: #ff6b6b;
+    --color-danger-soft: rgba(255, 107, 107, 0.16);
 
     /* Categories */
     --color-cat-foundations: #9aa6c2;
@@ -206,15 +206,15 @@
     --color-mode-practice-soft: rgba(164, 139, 255, 0.16);
 
     /* Overlays */
-    --color-scrim: rgba(10, 9, 8, 0.6);
+    --color-scrim: rgba(8, 8, 8, 0.64);
 
     /* Interaction */
-    --color-hover: rgba(238, 233, 224, 0.07);
-    --color-pressed: rgba(238, 233, 224, 0.12);
+    --color-hover: rgba(242, 242, 242, 0.06);
+    --color-pressed: rgba(242, 242, 242, 0.1);
 
-    --color-on-image: #fffdf9;
-    --color-on-image-2: rgba(255, 253, 249, 0.88);
-    --color-on-image-ink: #22201c; /* dark text on light controls laid on the picture */
+    --color-on-image: #fdfdfd;
+    --color-on-image-2: rgba(253, 253, 253, 0.88);
+    --color-on-image-ink: #171717; /* dark text on light controls laid on the picture */
     --color-hero-highlight: #ffd23f;
     --color-glass: rgba(255, 255, 255, 0.12);
     --color-glass-strong: rgba(255, 255, 255, 0.24);
@@ -226,7 +226,7 @@
     --color-code-name: #8cc2f5;
     --color-code-string: #93d6a8;
     --color-code-number: #f0b866;
-    --color-code-comment: #a29c92;
+    --color-code-comment: #929292;
 
     /* Growth curves: dark to light on the dark surface, so slower classes are brighter */
     --color-curve-1: #43629c;
@@ -237,10 +237,10 @@
     --color-curve-6: #badfff;
 
     /* Accent palettes */
-    --accent-cobalt-primary: #8199ff;
-    --accent-cobalt-on-primary: #14161f;
-    --accent-cobalt-primary-soft: rgba(129, 153, 255, 0.16);
-    --accent-cobalt-primary-track: rgba(129, 153, 255, 0.24);
+    --accent-cobalt-primary: #6e8fff;
+    --accent-cobalt-on-primary: #0b1022;
+    --accent-cobalt-primary-soft: rgba(110, 143, 255, 0.16);
+    --accent-cobalt-primary-track: rgba(110, 143, 255, 0.26);
 
     --accent-violet-primary: #a991ff;
     --accent-violet-on-primary: #17141f;
@@ -257,10 +257,10 @@
     --accent-ocean-primary-soft: rgba(94, 196, 223, 0.16);
     --accent-ocean-primary-track: rgba(94, 196, 223, 0.24);
 
-    --accent-graphite-primary: #e6e0d4;
-    --accent-graphite-on-primary: #1a1917;
-    --accent-graphite-primary-soft: rgba(230, 224, 212, 0.12);
-    --accent-graphite-primary-track: rgba(230, 224, 212, 0.2);
+    --accent-graphite-primary: #ececec;
+    --accent-graphite-on-primary: #161616;
+    --accent-graphite-primary-soft: rgba(236, 236, 236, 0.1);
+    --accent-graphite-primary-track: rgba(236, 236, 236, 0.18);
   }
 
   /* Native controls, scrollbars and form fields follow the theme. */
@@ -272,7 +272,6 @@
     --hero-scrim: rgba(6, 28, 88, 0.5);
     --hero-scrim-soft: rgba(6, 28, 88, 0.3);
     --glass-blur: 12px;
-    --hero-shade-blur: 48px;
     /* How far the hero's foot fades over the top of the meadow below it. */
     --hero-fade: 6rem;
     /* Home's topic list over the pastel meadow (section 7): a veil over the picture (none in
@@ -285,7 +284,7 @@
     --hero-image-filter: brightness(0.78) saturate(0.95);
     --hero-scrim: rgba(4, 16, 52, 0.6);
     --hero-scrim-soft: rgba(4, 16, 52, 0.4);
-    --meadow-veil: rgba(22, 24, 20, 0.84);
+    --meadow-veil: rgba(22, 22, 22, 0.84);
     --frost: color-mix(in oklab, var(--color-surface-raised) 78%, transparent);
   }
 
@@ -331,6 +330,9 @@
   /* Named sizes: h-top-bar, min-h-touch, max-w-content… */
   --spacing-touch: 2.75rem; /* 44px: the smallest target for a finger */
   --spacing-top-bar: 3.5rem; /* the site's and the players' top bars */
+  --spacing-hero: calc(
+    100svh - var(--spacing-top-bar)
+  ); /* Home's hero: the screen below the top bar */
   --spacing-canvas-stacked: 20rem; /* least canvas height when the sandbox dock sits under it */
   --spacing-safe-bottom: max(
     1rem,
@@ -437,6 +439,8 @@
   /* Easing: strong ease-out for things arriving and for presses; ease-in-out for moves on screen. */
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  /* A slight overshoot for a pill sliding to a new choice (segmented controls, tabs). */
+  --ease-spring: cubic-bezier(0.3, 1.25, 0.4, 1);
 
   /* CSS animations (animate-panel-in…). Distances come from section 6, so reduced motion turns
      every slide and zoom into a plain fade. */
@@ -611,6 +615,7 @@
     --duration-panel-in: 250ms;
     --duration-panel-out: 200ms;
     --duration-dock: 250ms; /* the code panel opening beside or under the canvas */
+    --duration-slide: 380ms; /* the chosen-option pill of a segmented control or tab list */
     --motion-panel-offset: 100%; /* side panels and bottom sheets slide in from off screen */
     --motion-dialog-scale: 0.96; /* centred dialogs grow from this */
 
@@ -630,6 +635,7 @@
     --motion-panel-offset: 0%;
     --motion-dialog-scale: 1;
     --duration-dock: 0ms;
+    --duration-slide: 0ms;
   }
 }
 
@@ -681,13 +687,6 @@
       linear-gradient(180deg, var(--hero-scrim), transparent 30%);
   }
 }
-/* A soft, edgeless pool of the scrim behind the hero's bubble sort, so its words read over clouds
-   without putting the sort in a box. */
-@utility hero-shade {
-  background-color: var(--hero-scrim);
-  border-radius: var(--radius-full);
-  filter: blur(var(--hero-shade-blur));
-}
 /* The hero's foot fades out over the top of the meadow (hero-fade on the hero, hero-overlap on
    the list, pulled up under it), so the two pictures blend with no seam. */
 @utility hero-fade {
@@ -715,6 +714,21 @@
 @custom-variant state-closed (&[data-state='closed']);
 /* The link to the page being shown (current:text-primary). */
 @custom-variant current (&[aria-current='page']);
+
+/* The pill under the chosen option of a segmented control or tab list. useSlideIndicator measures
+   the option and sets the --slide-* box on the group; this places the pill and slides it there. */
+@utility slide-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--slide-w);
+  height: var(--slide-h);
+  transform: translate(var(--slide-x), var(--slide-y));
+  transition-property: transform, width, height;
+  transition-duration: var(--duration-slide);
+  transition-timing-function: var(--ease-spring);
+  pointer-events: none;
+}
 
 /* Press feedback for anything clickable: a slight scale (an opacity change with reduced motion). */
 @utility pressable {

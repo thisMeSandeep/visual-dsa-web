@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { IconButton } from '@/components/icon-button';
 import { config, type CodeLanguage } from '@/config';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { useSlideIndicator } from '@/hooks/use-slide-indicator';
 
 import { CODE_LANGUAGE_LABELS, CODE_LANGUAGE_SHORT_LABELS } from './labels';
 import { centredOffset } from './scroll';
@@ -94,6 +95,7 @@ export function CodePanel({
   const highlighted = new Set(lineId ? (sample.lineIds[lineId] ?? []) : []);
   const scroller = useCentredLine(lineId ? sample.lineIds[lineId]?.[0] : undefined, sample);
   const { copy, result } = useCopy(sample.source);
+  const tabsRef = useSlideIndicator<HTMLDivElement>('[aria-selected="true"]', language);
 
   return (
     <Tabs.Root
@@ -104,15 +106,20 @@ export function CodePanel({
     >
       <div className="flex shrink-0 items-center gap-1 pr-1 pl-2">
         <Tabs.List
+          ref={tabsRef}
           aria-label="Language"
-          className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto py-1"
+          className="group/slide relative flex min-w-0 flex-1 gap-0.5 overflow-x-auto py-1"
         >
+          <span
+            aria-hidden
+            className="slide-indicator invisible rounded-full bg-primary-soft group-data-ready/slide:visible group-data-still/slide:transition-none"
+          />
           {config.app.codeLanguages.map((option) => (
             <Tabs.Trigger
               key={option}
               value={option}
               aria-label={CODE_LANGUAGE_LABELS[option]}
-              className="tint min-h-touch shrink-0 rounded-full px-3 text-label font-medium text-muted aria-selected:bg-primary-soft aria-selected:text-primary"
+              className="tint relative min-h-touch shrink-0 rounded-full px-3 text-label font-medium text-muted transition-colors duration-press aria-selected:bg-primary-soft aria-selected:text-primary group-data-ready/slide:aria-selected:bg-transparent"
             >
               {CODE_LANGUAGE_SHORT_LABELS[option]}
             </Tabs.Trigger>
