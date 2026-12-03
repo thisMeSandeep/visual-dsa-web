@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 
 import { AppText, type TextVariant } from '@/components/app-text';
 import { Icon } from '@/components/icon';
@@ -10,6 +10,8 @@ import { GLYPH_NAMES, TopicGlyph } from '@/components/topic-glyph';
 import { TOPICS } from '@/content/registry';
 import { config, type AccentChoice, type ThemeChoice } from '@/config';
 import { useSettings } from '@/stores/settings';
+
+import { Section } from './section';
 import {
   ACCENT_ROLES,
   accentVar,
@@ -420,15 +422,6 @@ function Choice<T extends string>({
         ))}
       </div>
     </fieldset>
-  );
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-6 border-t-hairline border-line pt-8">
-      <h2 className="text-headline font-bold">{title}</h2>
-      {children}
-    </section>
   );
 }
 

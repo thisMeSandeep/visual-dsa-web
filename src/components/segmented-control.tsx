@@ -1,0 +1,55 @@
+'use client';
+
+import { RadioGroup } from 'radix-ui';
+
+import { Icon } from './icon';
+import type { IconName } from './icons';
+
+export type SegmentOption<T extends string | number> = {
+  value: T;
+  label: string;
+  icon?: IconName;
+};
+
+export type SegmentedControlProps<T extends string | number> = {
+  options: readonly SegmentOption<T>[];
+  value: T;
+  onChange: (value: T) => void;
+  /** Names the group for screen readers, e.g. "Theme". */
+  label: string;
+  /** Layout within the parent only. */
+  className?: string;
+};
+
+/** One choice out of a few, side by side. A radio group: arrow keys move between options. */
+export function SegmentedControl<T extends string | number>({
+  options,
+  value,
+  onChange,
+  label,
+  className = '',
+}: SegmentedControlProps<T>) {
+  return (
+    <RadioGroup.Root
+      aria-label={label}
+      value={String(value)}
+      onValueChange={(next) => {
+        const option = options.find((candidate) => String(candidate.value) === next);
+        if (option) onChange(option.value);
+      }}
+      orientation="horizontal"
+      className={`flex gap-1 rounded-lg bg-surface p-1 ${className}`}
+    >
+      {options.map((option) => (
+        <RadioGroup.Item
+          key={option.value}
+          value={String(option.value)}
+          className="pressable tint flex min-h-touch flex-1 items-center justify-center gap-2 rounded-md px-3 text-body-sm font-medium text-ink-2 aria-checked:bg-surface-raised aria-checked:font-bold aria-checked:text-primary"
+        >
+          {option.icon ? <Icon name={option.icon} size="xs" /> : null}
+          {option.label}
+        </RadioGroup.Item>
+      ))}
+    </RadioGroup.Root>
+  );
+}

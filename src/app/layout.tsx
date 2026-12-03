@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { THEME_OPTIONS } from '@/components/theme-options';
 import { ThemeSync } from '@/components/theme-sync';
+import { TooltipProvider } from '@/components/tooltip';
 import { config } from '@/config';
 import { fontVariables } from '@/theme/fonts';
 import { themeScript } from '@/theme/theme-script';
@@ -25,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       </head>
       <body>
         <ThemeSync />
-        {children}
+        <TooltipProvider>{children}</TooltipProvider>
       </body>
     </html>
   );

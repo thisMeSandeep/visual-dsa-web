@@ -295,6 +295,8 @@
   --spacing-tab-bar: 4rem; /* floating tab bar, below md */
   --container-content: 72rem; /* widest reading column: Home's grid, Practice, Settings */
   --container-prose: 40rem; /* running text: summaries, reference sheets */
+  --container-dialog: 32rem; /* centred dialogs */
+  --container-panel: 24rem; /* side panels (the lesson's chapter list) */
 
   /* Breakpoints (Plan.md §4.1): narrow below md, medium md–lg, wide lg and up */
   --breakpoint-*: initial;
@@ -369,6 +371,68 @@
 
   --text-index: 0.75rem; /* 12px: array indices, step counters */
   --text-index--line-height: 1rem;
+
+  /* Easing: strong ease-out for things arriving and for presses; ease-in-out for moves on screen. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* CSS animations (animate-panel-in…). Distances come from section 6, so reduced motion turns
+     every slide and zoom into a plain fade. */
+  --animate-fade-in: fade-in var(--duration-panel-in) var(--ease-out-strong);
+  --animate-fade-out: fade-out var(--duration-panel-out) var(--ease-out-strong);
+  --animate-panel-in: panel-in var(--duration-panel-in) var(--ease-out-strong);
+  --animate-panel-out: panel-out var(--duration-panel-out) var(--ease-out-strong);
+  --animate-sheet-in: sheet-in var(--duration-panel-in) var(--ease-out-strong);
+  --animate-sheet-out: sheet-out var(--duration-panel-out) var(--ease-out-strong);
+  --animate-dialog-in: dialog-in var(--duration-panel-in) var(--ease-out-strong);
+  --animate-dialog-out: dialog-out var(--duration-panel-out) var(--ease-out-strong);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateX(var(--motion-panel-offset));
+    }
+  }
+  @keyframes panel-out {
+    to {
+      opacity: 0;
+      transform: translateX(var(--motion-panel-offset));
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--motion-panel-offset));
+    }
+  }
+  @keyframes sheet-out {
+    to {
+      opacity: 0;
+      transform: translateY(var(--motion-panel-offset));
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: scale(var(--motion-dialog-scale));
+    }
+  }
+  @keyframes dialog-out {
+    to {
+      opacity: 0;
+      transform: scale(var(--motion-dialog-scale));
+    }
+  }
 }
 
 /* -------------------------------------------------------------------------------------------------
@@ -474,11 +538,32 @@
     --focus-ring-width: 2px;
     --focus-ring-offset: 2px;
 
+    /* Motion (web): press feedback is near-imperceptible because it happens tens of times a
+       day; panels and dialogs arrive with a strong ease-out and leave a little faster. */
+    --duration-press: 120ms;
+    --press-scale: 0.97;
+    --press-opacity: 1;
+    --duration-panel-in: 250ms;
+    --duration-panel-out: 200ms;
+    --motion-panel-offset: 100%; /* side panels and bottom sheets slide in from off screen */
+    --motion-dialog-scale: 0.96; /* centred dialogs grow from this */
+
     /* Layout (web): the lesson's code panel beside the canvas (Plan.md §4.1). Starting values,
        tuned in Phase 4. */
     --layout-code-panel-wide: 40%;
     --layout-code-panel-medium: 34%;
     --layout-canvas-min: 22rem; /* narrower than this, the code panel docks below the canvas */
+  }
+}
+
+/* Reduced motion (<html data-motion="reduce">, resolved like the theme: the setting, or the
+   browser's prefers-reduced-motion): no movement or scaling, only fades and an opacity press. */
+@layer theme {
+  :root[data-motion='reduce'] {
+    --press-scale: 1;
+    --press-opacity: 0.7;
+    --motion-panel-offset: 0%;
+    --motion-dialog-scale: 1;
   }
 }
 
@@ -499,6 +584,34 @@
 }
 @utility border-l-hairline {
   border-left-width: var(--border-hairline);
+}
+
+/* Radix state variants (state-open:animate-…), since data-[state=open] is an arbitrary value. */
+@custom-variant state-open (&[data-state='open']);
+@custom-variant state-closed (&[data-state='closed']);
+
+/* Press feedback for anything clickable: a slight scale (an opacity change with reduced motion). */
+@utility pressable {
+  transition-property: transform, opacity, background-color, border-color, color;
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-out-strong);
+  &:active:not(:disabled, [aria-disabled='true']) {
+    transform: scale(var(--press-scale));
+    opacity: var(--press-opacity);
+  }
+}
+
+/* Hover and pressed tints laid over any background, solid or not (a one-colour layer, not a
+   decorative gradient). Hover only where a pointer can hover. */
+@utility tint {
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      background-image: linear-gradient(var(--color-hover), var(--color-hover));
+    }
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
+    background-image: linear-gradient(var(--color-pressed), var(--color-pressed));
+  }
 }
 
 /* -------------------------------------------------------------------------------------------------

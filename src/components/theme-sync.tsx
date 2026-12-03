@@ -8,22 +8,24 @@ import { applyTheme } from '@/theme/theme-script';
 import { THEME_OPTIONS } from './theme-options';
 
 /**
- * Keeps <html data-theme data-accent> in step with the settings store after the inline script's
- * first run: when the learner changes theme or accent, and, on "system", when the system theme
- * changes while the page is open. Renders nothing.
+ * Keeps <html data-theme data-accent data-motion> in step with the settings store after the inline
+ * script's first run: when the learner changes a setting, and, for anything on "system", when the
+ * system preference changes while the page is open. Renders nothing.
  */
 export function ThemeSync() {
   const theme = useSettings((state) => state.theme);
   const accent = useSettings((state) => state.accent);
+  const reducedMotion = useSettings((state) => state.reducedMotion);
 
   useEffect(() => {
-    const apply = () => applyTheme(THEME_OPTIONS, { theme, accent });
+    const apply = () => applyTheme(THEME_OPTIONS, { theme, accent, reducedMotion });
     apply();
-    if (theme !== 'system') return;
-    const media = window.matchMedia(THEME_OPTIONS.darkQuery);
-    media.addEventListener('change', apply);
-    return () => media.removeEventListener('change', apply);
-  }, [theme, accent]);
+    const queries = [THEME_OPTIONS.darkQuery, THEME_OPTIONS.reducedMotionQuery].map((query) =>
+      window.matchMedia(query),
+    );
+    queries.forEach((media) => media.addEventListener('change', apply));
+    return () => queries.forEach((media) => media.removeEventListener('change', apply));
+  }, [theme, accent, reducedMotion]);
 
   return null;
 }

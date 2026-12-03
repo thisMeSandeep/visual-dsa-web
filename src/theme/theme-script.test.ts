@@ -8,6 +8,7 @@ const OPTIONS: ThemeOptions = {
   accents: ['cobalt', 'violet'],
   defaults: { theme: 'system', accent: 'cobalt' },
   darkQuery: DARK_QUERY,
+  reducedMotionQuery: '(prefers-reduced-motion: reduce)',
 };
 
 const root = document.documentElement;
@@ -45,6 +46,17 @@ describe('applyTheme', () => {
     save({ theme: 'sepia', accent: 'lime' });
     applyTheme(OPTIONS);
     expect(root.dataset).toMatchObject({ theme: 'light', accent: 'cobalt' });
+  });
+
+  it('resolves reduced motion: forced on or off, or the browser preference', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduced-motion') }));
+    applyTheme(OPTIONS, { theme: 'light', accent: 'cobalt' });
+    expect(root.dataset.motion).toBe('reduce');
+    applyTheme(OPTIONS, { theme: 'light', accent: 'cobalt', reducedMotion: 'off' });
+    expect(root.dataset.motion).toBe('full');
+    systemPrefersDark(false);
+    applyTheme(OPTIONS, { theme: 'light', accent: 'cobalt', reducedMotion: 'on' });
+    expect(root.dataset.motion).toBe('reduce');
   });
 
   it('applies a choice passed in, without reading storage', () => {

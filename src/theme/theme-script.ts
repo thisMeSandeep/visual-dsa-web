@@ -1,7 +1,8 @@
 /**
- * Puts the theme and accent on <html> (docs/tech-stack.md §4.3): `data-theme` is always the
+ * Puts the theme, accent and motion preference on <html> (docs/tech-stack.md §4.3): `data-theme` is always the
  * resolved theme, "light" or "dark", with "system" resolved from prefers-color-scheme;
- * `data-accent` is the accent's name. tokens.css keys every colour off these two attributes.
+ * `data-accent` is the accent's name; `data-motion` is "reduce" or "full", with "system" resolved from
+ * prefers-reduced-motion. tokens.css keys colours and motion off these attributes.
  *
  * Two callers, one function:
  * - The root layout inlines it in <head> as a string (`themeScript`), so it runs before first
@@ -23,11 +24,15 @@ export type ThemeOptions = {
   defaults: { theme: string; accent: string };
   /** The media query for the system's dark preference (DARK_QUERY). */
   darkQuery: string;
+  /** The media query for the system's reduced-motion preference (REDUCED_MOTION_QUERY). */
+  reducedMotionQuery: string;
 };
 
-export type ThemeSelection = { theme: string; accent: string };
+/** `reducedMotion`: 'system', 'on' or 'off' (config.settings.reducedMotion). */
+export type ThemeSelection = { theme: string; accent: string; reducedMotion?: string };
 
 export const DARK_QUERY = '(prefers-color-scheme: dark)';
+export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 export function applyTheme(options: ThemeOptions, choice?: ThemeSelection): void {
   try {
@@ -53,8 +58,13 @@ export function applyTheme(options: ThemeOptions, choice?: ThemeSelection): void
       theme === 'dark' || (theme === 'system' && window.matchMedia(options.darkQuery).matches);
 
     const root = document.documentElement;
+    const reduce =
+      saved.reducedMotion === 'on' ||
+      (saved.reducedMotion !== 'off' && window.matchMedia(options.reducedMotionQuery).matches);
+
     root.dataset.theme = dark ? 'dark' : 'light';
     root.dataset.accent = accent;
+    root.dataset.motion = reduce ? 'reduce' : 'full';
 
     // The browser's own UI (mobile address bar) takes the page background. Before the stylesheet
     // has loaded (the first, inline run) the value is empty, and ThemeSync fills it in later.
