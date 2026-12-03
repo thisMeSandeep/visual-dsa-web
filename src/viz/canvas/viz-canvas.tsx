@@ -42,7 +42,12 @@ export function VizCanvas(props: VizCanvasProps) {
   const fontsReady = useFontsReady();
   return (
     <div ref={ref} className="relative size-full">
-      {size && sizes && fontsReady ? <Canvas {...props} size={size} sizes={sizes} /> : null}
+      {size && sizes && fontsReady ? (
+        <Canvas {...props} size={size} sizes={sizes} />
+      ) : (
+        // Until it can draw, the image is still there and still named.
+        <svg role="img" aria-label={props.label} className="block size-full" />
+      )}
     </div>
   );
 }

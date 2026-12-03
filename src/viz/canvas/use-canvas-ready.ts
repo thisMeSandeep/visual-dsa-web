@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore, type RefObject } from 'react';
+import { useLayoutEffect, useState, useSyncExternalStore, type RefObject } from 'react';
 
 /**
  * Latched: once the page's fonts have loaded, later loads (a weight first used by a caption, say)
@@ -30,9 +30,12 @@ export type ElementSize = { width: number; height: number };
 /** The element's size on screen, kept up to date; null until first measured. */
 export function useElementSize(ref: RefObject<Element | null>): ElementSize | null {
   const [size, setSize] = useState<ElementSize | null>(null);
-  useEffect(() => {
+  // Measured before paint, so a canvas that mounts (a renderer change) draws in its first frame.
+  useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
+    const { width, height } = element.getBoundingClientRect();
+    if (width > 0 && height > 0) setSize({ width, height });
     const observer = new ResizeObserver(([entry]) => {
       if (!entry) return;
       const { width, height } = entry.contentRect;

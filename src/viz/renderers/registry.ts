@@ -7,7 +7,10 @@ import type { ComponentType } from 'react';
 import type { RendererId } from '@/engine/core/renderer';
 
 import { PlaceholderRenderer } from './placeholder';
+import { AnalogyRenderer } from './analogy/renderer';
 import { ArrayRenderer } from './array/renderer';
+import { HashTableRenderer } from './hash-table/renderer';
+import { LinkedListRenderer } from './linked-list/renderer';
 import { QueueRenderer } from './queue/renderer';
 import { StackRenderer } from './stack/renderer';
 import type { RendererProps } from './types';
@@ -15,11 +18,11 @@ import type { RendererProps } from './types';
 export const RENDERERS: Record<RendererId, ComponentType<RendererProps>> = {
   stack: StackRenderer,
   array: ArrayRenderer,
-  'linked-list': PlaceholderRenderer,
+  'linked-list': LinkedListRenderer,
   queue: QueueRenderer,
-  'hash-table': PlaceholderRenderer,
+  'hash-table': HashTableRenderer,
   'growth-chart': PlaceholderRenderer,
-  analogy: PlaceholderRenderer,
+  analogy: AnalogyRenderer,
   tree: PlaceholderRenderer,
   graph: PlaceholderRenderer,
   table: PlaceholderRenderer,
