@@ -12,14 +12,8 @@ import { config, type AccentChoice, type ThemeChoice } from '@/config';
 import { useSettings } from '@/stores/settings';
 
 import { Section } from './section';
-import {
-  ACCENT_ROLES,
-  accentVar,
-  colorVar,
-  COLOR_TOKENS,
-  useVizSizes,
-  type ColorToken,
-} from '@/theme';
+import { ACCENT_ROLES, accentVar, colorVar, COLOR_TOKENS, type ColorToken } from '@/theme';
+import { useVizSizes } from '@/theme/use-viz-sizes';
 
 /** Colour tokens in the groups tokens.css uses. Every token appears once (checked below). */
 const COLOR_GROUPS: { title: string; tokens: readonly ColorToken[] }[] = [

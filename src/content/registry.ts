@@ -346,6 +346,11 @@ export function isTopicId(value: string): value is TopicId {
   return (TOPIC_IDS as readonly string[]).includes(value);
 }
 
+/** generateStaticParams for every /topic/[topicId] route: one prerendered page per topic. */
+export function topicStaticParams(): { topicId: TopicId }[] {
+  return TOPIC_IDS.map((topicId) => ({ topicId }));
+}
+
 /** The meta for a route param, or undefined for an unknown topic. */
 export function getTopicMeta(id: string): TopicMeta | undefined {
   return isTopicId(id) ? TOPIC_METAS[id] : undefined;

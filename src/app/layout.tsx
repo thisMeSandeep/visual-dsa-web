@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 
 import { THEME_OPTIONS } from '@/components/theme-options';
 import { ThemeSync } from '@/components/theme-sync';
@@ -9,11 +9,14 @@ import { themeScript } from '@/theme/theme-script';
 
 import './globals.css';
 
-// Site navigation (Step 2.1) is added later.
 export const metadata: Metadata = {
-  title: config.site.title,
+  title: { default: config.site.title, template: config.site.titleTemplate },
   description: config.site.description,
 };
+
+// cover: the page runs under a notched phone's rounded corners, and env(safe-area-inset-*) keeps
+// the tab bar clear of the home indicator.
+export const viewport: Viewport = { viewportFit: 'cover' };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (

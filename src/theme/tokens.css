@@ -293,6 +293,10 @@
   --spacing-touch: 2.75rem; /* 44px: the smallest target for a finger */
   --spacing-top-bar: 3.5rem; /* top bar, medium and wide screens */
   --spacing-tab-bar: 4rem; /* floating tab bar, below md */
+  /* The tab bar's gap from the bottom edge, above the home indicator on notched phones. */
+  --spacing-tab-bar-gap: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  /* Room kept under a page's content so the floating tab bar never covers its end. */
+  --spacing-tab-bar-room: calc(var(--spacing-tab-bar) + var(--spacing-tab-bar-gap) + 1.5rem);
   --container-content: 72rem; /* widest reading column: Home's grid, Practice, Settings */
   --container-prose: 40rem; /* running text: summaries, reference sheets */
   --container-dialog: 32rem; /* centred dialogs */
@@ -589,6 +593,8 @@
 /* Radix state variants (state-open:animate-…), since data-[state=open] is an arbitrary value. */
 @custom-variant state-open (&[data-state='open']);
 @custom-variant state-closed (&[data-state='closed']);
+/* The link to the page being shown (current:text-primary). */
+@custom-variant current (&[aria-current='page']);
 
 /* Press feedback for anything clickable: a slight scale (an opacity change with reduced motion). */
 @utility pressable {
