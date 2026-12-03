@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+bun.lock
+docs
+.claude
+.agents
+skills-lock.json
+AGENTS.md
+next-env.d.ts
