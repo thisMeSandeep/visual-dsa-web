@@ -1,0 +1,81 @@
+/**
+ * Every icon the site uses, by meaning: the only file that imports Phosphor. Code asks for
+ * `<Icon name="chapters" />`, never for a Phosphor component, so swapping an icon (or the whole
+ * library) happens here.
+ *
+ * Each icon is imported from its own file in Phosphor's SSR build, which needs no React context
+ * and so works in Server and Client Components alike. Only these icons reach the bundle.
+ */
+import { ArrowCounterClockwiseIcon } from '@phosphor-icons/react/dist/ssr/ArrowCounterClockwise';
+import { ArrowUUpLeftIcon } from '@phosphor-icons/react/dist/ssr/ArrowUUpLeft';
+import { BookOpenIcon } from '@phosphor-icons/react/dist/ssr/BookOpen';
+import { BookmarkSimpleIcon } from '@phosphor-icons/react/dist/ssr/BookmarkSimple';
+import { CaretLeftIcon } from '@phosphor-icons/react/dist/ssr/CaretLeft';
+import { CaretRightIcon } from '@phosphor-icons/react/dist/ssr/CaretRight';
+import { ChartLineUpIcon } from '@phosphor-icons/react/dist/ssr/ChartLineUp';
+import { CheckIcon } from '@phosphor-icons/react/dist/ssr/Check';
+import { CodeIcon } from '@phosphor-icons/react/dist/ssr/Code';
+import { CopyIcon } from '@phosphor-icons/react/dist/ssr/Copy';
+import { CornersInIcon } from '@phosphor-icons/react/dist/ssr/CornersIn';
+import { CornersOutIcon } from '@phosphor-icons/react/dist/ssr/CornersOut';
+import { DotsThreeIcon } from '@phosphor-icons/react/dist/ssr/DotsThree';
+import { FlameIcon } from '@phosphor-icons/react/dist/ssr/Flame';
+import { GearIcon } from '@phosphor-icons/react/dist/ssr/Gear';
+import { GraduationCapIcon } from '@phosphor-icons/react/dist/ssr/GraduationCap';
+import { LightbulbIcon } from '@phosphor-icons/react/dist/ssr/Lightbulb';
+import { ListNumbersIcon } from '@phosphor-icons/react/dist/ssr/ListNumbers';
+import { MonitorIcon } from '@phosphor-icons/react/dist/ssr/Monitor';
+import { MoonIcon } from '@phosphor-icons/react/dist/ssr/Moon';
+import { PauseIcon } from '@phosphor-icons/react/dist/ssr/Pause';
+import { PlayIcon } from '@phosphor-icons/react/dist/ssr/Play';
+import { ShuffleIcon } from '@phosphor-icons/react/dist/ssr/Shuffle';
+import { SlidersHorizontalIcon } from '@phosphor-icons/react/dist/ssr/SlidersHorizontal';
+import { SunIcon } from '@phosphor-icons/react/dist/ssr/Sun';
+import { SwatchesIcon } from '@phosphor-icons/react/dist/ssr/Swatches';
+import { XIcon } from '@phosphor-icons/react/dist/ssr/X';
+
+export const ICONS = {
+  // Navigation
+  close: XIcon,
+  back: CaretLeftIcon,
+  /** The narrow top bar's menu for everything that doesn't fit. */
+  more: DotsThreeIcon,
+  // Lesson player
+  'step-back': CaretLeftIcon,
+  'step-forward': CaretRightIcon,
+  play: PlayIcon,
+  pause: PauseIcon,
+  chapters: ListNumbersIcon,
+  code: CodeIcon,
+  /** Show or hide the lesson's scrubber (progress bar). */
+  timeline: SlidersHorizontalIcon,
+  copy: CopyIcon,
+  reference: BookOpenIcon,
+  legend: SwatchesIcon,
+  /** Zoom the canvas back out so the whole drawing fits (F-303). */
+  fit: CornersInIcon,
+  /** Full screen for the lesson (the browser's Fullscreen API). */
+  fullscreen: CornersOutIcon,
+  // Sandbox
+  reset: ArrowCounterClockwiseIcon,
+  undo: ArrowUUpLeftIcon,
+  random: ShuffleIcon,
+  // Tabs
+  learn: BookOpenIcon,
+  practice: GraduationCapIcon,
+  progress: ChartLineUpIcon,
+  settings: GearIcon,
+  // Settings: theme
+  'theme-system': MonitorIcon,
+  'theme-light': SunIcon,
+  'theme-dark': MoonIcon,
+  // Status
+  bookmark: BookmarkSimpleIcon,
+  streak: FlameIcon,
+  done: CheckIcon,
+  incorrect: XIcon,
+  predict: LightbulbIcon,
+} as const;
+
+export type IconName = keyof typeof ICONS;
+export const ICON_NAMES = Object.keys(ICONS) as IconName[];

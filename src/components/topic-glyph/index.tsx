@@ -1,0 +1,48 @@
+import type { TopicCategory } from '@/content/schema';
+import { colorVar, type ColorToken } from '@/theme';
+
+import { GLYPHS, GLYPH_NAMES, GLYPH_VIEWBOX, type GlyphName } from './glyphs';
+
+export { GLYPH_NAMES, type GlyphName } from './glyphs';
+
+/** Each topic category's glyph colour. */
+export const CATEGORY_TONE: Record<TopicCategory, ColorToken> = {
+  foundations: 'cat-foundations',
+  linear: 'cat-linear',
+  hashing: 'cat-hashing',
+  trees: 'cat-trees',
+  graphs: 'cat-graphs',
+  algorithms: 'cat-algorithms',
+};
+
+const isGlyphName = (name: string): name is GlyphName =>
+  (GLYPH_NAMES as readonly string[]).includes(name);
+
+export type TopicGlyphProps = {
+  /** Glyph name from content (checked by `bun run validate:content`). */
+  glyph: string;
+  category: TopicCategory;
+  /** md (--glyph-size) in topic rows, sm (--glyph-size-sm) next to a category label. */
+  size?: 'md' | 'sm';
+};
+
+/** A topic's structure drawn as a line glyph in its category colour. No background tile. */
+export function TopicGlyph({ glyph, category, size = 'md' }: TopicGlyphProps) {
+  if (!isGlyphName(glyph)) return null;
+  const side = size === 'sm' ? 'var(--glyph-size-sm)' : 'var(--glyph-size)';
+  return (
+    <svg
+      viewBox={GLYPH_VIEWBOX}
+      fill="none"
+      stroke={colorVar(CATEGORY_TONE[category])}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      style={{ width: side, height: side, strokeWidth: 'var(--glyph-stroke)', flexShrink: 0 }}
+    >
+      {GLYPHS[glyph].map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  );
+}

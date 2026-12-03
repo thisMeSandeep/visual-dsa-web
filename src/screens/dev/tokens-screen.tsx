@@ -3,6 +3,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
 
 import { AppText, type TextVariant } from '@/components/app-text';
+import { Icon } from '@/components/icon';
+import { ICON_NAMES } from '@/components/icons';
+import { TopicArt } from '@/components/topic-art';
+import { GLYPH_NAMES, TopicGlyph } from '@/components/topic-glyph';
+import { TOPICS } from '@/content/registry';
 import { config, type AccentChoice, type ThemeChoice } from '@/config';
 import { useSettings } from '@/stores/settings';
 import {
@@ -129,7 +134,6 @@ const OTHER_VARS = [
   '--icon-sm',
   '--icon-md',
   '--icon-lg',
-  '--icon-duotone-opacity',
   '--glyph-size',
   '--glyph-size-sm',
   '--glyph-stroke',
@@ -259,6 +263,46 @@ export function TokensScreen() {
             ))}
           </div>
         </div>
+      </Section>
+
+      <Section title="Icons">
+        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-6 lg:grid-cols-8">
+          {ICON_NAMES.map((name) => (
+            <li key={name} className="flex flex-col items-center gap-2 rounded-md bg-surface p-3">
+              <Icon name={name} size="lg" />
+              <code className="text-index text-muted">{name}</code>
+            </li>
+          ))}
+        </ul>
+        <div className="flex items-center gap-4">
+          <Icon name="streak" weight="fill" tone="signal" />
+          <Icon name="done" weight="duotone" tone="success" label="Completed" />
+          <Icon name="play" weight="fill" tone="primary" />
+          <span className="text-label text-muted">fill, duotone and tones</span>
+        </div>
+      </Section>
+
+      <Section title="Topic glyphs">
+        <ul className="flex flex-wrap gap-4">
+          {GLYPH_NAMES.map((glyph) => (
+            <li key={glyph} title={glyph}>
+              <TopicGlyph glyph={glyph} category="linear" />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Topic art">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {TOPICS.map((topic) => (
+            <li key={topic.id} className="flex flex-col gap-2 rounded-xl bg-surface p-3">
+              <div className="aspect-8/5">
+                <TopicArt topicId={topic.id} category={topic.category} glyph={topic.glyph} />
+              </div>
+              <span className="text-label text-ink-2">{topic.title}</span>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section title="Radii">
