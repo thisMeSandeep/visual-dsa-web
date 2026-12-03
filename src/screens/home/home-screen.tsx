@@ -1,29 +1,85 @@
+import Image from 'next/image';
+
+import heroMeadow from '@/assets/images/hero-meadow.webp';
+import { Icon } from '@/components/icon';
 import { CATEGORY_LABELS } from '@/content/schema';
 import { TOPICS, topicsByCategory } from '@/content/registry';
 
 import { HeroActions } from './hero-actions';
-import { HeroPreview } from './hero-preview';
+import { HeroBubbleSort } from './hero-bubble-sort';
 import { HomeTopicCard } from './home-topic-card';
 
 const plural = (count: number) => `${count} ${count === 1 ? 'topic' : 'topics'}`;
 
+/** Three short strokes above the headline, like a hand-drawn "look". */
+function Sparkle({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden className={className}>
+      <g stroke="currentColor" strokeWidth="3.5" strokeLinecap="round">
+        <line x1="4" y1="21" x2="11" y2="25" />
+        <line x1="10" y1="10" x2="15" y2="17" />
+        <line x1="22" y1="4" x2="21" y2="13" />
+      </g>
+    </svg>
+  );
+}
+
+/** A loose hand-drawn underline under the highlighted words. */
+function Squiggle({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden className={className}>
+      <path
+        d="M3 9 C 45 3, 85 13, 125 7 S 185 4, 197 8"
+        stroke="currentColor"
+        strokeWidth="4"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
 /**
- * Home (F-101): a hero that shows a lesson playing, then every topic grouped by category.
- * Prerendered; the preview, the resume button and the cards' status lines fill in after load.
+ * Home (F-101): a full-screen hero over a pixel-art meadow, the nav laid on it, with a bubble
+ * sort playing beside the headline; then every topic grouped by category. Prerendered; the sort,
+ * the resume button and the cards' status lines come alive after load.
  */
 export function HomeScreen() {
   const groups = topicsByCategory();
   return (
     <>
-      <section aria-labelledby="home-title" className="border-b-hairline border-line">
-        <div className="mx-auto grid max-w-content items-center gap-10 px-4 py-12 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-12">
+      {/* Pulled up under the sticky top bar, which is see-through while it's over the picture. */}
+      <section
+        id="home-hero"
+        aria-labelledby="home-title"
+        className="relative isolate -mt-top-bar flex min-h-svh flex-col overflow-hidden bg-hero-sky text-on-image text-shadow-on-image"
+      >
+        <Image
+          src={heroMeadow}
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className="hero-image -z-20 object-cover object-right-bottom md:object-bottom"
+        />
+        <div aria-hidden className="hero-scrim absolute inset-0 -z-10" />
+        <div className="mx-auto grid w-full max-w-content flex-1 content-center items-center gap-10 px-4 pt-24 pb-10 sm:px-6 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col gap-5 lg:col-span-7">
-            {/* Two phrases, each kept whole on a wide screen. */}
-            <h1 id="home-title" className="text-display md:text-hero">
+            <h1
+              id="home-title"
+              className="relative text-display font-bold text-balance md:text-hero"
+            >
+              <Sparkle className="absolute -top-7 -left-6 hidden size-8 text-hero-highlight md:block" />
               <span className="lg:block">Watch algorithms work,</span>{' '}
-              <span className="lg:block">one step at a time</span>
+              <span className="lg:block">
+                <span className="relative inline-block text-hero-highlight">
+                  one step
+                  <Squiggle className="absolute inset-x-0 -bottom-1.5 h-3 w-full" />
+                </span>{' '}
+                at a time
+              </span>
             </h1>
-            <p className="max-w-prose text-body text-pretty text-ink-2 md:text-caption">
+            <p className="max-w-prose text-body text-pretty md:text-caption">
               {TOPICS.length} topics, from arrays to Dijkstra. Each lesson draws the structure and
               moves it while you read why.
             </p>
@@ -32,11 +88,21 @@ export function HomeScreen() {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <HeroPreview />
+            <HeroBubbleSort />
           </div>
         </div>
+        <a
+          href="#topics"
+          className="glass mx-auto mb-6 flex min-h-touch items-center gap-2 rounded-full border-hairline border-glass-line px-4 text-label font-medium text-on-image focus-visible:outline-on-image"
+        >
+          <Icon name="down" size="xs" />
+          See all {TOPICS.length} topics
+        </a>
       </section>
-      <div className="mx-auto flex max-w-content flex-col gap-14 px-4 py-12 sm:px-6 md:py-16">
+      <div
+        id="topics"
+        className="mx-auto flex max-w-content scroll-mt-top-bar flex-col gap-14 px-4 py-12 sm:px-6 md:py-16"
+      >
         {groups.map(({ category, topics }) => (
           <section
             key={category}

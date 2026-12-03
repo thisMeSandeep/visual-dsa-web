@@ -6,6 +6,8 @@
  * Each icon is imported from its own file in Phosphor's SSR build, which needs no React context
  * and so works in Server and Client Components alike. Only these icons reach the bundle.
  */
+import { ArrowDownIcon } from '@phosphor-icons/react/dist/ssr/ArrowDown';
+import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 import { ArrowCounterClockwiseIcon } from '@phosphor-icons/react/dist/ssr/ArrowCounterClockwise';
 import { ArrowUUpLeftIcon } from '@phosphor-icons/react/dist/ssr/ArrowUUpLeft';
 import { BookOpenIcon } from '@phosphor-icons/react/dist/ssr/BookOpen';
@@ -40,6 +42,10 @@ export const ICONS = {
   // Navigation
   close: XIcon,
   back: CaretLeftIcon,
+  /** Home's hint that the topics are further down. */
+  down: ArrowDownIcon,
+  /** A link that goes on to somewhere (Open this lesson). */
+  go: ArrowRightIcon,
   /** The narrow top bar's menu for everything that doesn't fit. */
   more: DotsThreeIcon,
   // Lesson player

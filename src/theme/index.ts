@@ -60,6 +60,15 @@ export const COLOR_TOKENS = [
   // Interaction (web): hover and pressed tints
   'hover',
   'pressed',
+  // The Home hero's picture
+  'on-image',
+  'on-image-2',
+  'on-image-ink',
+  'hero-highlight',
+  'glass',
+  'glass-strong',
+  'glass-line',
+  'hero-sky',
   // Code syntax
   'code-keyword',
   'code-name',

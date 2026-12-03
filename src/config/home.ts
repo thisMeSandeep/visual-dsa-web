@@ -1,13 +1,16 @@
-/** Home (F-101): the live lesson preview in the hero. */
+/** Home (F-101): the bubble sort the hero plays on a loop. */
 export const home = {
   preview: {
-    /** The lesson and chapter the hero plays on a loop. */
+    /** The lesson and chapter "Open this lesson" goes to. */
     topicId: 'bubble-sort',
     chapterId: 'one-pass',
-    /** How long each step stays on screen. A little slower than the lesson's 1×, since nobody
-     *  is driving it. */
-    stepMs: 1800,
-    /** The pause on the chapter's last step before it starts again. */
-    restMs: 3200,
+    /** The row it sorts: six distinct values (each tile is keyed by its value). */
+    values: [5, 2, 6, 3, 8, 1],
+    /** How long each step stays on screen. */
+    stepMs: 1400,
+    /** The pause on the sorted row before it starts again. */
+    restMs: 3500,
+    /** How long two tiles take to change places, in seconds (Motion's unit). */
+    swapSeconds: 0.45,
   },
 } as const;

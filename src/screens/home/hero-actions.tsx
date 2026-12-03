@@ -17,8 +17,12 @@ export function HeroActions({ first }: { first: TopicMeta }) {
       <Button
         label={last ? `Continue ${last.title}` : `Start with ${first.title}`}
         href={`/topic/${topic.id}/learn`}
+        variant="light"
+        size="lg"
+        icon="play"
+        iconWeight="fill"
       />
-      <Button label="Try a quiz" variant="secondary" href="/practice" />
+      <Button label="Try a quiz" href="/practice" variant="glass" size="lg" icon="practice" />
     </div>
   );
 }

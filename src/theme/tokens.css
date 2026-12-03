@@ -86,6 +86,18 @@
   --color-hover: rgba(34, 32, 28, 0.05);
   --color-pressed: rgba(34, 32, 28, 0.09);
 
+  /* On the Home hero's picture (the same in both themes: the picture is always a bright day):
+     text, the highlighted words, frosted glass for controls laid on it, and the sky shown while
+     the picture loads. */
+  --color-on-image: #fffdf9;
+  --color-on-image-2: rgba(255, 253, 249, 0.88);
+  --color-on-image-ink: #22201c; /* dark text on light controls laid on the picture */
+  --color-hero-highlight: #ffd23f;
+  --color-glass: rgba(255, 255, 255, 0.14);
+  --color-glass-strong: rgba(255, 255, 255, 0.28);
+  --color-glass-line: rgba(255, 255, 255, 0.42);
+  --color-hero-sky: #1f6fe5;
+
   /* Code syntax (code panel only). Plain code uses ink. */
   --color-code-keyword: #6a3fb0;
   --color-code-name: #1f5f9e;
@@ -200,6 +212,15 @@
     --color-hover: rgba(238, 233, 224, 0.07);
     --color-pressed: rgba(238, 233, 224, 0.12);
 
+    --color-on-image: #fffdf9;
+    --color-on-image-2: rgba(255, 253, 249, 0.88);
+    --color-on-image-ink: #22201c; /* dark text on light controls laid on the picture */
+    --color-hero-highlight: #ffd23f;
+    --color-glass: rgba(255, 255, 255, 0.12);
+    --color-glass-strong: rgba(255, 255, 255, 0.24);
+    --color-glass-line: rgba(255, 255, 255, 0.36);
+    --color-hero-sky: #174fa6;
+
     /* Code syntax */
     --color-code-keyword: #c3a6ff;
     --color-code-name: #8cc2f5;
@@ -245,9 +266,19 @@
   /* Native controls, scrollbars and form fields follow the theme. */
   :root {
     color-scheme: light;
+    /* Home hero (section 7): the picture's filter, the scrim that keeps words legible on it, and
+       the blur behind glass. Dimmer in dark, so the hero doesn't glare at night. */
+    --hero-image-filter: none;
+    --hero-scrim: rgba(6, 28, 88, 0.5);
+    --hero-scrim-soft: rgba(6, 28, 88, 0.3);
+    --glass-blur: 12px;
+    --hero-shade-blur: 48px;
   }
   :root[data-theme='dark'] {
     color-scheme: dark;
+    --hero-image-filter: brightness(0.78) saturate(0.95);
+    --hero-scrim: rgba(4, 16, 52, 0.6);
+    --hero-scrim-soft: rgba(4, 16, 52, 0.4);
   }
 
   /* -----------------------------------------------------------------------------------------------
@@ -291,7 +322,7 @@
 
   /* Named sizes: h-top-bar, min-h-touch, max-w-content… */
   --spacing-touch: 2.75rem; /* 44px: the smallest target for a finger */
-  --spacing-top-bar: 3.5rem; /* top bar, medium and wide screens */
+  --spacing-top-bar: 3.5rem; /* the site's and the players' top bars */
   --spacing-canvas-stacked: 20rem; /* least canvas height when the sandbox dock sits under it */
   --spacing-safe-bottom: max(
     1rem,
@@ -387,6 +418,12 @@
 
   --text-index: 0.75rem; /* 12px: array indices, step counters */
   --text-index--line-height: 1rem;
+
+  /* Words laid straight on the Home picture: a soft deep-blue halo keeps white text legible over
+     clouds and leaves (text-shadow-on-image). Tailwind's default text shadows are removed. */
+  --text-shadow-*: initial;
+  --text-shadow-on-image:
+    0 1px 2px rgba(6, 28, 88, 0.7), 0 0 10px rgba(6, 28, 88, 0.55), 0 0 24px rgba(6, 28, 88, 0.35);
 
   /* Easing: strong ease-out for things arriving and for presses; ease-in-out for moves on screen. */
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
@@ -618,6 +655,33 @@
   transition-property: flex-basis, margin;
   transition-duration: var(--duration-dock);
   transition-timing-function: var(--ease-in-out-strong);
+}
+
+/* Home hero. hero-image: the picture, dimmed in dark. hero-scrim: shade under the words, so white
+   text stays legible over sky and trees: from the left on wide screens, over the whole picture on
+   narrow ones. glass: frosted panels and controls laid on the picture. */
+@utility hero-image {
+  filter: var(--hero-image-filter);
+}
+@utility hero-scrim {
+  /* Narrow: the words and the sort cover the whole picture, so the shade does too. */
+  background-image: linear-gradient(180deg, var(--hero-scrim), var(--hero-scrim-soft));
+  @media (width >= 64rem) {
+    background-image:
+      linear-gradient(90deg, var(--hero-scrim), transparent 60%),
+      linear-gradient(180deg, var(--hero-scrim), transparent 30%);
+  }
+}
+/* A soft, edgeless pool of the scrim behind the hero's bubble sort, so its words read over clouds
+   without putting the sort in a box. */
+@utility hero-shade {
+  background-color: var(--hero-scrim);
+  border-radius: var(--radius-full);
+  filter: blur(var(--hero-shade-blur));
+}
+@utility glass {
+  background-color: var(--color-glass);
+  backdrop-filter: blur(var(--glass-blur));
 }
 
 /* Radix state variants (state-open:animate-…), since data-[state=open] is an arbitrary value. */
