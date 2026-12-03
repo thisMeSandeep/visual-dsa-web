@@ -10,11 +10,13 @@ import { PlaceholderRenderer } from './placeholder';
 import { AnalogyRenderer } from './analogy/renderer';
 import { ArrayRenderer } from './array/renderer';
 import { CallStackRenderer } from './call-stack/renderer';
+import { GraphRenderer } from './graph/renderer';
 import { GrowthChartRenderer } from './growth-chart/renderer';
 import { HashTableRenderer } from './hash-table/renderer';
 import { LinkedListRenderer } from './linked-list/renderer';
 import { QueueRenderer } from './queue/renderer';
 import { StackRenderer } from './stack/renderer';
+import { TreeRenderer } from './tree/renderer';
 import type { RendererProps } from './types';
 
 export const RENDERERS: Record<RendererId, ComponentType<RendererProps>> = {
@@ -25,8 +27,8 @@ export const RENDERERS: Record<RendererId, ComponentType<RendererProps>> = {
   'hash-table': HashTableRenderer,
   'growth-chart': GrowthChartRenderer,
   analogy: AnalogyRenderer,
-  tree: PlaceholderRenderer,
-  graph: PlaceholderRenderer,
+  tree: TreeRenderer,
+  graph: GraphRenderer,
   table: PlaceholderRenderer,
   'call-stack': CallStackRenderer,
   forest: PlaceholderRenderer,

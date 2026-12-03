@@ -13,7 +13,7 @@ describe('renderer registry', () => {
     for (const id of RENDERER_IDS) expect(RENDERERS[id]).toBeDefined();
     expect(RENDERERS.stack).toBe(StackRenderer);
     expect(RENDERERS.queue).not.toBe(PlaceholderRenderer);
-    expect(RENDERERS.tree).toBe(PlaceholderRenderer);
+    expect(RENDERERS.tree).not.toBe(PlaceholderRenderer);
   });
 });
 
