@@ -1,5 +1,5 @@
 import type { TopicCategory } from '@/content/schema';
-import type { TopicStatus } from '@/hooks/use-topic-progress';
+import type { TopicStatus } from '@/hooks/use-topic-status';
 
 import { ArtCard } from './art-card';
 import { Icon } from './icon';

@@ -6,15 +6,12 @@ import { chapterAt } from '@/engine/lesson/types';
 import { useProgress, type TopicProgress as SavedProgress } from '@/stores/progress';
 
 import { getLesson } from './use-lesson';
+import { statusOf, type TopicStatus } from './use-topic-status';
+
+export { savedStatus, useTopicStatus, type TopicStatus } from './use-topic-status';
 
 /** A chapter in a topic's chapter list. */
 export type ChapterState = 'done' | 'current' | 'upcoming';
-
-/** A topic's status line on cards and rows. */
-export type TopicStatus =
-  | { kind: 'done' }
-  /** `current` marks the topic the learner is in the middle of. */
-  | { kind: 'progress'; done: number; total: number; current?: boolean };
 
 /** Where the learner will pick a lesson up again. */
 export type ResumePoint = {
@@ -70,31 +67,6 @@ export function completedCount(meta: TopicMeta, progress: TopicProgress): number
 /** Topic row status: done when every chapter is complete, otherwise "x of y". */
 export function topicStatus(meta: TopicMeta, progress: TopicProgress): TopicStatus {
   return statusOf(meta, progress.completedChapterIds, progress.resume !== undefined);
-}
-
-function statusOf(meta: TopicMeta, completed: readonly string[], started: boolean): TopicStatus {
-  const total = meta.chapters.length;
-  const done = completedCount(meta, { completedChapterIds: completed });
-  if (done === total) return { kind: 'done' };
-  return { kind: 'progress', done, total, current: started };
-}
-
-/**
- * A topic card's status straight from saved progress, without compiling the lesson. Home lists
- * every topic, so this has to stay cheap: compiling each lesson to find its exact resume step
- * (topicProgress) made opening Home and scrolling it stutter. Same answer as topicStatus.
- */
-export function savedStatus(meta: TopicMeta, saved: SavedProgress | undefined): TopicStatus {
-  const last = saved?.last;
-  const started =
-    last !== undefined && meta.chapters.some((chapter) => chapter.id === last.chapterId);
-  return statusOf(meta, saved?.completedChapters ?? [], started);
-}
-
-/** A topic card's status, from the progress store. */
-export function useTopicStatus(meta: TopicMeta): TopicStatus {
-  const saved = useProgress((state) => state.topics[meta.id]);
-  return useMemo(() => savedStatus(meta, saved), [meta, saved]);
 }
 
 /** Each chapter's state for chapter lists: where the learner is, done, or still to come. */

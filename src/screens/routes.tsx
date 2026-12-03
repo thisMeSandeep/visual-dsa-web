@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import type { TopicMeta } from '@/content/schema';
-import { TOPICS } from '@/content/registry';
 
 import { PlaceholderScreen } from './placeholder-screen';
 
@@ -11,40 +10,6 @@ import { PlaceholderScreen } from './placeholder-screen';
  * Placeholder screens for every route (Step 2.1). Each is replaced by its real screen, in its own
  * folder under src/screens/, by the step named in its note.
  */
-
-export function HomeScreen() {
-  return (
-    <PlaceholderScreen title="Learn" note="The topic grid, by category (Step 2.3).">
-      <ul className="grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-3 lg:grid-cols-4">
-        {TOPICS.map((topic) => (
-          <li key={topic.id}>
-            <Link
-              href={`/topic/${topic.id}`}
-              className="flex min-h-touch items-center text-body text-primary underline-offset-4 hover:underline"
-            >
-              {topic.title}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </PlaceholderScreen>
-  );
-}
-
-export function TopicScreen({ topic }: { topic: TopicMeta }) {
-  return (
-    <PlaceholderScreen
-      title={topic.title}
-      note="Summary, how it scales, chapters, reference sheet (Step 2.4)."
-    >
-      <div className="flex flex-wrap gap-3">
-        <Button label="Start" icon="play" iconWeight="fill" href={`/topic/${topic.id}/learn`} />
-        <Button label="Sandbox" variant="sandbox" href={`/topic/${topic.id}/play`} />
-        <Button label="Practice" variant="practice" href={`/topic/${topic.id}/practice`} />
-      </div>
-    </PlaceholderScreen>
-  );
-}
 
 /** Full height, without the site navigation: the lesson player owns the whole screen. */
 export function LessonScreen({ topic }: { topic: TopicMeta }) {

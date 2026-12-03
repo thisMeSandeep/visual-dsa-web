@@ -15,6 +15,17 @@ export const CATEGORY_TONE: Record<TopicCategory, ColorToken> = {
   algorithms: 'cat-algorithms',
 };
 
+/** Text-safe category colours, for a category label beside its glyph. Full class names, so
+ * Tailwind sees each one. */
+export const CATEGORY_TEXT_CLASS: Record<TopicCategory, string> = {
+  foundations: 'text-cat-foundations-ink',
+  linear: 'text-cat-linear-ink',
+  hashing: 'text-cat-hashing-ink',
+  trees: 'text-cat-trees-ink',
+  graphs: 'text-cat-graphs-ink',
+  algorithms: 'text-cat-algorithms-ink',
+};
+
 const isGlyphName = (name: string): name is GlyphName =>
   (GLYPH_NAMES as readonly string[]).includes(name);
 
