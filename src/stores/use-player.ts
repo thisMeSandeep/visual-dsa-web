@@ -31,7 +31,7 @@ export function usePlayer(
     if (store.getState().steps !== steps) store.getState().load(steps, startIndex);
   }, [store, steps, startIndex]);
 
-  useEffect(() => () => store.destroy(), [store]);
+  useEffect(() => store.connect(), [store]);
 
   return store;
 }

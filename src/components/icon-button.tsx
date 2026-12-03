@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { ComponentPropsWithRef } from 'react';
 
 import { Icon, type IconSize, type IconWeight } from './icon';
@@ -77,5 +78,29 @@ export function IconButton({
     </Tooltip>
   ) : (
     button
+  );
+}
+
+export type IconLinkProps = {
+  href: string;
+  /** Spoken label and tooltip. */
+  label: string;
+  icon: IconName;
+  shortcut?: string;
+  className?: string;
+};
+
+/** An IconButton that goes somewhere: a ghost-style link with the same tooltip. */
+export function IconLink({ href, label, icon, shortcut, className = '' }: IconLinkProps) {
+  return (
+    <Tooltip text={label} shortcut={shortcut}>
+      <Link
+        href={href}
+        aria-label={label}
+        className={`pressable tint inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink ${className}`}
+      >
+        <Icon name={icon} size="md" />
+      </Link>
+    </Tooltip>
   );
 }

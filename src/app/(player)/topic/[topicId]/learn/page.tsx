@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { getTopicMeta, topicStaticParams } from '@/content/registry';
-import { LessonScreen } from '@/screens/routes';
+import { LessonScreen } from '@/screens/lesson/lesson-screen';
 
 export const dynamicParams = false;
 export const generateStaticParams = topicStaticParams;

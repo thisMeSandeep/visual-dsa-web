@@ -1,7 +1,4 @@
-import Link from 'next/link';
-
 import { Button } from '@/components/button';
-import { Icon } from '@/components/icon';
 import type { TopicMeta } from '@/content/schema';
 
 import { PlaceholderScreen } from './placeholder-screen';
@@ -10,25 +7,6 @@ import { PlaceholderScreen } from './placeholder-screen';
  * Placeholder screens for every route (Step 2.1). Each is replaced by its real screen, in its own
  * folder under src/screens/, by the step named in its note.
  */
-
-/** Full height, without the site navigation: the lesson player owns the whole screen. */
-export function LessonScreen({ topic }: { topic: TopicMeta }) {
-  return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="flex h-top-bar items-center gap-2 border-b-hairline border-line px-2">
-        <Link
-          href={`/topic/${topic.id}`}
-          aria-label={`Close, back to ${topic.title}`}
-          className="pressable tint inline-flex size-11 items-center justify-center rounded-full"
-        >
-          <Icon name="close" />
-        </Link>
-        <h1 className="text-body font-bold">{topic.title}</h1>
-      </header>
-      <PlaceholderScreen title="Lesson" note="The lesson player (Phase 3)." />
-    </div>
-  );
-}
 
 export function SandboxScreen({ topic }: { topic: TopicMeta }) {
   return <PlaceholderScreen title={`${topic.title} sandbox`} note="The sandbox (Phase 4)." />;

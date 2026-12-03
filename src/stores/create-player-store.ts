@@ -65,22 +65,39 @@ export function createPlayerStore({ steps, startIndex, speed }: CreatePlayerStor
     timer = setTimeout(() => store.getState().dispatch({ type: 'tick' }), stepDelayMs(state.speed));
   };
 
-  const unsubscribe = store.subscribe((state, previous) => {
-    if (
-      state.status !== previous.status ||
-      state.index !== previous.index ||
-      state.speed !== previous.speed ||
-      state.steps !== previous.steps
-    ) {
-      schedule(state);
+  let unsubscribe: (() => void) | undefined;
+  const destroy = () => {
+    clearTimeout(timer);
+    timer = undefined;
+    unsubscribe?.();
+    unsubscribe = undefined;
+  };
+  /** Starts the timer's subscription (again, after destroy), and returns destroy. */
+  const connect = () => {
+    if (!unsubscribe) {
+      unsubscribe = store.subscribe((state, previous) => {
+        if (
+          state.status !== previous.status ||
+          state.index !== previous.index ||
+          state.speed !== previous.speed ||
+          state.steps !== previous.steps
+        ) {
+          schedule(state);
+        }
+      });
+      schedule(store.getState());
     }
-  });
+    return destroy;
+  };
+  connect();
 
   return Object.assign(store, {
     /** Stops the timer and the subscription. Call when the player goes away. */
-    destroy: () => {
-      clearTimeout(timer);
-      unsubscribe();
-    },
+    destroy,
+    /**
+     * Reconnects a destroyed player and returns destroy, for an effect: React's StrictMode runs
+     * effect cleanups once on mount, which would otherwise leave autoplay dead.
+     */
+    connect,
   });
 }

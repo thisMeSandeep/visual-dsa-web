@@ -1,0 +1,81 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { TooltipProvider } from '@/components/tooltip';
+import { getTopicMeta } from '@/content/registry';
+import { getLesson } from '@/hooks/use-lesson';
+import { EMPTY_PROGRESS, useProgress } from '@/stores/progress';
+
+import { LessonScreen } from './lesson-screen';
+
+let search = '';
+vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(search) }));
+// The canvas has its own tests; here it only names the step.
+vi.mock('@/viz/visualization', () => ({
+  Visualization: ({ label }: { label: string }) => <div role="img" aria-label={label} />,
+}));
+
+const topic = getTopicMeta('stack')!;
+const lesson = getLesson('stack')!;
+const total = lesson.steps.length;
+
+function open(query = '') {
+  search = query;
+  render(
+    <TooltipProvider>
+      <LessonScreen topic={topic} />
+    </TooltipProvider>,
+  );
+}
+const counter = () => screen.getByText(new RegExp(`^\\d+ / ${total}$`)).textContent;
+
+describe('LessonScreen', () => {
+  beforeEach(() => {
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    useProgress.setState({ ...EMPTY_PROGRESS, lastTopicId: undefined });
+    window.history.replaceState(null, '', '/topic/stack/learn');
+  });
+
+  it('opens at ?step=, steps forward, and mirrors the step into the URL and progress', () => {
+    open('step=3');
+    expect(counter()).toBe(`3 / ${total}`);
+    fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
+    expect(counter()).toBe(`4 / ${total}`);
+    expect(window.location.search).toBe('?step=4');
+    expect(useProgress.getState().topics.stack?.last).toEqual({
+      chapterId: lesson.chapters[0]!.id,
+      offset: 3,
+    });
+  });
+
+  it('resumes at the saved position when the URL has none', () => {
+    const chapter = lesson.chapters[1]!;
+    useProgress.getState().savePosition('stack', { chapterId: chapter.id, offset: 1 });
+    open();
+    expect(counter()).toBe(`${chapter.firstStep + 2} / ${total}`);
+  });
+
+  it('jumps to a chapter picked in the chapters panel', () => {
+    open();
+    fireEvent.click(screen.getByRole('button', { name: 'Chapters' }));
+    const panel = screen.getByRole('dialog', { name: 'Chapters' });
+    const chapter = lesson.chapters[2]!;
+    fireEvent.click(within(panel).getByRole('button', { name: new RegExp(chapter.title) }));
+    expect(counter()).toBe(`${chapter.firstStep + 1} / ${total}`);
+  });
+
+  it('completes a chapter on its last step', () => {
+    const second = lesson.chapters[1]!;
+    open(`step=${second.firstStep}`);
+    expect(useProgress.getState().topics.stack?.completedChapters).toContain(
+      lesson.chapters[0]!.id,
+    );
+  });
+});

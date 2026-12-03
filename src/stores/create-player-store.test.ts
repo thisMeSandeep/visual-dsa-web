@@ -138,4 +138,14 @@ describe('createPlayerStore', () => {
     vi.advanceTimersByTime(BASE * 5);
     expect(store.getState().index).toBe(0);
   });
+
+  it('plays again after destroy and connect (React StrictMode remounts effects)', () => {
+    const store = createPlayerStore({ steps: makeSteps(3) });
+    store.destroy();
+    store.connect();
+    store.getState().dispatch({ type: 'play' });
+    vi.advanceTimersByTime(stepDelayMs(store.getState().speed));
+    expect(store.getState().index).toBe(1);
+    store.destroy();
+  });
 });

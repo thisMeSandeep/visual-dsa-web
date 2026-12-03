@@ -295,6 +295,10 @@
   --spacing-tab-bar: 4rem; /* floating tab bar, below md */
   /* The tab bar's gap from the bottom edge, above the home indicator on notched phones. */
   --spacing-tab-bar-gap: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  --spacing-safe-bottom: max(
+    1rem,
+    env(safe-area-inset-bottom, 0px)
+  ); /* bottom padding that clears a phone's home indicator */
   /* Room kept under a page's content so the floating tab bar never covers its end. */
   --spacing-tab-bar-room: calc(var(--spacing-tab-bar) + var(--spacing-tab-bar-gap) + 1.5rem);
   --container-content: 72rem; /* widest reading column: Home's grid, Practice, Settings */

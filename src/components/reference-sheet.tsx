@@ -1,5 +1,6 @@
 import type { Reference } from '@/content/schema';
-import { captionSegments } from '@/content/captions';
+
+import { RichText } from './rich-text';
 
 type Block = Reference['tabs'][number]['blocks'][number];
 
@@ -7,18 +8,6 @@ type Block = Reference['tabs'][number]['blocks'][number];
 const isMono = (cell: string) => /^O\(.*\)$/.test(cell) || /^[\d.,]+$/.test(cell);
 
 /** Text with its key terms in **bold**. */
-function RichText({ text }: { text: string }) {
-  return captionSegments(text).map((segment, index) =>
-    segment.bold ? (
-      <strong key={index} className="font-bold text-ink">
-        {segment.text}
-      </strong>
-    ) : (
-      segment.text
-    ),
-  );
-}
-
 function BlockView({ block }: { block: Block }) {
   switch (block.kind) {
     case 'heading':

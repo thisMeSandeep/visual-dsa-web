@@ -1,0 +1,92 @@
+'use client';
+
+import { IconButton, IconLink } from '@/components/icon-button';
+import { Menu, MenuLink, MenuRadioGroup, MenuSeparator } from '@/components/menu';
+import { config } from '@/config';
+import type { TopicMeta } from '@/content/schema';
+
+const SPEEDS = config.player.speeds.map((value) => ({ value, label: `${value}×` }));
+
+export type LessonTopBarProps = {
+  topic: TopicMeta;
+  chapterTitle: string;
+  /** Leave out while the player is loading: only back and the title show. */
+  player?: {
+    speed: number;
+    onSpeed: (speed: number) => void;
+    chaptersOpen: boolean;
+    onChapters: () => void;
+  };
+};
+
+/**
+ * Back, the topic and chapter, then the lesson's actions. Below `md` only chapters stays out;
+ * speed, reference, sandbox and practice move into "More".
+ */
+export function LessonTopBar({ topic, chapterTitle, player }: LessonTopBarProps) {
+  const base = `/topic/${topic.id}`;
+  const links = [
+    { href: `${base}#reference`, icon: 'reference', label: 'Reference sheet' },
+    { href: `${base}/play`, icon: 'random', label: 'Sandbox' },
+    { href: `${base}/practice`, icon: 'practice', label: 'Practice' },
+  ] as const;
+  return (
+    <header className="flex h-top-bar shrink-0 items-center gap-1 border-b-hairline border-line px-2">
+      <IconLink href={base} icon="back" label={`Back to ${topic.title}`} />
+      <div className="min-w-0 flex-1 px-1">
+        <h1 className="truncate text-body font-bold">{topic.title}</h1>
+        <p className="min-h-5 truncate text-label text-muted">{chapterTitle}</p>
+      </div>
+      {player ? (
+        <>
+          <div className="hidden items-center gap-1 md:flex">
+            <Menu
+              label="Playback speed"
+              trigger={
+                <button
+                  type="button"
+                  aria-label={`Playback speed, ${player.speed}×`}
+                  className="pressable tint inline-flex h-11 min-w-11 items-center justify-center rounded-full px-2.5 font-mono text-value font-medium tabular-nums"
+                >
+                  {player.speed}×
+                </button>
+              }
+            >
+              <MenuRadioGroup
+                label="Speed"
+                value={player.speed}
+                options={SPEEDS}
+                onChange={player.onSpeed}
+              />
+            </Menu>
+            {links.map((link) => (
+              <IconLink key={link.href} {...link} />
+            ))}
+          </div>
+          <IconButton
+            icon="chapters"
+            label="Chapters"
+            active={player.chaptersOpen}
+            onClick={player.onChapters}
+          />
+          <div className="md:hidden">
+            <Menu label="More" trigger={<IconButton icon="more" label="More" tooltip={false} />}>
+              <MenuRadioGroup
+                label="Speed"
+                value={player.speed}
+                options={SPEEDS}
+                onChange={player.onSpeed}
+              />
+              <MenuSeparator />
+              {links.map((link) => (
+                <MenuLink key={link.href} href={link.href} icon={link.icon}>
+                  {link.label}
+                </MenuLink>
+              ))}
+            </Menu>
+          </div>
+        </>
+      ) : null}
+    </header>
+  );
+}
