@@ -255,6 +255,11 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
                 />
               ) : null}
             </div>
+            {/* The step's caption, centred under the drawing it describes. Two lines are kept
+                for it, so the canvas doesn't resize between steps. */}
+            <p className="mx-auto flex min-h-14 max-w-prose items-center justify-center px-2 text-center text-body text-balance text-ink-2 md:text-caption">
+              <span>{step ? <RichText text={captionText(step.caption)} /> : null}</span>
+            </p>
           </div>
           {sample ? (
             <section
@@ -289,12 +294,7 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
               {number} / {total}
             </span>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 md:flex-nowrap">
-            {/* A phone puts the caption on its own line above the buttons. Two lines are kept
-                for it, so the buttons don't jump between steps. */}
-            <p className="order-first flex min-h-14 basis-full items-center justify-center text-center text-body text-ink-2 md:order-none md:basis-0 md:flex-1 md:justify-start md:text-left">
-              <span>{step ? <RichText text={captionText(step.caption)} /> : null}</span>
-            </p>
+          <div className="flex items-center justify-center gap-4">
             <IconButton
               label="Previous step"
               shortcut={keys.prev.label}
@@ -302,7 +302,6 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
               variant="step"
               disabled={!canBack}
               onClick={actions.prev}
-              className="md:order-first"
             />
             <IconButton
               label={playing ? 'Pause' : ended ? 'Replay' : 'Play'}
@@ -311,7 +310,6 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
               shortcut={keys.playPause.label}
               disabled={status === 'awaiting-input'}
               onClick={playing ? actions.pause : actions.play}
-              className="md:order-first md:-ml-1"
             />
             <IconButton
               label="Next step"
