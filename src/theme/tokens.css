@@ -276,9 +276,9 @@
     /* How far the hero's foot fades over the top of the meadow below it. */
     --hero-fade: 6rem;
     /* Home's topic list over the pastel meadow (section 7): a veil over the picture (none in
-       light; deep in dark, so the cards' dark surfaces sit on a dim meadow) and the cards' frost. */
+       light; deep in dark, so the cards' dark surfaces sit on a dim meadow) and the frost of glass laid on it. */
     --meadow-veil: transparent;
-    --meadow-card: color-mix(in oklab, var(--color-surface-raised) 86%, transparent);
+    --frost: color-mix(in oklab, var(--color-surface-raised) 70%, transparent);
   }
   :root[data-theme='dark'] {
     color-scheme: dark;
@@ -286,7 +286,7 @@
     --hero-scrim: rgba(4, 16, 52, 0.6);
     --hero-scrim-soft: rgba(4, 16, 52, 0.4);
     --meadow-veil: rgba(22, 24, 20, 0.84);
-    --meadow-card: color-mix(in oklab, var(--color-surface-raised) 90%, transparent);
+    --frost: color-mix(in oklab, var(--color-surface-raised) 78%, transparent);
   }
 
   /* -----------------------------------------------------------------------------------------------
@@ -339,6 +339,7 @@
   --container-content: 72rem; /* widest reading column: Home's grid, Practice, Settings */
   --container-prose: 40rem; /* running text: summaries, reference sheets */
   --container-dialog: 32rem; /* centred dialogs */
+  --container-form: 44rem; /* a page of settings */
   --container-dialog-wide: 48rem; /* dialogs holding a document (the reference sheet) */
   --container-panel: 24rem; /* side panels (the lesson's chapter list) */
   --container-dock: 21rem; /* the sandbox's controls beside the canvas (md and up) */
@@ -695,12 +696,13 @@
 @utility hero-overlap {
   margin-top: calc(-1 * var(--hero-fade));
 }
-/* Home's topic list: meadow-veil dims the meadow picture (in dark); meadow-card, frosted cards. */
+/* Over the pastel meadow: meadow-veil dims the picture (in dark); frost is the glass of the cards
+   and controls laid on it. */
 @utility meadow-veil {
   background-color: var(--meadow-veil);
 }
-@utility meadow-card {
-  background-color: var(--meadow-card);
+@utility frost {
+  background-color: var(--frost);
   backdrop-filter: blur(var(--glass-blur));
 }
 @utility glass {

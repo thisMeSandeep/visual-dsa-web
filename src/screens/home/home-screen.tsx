@@ -1,8 +1,8 @@
 import Image from 'next/image';
 
 import heroMeadow from '@/assets/images/hero-meadow.webp';
-import meadowFrame from '@/assets/images/meadow-frame.webp';
 import { Icon } from '@/components/icon';
+import { OverMeadow } from '@/components/meadow-backdrop';
 import { CATEGORY_TEXT_CLASS } from '@/components/topic-glyph';
 import { config } from '@/config';
 import { CATEGORY_LABELS } from '@/content/schema';
@@ -102,23 +102,9 @@ export function HomeScreen() {
           See all {TOPICS.length} topics
         </a>
       </section>
-      {/* The meadow carries on from the hero's path: it rises with the page until it meets the
-          top, then stays put (sticky, in the same grid cell as the list) while the list scrolls
-          over it. */}
-      <div id="topics" className="hero-overlap relative isolate grid scroll-mt-top-bar">
-        <div aria-hidden className="sticky top-0 -z-10 col-start-1 row-start-1 h-svh self-start">
-          <div className="relative size-full">
-            <Image
-              src={meadowFrame}
-              alt=""
-              fill
-              sizes="100vw"
-              className="object-cover object-top"
-            />
-            <div className="meadow-veil absolute inset-0" />
-          </div>
-        </div>
-        <div className="col-start-1 row-start-1 mx-auto flex w-full max-w-content flex-col gap-14 px-6 pt-32 pb-16 sm:px-10 md:pt-40 md:pb-24">
+      {/* The meadow carries on from the hero's path, and stays put while the list scrolls. */}
+      <OverMeadow id="topics" className="hero-overlap scroll-mt-top-bar">
+        <div className="mx-auto flex w-full max-w-content flex-col gap-14 px-6 pt-32 pb-16 sm:px-10 md:pt-40 md:pb-24">
           {groups.map(({ category, topics }) => {
             const wide = topics.length <= config.home.wideCardsUpTo;
             return (
@@ -151,7 +137,7 @@ export function HomeScreen() {
             );
           })}
         </div>
-      </div>
+      </OverMeadow>
     </>
   );
 }

@@ -11,7 +11,9 @@ import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 import { ArrowsDownUpIcon } from '@phosphor-icons/react/dist/ssr/ArrowsDownUp';
 import { GraphIcon } from '@phosphor-icons/react/dist/ssr/Graph';
 import { HashIcon } from '@phosphor-icons/react/dist/ssr/Hash';
+import { PaletteIcon } from '@phosphor-icons/react/dist/ssr/Palette';
 import { PlantIcon } from '@phosphor-icons/react/dist/ssr/Plant';
+import { WaveSineIcon } from '@phosphor-icons/react/dist/ssr/WaveSine';
 import { StackIcon } from '@phosphor-icons/react/dist/ssr/Stack';
 import { TreeStructureIcon } from '@phosphor-icons/react/dist/ssr/TreeStructure';
 import { ArrowCounterClockwiseIcon } from '@phosphor-icons/react/dist/ssr/ArrowCounterClockwise';
@@ -59,6 +61,9 @@ export const ICONS = {
   'cat-trees': TreeStructureIcon,
   'cat-graphs': GraphIcon,
   'cat-algorithms': ArrowsDownUpIcon,
+  // Settings groups
+  appearance: PaletteIcon,
+  motion: WaveSineIcon,
   /** The narrow top bar's menu for everything that doesn't fit. */
   more: DotsThreeIcon,
   // Lesson player
