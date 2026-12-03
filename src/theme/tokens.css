@@ -1,0 +1,514 @@
+/* =================================================================================================
+ * Visual-DSA design tokens: the ONLY place colours, type, sizes, radii, breakpoints and canvas sizes
+ * are defined (docs/tech-stack.md §4.2). Converted once from the mobile app's tokens.css in Step 1.1;
+ * edited by hand from then on.
+ *
+ * Change a value here and the whole site follows: class names (bg-primary, text-ink, p-6) and the
+ * SVG canvas, which paints with var(--color-…).
+ *
+ * Themes: <html data-theme> always holds the resolved theme, "light" or "dark". The inline script
+ * in the root layout sets it before first paint, resolving "system" from prefers-color-scheme, and
+ * ThemeSync keeps it current (src/theme/theme-script.ts). Light values are the defaults below; dark
+ * values are written once, in the [data-theme='dark'] block. Both blocks must define exactly the
+ * same variables (src/theme/tokens.test.ts checks).
+ *
+ * Accents: <html data-accent> picks which palette fills the four primary tokens. Each palette is
+ * written once per theme as --accent-<name>-<role>.
+ * ============================================================================================== */
+
+/* -------------------------------------------------------------------------------------------------
+ * 1. Colours, light theme. Used as classes: bg-primary, text-ink, border-line…
+ *    `static`: every variable is always emitted, because the canvas reads colours as var(--color-…)
+ *    from TypeScript, where Tailwind can't see them. Tailwind's default palette is removed, so
+ *    bg-red-500 or text-white generate nothing (lint bans them too).
+ * ---------------------------------------------------------------------------------------------- */
+@theme static {
+  --color-*: initial;
+
+  /* Neutrals: cream paper and charcoal ink, never pure white or black */
+  --color-background: #faf8f4;
+  --color-surface: #f0ece4;
+  --color-surface-raised: #fffdf9;
+  --color-line: #e5e0d6;
+  --color-line-strong: #ddd7cc;
+  --color-line-input: #8f877b;
+  --color-edge: #b5aea2;
+  --color-ink: #22201c;
+  --color-ink-2: #4a463f;
+  --color-muted: #6e685f;
+
+  /* Act: the chosen accent (section 2) */
+  --color-primary: var(--accent-cobalt-primary);
+  --color-on-primary: var(--accent-cobalt-on-primary);
+  --color-primary-soft: var(--accent-cobalt-primary-soft);
+  --color-primary-track: var(--accent-cobalt-primary-track);
+
+  /* Look here now */
+  --color-signal: #e8611f;
+  --color-signal-ink: #b34815;
+  --color-signal-soft: rgba(232, 97, 31, 0.12);
+
+  /* Correct / done */
+  --color-success: #2e9457;
+  --color-success-ink: #1b7040;
+  --color-success-soft: rgba(46, 148, 87, 0.1);
+
+  /* Error */
+  --color-danger: #c7362f;
+  --color-danger-soft: rgba(199, 54, 47, 0.1);
+
+  /* Categories: glyphs and overlines only. *-ink is the text-safe variant. */
+  --color-cat-foundations: #5c6b8a;
+  --color-cat-foundations-ink: #5c6b8a;
+  --color-cat-linear: #0e9384;
+  --color-cat-linear-ink: #0b6f64;
+  --color-cat-hashing: #b57c06;
+  --color-cat-hashing-ink: #9a6600;
+  --color-cat-trees: #a3458f;
+  --color-cat-trees-ink: #a3458f;
+  --color-cat-graphs: #7650d8;
+  --color-cat-graphs-ink: #7650d8;
+  --color-cat-algorithms: #2386c8;
+  --color-cat-algorithms-ink: #1b6fa8;
+
+  /* Modes (Learn uses primary) */
+  --color-mode-sandbox: #0e9384;
+  --color-mode-sandbox-ink: #0b6f64;
+  --color-mode-sandbox-soft: rgba(14, 147, 132, 0.1);
+  --color-mode-practice: #7650d8;
+  --color-mode-practice-ink: #5b3bb8;
+  --color-mode-practice-soft: rgba(118, 80, 216, 0.1);
+
+  /* Overlays: behind drawers and side panels */
+  --color-scrim: rgba(34, 32, 28, 0.4);
+
+  /* Interaction (web): tints laid over a control on hover and while pressed */
+  --color-hover: rgba(34, 32, 28, 0.05);
+  --color-pressed: rgba(34, 32, 28, 0.09);
+
+  /* Code syntax (code panel only). Plain code uses ink. */
+  --color-code-keyword: #6a3fb0;
+  --color-code-name: #1f5f9e;
+  --color-code-string: #256b41;
+  --color-code-number: #9a5800;
+  --color-code-comment: #6e685f;
+
+  /* Growth curves (Big O chart): a sequential ramp, fastest class first. One hue (OKLCH 262),
+     light to dark: slower classes are darker. Checked with the dataviz skill's validator. */
+  --color-curve-1: #799ee3;
+  --color-curve-2: #6185c8;
+  --color-curve-3: #4a6dae;
+  --color-curve-4: #355695;
+  --color-curve-5: #203f7c;
+  --color-curve-6: #0b2964;
+
+  /* -----------------------------------------------------------------------------------------------
+   * 2. Accent palettes, light theme. Green, orange and red are never accents: they mean correct,
+   *    "look here now" and error. Each primary reaches 4.5:1 as text on background and surface,
+   *    and on-primary 4.5:1 on it. Adding an accent: its palette here and in the dark block, a
+   *    [data-accent] rule in section 4, and its name in src/config/settings.ts.
+   * --------------------------------------------------------------------------------------------- */
+
+  /* Cobalt: the default */
+  --accent-cobalt-primary: #3554d9;
+  --accent-cobalt-on-primary: #ffffff;
+  --accent-cobalt-primary-soft: rgba(53, 84, 217, 0.09);
+  --accent-cobalt-primary-track: rgba(53, 84, 217, 0.18);
+
+  /* Violet */
+  --accent-violet-primary: #6c47d4;
+  --accent-violet-on-primary: #ffffff;
+  --accent-violet-primary-soft: rgba(108, 71, 212, 0.09);
+  --accent-violet-primary-track: rgba(108, 71, 212, 0.18);
+
+  /* Plum: deep magenta-rose */
+  --accent-plum-primary: #a6346f;
+  --accent-plum-on-primary: #ffffff;
+  --accent-plum-primary-soft: rgba(166, 52, 111, 0.09);
+  --accent-plum-primary-track: rgba(166, 52, 111, 0.18);
+
+  /* Ocean: deep blue-teal, kept well away from success green */
+  --accent-ocean-primary: #11708c;
+  --accent-ocean-on-primary: #ffffff;
+  --accent-ocean-primary-soft: rgba(17, 112, 140, 0.09);
+  --accent-ocean-primary-track: rgba(17, 112, 140, 0.18);
+
+  /* Graphite: charcoal, the quietest */
+  --accent-graphite-primary: #3a3732;
+  --accent-graphite-on-primary: #fbf8f2;
+  --accent-graphite-primary-soft: rgba(58, 55, 50, 0.08);
+  --accent-graphite-primary-track: rgba(58, 55, 50, 0.16);
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * 3. Dark theme: every variable of sections 1–2 that has a dark value. Written once.
+ * ---------------------------------------------------------------------------------------------- */
+@layer theme {
+  :root[data-theme='dark'] {
+    /* Neutrals */
+    --color-background: #1a1917;
+    --color-surface: #24221f;
+    --color-surface-raised: #2b2925; /* a step above surface, so cards read as layers */
+    --color-line: #34312c;
+    --color-line-strong: #3a3631;
+    --color-line-input: #6b655c;
+    --color-edge: #6b655c;
+    --color-ink: #eee9e0;
+    --color-ink-2: #cfc9bf;
+    --color-muted: #a29c92;
+
+    /* Look here now */
+    --color-signal: #ff8044;
+    --color-signal-ink: #ff8a52;
+    --color-signal-soft: rgba(255, 128, 68, 0.16);
+
+    /* Correct / done */
+    --color-success: #4cc07a;
+    --color-success-ink: #4cc07a;
+    --color-success-soft: rgba(76, 192, 122, 0.18);
+
+    /* Error */
+    --color-danger: #ff7a70;
+    --color-danger-soft: rgba(255, 122, 112, 0.18);
+
+    /* Categories */
+    --color-cat-foundations: #9aa6c2;
+    --color-cat-foundations-ink: #9aa6c2;
+    --color-cat-linear: #3cc4b2;
+    --color-cat-linear-ink: #3cc4b2;
+    --color-cat-hashing: #e5a93a;
+    --color-cat-hashing-ink: #e5a93a;
+    --color-cat-trees: #d47fc1;
+    --color-cat-trees-ink: #d47fc1;
+    --color-cat-graphs: #a48bff;
+    --color-cat-graphs-ink: #a48bff;
+    --color-cat-algorithms: #5bb3f0;
+    --color-cat-algorithms-ink: #5bb3f0;
+
+    /* Modes */
+    --color-mode-sandbox: #3cc4b2;
+    --color-mode-sandbox-ink: #3cc4b2;
+    --color-mode-sandbox-soft: rgba(60, 196, 178, 0.16);
+    --color-mode-practice: #a48bff;
+    --color-mode-practice-ink: #a48bff;
+    --color-mode-practice-soft: rgba(164, 139, 255, 0.16);
+
+    /* Overlays */
+    --color-scrim: rgba(10, 9, 8, 0.6);
+
+    /* Interaction */
+    --color-hover: rgba(238, 233, 224, 0.07);
+    --color-pressed: rgba(238, 233, 224, 0.12);
+
+    /* Code syntax */
+    --color-code-keyword: #c3a6ff;
+    --color-code-name: #8cc2f5;
+    --color-code-string: #93d6a8;
+    --color-code-number: #f0b866;
+    --color-code-comment: #a29c92;
+
+    /* Growth curves: dark to light on the dark surface, so slower classes are brighter */
+    --color-curve-1: #43629c;
+    --color-curve-2: #597ab6;
+    --color-curve-3: #7092d0;
+    --color-curve-4: #88abea;
+    --color-curve-5: #a1c5ff;
+    --color-curve-6: #badfff;
+
+    /* Accent palettes */
+    --accent-cobalt-primary: #8199ff;
+    --accent-cobalt-on-primary: #14161f;
+    --accent-cobalt-primary-soft: rgba(129, 153, 255, 0.16);
+    --accent-cobalt-primary-track: rgba(129, 153, 255, 0.24);
+
+    --accent-violet-primary: #a991ff;
+    --accent-violet-on-primary: #17141f;
+    --accent-violet-primary-soft: rgba(169, 145, 255, 0.16);
+    --accent-violet-primary-track: rgba(169, 145, 255, 0.24);
+
+    --accent-plum-primary: #f07fb6;
+    --accent-plum-on-primary: #1f1419;
+    --accent-plum-primary-soft: rgba(240, 127, 182, 0.16);
+    --accent-plum-primary-track: rgba(240, 127, 182, 0.24);
+
+    --accent-ocean-primary: #5ec4df;
+    --accent-ocean-on-primary: #10191c;
+    --accent-ocean-primary-soft: rgba(94, 196, 223, 0.16);
+    --accent-ocean-primary-track: rgba(94, 196, 223, 0.24);
+
+    --accent-graphite-primary: #e6e0d4;
+    --accent-graphite-on-primary: #1a1917;
+    --accent-graphite-primary-soft: rgba(230, 224, 212, 0.12);
+    --accent-graphite-primary-track: rgba(230, 224, 212, 0.2);
+  }
+
+  /* Native controls, scrollbars and form fields follow the theme. */
+  :root {
+    color-scheme: light;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  /* -----------------------------------------------------------------------------------------------
+   * 4. The chosen accent fills the primary tokens. Cobalt is the default (section 1). Resolved on
+   *    <html>, where the palette variables already hold this theme's values.
+   * --------------------------------------------------------------------------------------------- */
+  :root[data-accent='violet'] {
+    --color-primary: var(--accent-violet-primary);
+    --color-on-primary: var(--accent-violet-on-primary);
+    --color-primary-soft: var(--accent-violet-primary-soft);
+    --color-primary-track: var(--accent-violet-primary-track);
+  }
+  :root[data-accent='plum'] {
+    --color-primary: var(--accent-plum-primary);
+    --color-on-primary: var(--accent-plum-on-primary);
+    --color-primary-soft: var(--accent-plum-primary-soft);
+    --color-primary-track: var(--accent-plum-primary-track);
+  }
+  :root[data-accent='ocean'] {
+    --color-primary: var(--accent-ocean-primary);
+    --color-on-primary: var(--accent-ocean-on-primary);
+    --color-primary-soft: var(--accent-ocean-primary-soft);
+    --color-primary-track: var(--accent-ocean-primary-track);
+  }
+  :root[data-accent='graphite'] {
+    --color-primary: var(--accent-graphite-primary);
+    --color-on-primary: var(--accent-graphite-on-primary);
+    --color-primary-soft: var(--accent-graphite-primary-soft);
+    --color-primary-track: var(--accent-graphite-primary-track);
+  }
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * 5. Scales used through class names. Tailwind's defaults are removed so only our tokens exist.
+ *    Type sizes and line heights are in rem (px ÷ 16), so text follows the browser's font size.
+ * ---------------------------------------------------------------------------------------------- */
+@theme {
+  /* 4px grid: p-1 = 4, p-2 = 8, p-3 = 12, p-4 = 16, p-6 = 24 (gutter), p-7 = 28 (section gap).
+     In rem, so spacing grows with the browser's font size too. */
+  --spacing: 0.25rem;
+
+  /* Named sizes: h-top-bar, min-h-touch, max-w-content… */
+  --spacing-touch: 2.75rem; /* 44px: the smallest target for a finger */
+  --spacing-top-bar: 3.5rem; /* top bar, medium and wide screens */
+  --spacing-tab-bar: 4rem; /* floating tab bar, below md */
+  --container-content: 72rem; /* widest reading column: Home's grid, Practice, Settings */
+  --container-prose: 40rem; /* running text: summaries, reference sheets */
+
+  /* Breakpoints (Plan.md §4.1): narrow below md, medium md–lg, wide lg and up */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  --radius-*: initial;
+  --radius-sm: 10px; /* canvas cells, nodes, callouts */
+  --radius-md: 12px; /* chapter rows, inputs, context blocks */
+  --radius-lg: 16px; /* buttons, quiz tiles */
+  --radius-xl: 24px; /* cards and panels */
+  --radius-full: 9999px; /* pills */
+
+  /* Font roles. Step 1.2 fills them with Manrope and JetBrains Mono through next/font. */
+  --font-*: initial;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  /* Type scale. Each size carries its line height and letter spacing (em, so it scales with the size). */
+  --text-*: initial;
+
+  --text-display: 2.125rem; /* 34px: screen titles */
+  --text-display--line-height: 2.375rem;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-title: 1.75rem; /* 28px: quiz questions */
+  --text-title--line-height: 2.1875rem;
+  --text-title--letter-spacing: -0.01em;
+
+  --text-headline: 1.625rem; /* 26px: card titles */
+  --text-headline--line-height: 2rem;
+  --text-headline--letter-spacing: -0.01em;
+
+  --text-caption: 1.1875rem; /* 19px: lesson step captions, the main reading text */
+  --text-caption--line-height: 1.75rem;
+
+  --text-body: 1.0625rem; /* 17px: summaries, list titles */
+  --text-body--line-height: 1.625rem;
+
+  --text-body-sm: 0.9375rem; /* 15px: explanations, button labels */
+  --text-body-sm--line-height: 1.375rem;
+
+  --text-label: 0.8125rem; /* 13px: secondary lines, stat labels */
+  --text-label--line-height: 1.125rem;
+
+  --text-overline: 0.75rem; /* 12px: section labels */
+  --text-overline--line-height: 1rem;
+  --text-overline--letter-spacing: 0.1em;
+
+  --text-tab: 0.75rem; /* 12px: tab bar labels */
+  --text-tab--line-height: 1rem;
+
+  --text-value-xl: 1.75rem; /* 28px: quiz answer numbers */
+  --text-value-xl--line-height: 2.125rem;
+
+  --text-value-lg: 1.25rem; /* 20px: canvas cell values */
+  --text-value-lg--line-height: 1.625rem;
+
+  --text-value: 1rem; /* 16px: stack items, stats like O(1), callouts */
+  --text-value--line-height: 1.375rem;
+
+  --text-code: 0.8125rem; /* 13px: code panel */
+  --text-code--line-height: 1.5rem;
+
+  --text-index: 0.75rem; /* 12px: array indices, step counters */
+  --text-index--line-height: 1rem;
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * 6. Values read from TypeScript (src/theme/index.ts) and by component CSS, not used as classes.
+ *    Canvas sizes are SVG user units (px): the canvas scales the whole drawing to fit.
+ * ---------------------------------------------------------------------------------------------- */
+@layer theme {
+  :root {
+    /* Canvas */
+    --viz-cell-width: 46px;
+    --viz-cell-height: 52px;
+    --viz-bucket-width: 44px;
+    --viz-bucket-height: 40px;
+    --viz-node-height: 44px;
+    --viz-gap: 8px;
+    --viz-radius: 10px;
+    --viz-border-width: 1.5px;
+    --viz-border-width-active: 2px;
+    --viz-edge-width: 1.5px;
+    --viz-dimmed-opacity: 0.4;
+    --viz-dash: 4px; /* error state: dashed border */
+    --viz-dash-gap: 3px;
+    --viz-arrow-size: 6px; /* arrowhead length on edges and pointers */
+    --viz-font-value: 20px; /* cell values (mono 500) */
+    --viz-font-detail: 12px; /* second line in a node, e.g. a phone number (mono 400) */
+    --viz-font-label: 13px; /* pointer labels: top, head, j (mono 500) */
+    --viz-font-index: 12px; /* indices and bucket numbers (mono 400) */
+    --viz-font-callout: 15px; /* callouts such as h("Sid") = 288 (mono 500) */
+    --viz-mono-advance: 0.6; /* width of one mono character, in ems: sizes callouts in layouts */
+    --viz-label-gap: 4px; /* between a cell and its index or pointer label */
+    --viz-pointer-length: 16px; /* arrow from a pointer label to its element */
+    --viz-pointer-label-width: 32px; /* space kept for a pointer label such as "top" */
+    --viz-swap-arc: 30px; /* how far two swapping cells rise and dip as they pass */
+    --viz-level-gap: 18px; /* merge sort: between the rows of its split levels */
+    --viz-split-gap: 14px; /* merge sort: extra space where a level splits a range in two */
+
+    /* Call stack (recursion): frames are frame-width × cell-height; tree nodes call-node-width × node-height */
+    --viz-frame-width: 168px;
+    --viz-call-node-width: 64px;
+
+    /* Tree: node-height circles (pills when the value is wider), laid out tidily (Reingold–Tilford) */
+    --viz-tree-node-gap: 16px; /* least space between neighbours on a level */
+    --viz-tree-level-gap: 40px; /* between levels: room for a pointer label under a node */
+    --viz-tree-node-pad: 4px; /* each side of a value, before a circle widens into a pill */
+
+    /* Graph: node-height circles on a board this size */
+    --viz-graph-width: 340px;
+    --viz-graph-height: 240px;
+    --viz-weight-offset: 10px; /* an edge's weight sits this far to the side of its middle */
+
+    /* Stack: items are node-height tall */
+    --viz-stack-item-width: 132px;
+    --viz-stack-padding: 10px; /* inside the U-shaped container */
+    --viz-stack-radius: 18px; /* the container's bottom corners */
+
+    /* Queue: slots are cell-width × cell-height */
+    --viz-queue-arc: 18px; /* how far the circular buffer's wrap-around arc dips below the row */
+
+    /* Linked list: nodes are cell-width × node-height */
+    --viz-link-gap: 36px; /* between nodes: room for the next (and prev) arrows */
+    --viz-link-offset: 6px; /* a doubly linked list's next arrow sits this far above centre, prev below */
+
+    /* Hash table: buckets are bucket-width × bucket-height, rows node-height */
+    --viz-entry-width: 84px; /* a key over its value, in a chain or an open-addressing slot */
+
+    /* Growth chart (Big O): the plot area, and the dots where n meets each curve */
+    --viz-chart-width: 260px;
+    --viz-chart-height: 170px;
+    --viz-chart-dot: 8px;
+
+    /* Callouts: mono text on a signal-soft chip */
+    --viz-callout-pad-x: 12px;
+    --viz-callout-pad-y: 8px;
+
+    /* Input row: an expression read left to right above a structure (bracket checker) */
+    --viz-char-width: 28px;
+    --viz-char-height: 40px;
+    --viz-char-gap: 4px;
+
+    /* Analogy scenes (browser back button…) */
+    --viz-scene-gap: 32px; /* between the parts of a scene, e.g. the browser and its back stack */
+
+    /* Icons */
+    --icon-xs: 18px; /* inside buttons */
+    --icon-sm: 20px; /* small icon buttons */
+    --icon-md: 22px; /* headers */
+    --icon-lg: 24px; /* tab bar */
+    --icon-duotone-opacity: 0.2; /* second tone of duotone icons */
+
+    /* Topic glyphs: line drawings on a 24 grid, in the category colour */
+    --glyph-size: 30px;
+    --glyph-size-sm: 18px; /* next to a category label */
+    --glyph-stroke: 1.7px;
+
+    /* Topic art: the line drawings on Home's topic cards (160 × 100 grid) */
+    --art-stroke: 1.1px;
+    --art-font: 9px; /* index and label text inside a drawing (mono) */
+
+    /* Lines */
+    --border-hairline: 1px; /* card outlines */
+    --border-control: 1.5px; /* step buttons, inputs, quiz tiles, canvas cells */
+
+    /* Focus ring (web): every focusable control, on keyboard focus */
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 2px;
+
+    /* Layout (web): the lesson's code panel beside the canvas (Plan.md §4.1). Starting values,
+       tuned in Phase 4. */
+    --layout-code-panel-wide: 40%;
+    --layout-code-panel-medium: 34%;
+    --layout-canvas-min: 22rem; /* narrower than this, the code panel docks below the canvas */
+  }
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * 7. Utilities for values Tailwind's scales don't have.
+ * ---------------------------------------------------------------------------------------------- */
+@utility border-control {
+  border-width: var(--border-control);
+}
+@utility border-hairline {
+  border-width: var(--border-hairline);
+}
+@utility border-t-hairline {
+  border-top-width: var(--border-hairline);
+}
+@utility border-b-hairline {
+  border-bottom-width: var(--border-hairline);
+}
+@utility border-l-hairline {
+  border-left-width: var(--border-hairline);
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * 8. Page defaults.
+ * ---------------------------------------------------------------------------------------------- */
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  /* A visible ring on every control reached by keyboard, never on a mouse click. */
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-primary);
+    outline-offset: var(--focus-ring-offset);
+  }
+}

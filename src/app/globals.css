@@ -1,2 +1,3 @@
-/* Only imports belong here. Design tokens arrive in Step 1.1 as src/theme/tokens.css. */
+/* Only imports belong here. Every token and page default is in src/theme/tokens.css. */
 @import 'tailwindcss';
+@import '../theme/tokens.css';

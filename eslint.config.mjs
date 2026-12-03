@@ -116,7 +116,11 @@ const FOLDERS = {
 const boundaries = [
   restrictImports(['src/**/*.{ts,tsx}', 'scripts/**/*.ts']),
   restrictImports(['src/engine/**'], FOLDERS.engine),
-  restrictImports(['src/config/**', 'src/theme/**'], FOLDERS.leaf),
+  // Leaf modules; their tests may check them against config.
+  {
+    ...restrictImports(['src/config/**', 'src/theme/**'], FOLDERS.leaf),
+    ignores: ['src/**/*.test.{ts,tsx}'],
+  },
   restrictImports(['src/content/**'], FOLDERS.content),
   restrictImports(['src/stores/**'], FOLDERS.stores),
   restrictImports(['src/hooks/**'], FOLDERS.hooks),
@@ -140,8 +144,9 @@ const STORAGE_GLOBALS = ['localStorage', 'sessionStorage', 'indexedDB'];
 
 const storageOnlyInAdapter = {
   files: ['src/**/*.{ts,tsx}'],
-  // Tests set up saved data directly.
-  ignores: ['src/stores/storage.ts', 'src/**/*.test.{ts,tsx}'],
+  // The theme script reads the saved theme before first paint, before any store exists. Tests set
+  // up saved data directly.
+  ignores: ['src/stores/storage.ts', 'src/theme/theme-script.ts', 'src/**/*.test.{ts,tsx}'],
   rules: {
     'no-restricted-globals': [
       'error',

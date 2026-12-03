@@ -1,11 +1,10 @@
 /**
- * Typed access to the design tokens for TypeScript code (docs/tech-stack.md §4.2). Screens and
- * components use class names; these helpers are for the SVG canvas and layout maths.
- *
- * Step 0.2 version: the token names and types, copied from the mobile app. Step 1.1 adds
- * src/theme/tokens.css, the test that keeps COLOR_TOKENS in step with it, and the final
- * useVizSizes.
+ * Typed access to the design tokens in ./tokens.css for TypeScript code (docs/tech-stack.md §4.2).
+ * Screens and components use class names; these helpers are for the SVG canvas, layout maths and
+ * the few styles a class can't reach. Colours are always `var(--color-…)` references, never
+ * values, so they follow the theme and accent with no code involved.
  */
+import { useSyncExternalStore } from 'react';
 
 /* ------------------------------------------------------------------------------------------------
  * Colours
@@ -58,6 +57,9 @@ export const COLOR_TOKENS = [
   'mode-practice-soft',
   // Overlays
   'scrim',
+  // Interaction (web): hover and pressed tints
+  'hover',
+  'pressed',
   // Code syntax
   'code-keyword',
   'code-name',
@@ -78,11 +80,22 @@ export type ColorToken = (typeof COLOR_TOKENS)[number];
 /** A colour token as a CSS value. Canvas fills and strokes use it, so they follow the theme. */
 export const colorVar = (token: ColorToken) => `var(--color-${token})` as const;
 
+/** The four colours each accent palette defines (tokens.css §2). */
+export const ACCENT_ROLES = ['primary', 'on-primary', 'primary-soft', 'primary-track'] as const;
+export type AccentRole = (typeof ACCENT_ROLES)[number];
+
+/**
+ * One accent's colour in the current theme, whichever accent is chosen: for swatches in Settings
+ * and /dev/tokens. Accent names come from config.settings.accents.
+ */
+export const accentVar = (accent: string, role: AccentRole = 'primary') =>
+  `var(--accent-${accent}-${role})` as const;
+
 /* ------------------------------------------------------------------------------------------------
  * Canvas sizes (the --viz-* variables)
  * ---------------------------------------------------------------------------------------------- */
 
-const VIZ_SIZE_VARS = {
+export const VIZ_SIZE_VARS = {
   cellWidth: '--viz-cell-width',
   cellHeight: '--viz-cell-height',
   bucketWidth: '--viz-bucket-width',
@@ -137,21 +150,36 @@ const VIZ_SIZE_VARS = {
 
 export type VizSizes = Record<keyof typeof VIZ_SIZE_VARS, number>;
 
-/** Turns `46`, `'46px'` or `'0.4'` into a number. Missing or unparsable values become 0. */
+/** Turns `46px` or `0.4` into a number. Missing or unparsable values become 0. */
 function toNumber(value: string): number {
   const parsed = Number.parseFloat(value);
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-/**
- * Canvas sizes for the viz layer, read from the root element's CSS variables. Pass them into the
- * pure layout functions. Temporary: until Step 1.1 adds tokens.css, every size reads as 0, and
- * during prerender (no document) too.
- */
-export function useVizSizes(): VizSizes {
-  const style = typeof document === 'undefined' ? null : getComputedStyle(document.documentElement);
+/** The sizes, read once from <html>'s computed style. They don't change with theme or accent. */
+let cachedSizes: VizSizes | null = null;
+
+function readVizSizes(): VizSizes | null {
+  if (cachedSizes) return cachedSizes;
+  const style = getComputedStyle(document.documentElement);
   const entries = Object.entries(VIZ_SIZE_VARS) as [keyof VizSizes, string][];
-  return Object.fromEntries(
-    entries.map(([key, name]) => [key, toNumber(style?.getPropertyValue(name) ?? '')]),
+  const sizes = Object.fromEntries(
+    entries.map(([key, name]) => [key, toNumber(style.getPropertyValue(name))]),
   ) as VizSizes;
+  // Before the stylesheet has loaded every size reads 0; try again next time instead of caching.
+  if (sizes.cellWidth === 0) return null;
+  cachedSizes = sizes;
+  return sizes;
+}
+
+const neverChanges = () => () => {};
+const noSizesYet = () => null;
+
+/**
+ * Canvas sizes for the viz layer, from tokens.css. Pass them into the pure layout functions.
+ * `null` during prerender and the hydration render (no stylesheet to read), then the sizes: a
+ * canvas draws nothing until they arrive.
+ */
+export function useVizSizes(): VizSizes | null {
+  return useSyncExternalStore(neverChanges, readVizSizes, noSizesYet);
 }
