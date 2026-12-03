@@ -117,6 +117,8 @@ export const VIZ_SIZE_VARS = {
   fontCallout: '--viz-font-callout',
   monoAdvance: '--viz-mono-advance',
   arrowAngle: '--viz-arrow-angle',
+  swatch: '--viz-swatch',
+  swatchRadius: '--viz-swatch-radius',
   labelGap: '--viz-label-gap',
   pointerLength: '--viz-pointer-length',
   pointerLabelWidth: '--viz-pointer-label-width',

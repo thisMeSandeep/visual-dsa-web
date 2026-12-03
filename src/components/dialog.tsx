@@ -17,7 +17,12 @@ type OverlayProps = {
   children: ReactNode;
 };
 
-export type DialogProps = OverlayProps;
+type DialogOnlyProps = {
+  /** `wide` for a document (the reference sheet); from md up only. */
+  size?: 'default' | 'wide';
+};
+
+export type DialogProps = OverlayProps & DialogOnlyProps;
 export type SidePanelProps = OverlayProps;
 
 const SHELLS = {
@@ -25,7 +30,7 @@ const SHELLS = {
   dialog: {
     overlay: 'items-end justify-center pt-12 md:items-center md:p-6',
     content:
-      'max-h-full w-full rounded-t-xl p-6 pb-8 state-open:animate-sheet-in state-closed:animate-sheet-out md:max-w-dialog md:rounded-xl md:pb-6 md:state-open:animate-dialog-in md:state-closed:animate-dialog-out',
+      'max-h-full w-full rounded-t-xl p-6 pb-8 state-open:animate-sheet-in state-closed:animate-sheet-out md:rounded-xl md:pb-6 md:state-open:animate-dialog-in md:state-closed:animate-dialog-out',
   },
   /** Full height from the right edge (the lesson's chapter list). */
   panel: {
@@ -43,7 +48,8 @@ function Overlay({
   title,
   description,
   children,
-}: OverlayProps & { shell: keyof typeof SHELLS }) {
+  width = '',
+}: OverlayProps & { shell: keyof typeof SHELLS; width?: string }) {
   const classes = SHELLS[shell];
   // Opened without a Radix trigger (a key, or a button that isn't one), Radix would send focus to
   // the missing trigger on close, so it'd land on <body>. Return it to whatever had it instead.
@@ -70,7 +76,7 @@ function Overlay({
               event.preventDefault();
               returnTo.current.focus();
             }}
-            className={`flex flex-col gap-4 overflow-y-auto bg-background text-ink ${classes.content}`}
+            className={`flex flex-col gap-4 overflow-y-auto bg-background text-ink ${classes.content} ${width}`}
           >
             <div className="flex items-start justify-between gap-4">
               <DialogPrimitive.Title className="pt-2 text-headline font-bold">
@@ -97,8 +103,14 @@ function Overlay({
  * A modal: focus moves in and is trapped, Escape or the close button dismisses it, and focus
  * returns to whatever opened it.
  */
-export function Dialog(props: DialogProps) {
-  return <Overlay shell="dialog" {...props} />;
+export function Dialog({ size = 'default', ...props }: DialogProps) {
+  return (
+    <Overlay
+      shell="dialog"
+      width={size === 'wide' ? 'md:max-w-dialog-wide' : 'md:max-w-dialog'}
+      {...props}
+    />
+  );
 }
 
 /** A modal panel sliding in from the right edge. Same behaviour as Dialog. */

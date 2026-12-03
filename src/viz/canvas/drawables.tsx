@@ -10,7 +10,7 @@ import type { CSSProperties } from 'react';
 
 import { colorVar, type VizSizes } from '@/theme';
 
-import { STATE_PAINT } from '../state-style';
+import { boxPaint, STATE_PAINT } from '../state-style';
 import { measureText } from './measure';
 import type { CanvasTimings } from './timing';
 import { cssEase, FADE_EASE, MOVE_EASE, TransformGroup, useArcLift, useTween } from './tween';
@@ -53,8 +53,9 @@ function Box({ drawable, exiting, context }: Props<BoxDrawable>) {
   const height = useTween(drawable.height, timings.move, MOVE_EASE);
   const lift = useArcLift(drawable.x, drawable.arc ?? false, sizes.swapArc, timings.move);
   const presence = usePresence(exiting, timings);
-  const dim = useTween(paint.dimmed ? sizes.dimmedOpacity : 1, timings.highlight, FADE_EASE);
-  const stroke = paint.strokeWidth === 'active' ? sizes.borderWidthActive : sizes.borderWidth;
+  const look = boxPaint(drawable.state, sizes);
+  const dim = useTween(look.opacity, timings.highlight, FADE_EASE);
+  const stroke = look.strokeWidth;
   const round = drawable.round ?? false;
   const { enterScale } = timings;
 
@@ -88,13 +89,7 @@ function Box({ drawable, exiting, context }: Props<BoxDrawable>) {
         width={innerWidth}
         height={innerHeight}
         rx={radius}
-        style={{
-          ...transition,
-          fill: colorVar(paint.fill),
-          stroke: colorVar(paint.stroke),
-          strokeWidth: stroke,
-          strokeDasharray: paint.dashed ? `${sizes.dash} ${sizes.dashGap}` : 'none',
-        }}
+        style={{ ...transition, ...look.style }}
       />
       <motion.text
         x={centreX}

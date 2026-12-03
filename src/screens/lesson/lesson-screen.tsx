@@ -32,9 +32,13 @@ import {
   useTotalSteps,
 } from '@/stores/use-player';
 import { CodePanel } from '@/viz/code-panel';
+import { InlineLegend } from '@/viz/inline-legend';
+import { OperationCounters } from '@/viz/operation-counters';
 import { Visualization } from '@/viz/visualization';
 
 import { ChapterPanel } from './chapter-panel';
+import { LegendDialog } from './legend-dialog';
+import { ReferenceDialog } from './reference-dialog';
 import { ShortcutsDialog } from './shortcuts-dialog';
 import { LessonTopBar } from './top-bar';
 import { useSwipeSteps } from './use-swipe-steps';
@@ -76,6 +80,8 @@ const LESSON_SHORTCUTS: readonly ShortcutId[] = [
   'faster',
   'chapters',
   'code',
+  'reference',
+  'legend',
   'help',
 ];
 
@@ -143,6 +149,8 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
   const chapter = chapterAt(lesson, index);
   const [chaptersOpen, setChaptersOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [referenceOpen, setReferenceOpen] = useState(false);
+  const [legendOpen, setLegendOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const link = useCopyLink();
   const changeSpeed = (next: number) => {
@@ -159,6 +167,8 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
     last: () => actions.seek(lesson.steps.length - 1),
     chapters: () => setChaptersOpen(true),
     ...(hasCode ? { code: () => setCodeOpen(!useSettings.getState().codePanelOpen) } : {}),
+    reference: () => setReferenceOpen(true),
+    legend: () => setLegendOpen(true),
     help: () => setShortcutsOpen(true),
   });
   const swipe = useSwipeSteps({ enabled: !zoomed, onNext: actions.next, onPrev: actions.prev });
@@ -193,6 +203,7 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
           copied: link.result === 'copied',
           onCopyLink: link.copy,
           onShortcuts: () => setShortcutsOpen(true),
+          onReference: () => setReferenceOpen(true),
           ...(hasCode ? { code: { open: showCode, onToggle: () => setCodeOpen(!codeOpen) } } : {}),
         }}
       />
@@ -200,19 +211,39 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
         {/* The code panel sits beside the canvas from md up and under it on a phone, and the
             canvas resizes as it opens (Plan.md §4.1). */}
         <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-          <div
-            {...swipe()}
-            className="relative min-h-0 min-w-0 flex-1 touch-pan-y overflow-hidden rounded-xl bg-surface"
-          >
-            {step ? (
-              <Visualization
-                scene={step.scene}
-                speed={speed}
-                label={step.a11y}
-                onZoomChange={setZoomed}
-                onRestart={() => actions.seek(chapter?.firstStep ?? 0)}
-              />
-            ) : null}
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            {/* Above the canvas, never over it: this operation's counters (F-902) on the left,
+                the states on screen (F-306) on the right. */}
+            <div className="flex min-h-8 items-center justify-between gap-4">
+              {step ? (
+                <>
+                  <OperationCounters
+                    counters={step.counters}
+                    previous={lesson.steps[index - 1]?.counters}
+                    className="min-w-0 flex-1"
+                  />
+                  <InlineLegend
+                    scene={step.scene}
+                    onOpen={() => setLegendOpen(true)}
+                    shortcut={keys.legend.label}
+                  />
+                </>
+              ) : null}
+            </div>
+            <div
+              {...swipe()}
+              className="relative min-h-0 min-w-0 flex-1 touch-pan-y overflow-hidden rounded-xl bg-surface"
+            >
+              {step ? (
+                <Visualization
+                  scene={step.scene}
+                  speed={speed}
+                  label={step.a11y}
+                  onZoomChange={setZoomed}
+                  onRestart={() => actions.seek(chapter?.firstStep ?? 0)}
+                />
+              ) : null}
+            </div>
           </div>
           {sample ? (
             <section
@@ -293,6 +324,8 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
             ? 'Couldn’t copy the link. Copy it from the address bar instead.'
             : ''}
       </p>
+      <ReferenceDialog topic={topic} open={referenceOpen} onOpenChange={setReferenceOpen} />
+      <LegendDialog open={legendOpen} onOpenChange={setLegendOpen} />
       <ShortcutsDialog
         open={shortcutsOpen}
         onOpenChange={setShortcutsOpen}

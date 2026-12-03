@@ -21,6 +21,7 @@ export type LessonTopBarProps = {
     copied: boolean;
     onCopyLink: () => void;
     onShortcuts: () => void;
+    onReference: () => void;
     /** Left out when the topic has no code. */
     code?: { open: boolean; onToggle: () => void };
   };
@@ -33,7 +34,6 @@ export type LessonTopBarProps = {
 export function LessonTopBar({ topic, chapterTitle, player }: LessonTopBarProps) {
   const base = `/topic/${topic.id}`;
   const links = [
-    { href: `${base}#reference`, icon: 'reference', label: 'Reference sheet' },
     { href: `${base}/play`, icon: 'random', label: 'Sandbox' },
     { href: `${base}/practice`, icon: 'practice', label: 'Practice' },
   ] as const;
@@ -76,6 +76,12 @@ export function LessonTopBar({ topic, chapterTitle, player }: LessonTopBarProps)
                 onChange={player.onSpeed}
               />
             </Menu>
+            <IconButton
+              icon="reference"
+              label="Reference sheet"
+              shortcut={keys.reference.label}
+              onClick={player.onReference}
+            />
             {links.map((link) => (
               <IconLink key={link.href} {...link} />
             ))}
@@ -112,6 +118,9 @@ export function LessonTopBar({ topic, chapterTitle, player }: LessonTopBarProps)
                   {player.code.open ? 'Hide code' : 'Show code'}
                 </MenuItem>
               ) : null}
+              <MenuItem icon="reference" onSelect={player.onReference}>
+                Reference sheet
+              </MenuItem>
               {links.map((link) => (
                 <MenuLink key={link.href} href={link.href} icon={link.icon}>
                   {link.label}

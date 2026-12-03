@@ -304,6 +304,7 @@
   --container-content: 72rem; /* widest reading column: Home's grid, Practice, Settings */
   --container-prose: 40rem; /* running text: summaries, reference sheets */
   --container-dialog: 32rem; /* centred dialogs */
+  --container-dialog-wide: 48rem; /* dialogs holding a document (the reference sheet) */
   --container-panel: 24rem; /* side panels (the lesson's chapter list) */
 
   /* Breakpoints (Plan.md §4.1): narrow below md, medium md–lg, wide lg and up */
@@ -471,6 +472,8 @@
     --viz-font-callout: 15px; /* callouts such as h("Sid") = 288 (mono 500) */
     --viz-mono-advance: 0.6; /* width of one mono character, in ems: sizes callouts in layouts */
     --viz-arrow-angle: 30; /* degrees each side of a line that an arrowhead opens */
+    --viz-swatch: 14; /* legend swatch: a box painted like the canvas's, this size */
+    --viz-swatch-radius: 3;
     --viz-label-gap: 4px; /* between a cell and its index or pointer label */
     --viz-pointer-length: 16px; /* arrow from a pointer label to its element */
     --viz-pointer-label-width: 32px; /* space kept for a pointer label such as "top" */

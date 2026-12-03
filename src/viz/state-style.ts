@@ -4,7 +4,7 @@
  * Every state differs by more than colour (border weight, dash, opacity) for colour-blind users.
  */
 import type { ElementState } from '@/engine/core/types';
-import type { ColorToken } from '@/theme';
+import { colorVar, type ColorToken, type VizSizes } from '@/theme';
 
 export type StatePaint = {
   fill: ColorToken;
@@ -55,3 +55,22 @@ export const STATE_PAINT: Record<ElementState, StatePaint> = {
   error: { ...DEFAULT, fill: 'danger-soft', stroke: 'danger', strokeWidth: 'active', dashed: true },
   dimmed: { ...DEFAULT, dimmed: true },
 };
+
+/**
+ * How a box in `state` is painted: its stroke width, its opacity, and its SVG style. The canvas's
+ * boxes and the legend's swatches both use it, so the legend always matches the drawing.
+ */
+export function boxPaint(state: ElementState, sizes: VizSizes) {
+  const paint = STATE_PAINT[state];
+  const strokeWidth = paint.strokeWidth === 'active' ? sizes.borderWidthActive : sizes.borderWidth;
+  return {
+    strokeWidth,
+    opacity: paint.dimmed ? sizes.dimmedOpacity : 1,
+    style: {
+      fill: colorVar(paint.fill),
+      stroke: colorVar(paint.stroke),
+      strokeWidth,
+      strokeDasharray: paint.dashed ? `${sizes.dash} ${sizes.dashGap}` : 'none',
+    },
+  };
+}

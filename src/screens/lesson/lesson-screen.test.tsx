@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TooltipProvider } from '@/components/tooltip';
-import { getTopicMeta } from '@/content/registry';
+import { getTopicMeta, TOPIC_REFERENCES } from '@/content/registry';
 import { getLesson } from '@/hooks/use-lesson';
 import { EMPTY_PROGRESS, useProgress } from '@/stores/progress';
 
@@ -83,5 +83,23 @@ describe('LessonScreen', () => {
     expect(useProgress.getState().topics.stack?.completedChapters).toContain(
       lesson.chapters[0]!.id,
     );
+  });
+
+  it('opens the reference sheet with R and the legend with L; Escape closes them', async () => {
+    open();
+    fireEvent.keyDown(document.body, { key: 'r' });
+    const reference = await screen.findByRole('dialog', { name: 'Stack reference' });
+    for (const tab of TOPIC_REFERENCES.stack!.tabs) {
+      expect(within(reference).getByRole('heading', { name: tab.title })).toBeDefined();
+    }
+    expect(within(reference).getByRole('heading', { name: 'How it scales' })).toBeDefined();
+    fireEvent.keyDown(reference, { key: 'Escape' });
+    await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+    fireEvent.keyDown(document.body, { key: 'l' });
+    const legend = await screen.findByRole('dialog', { name: 'Legend' });
+    expect(within(legend).getByText('Look here')).toBeDefined();
+    fireEvent.keyDown(legend, { key: 'Escape' });
+    await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 });
