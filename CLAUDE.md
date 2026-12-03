@@ -2,7 +2,7 @@
 
 An independent web app that teaches data structures and algorithms through step-by-step animated visualisations. Each topic has **Learn** (guided lesson), **Play** (sandbox) and **Practice** (quizzes). It started from a one-time copy of the mobile app's platform-free code (`../visual-dsa`) and owns that code from then on. It has no backend, database or auth: everything a learner saves stays in their browser.
 
-**Status:** Phases 0–2 and Step 3.1 are done. Work proceeds one step at a time from `docs/Implementation-plan.md`. Find the current step by comparing `git log` with the plan's commit messages.
+**Status:** Phases 0–2 and Steps 3.1–3.2 are done. Work proceeds one step at a time from `docs/Implementation-plan.md`. Find the current step by comparing `git log` with the plan's commit messages.
 
 @AGENTS.md
 

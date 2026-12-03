@@ -10,16 +10,31 @@ export type VisualizationProps = {
   speed?: number;
   /** Screen-reader summary of the step (Step.a11y). */
   label: string;
+  /** Called when the learner zooms in past the fit, and back (F-303). */
+  onZoomChange?: ((zoomed: boolean) => void) | undefined;
   /** What the error fallback's Restart does. */
   onRestart?: () => void;
 };
 
 /** A step's scene, drawn by its renderer, inside an error boundary. Fills its parent. */
-export function Visualization({ scene, speed, label, onRestart }: VisualizationProps) {
+export function Visualization({
+  scene,
+  speed,
+  label,
+  onZoomChange,
+  onRestart,
+}: VisualizationProps) {
   const Renderer = RENDERERS[scene.renderer];
   return (
     <CanvasErrorBoundary {...(onRestart ? { onRestart } : {})}>
-      <Renderer scene={scene} label={label} {...(speed === undefined ? {} : { speed })} />
+      {/* Keyed by renderer, so a new kind of drawing starts at the fit (zoom resets). */}
+      <Renderer
+        key={scene.renderer}
+        scene={scene}
+        label={label}
+        onZoomChange={onZoomChange}
+        {...(speed === undefined ? {} : { speed })}
+      />
     </CanvasErrorBoundary>
   );
 }

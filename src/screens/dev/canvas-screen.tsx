@@ -42,6 +42,7 @@ const STEPS = buildSteps();
 export function CanvasScreen() {
   const [index, setIndex] = useState(0);
   const [speed, setSpeed] = useState<number>(config.player.defaultSpeed);
+  const [zoomed, setZoomed] = useState(false);
   const theme = useSettings((state) => state.theme);
   const setTheme = useSettings((state) => state.setTheme);
   const reducedMotion = useSettings((state) => state.reducedMotion);
@@ -75,10 +76,15 @@ export function CanvasScreen() {
           scene={step.scene}
           speed={speed}
           label={step.a11y}
+          onZoomChange={setZoomed}
           onRestart={() => setIndex(0)}
         />
       </div>
       <p className="min-h-14 text-body">{captionText(step.caption)}</p>
+      <p className="text-label text-muted">
+        {zoomed ? 'Zoomed: a swipe here would pan, not step.' : 'At the fit.'} Wheel, pinch,
+        double-click, drag while zoomed, and + − 0 with the canvas focused.
+      </p>
       <div className="flex items-center gap-4">
         <IconButton
           variant="step"

@@ -20,7 +20,7 @@ export const FADE_EASE: Ease = canvas.fadeEasing;
 export const cssEase = (ease: Ease) => `cubic-bezier(${ease.join(', ')})`;
 
 // eslint-disable-next-line @typescript-eslint/no-magic-numbers -- unit conversion: config is in ms, Motion takes seconds
-const seconds = (ms: number) => ms / 1000;
+export const seconds = (ms: number) => ms / 1000;
 
 /**
  * A number that animates to `target` whenever it changes. Starts at `initial` (default: the

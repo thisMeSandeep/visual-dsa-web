@@ -7,4 +7,6 @@ export type RendererProps = {
   speed?: number;
   /** Screen-reader summary of the step (Step.a11y). */
   label: string;
+  /** Called when the learner zooms in past the fit, and back (F-303). */
+  onZoomChange?: ((zoomed: boolean) => void) | undefined;
 };

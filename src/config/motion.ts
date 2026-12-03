@@ -14,6 +14,8 @@ export const motion = {
      * end sooner.
      */
     longPressMs: 400,
+    /** Two taps (or clicks) this close together are a double-tap. */
+    doubleTapMs: 300,
   },
   /**
    * Visualisation canvas: how elements move between two steps. Durations are at 1× playback
@@ -55,5 +57,9 @@ export const motion = {
     settle: { duration: 400, dampingRatio: 1 },
     /** Back inside the limits after a pinch or drag past them. */
     snapBack: { duration: 400, dampingRatio: 0.8 },
+    /** Mouse wheel: zoom changes by e^(-deltaY × wheelZoom), so one notch (100) is about ×0.82. */
+    wheelZoom: 0.002,
+    /** The `+` and `-` keys zoom in or out by this factor, about the canvas centre. */
+    keyZoom: 1.25,
   },
 } as const;

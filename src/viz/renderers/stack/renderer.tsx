@@ -7,7 +7,7 @@ import type { RendererProps } from '../types';
 import { layoutStack } from './layout';
 
 /** Draws stack scenes: items in a U-shaped container with a "top" pointer. */
-export function StackRenderer({ scene, speed, label }: RendererProps) {
+export function StackRenderer({ scene, speed, label, onZoomChange }: RendererProps) {
   const sizes = useVizSizes();
   const layout = sizes ? layoutStack(scene, sizes) : { drawables: [], width: 0, height: 0 };
   return (
@@ -16,6 +16,7 @@ export function StackRenderer({ scene, speed, label }: RendererProps) {
       contentWidth={layout.width}
       contentHeight={layout.height}
       label={label}
+      onZoomChange={onZoomChange}
       {...(speed === undefined ? {} : { speed })}
     />
   );
