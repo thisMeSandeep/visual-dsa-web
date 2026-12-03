@@ -18,6 +18,8 @@ export type VisualizationProps = {
   label: string;
   /** Called when the learner zooms in past the fit, and back (F-303). */
   onZoomChange?: ((zoomed: boolean) => void) | undefined;
+  /** Makes the canvas pressable (the graph editor). */
+  onPress?: RendererProps['onPress'];
   /** What the error fallback's Restart does. */
   onRestart?: () => void;
 };
@@ -28,6 +30,7 @@ export function Visualization({
   speed,
   label,
   onZoomChange,
+  onPress,
   onRestart,
 }: VisualizationProps) {
   const Renderer = RENDERERS[scene.renderer] ?? MissingRenderer;
@@ -39,6 +42,7 @@ export function Visualization({
         scene={scene}
         label={label}
         onZoomChange={onZoomChange}
+        onPress={onPress}
         {...(speed === undefined ? {} : { speed })}
       />
     </CanvasErrorBoundary>

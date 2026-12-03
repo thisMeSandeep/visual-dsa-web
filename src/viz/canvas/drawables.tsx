@@ -281,7 +281,12 @@ function Callout({ drawable, exiting, context }: Props<CalloutDrawable>) {
   );
 }
 
+/** One drawable, in a group named by its id (for tests, and to find it in devtools). */
 export function DrawableView(props: Props<Drawable>) {
+  return <g data-id={props.drawable.id}>{drawableBody(props)}</g>;
+}
+
+function drawableBody(props: Props<Drawable>) {
   const { drawable } = props;
   switch (drawable.kind) {
     case 'box':

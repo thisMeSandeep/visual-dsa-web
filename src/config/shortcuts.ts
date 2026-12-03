@@ -16,6 +16,12 @@ export const shortcuts = {
   reference: { keys: ['r'], label: 'R', description: 'Reference sheet' },
   legend: { keys: ['l'], label: 'L', description: 'Colour legend' },
   undo: { keys: ['u'], label: 'U', description: 'Undo the last change' },
+  remove: {
+    keys: ['Delete', 'Backspace'],
+    label: 'Delete',
+    description: 'Delete the selected node or edge',
+  },
+  deselect: { keys: ['Escape'], label: 'Esc', description: 'Clear the selection' },
   help: { keys: ['?'], label: '?', description: 'Keyboard shortcuts' },
 } as const satisfies Record<
   string,

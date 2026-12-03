@@ -47,3 +47,29 @@ export function doubleTapTarget(fitScale: number, doubleTapZoom: number, maxScal
   const natural = fitScale > 0 ? 1 / fitScale : 1;
   return Math.min(maxZoom(fitScale, maxScale), Math.max(doubleTapZoom, natural));
 }
+
+/** The fit and the learner's zoom and pan, as the canvas applies them (pan, zoom, offset, scale). */
+export type ViewTransform = {
+  panX: number;
+  panY: number;
+  zoom: number;
+  offsetX: number;
+  offsetY: number;
+  scale: number;
+};
+
+/**
+ * A point inside the canvas (CSS pixels from its top left) in the drawing's own coordinates, and
+ * how many screen pixels one drawing unit takes there.
+ */
+export function screenToDrawing(
+  x: number,
+  y: number,
+  view: ViewTransform,
+): { x: number; y: number; pixelsPerUnit: number } {
+  return {
+    x: ((x - view.panX) / view.zoom - view.offsetX) / view.scale,
+    y: ((y - view.panY) / view.zoom - view.offsetY) / view.scale,
+    pixelsPerUnit: view.zoom * view.scale,
+  };
+}

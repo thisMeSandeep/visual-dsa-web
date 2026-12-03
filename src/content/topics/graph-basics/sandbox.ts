@@ -24,7 +24,7 @@ export const sandbox = [
         id: 'small',
         label: 'Small',
         input: { nodes: NODES, edges: ['A-B', 'B-C', 'A-D', 'B-D', 'C-E', 'D-E'] },
-        hint: 'Tap the board to add a vertex, then two vertices to join them. Try **List** and **Matrix**.',
+        hint: 'Click the board to add a vertex, then two vertices to join them. Try **List** and **Matrix**.',
       },
       {
         id: 'directed',
@@ -40,13 +40,13 @@ export const sandbox = [
           edges: ['A-B:4', 'B-C:3', 'A-D:2', 'B-D:5', 'C-E:6', 'D-E:1'],
           weighted: true,
         },
-        hint: 'Tap an edge to change its weight. The **Matrix** stores weights instead of 1s.',
+        hint: 'Click an edge to change its weight. The **Matrix** stores weights instead of 1s.',
       },
       {
         id: 'empty',
         label: 'Empty',
         input: {},
-        hint: 'An empty board. Tap to add vertices, then tap two to join them with an edge.',
+        hint: 'An empty board. Click to add vertices, then click two to join them with an edge.',
       },
     ],
     stats: [

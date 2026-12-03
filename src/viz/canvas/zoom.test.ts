@@ -1,6 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { fitContent } from './fit';
-import { clamp, doubleTapTarget, dragBy, maxZoom, panRange, zoomAbout } from './zoom';
+import {
+  clamp,
+  doubleTapTarget,
+  dragBy,
+  maxZoom,
+  panRange,
+  screenToDrawing,
+  zoomAbout,
+} from './zoom';
 
 describe('canvas zoom math', () => {
   // A 600 × 300 drawing fitted into a 300 × 300 canvas: scale 0.5, 300 × 150, offset (0, 75).
@@ -54,5 +62,13 @@ describe('canvas zoom math', () => {
     expect(doubleTapTarget(0.25, 2, 3)).toBe(4); // natural size is 4× the fit
     expect(doubleTapTarget(0.1, 2, 3)).toBe(10);
     expect(doubleTapTarget(1, 5, 3)).toBe(3);
+  });
+});
+
+describe('screenToDrawing', () => {
+  it('undoes the pan, zoom, fit offset and fit scale', () => {
+    const view = { panX: 10, panY: 20, zoom: 2, offsetX: 5, offsetY: 0, scale: 0.5 };
+    // Screen = pan + zoom × (offset + scale × drawing): drawing (30, 40) is at (50, 60).
+    expect(screenToDrawing(50, 60, view)).toEqual({ x: 30, y: 40, pixelsPerUnit: 1 });
   });
 });

@@ -45,6 +45,11 @@ export type CanvasZoomOptions = {
   /** How long the drawing takes to move between steps. */
   moveMs: number;
   onZoomChange?: ((zoomed: boolean) => void) | undefined;
+  /**
+   * Taps (and clicks) go here, in canvas coordinates, instead of double-tap zoom: an editable
+   * canvas keeps wheel, pinch and key zoom.
+   */
+  onTap?: ((x: number, y: number, touch: boolean) => void) | undefined;
 };
 
 export function useCanvasZoom({
@@ -55,6 +60,7 @@ export function useCanvasZoom({
   reducedMotion,
   moveMs,
   onZoomChange,
+  onTap,
 }: CanvasZoomOptions) {
   const zoom = useMotionValue(1);
   const panX = useMotionValue(0);
@@ -142,7 +148,11 @@ export function useCanvasZoom({
         zoom.set(next);
         goal.current = { z: next, x: panX.get(), y: panY.get() };
       },
-      onDrag: ({ tap, first, last, pinching, delta: [dx, dy], xy: [cx, cy] }) => {
+      onDrag: ({ tap, first, last, pinching, delta: [dx, dy], xy: [cx, cy], event }) => {
+        if (tap && onTap) {
+          onTap(...local(cx, cy), 'pointerType' in event && event.pointerType === 'touch');
+          return;
+        }
         if (tap) {
           const now = performance.now();
           if (lastTap.current !== null && now - lastTap.current < config.motion.touch.doubleTapMs) {

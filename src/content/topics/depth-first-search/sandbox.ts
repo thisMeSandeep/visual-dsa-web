@@ -2,7 +2,7 @@ import type { SandboxConfig } from '../../schema';
 
 /**
  * Depth-First Search Play mode (ALGORITHM-CATALOG G3, §7 "editor"): the canvas is a graph
- * editor; DFS starts from the From node (tap a vertex to choose it). Cycle and Components look
+ * editor; DFS starts from the From node (click a vertex to choose it). Cycle and Components look
  * at the whole graph.
  */
 const NODES = {
@@ -32,7 +32,7 @@ export const sandbox = [
         id: 'ring',
         label: 'Ring',
         input: { nodes: NODES, edges: ['A-B', 'A-C', 'B-D', 'C-D', 'C-E', 'D-F', 'E-F'] },
-        hint: 'Run **DFS** from A, then **With stack**: same order. Tap a vertex to start there.',
+        hint: 'Run **DFS** from A, then **With stack**: same order. Click a vertex to start there.',
       },
       {
         id: 'tree',

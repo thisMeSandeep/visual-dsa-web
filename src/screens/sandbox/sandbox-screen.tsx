@@ -15,6 +15,7 @@ import { isTopicId, TOPIC_SANDBOXES } from '@/content/registry';
 import type { SandboxConfig, TopicMeta } from '@/content/schema';
 import { createRng } from '@/engine/core/rng';
 import { restingStep, STRUCTURES } from '@/engine/lesson/structures';
+import type { GraphModel, GraphOperation } from '@/engine/structures/graph';
 import {
   applyOperation,
   canUndo,
@@ -28,6 +29,7 @@ import {
 import { useHotkeys } from '@/hooks/use-hotkeys';
 import { useMounted } from '@/hooks/use-mounted';
 import { useSettings } from '@/stores/settings';
+import { useVizSizes } from '@/theme/use-viz-sizes';
 import {
   playerActions,
   useCanGoBack,
@@ -39,11 +41,22 @@ import {
   useStepNumber,
   useTotalSteps,
 } from '@/stores/use-player';
+import type { CanvasPress } from '@/viz/canvas/types';
 import { OperationCounters } from '@/viz/operation-counters';
 import { Visualization } from '@/viz/visualization';
 
 import { ShortcutsDialog } from '../lesson/shortcuts-dialog';
 import { FIELDS, readFields, toolFields, type FieldId } from './fields';
+import {
+  boardPoint,
+  GraphSelectionActions,
+  GraphSettings,
+  removalFor,
+  selectionPrompt,
+  withBoard,
+  withSelection,
+} from './graph-editor';
+import { IDLE, onPress, type EditorState } from './graph-editor-state';
 import { SliderRow } from './slider-row';
 
 const keys = config.shortcuts;
@@ -56,6 +69,8 @@ const SANDBOX_SHORTCUTS: readonly ShortcutId[] = [
   'undo',
   'help',
 ];
+/** The graph editor adds Delete and Esc for the selection. */
+const EDITOR_SHORTCUTS: readonly ShortcutId[] = [...SANDBOX_SHORTCUTS, 'remove', 'deselect'];
 const UNDONE = 'Undone: back to before the last change.';
 
 type Operation = SandboxConfig['operations'][number];
@@ -183,6 +198,10 @@ function Playground({
   const [problems, setProblems] = useState<Texts>({});
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [rng] = useState(() => createRng(Date.now()));
+  // A graph tool's canvas is an editor (F-604): what's selected, and whether a move is pending.
+  const editable = sandbox.editor !== undefined;
+  const [editor, setEditor] = useState<EditorState>(IDLE);
+  const sizes = useVizSizes();
 
   const speed = useSettings((state) => state.defaultSpeed);
   const player = usePlayer(session.steps, 0, speed);
@@ -218,6 +237,7 @@ function Playground({
       return next;
     });
     setProblems({});
+    setEditor(IDLE);
     const input = operation.input ? { ...read.input, ...given } : undefined;
     const result = definition.operations[operation.id]!(session.model, input, 'sandbox');
     setSession(applyOperation(session, result));
@@ -227,12 +247,38 @@ function Playground({
     const next = sandbox.presets.find((option) => option.id === id);
     if (!next) return;
     setPreset(next);
+    setEditor(IDLE);
     setSession(loadPreset(session, build(next), restWith(next.hint)));
     setTexts((current) => ({ ...current, ...presetTexts(primary, next) }));
     setProblems({});
   };
-  const undoLast = () => setSession(undo(session, restWith(UNDONE)));
-  const resetAll = () => setSession(reset(session, restWith(preset.hint)));
+  const undoLast = () => {
+    setEditor(IDLE);
+    setSession(undo(session, restWith(UNDONE)));
+  };
+  const resetAll = () => {
+    setEditor(IDLE);
+    setSession(reset(session, restWith(preset.hint)));
+  };
+
+  /** Runs a graph edit as the structure's operation, so Undo and Reset cover it too. */
+  const edit = (operation: GraphOperation) => {
+    const { type, ...input } = operation;
+    const result = definition.operations[type]!(session.model, input, 'sandbox');
+    setSession(applyOperation(session, result));
+  };
+  // The editor shows what's selected over the last step, and outlines the board.
+  const graph = editable ? (session.model as GraphModel) : undefined;
+  /** A press on the editor's canvas. Selecting a node also makes it the search's start. */
+  const press = (event: CanvasPress) => {
+    if (!graph || !sizes) return;
+    const result = onPress(graph, editor, event, boardPoint(event, sizes));
+    setEditor(result.state);
+    const selected = result.state.selection;
+    const node = selected?.kind === 'node' ? graph.nodes.find((n) => n.id === selected.id) : null;
+    if (node) setText('from', node.label);
+    if (result.edit) edit(result.edit);
+  };
 
   useHotkeys({
     prev: actions.prev,
@@ -242,6 +288,17 @@ function Playground({
     last: () => actions.seek(player.getState().steps.length - 1),
     undo: undoLast,
     help: () => setShortcutsOpen(true),
+    ...(graph
+      ? {
+          remove: () => {
+            const removal = removalFor(graph, editor);
+            if (!removal) return;
+            setEditor(IDLE);
+            edit(removal);
+          },
+          deselect: () => setEditor(IDLE),
+        }
+      : {}),
   });
 
   const submit = (event: FormEvent) => {
@@ -255,7 +312,14 @@ function Playground({
     label: stat.label,
     value: String(step?.scene.meta?.[stat.key] ?? '–'),
   }));
-  const caption = step ? captionText(step.caption) : '';
+  const selection = editor.selection;
+  const scene =
+    step && graph
+      ? withBoard(selection ? withSelection(step.scene, selection.id) : step.scene)
+      : step?.scene;
+  const sceneLabel = selection && scene ? definition.describe(scene) : (step?.a11y ?? '');
+  const shownCaption = (graph && selectionPrompt(graph, editor)) || step?.caption;
+  const caption = shownCaption ? captionText(shownCaption) : '';
 
   return (
     <div className="flex h-dvh flex-col bg-background text-ink">
@@ -288,17 +352,18 @@ function Playground({
               <OperationCounters
                 counters={step.counters}
                 previous={session.steps[index - 1]?.counters}
-                className="min-w-0 flex-1"
+                className="shrink-0"
               />
             ) : null}
           </div>
           <div className="relative min-h-canvas-stacked min-w-0 flex-1 overflow-hidden rounded-xl bg-surface md:min-h-0">
-            {step ? (
+            {scene ? (
               <Visualization
-                scene={step.scene}
+                scene={scene}
                 speed={speed}
-                label={step.a11y}
+                label={sceneLabel}
                 onRestart={resetAll}
+                {...(graph ? { onPress: press } : {})}
               />
             ) : null}
           </div>
@@ -349,95 +414,118 @@ function Playground({
           </div>
         </div>
 
-        <form
-          aria-label="Sandbox controls"
-          onSubmit={submit}
-          noValidate
-          className="flex shrink-0 flex-col gap-4 rounded-xl border-hairline border-line-strong bg-surface-raised p-4 md:w-dock md:self-start md:overflow-y-auto"
+        <aside
+          aria-label="Sandbox"
+          className="flex shrink-0 flex-col gap-4 rounded-xl border-hairline border-line-strong bg-surface-raised p-4 md:max-h-full md:w-dock md:self-start md:overflow-y-auto"
         >
-          {tools.length > 1 ? (
-            <Group label="Tool">
+          {/* Outside the form: the weight field is a form of its own. */}
+          {graph ? (
+            <GraphSelectionActions
+              key={selection?.id}
+              model={graph}
+              state={editor}
+              setState={setEditor}
+              edit={edit}
+            />
+          ) : null}
+          <form
+            aria-label="Sandbox controls"
+            onSubmit={submit}
+            noValidate
+            className="flex flex-col gap-4"
+          >
+            {tools.length > 1 ? (
+              <Group label="Tool">
+                <SegmentedControl
+                  label="Tool"
+                  options={tools.map((item) => ({ value: item.id, label: item.label }))}
+                  value={sandbox.id}
+                  onChange={onToolChange}
+                />
+              </Group>
+            ) : null}
+            <Group label="Starting state">
               <SegmentedControl
-                label="Tool"
-                options={tools.map((item) => ({ value: item.id, label: item.label }))}
-                value={sandbox.id}
-                onChange={onToolChange}
+                label="Starting state"
+                wrap
+                options={sandbox.presets.map((option) => ({
+                  value: option.id,
+                  label: option.label,
+                }))}
+                value={preset.id}
+                onChange={choosePreset}
               />
             </Group>
-          ) : null}
-          <Group label="Starting state">
-            <SegmentedControl
-              label="Starting state"
-              wrap
-              options={sandbox.presets.map((option) => ({ value: option.id, label: option.label }))}
-              value={preset.id}
-              onChange={choosePreset}
-            />
-          </Group>
-          {slider?.range ? (
-            <SliderRow
-              label={slider.label}
-              value={Number(step?.scene.meta?.[slider.range.param] ?? slider.range.min)}
-              range={slider.range}
-              onSettle={(value) => run(slider, { [slider.range!.param]: value })}
-            />
-          ) : null}
-          {fields.length > 0 ? (
-            <div className="grid grid-cols-2 items-start gap-3">
-              {fields.map((id) => {
-                const spec = FIELDS[id];
-                const random = spec.random;
-                return (
-                  <TextField
-                    key={id}
-                    label={spec.label}
-                    placeholder={spec.placeholder}
-                    value={texts[id] ?? ''}
-                    onChange={(event) => setText(id, event.target.value)}
-                    error={problems[id]}
-                    inputMode={spec.inputMode}
-                    autoComplete="off"
-                    autoCorrect="off"
-                    autoCapitalize="off"
-                    spellCheck={false}
-                    accessory={
-                      random ? (
-                        <IconButton
-                          icon="random"
-                          label={id === 'values' ? 'Random numbers' : 'Random value'}
-                          tooltip={false}
-                          onClick={() => setText(id, random(rng))}
-                        />
-                      ) : undefined
-                    }
-                    className={spec.wide || fields.length === 1 ? 'col-span-2' : ''}
-                  />
-                );
-              })}
-            </div>
-          ) : null}
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-2">
-            {buttons.map((operation) => (
-              <Button
-                key={operation.id}
-                label={operation.label}
-                variant={operation === primary ? 'primary' : 'tinted'}
-                size="compact"
-                type={operation === primary ? 'submit' : 'button'}
-                {...(operation === primary ? {} : { onClick: () => run(operation) })}
+            {graph && sandbox.editor?.settings ? (
+              <Group label="Graph">
+                <GraphSettings model={graph} edit={edit} />
+              </Group>
+            ) : null}
+            {slider?.range ? (
+              <SliderRow
+                label={slider.label}
+                value={Number(step?.scene.meta?.[slider.range.param] ?? slider.range.min)}
+                range={slider.range}
+                onSettle={(value) => run(slider, { [slider.range!.param]: value })}
               />
-            ))}
-          </div>
-        </form>
+            ) : null}
+            {fields.length > 0 ? (
+              <div className="grid grid-cols-2 items-start gap-3">
+                {fields.map((id) => {
+                  const spec = FIELDS[id];
+                  const random = spec.random;
+                  return (
+                    <TextField
+                      key={id}
+                      label={spec.label}
+                      placeholder={spec.placeholder}
+                      value={texts[id] ?? ''}
+                      onChange={(event) => setText(id, event.target.value)}
+                      error={problems[id]}
+                      inputMode={spec.inputMode}
+                      autoComplete="off"
+                      autoCorrect="off"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                      accessory={
+                        random ? (
+                          <IconButton
+                            icon="random"
+                            label={id === 'values' ? 'Random numbers' : 'Random value'}
+                            tooltip={false}
+                            onClick={() => setText(id, random(rng))}
+                          />
+                        ) : undefined
+                      }
+                      className={spec.wide || fields.length === 1 ? 'col-span-2' : ''}
+                    />
+                  );
+                })}
+              </div>
+            ) : null}
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-2">
+              {buttons.map((operation) => (
+                <Button
+                  key={operation.id}
+                  label={operation.label}
+                  variant={operation === primary ? 'primary' : 'tinted'}
+                  size="compact"
+                  type={operation === primary ? 'submit' : 'button'}
+                  {...(operation === primary ? {} : { onClick: () => run(operation) })}
+                />
+              ))}
+            </div>
+          </form>
+        </aside>
       </main>
       {/* Read after each step: what the caption says, then what the drawing shows. */}
       <p aria-live="polite" aria-atomic className="sr-only">
-        {step ? `${plainCaption(caption)} ${step.a11y}` : ''}
+        {step ? `${plainCaption(caption)} ${sceneLabel}` : ''}
       </p>
       <ShortcutsDialog
         open={shortcutsOpen}
         onOpenChange={setShortcutsOpen}
-        available={SANDBOX_SHORTCUTS}
+        available={graph ? EDITOR_SHORTCUTS : SANDBOX_SHORTCUTS}
       />
     </div>
   );

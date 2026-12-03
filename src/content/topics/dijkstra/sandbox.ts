@@ -1,8 +1,8 @@
 import type { SandboxConfig } from '../../schema';
 
 /**
- * Dijkstra Play mode (ALGORITHM-CATALOG G5, §7 "editor"): the canvas is a graph editor; tap an
- * edge to change its weight. Searches start from the From vertex (tap one to choose it).
+ * Dijkstra Play mode (ALGORITHM-CATALOG G5, §7 "editor"): the canvas is a graph editor; click an
+ * edge to change its weight. Searches start from the From vertex (click one to choose it).
  */
 const NODES = {
   A: [0.06, 0.5],
@@ -33,7 +33,7 @@ export const sandbox = [
           edges: ['A-B:4', 'A-C:1', 'B-C:2', 'B-D:5', 'C-E:9', 'D-E:3', 'D-F:6', 'E-F:3'],
           weighted: true,
         },
-        hint: 'Run **Dijkstra** from A. Tap a road to change its length, then run it again.',
+        hint: 'Run **Dijkstra** from A. Click a road to change its length, then run it again.',
       },
       {
         id: 'directed',
@@ -61,7 +61,7 @@ export const sandbox = [
         id: 'empty',
         label: 'Empty',
         input: { weighted: true },
-        hint: 'Tap to add towns and roads, then tap a road to set its length.',
+        hint: 'Click to add towns and roads, then click a road to set its length.',
       },
     ],
     stats: [

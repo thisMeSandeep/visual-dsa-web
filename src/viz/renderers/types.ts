@@ -1,5 +1,7 @@
 import type { Scene } from '@/engine/core/types';
 
+import type { CanvasPress } from '../canvas/types';
+
 /** What every renderer receives: one step's scene. It fills the space its parent gives it. */
 export type RendererProps = {
   scene: Scene;
@@ -9,4 +11,6 @@ export type RendererProps = {
   label: string;
   /** Called when the learner zooms in past the fit, and back (F-303). */
   onZoomChange?: ((zoomed: boolean) => void) | undefined;
+  /** Makes the canvas pressable (the graph editor): clicks, taps and long-presses on it. */
+  onPress?: ((press: CanvasPress) => void) | undefined;
 };

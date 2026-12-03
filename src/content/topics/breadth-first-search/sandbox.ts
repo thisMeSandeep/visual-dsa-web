@@ -2,7 +2,7 @@ import type { SandboxConfig } from '../../schema';
 
 /**
  * Breadth-First Search Play mode (ALGORITHM-CATALOG G2, §7 "editor"): the canvas is a graph
- * editor, and searches start from the From node (tap a vertex to choose it).
+ * editor, and searches start from the From node (click a vertex to choose it).
  */
 const NODES = {
   A: [0.06, 0.5],
@@ -30,7 +30,7 @@ export const sandbox = [
         id: 'ring',
         label: 'Ring',
         input: { nodes: NODES, edges: ['A-B', 'A-C', 'B-D', 'C-D', 'C-E', 'D-F', 'E-F'] },
-        hint: 'Run **BFS** from A. Tap a vertex to start there instead, or type From and To for **Path**.',
+        hint: 'Run **BFS** from A. Click a vertex to start there instead, or type From and To for **Path**.',
       },
       {
         id: 'grid',

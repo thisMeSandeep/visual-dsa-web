@@ -16,6 +16,11 @@ export const motion = {
     longPressMs: 400,
     /** Two taps (or clicks) this close together are a double-tap. */
     doubleTapMs: 300,
+    /**
+     * Extra reach around small canvas targets (an edge, a weight), in screen pixels: a finger
+     * needs more than a mouse. A finger that moves further than `touch` cancels a long-press.
+     */
+    hitSlop: { touch: 12, mouse: 6 },
   },
   /**
    * Visualisation canvas: how elements move between two steps. Durations are at 1× playback

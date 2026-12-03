@@ -30,7 +30,7 @@ export const sandbox = [
         id: 'courses',
         label: 'Courses',
         input: { nodes: NODES, edges: COURSES, directed: true },
-        hint: 'Find an **Order**. Then tap two vertices to add a prerequisite and try again.',
+        hint: 'Find an **Order**. Then click two vertices to add a prerequisite and try again.',
       },
       {
         id: 'cycle',
@@ -48,7 +48,7 @@ export const sandbox = [
         id: 'empty',
         label: 'Empty',
         input: { directed: true },
-        hint: 'Tap the board to add tasks, then tap one and another to say the first comes first.',
+        hint: 'Click the board to add tasks, then click one and another to say the first comes first.',
       },
     ],
     stats: [

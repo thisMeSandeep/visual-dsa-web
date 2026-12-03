@@ -23,7 +23,7 @@ export function layoutRenderer(
   name: string,
   layout: (scene: Scene, sizes: VizSizes) => DrawableLayout | undefined,
 ): ComponentType<RendererProps> {
-  function LayoutRenderer({ scene, speed, label, onZoomChange }: RendererProps) {
+  function LayoutRenderer({ scene, speed, label, onZoomChange, onPress }: RendererProps) {
     const sizes = useVizSizes();
     const laidOut = (sizes && layout(scene, sizes)) ?? EMPTY;
     return (
@@ -33,6 +33,7 @@ export function layoutRenderer(
         contentHeight={laidOut.height}
         label={label}
         onZoomChange={onZoomChange}
+        onPress={onPress}
         {...(speed === undefined ? {} : { speed })}
       />
     );
