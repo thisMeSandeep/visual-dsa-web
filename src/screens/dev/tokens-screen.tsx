@@ -141,7 +141,6 @@ const OTHER_VARS = [
   '--focus-ring-offset',
   '--layout-code-panel-wide',
   '--layout-code-panel-medium',
-  '--layout-canvas-min',
 ] as const;
 
 /**

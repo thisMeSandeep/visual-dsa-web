@@ -21,6 +21,8 @@ export type LessonTopBarProps = {
     copied: boolean;
     onCopyLink: () => void;
     onShortcuts: () => void;
+    /** Left out when the topic has no code. */
+    code?: { open: boolean; onToggle: () => void };
   };
 };
 
@@ -45,6 +47,15 @@ export function LessonTopBar({ topic, chapterTitle, player }: LessonTopBarProps)
       {player ? (
         <>
           <div className="hidden items-center gap-1 md:flex">
+            {player.code ? (
+              <IconButton
+                icon="code"
+                label={player.code.open ? 'Hide code' : 'Show code'}
+                shortcut={keys.code.label}
+                active={player.code.open}
+                onClick={player.code.onToggle}
+              />
+            ) : null}
             <Menu
               label="Playback speed"
               shortcut={`${keys.slower.label} ${keys.faster.label}`}
@@ -96,6 +107,11 @@ export function LessonTopBar({ topic, chapterTitle, player }: LessonTopBarProps)
                 onChange={player.onSpeed}
               />
               <MenuSeparator />
+              {player.code ? (
+                <MenuItem icon="code" onSelect={player.code.onToggle}>
+                  {player.code.open ? 'Hide code' : 'Show code'}
+                </MenuItem>
+              ) : null}
               {links.map((link) => (
                 <MenuLink key={link.href} href={link.href} icon={link.icon}>
                   {link.label}

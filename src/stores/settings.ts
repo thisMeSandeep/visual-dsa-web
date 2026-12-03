@@ -29,6 +29,8 @@ export type SettingsValues = {
   defaultSpeed: number;
   /** The lesson's scrubber (progress bar). Hiding it gives the canvas more room. */
   showScrubber: boolean;
+  /** The lesson's code panel is showing (the code button and K toggle it). */
+  codePanelOpen: boolean;
   reducedMotion: ReducedMotionChoice;
 };
 
@@ -36,6 +38,7 @@ export const DEFAULT_SETTINGS: SettingsValues = {
   ...config.settings.defaults,
   codeLanguage: config.app.defaultCodeLanguage,
   defaultSpeed: config.player.defaultSpeed,
+  codePanelOpen: config.code.panelOpenByDefault,
 };
 
 const isOfferedSpeed = (speed: number) =>
@@ -48,6 +51,7 @@ const SettingsSchema = z
     codeLanguage: z.enum(config.app.codeLanguages).catch(DEFAULT_SETTINGS.codeLanguage),
     defaultSpeed: z.number().refine(isOfferedSpeed).catch(DEFAULT_SETTINGS.defaultSpeed),
     showScrubber: z.boolean().catch(DEFAULT_SETTINGS.showScrubber),
+    codePanelOpen: z.boolean().catch(DEFAULT_SETTINGS.codePanelOpen),
     reducedMotion: z.enum(config.settings.reducedMotion).catch(DEFAULT_SETTINGS.reducedMotion),
   })
   .catch(DEFAULT_SETTINGS);
@@ -63,6 +67,7 @@ export type SettingsState = SettingsValues & {
   setCodeLanguage: (language: CodeLanguage) => void;
   setDefaultSpeed: (speed: number) => void;
   setShowScrubber: (show: boolean) => void;
+  setCodePanelOpen: (open: boolean) => void;
   setReducedMotion: (choice: ReducedMotionChoice) => void;
 };
 
@@ -75,18 +80,28 @@ export const useSettings = create<SettingsState>()(
       setCodeLanguage: (codeLanguage) => set({ codeLanguage }),
       setDefaultSpeed: (defaultSpeed) => set({ defaultSpeed }),
       setShowScrubber: (showScrubber) => set({ showScrubber }),
+      setCodePanelOpen: (codePanelOpen) => set({ codePanelOpen }),
       setReducedMotion: (reducedMotion) => set({ reducedMotion }),
     }),
     {
       name: config.storage.keys.settings,
       version: config.storage.versions.settings,
       storage: localJSONStorage,
-      partialize: ({ theme, accent, codeLanguage, defaultSpeed, showScrubber, reducedMotion }) => ({
+      partialize: ({
         theme,
         accent,
         codeLanguage,
         defaultSpeed,
         showScrubber,
+        codePanelOpen,
+        reducedMotion,
+      }) => ({
+        theme,
+        accent,
+        codeLanguage,
+        defaultSpeed,
+        showScrubber,
+        codePanelOpen,
         reducedMotion,
       }),
       // Version 1 (the mobile app's shape) had `haptics`. The schema strips unknown fields, so

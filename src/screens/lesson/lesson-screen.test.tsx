@@ -39,6 +39,12 @@ describe('LessonScreen', () => {
         disconnect() {}
       },
     );
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener() {},
+      removeEventListener() {},
+    }));
     useProgress.setState({ ...EMPTY_PROGRESS, lastTopicId: undefined });
     window.history.replaceState(null, '', '/topic/stack/learn');
   });

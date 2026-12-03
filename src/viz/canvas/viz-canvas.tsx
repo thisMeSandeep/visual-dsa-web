@@ -1,7 +1,7 @@
 'use client';
 
-import { useTransform } from 'motion/react';
-import { useRef } from 'react';
+import { animate, useMotionValue, useTransform } from 'motion/react';
+import { useEffect, useRef } from 'react';
 
 import { IconButton } from '@/components/icon-button';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
@@ -11,7 +11,7 @@ import { useVizSizes } from '@/theme/use-viz-sizes';
 import { DrawableView } from './drawables';
 import { fitContent } from './fit';
 import { canvasTimings } from './timing';
-import { MOVE_EASE, TransformGroup, useTween } from './tween';
+import { MOVE_EASE, seconds, TransformGroup } from './tween';
 import type { Drawable } from './types';
 import { useElementSize, useFontsReady, type ElementSize } from './use-canvas-ready';
 import { useCanvasZoom } from './use-canvas-zoom';
@@ -47,6 +47,28 @@ export function VizCanvas(props: VizCanvasProps) {
   );
 }
 
+/**
+ * One number of the fit. When the drawing changes size between steps it animates with the
+ * elements, so a drawing that grows zooms out smoothly. When only the canvas changes size (the
+ * window, or the code panel opening) it follows at once: the resize is already animated, and
+ * restarting a tween every frame would trail behind it.
+ */
+function useFitValue(target: number, contentKey: string, moveMs: number) {
+  const value = useMotionValue(target);
+  const lastKey = useRef(contentKey);
+  useEffect(() => {
+    const contentChanged = lastKey.current !== contentKey;
+    lastKey.current = contentKey;
+    if (!contentChanged || moveMs <= 0) {
+      value.jump(target);
+      return;
+    }
+    const controls = animate(value, target, { duration: seconds(moveMs), ease: [...MOVE_EASE] });
+    return () => controls.stop();
+  }, [target, contentKey, moveMs, value]);
+  return value;
+}
+
 /** Mounted once the canvas is measured, so the first fit doesn't animate in from 0. */
 function Canvas({
   drawables,
@@ -64,10 +86,10 @@ function Canvas({
   const present = usePresence(drawables, timings.exit);
   const content = { width: contentWidth, height: contentHeight };
   const fit = fitContent(size, content);
-  // The fit animates like the elements, so a drawing that grows zooms out smoothly.
-  const scale = useTween(fit.scale, timings.move, MOVE_EASE);
-  const offsetX = useTween(fit.offsetX, timings.move, MOVE_EASE);
-  const offsetY = useTween(fit.offsetY, timings.move, MOVE_EASE);
+  const contentKey = `${contentWidth}×${contentHeight}`;
+  const scale = useFitValue(fit.scale, contentKey, timings.move);
+  const offsetX = useFitValue(fit.offsetX, contentKey, timings.move);
+  const offsetY = useFitValue(fit.offsetY, contentKey, timings.move);
   const zoom = useCanvasZoom({
     target: svg,
     viewport: size,

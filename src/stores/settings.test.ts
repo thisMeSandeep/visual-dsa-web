@@ -37,6 +37,7 @@ describe('settings store', () => {
       setCodeLanguage,
       setDefaultSpeed,
       setShowScrubber,
+      setCodePanelOpen,
       setReducedMotion,
     } = useSettings.getState();
     setTheme('dark');
@@ -44,6 +45,7 @@ describe('settings store', () => {
     setCodeLanguage('javascript');
     setDefaultSpeed(2);
     setShowScrubber(false);
+    setCodePanelOpen(true);
     setReducedMotion('on');
     await Promise.resolve();
 
@@ -54,6 +56,7 @@ describe('settings store', () => {
         codeLanguage: 'javascript',
         defaultSpeed: 2,
         showScrubber: false,
+        codePanelOpen: true,
         reducedMotion: 'on',
       },
       version: config.storage.versions.settings,

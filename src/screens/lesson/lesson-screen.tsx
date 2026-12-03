@@ -8,6 +8,7 @@ import { RichText } from '@/components/rich-text';
 import { Scrubber } from '@/components/scrubber';
 import { config } from '@/config';
 import { captionSegments, captionText } from '@/content/captions';
+import { CODE_SAMPLES, getCodeSample } from '@/content/code';
 import type { TopicMeta } from '@/content/schema';
 import { isChapterEnd, positionAt, startIndex as openingIndex } from '@/engine/lesson/position';
 import { chapterAt, type CompiledLesson } from '@/engine/lesson/types';
@@ -30,6 +31,7 @@ import {
   useStepNumber,
   useTotalSteps,
 } from '@/stores/use-player';
+import { CodePanel } from '@/viz/code-panel';
 import { Visualization } from '@/viz/visualization';
 
 import { ChapterPanel } from './chapter-panel';
@@ -73,6 +75,7 @@ const LESSON_SHORTCUTS: readonly ShortcutId[] = [
   'slower',
   'faster',
   'chapters',
+  'code',
   'help',
 ];
 
@@ -120,6 +123,13 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
   const defaultSpeed = useSettings((state) => state.defaultSpeed);
   const setDefaultSpeed = useSettings((state) => state.setDefaultSpeed);
   const showScrubber = useSettings((state) => state.showScrubber);
+  const codeOpen = useSettings((state) => state.codePanelOpen);
+  const setCodeOpen = useSettings((state) => state.setCodePanelOpen);
+  const language = useSettings((state) => state.codeLanguage);
+  const setLanguage = useSettings((state) => state.setCodeLanguage);
+  const hasCode = CODE_SAMPLES[topic.id] !== undefined;
+  const sample = getCodeSample(topic.id, language);
+  const showCode = codeOpen && sample !== undefined;
   const player = usePlayer(lesson.steps, startIndex, defaultSpeed);
   const actions = playerActions(player);
   const step = useCurrentStep(player);
@@ -148,6 +158,7 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
     first: () => actions.seek(0),
     last: () => actions.seek(lesson.steps.length - 1),
     chapters: () => setChaptersOpen(true),
+    ...(hasCode ? { code: () => setCodeOpen(!useSettings.getState().codePanelOpen) } : {}),
     help: () => setShortcutsOpen(true),
   });
   const swipe = useSwipeSteps({ enabled: !zoomed, onNext: actions.next, onPrev: actions.prev });
@@ -182,21 +193,46 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
           copied: link.result === 'copied',
           onCopyLink: link.copy,
           onShortcuts: () => setShortcutsOpen(true),
+          ...(hasCode ? { code: { open: showCode, onToggle: () => setCodeOpen(!codeOpen) } } : {}),
         }}
       />
       <main className="flex min-h-0 flex-1 flex-col gap-3 px-3 pt-3 pb-safe-bottom md:px-6">
-        <div
-          {...swipe()}
-          className="relative min-h-0 flex-1 touch-pan-y overflow-hidden rounded-xl bg-surface"
-        >
-          {step ? (
-            <Visualization
-              scene={step.scene}
-              speed={speed}
-              label={step.a11y}
-              onZoomChange={setZoomed}
-              onRestart={() => actions.seek(chapter?.firstStep ?? 0)}
-            />
+        {/* The code panel sits beside the canvas from md up and under it on a phone, and the
+            canvas resizes as it opens (Plan.md §4.1). */}
+        <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+          <div
+            {...swipe()}
+            className="relative min-h-0 min-w-0 flex-1 touch-pan-y overflow-hidden rounded-xl bg-surface"
+          >
+            {step ? (
+              <Visualization
+                scene={step.scene}
+                speed={speed}
+                label={step.a11y}
+                onZoomChange={setZoomed}
+                onRestart={() => actions.seek(chapter?.firstStep ?? 0)}
+              />
+            ) : null}
+          </div>
+          {sample ? (
+            <section
+              aria-label="Code"
+              inert={!showCode}
+              className={`dock-transition min-h-0 min-w-0 overflow-hidden ${
+                showCode
+                  ? 'mt-3 basis-1/2 md:mt-0 md:ml-4 md:basis-code-medium lg:basis-code-wide'
+                  : 'basis-0'
+              }`}
+            >
+              <CodePanel
+                sample={sample}
+                language={language}
+                onLanguageChange={setLanguage}
+                lineId={step?.codeLine}
+                vars={step?.vars}
+                previousVars={lesson.steps[index - 1]?.vars}
+              />
+            </section>
           ) : null}
         </div>
         <div className="mx-auto flex w-full max-w-content flex-col gap-2">

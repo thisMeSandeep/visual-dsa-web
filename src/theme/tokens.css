@@ -554,6 +554,7 @@
     --press-opacity: 1;
     --duration-panel-in: 250ms;
     --duration-panel-out: 200ms;
+    --duration-dock: 250ms; /* the code panel opening beside or under the canvas */
     --motion-panel-offset: 100%; /* side panels and bottom sheets slide in from off screen */
     --motion-dialog-scale: 0.96; /* centred dialogs grow from this */
 
@@ -561,7 +562,6 @@
        tuned in Phase 4. */
     --layout-code-panel-wide: 40%;
     --layout-code-panel-medium: 34%;
-    --layout-canvas-min: 22rem; /* narrower than this, the code panel docks below the canvas */
   }
 }
 
@@ -573,6 +573,7 @@
     --press-opacity: 0.7;
     --motion-panel-offset: 0%;
     --motion-dialog-scale: 1;
+    --duration-dock: 0ms;
   }
 }
 
@@ -593,6 +594,20 @@
 }
 @utility border-l-hairline {
   border-left-width: var(--border-hairline);
+}
+
+/* The lesson's code panel: its share of the canvas row (Plan.md §4.1), and the resize as it
+   opens or closes, an ease-in-out because both edges stay on screen. */
+@utility basis-code-medium {
+  flex-basis: var(--layout-code-panel-medium);
+}
+@utility basis-code-wide {
+  flex-basis: var(--layout-code-panel-wide);
+}
+@utility dock-transition {
+  transition-property: flex-basis, margin;
+  transition-duration: var(--duration-dock);
+  transition-timing-function: var(--ease-in-out-strong);
 }
 
 /* Radix state variants (state-open:animate-…), since data-[state=open] is an arbitrary value. */
