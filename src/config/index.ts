@@ -10,6 +10,8 @@ import { player } from './player';
 import { practice } from './practice';
 import { recursion } from './recursion';
 import { sandbox } from './sandbox';
+import { settings } from './settings';
+import { site } from './site';
 import { storage } from './storage';
 import { structures } from './structures';
 
@@ -30,9 +32,12 @@ export const config = Object.freeze({
   practice,
   recursion,
   sandbox,
+  settings,
+  site,
   storage,
   structures,
 });
 
 export type Config = typeof config;
 export type { CodeLanguage } from './app';
+export type { AccentChoice, ReducedMotionChoice, ThemeChoice } from './settings';

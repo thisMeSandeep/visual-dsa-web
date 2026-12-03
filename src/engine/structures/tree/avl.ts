@@ -27,6 +27,7 @@ import type { TreeAnnotations } from './to-scene';
 import { valueOf, type TreeTracer } from './traversals';
 
 /** A rotation re-aims three pointers: the old top's, the riser's, and the parent's link. */
+// eslint-disable-next-line no-restricted-syntax -- defines the algorithm's write count, not tunable
 const ROTATION_WRITES = 3;
 
 /** Levels in a subtree, counting nodes (0 for an empty one): how captions say "how tall". */

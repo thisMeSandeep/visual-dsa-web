@@ -5,12 +5,14 @@
 import { config } from '@/config';
 
 // mulberry32 constants (part of the algorithm's definition, not tunable).
+/* eslint-disable no-restricted-syntax */
 const MULBERRY_INCREMENT = 0x6d2b79f5;
 const SHIFT_A = 15;
 const SHIFT_B = 7;
 const SHIFT_C = 14;
 const MIX_B = 61;
 const UINT32_RANGE = 4294967296;
+/* eslint-enable no-restricted-syntax */
 
 export type Rng = {
   /** A float in [0, 1). */

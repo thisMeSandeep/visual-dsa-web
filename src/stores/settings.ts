@@ -1,27 +1,24 @@
 /**
- * Settings (F-1101–F-1104, F-1107), saved in the browser's localStorage (docs/tech-stack.md §9). Saved values are
- * checked when they're read back: a missing or invalid value falls back to its default, so an
- * old or damaged save never breaks the app.
+ * Settings (F-1101–F-1104, F-1107), saved in the browser's localStorage (docs/tech-stack.md §9).
+ * Saved values are checked when they're read back: a missing or invalid value falls back to its
+ * default, so an old or damaged save never breaks the app. Choices and defaults are in
+ * config/settings.ts.
  */
 import { z } from 'zod';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-import { config, type CodeLanguage } from '@/config';
+import {
+  config,
+  type AccentChoice,
+  type CodeLanguage,
+  type ReducedMotionChoice,
+  type ThemeChoice,
+} from '@/config';
 
 import { localJSONStorage } from './storage';
 
-/** Theme choice. Matches src/theme's ThemePreference; the root layout applies it. */
-export const THEME_CHOICES = ['system', 'light', 'dark'] as const;
-export type ThemeChoice = (typeof THEME_CHOICES)[number];
-
-/** Accent colour for actions (buttons, tabs, links). Matches src/theme's ACCENTS. */
-export const ACCENT_CHOICES = ['cobalt', 'violet', 'plum', 'ocean', 'graphite'] as const;
-export type AccentChoice = (typeof ACCENT_CHOICES)[number];
-
-/** Reduced motion: follow the device setting, or force it on or off. */
-export const REDUCED_MOTION_CHOICES = ['system', 'on', 'off'] as const;
-export type ReducedMotionChoice = (typeof REDUCED_MOTION_CHOICES)[number];
+export type { AccentChoice, ReducedMotionChoice, ThemeChoice };
 
 export type SettingsValues = {
   theme: ThemeChoice;
@@ -36,12 +33,9 @@ export type SettingsValues = {
 };
 
 export const DEFAULT_SETTINGS: SettingsValues = {
-  theme: 'system',
-  accent: 'cobalt',
+  ...config.settings.defaults,
   codeLanguage: config.app.defaultCodeLanguage,
   defaultSpeed: config.player.defaultSpeed,
-  showScrubber: true,
-  reducedMotion: 'system',
 };
 
 const isOfferedSpeed = (speed: number) =>
@@ -49,12 +43,12 @@ const isOfferedSpeed = (speed: number) =>
 
 const SettingsSchema = z
   .object({
-    theme: z.enum(THEME_CHOICES).catch(DEFAULT_SETTINGS.theme),
-    accent: z.enum(ACCENT_CHOICES).catch(DEFAULT_SETTINGS.accent),
+    theme: z.enum(config.settings.themes).catch(DEFAULT_SETTINGS.theme),
+    accent: z.enum(config.settings.accents).catch(DEFAULT_SETTINGS.accent),
     codeLanguage: z.enum(config.app.codeLanguages).catch(DEFAULT_SETTINGS.codeLanguage),
     defaultSpeed: z.number().refine(isOfferedSpeed).catch(DEFAULT_SETTINGS.defaultSpeed),
     showScrubber: z.boolean().catch(DEFAULT_SETTINGS.showScrubber),
-    reducedMotion: z.enum(REDUCED_MOTION_CHOICES).catch(DEFAULT_SETTINGS.reducedMotion),
+    reducedMotion: z.enum(config.settings.reducedMotion).catch(DEFAULT_SETTINGS.reducedMotion),
   })
   .catch(DEFAULT_SETTINGS);
 

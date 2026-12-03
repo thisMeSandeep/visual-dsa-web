@@ -214,10 +214,53 @@ const ROUTE_FILE_NAMES = [
   'twitter-image',
 ];
 
+/**
+ * Where concrete values belong: config, tokens, lesson data, tests, test fixtures and dev showcase
+ * sample data. Exempt from the number rules below.
+ */
+const VALUE_FILES = [
+  'src/config/**',
+  'src/theme/**',
+  'src/content/**',
+  'src/screens/dev/**',
+  'src/**/*.test.{ts,tsx}',
+  'src/**/*.fixture.ts',
+  // Line-drawing coordinates are drawing data, like glyph paths (Step 1.3).
+  'src/components/topic-art/drawings.tsx',
+];
+
+/**
+ * Named numbers outside config. no-magic-numbers allows `const DELAY_MS = 300` and `(gap = 12)`,
+ * which would let tunable values settle in any file. Values other than -1, 0, 1 and 2 go in
+ * src/config. A number that defines an algorithm stays where it is, with an eslint-disable
+ * comment that says so.
+ */
+const BIG_NUMBER = '/^(?:[3-9]|[1-9][0-9]+|[0-9]*\\.[0-9]+|0[xXoObB])/';
+const NUMBER_MESSAGE =
+  'Tunable numbers live in src/config (CLAUDE.md, rule 6). If this number defines an algorithm, keep it and add an eslint-disable comment saying so.';
+const namedNumbers = [
+  `VariableDeclarator > Literal.init[raw=${BIG_NUMBER}]`,
+  `VariableDeclarator > UnaryExpression.init > Literal[raw=${BIG_NUMBER}]`,
+  `AssignmentPattern > Literal.right[raw=${BIG_NUMBER}]`,
+  `PropertyDefinition > Literal.value[raw=${BIG_NUMBER}]`,
+].map((selector) => ({ selector, message: NUMBER_MESSAGE }));
+
 /** One `no-restricted-syntax` entry per area, each listing every check that applies there. */
 const syntaxRules = [
   {
     files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...colorLiterals,
+        ...arbitraryClasses,
+        ...defaultPalette,
+        ...namedNumbers,
+      ],
+    },
+  },
+  {
+    files: VALUE_FILES,
     rules: {
       'no-restricted-syntax': ['error', ...colorLiterals, ...arbitraryClasses, ...defaultPalette],
     },
@@ -237,6 +280,7 @@ const syntaxRules = [
         ...colorLiterals,
         ...arbitraryClasses,
         ...defaultPalette,
+        ...namedNumbers,
       ],
     },
   },
@@ -266,21 +310,7 @@ const magicNumbers = [
       ],
     },
   },
-  {
-    // Config, tokens, lesson data, tests, test fixtures and dev showcase sample data are where
-    // concrete values belong.
-    files: [
-      'src/config/**',
-      'src/theme/**',
-      'src/content/**',
-      'src/screens/dev/**',
-      'src/**/*.test.{ts,tsx}',
-      'src/**/*.fixture.ts',
-      // Line-drawing coordinates are drawing data, like glyph paths (Step 1.3).
-      'src/components/topic-art/drawings.tsx',
-    ],
-    rules: { '@typescript-eslint/no-magic-numbers': 'off' },
-  },
+  { files: VALUE_FILES, rules: { '@typescript-eslint/no-magic-numbers': 'off' } },
 ];
 
 /* ------------------------------------------------------------------------------------------------
