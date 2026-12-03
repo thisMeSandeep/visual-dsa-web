@@ -16,6 +16,8 @@ import { ChartLineUpIcon } from '@phosphor-icons/react/dist/ssr/ChartLineUp';
 import { CheckIcon } from '@phosphor-icons/react/dist/ssr/Check';
 import { CodeIcon } from '@phosphor-icons/react/dist/ssr/Code';
 import { CopyIcon } from '@phosphor-icons/react/dist/ssr/Copy';
+import { KeyboardIcon } from '@phosphor-icons/react/dist/ssr/Keyboard';
+import { LinkIcon } from '@phosphor-icons/react/dist/ssr/Link';
 import { CornersInIcon } from '@phosphor-icons/react/dist/ssr/CornersIn';
 import { CornersOutIcon } from '@phosphor-icons/react/dist/ssr/CornersOut';
 import { DotsThreeIcon } from '@phosphor-icons/react/dist/ssr/DotsThree';
@@ -50,6 +52,10 @@ export const ICONS = {
   /** Show or hide the lesson's scrubber (progress bar). */
   timeline: SlidersHorizontalIcon,
   copy: CopyIcon,
+  /** Copy a link to the step on screen. */
+  link: LinkIcon,
+  /** The keyboard shortcuts dialog. */
+  shortcuts: KeyboardIcon,
   reference: BookOpenIcon,
   legend: SwatchesIcon,
   /** Zoom the canvas back out so the whole drawing fits (F-303). */

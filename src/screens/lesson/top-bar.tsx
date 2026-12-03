@@ -1,11 +1,12 @@
 'use client';
 
 import { IconButton, IconLink } from '@/components/icon-button';
-import { Menu, MenuLink, MenuRadioGroup, MenuSeparator } from '@/components/menu';
+import { Menu, MenuItem, MenuLink, MenuRadioGroup, MenuSeparator } from '@/components/menu';
 import { config } from '@/config';
 import type { TopicMeta } from '@/content/schema';
 
 const SPEEDS = config.player.speeds.map((value) => ({ value, label: `${value}×` }));
+const keys = config.shortcuts;
 
 export type LessonTopBarProps = {
   topic: TopicMeta;
@@ -16,6 +17,10 @@ export type LessonTopBarProps = {
     onSpeed: (speed: number) => void;
     chaptersOpen: boolean;
     onChapters: () => void;
+    /** The link to this step was just copied: the button shows a tick. */
+    copied: boolean;
+    onCopyLink: () => void;
+    onShortcuts: () => void;
   };
 };
 
@@ -42,6 +47,7 @@ export function LessonTopBar({ topic, chapterTitle, player }: LessonTopBarProps)
           <div className="hidden items-center gap-1 md:flex">
             <Menu
               label="Playback speed"
+              shortcut={`${keys.slower.label} ${keys.faster.label}`}
               trigger={
                 <button
                   type="button"
@@ -62,10 +68,22 @@ export function LessonTopBar({ topic, chapterTitle, player }: LessonTopBarProps)
             {links.map((link) => (
               <IconLink key={link.href} {...link} />
             ))}
+            <IconButton
+              icon={player.copied ? 'done' : 'link'}
+              label={player.copied ? 'Link copied' : 'Copy link to this step'}
+              onClick={player.onCopyLink}
+            />
+            <IconButton
+              icon="shortcuts"
+              label="Keyboard shortcuts"
+              shortcut={keys.help.label}
+              onClick={player.onShortcuts}
+            />
           </div>
           <IconButton
             icon="chapters"
             label="Chapters"
+            shortcut={keys.chapters.label}
             active={player.chaptersOpen}
             onClick={player.onChapters}
           />
@@ -83,6 +101,13 @@ export function LessonTopBar({ topic, chapterTitle, player }: LessonTopBarProps)
                   {link.label}
                 </MenuLink>
               ))}
+              <MenuSeparator />
+              <MenuItem icon="link" onSelect={player.onCopyLink}>
+                Copy link to this step
+              </MenuItem>
+              <MenuItem icon="shortcuts" onSelect={player.onShortcuts}>
+                Keyboard shortcuts
+              </MenuItem>
             </Menu>
           </div>
         </>

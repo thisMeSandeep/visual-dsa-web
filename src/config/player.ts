@@ -8,6 +8,8 @@ export const player = {
   /** Speeds offered by the speed control, slowest first. */
   speeds: [0.25, 0.5, 1, 1.5, 2, 4],
   defaultSpeed: 1,
+  /** How long "Copy link to this step" shows its done tick. */
+  copiedMs: 2000,
   /** Autoplay stops at the last step of each chapter, so a chapter never runs into the next. */
   pauseAtChapterEnd: true,
   /** Swiping the canvas left/right steps forward/back (F-202). */

@@ -1,0 +1,24 @@
+/**
+ * Lesson keyboard shortcuts (W-101). `keys` are KeyboardEvent.key values (letters lower-case;
+ * Shift and Caps Lock are ignored for them); `label` is how the key is shown in tooltips and the
+ * shortcuts dialog. A shortcut works only on screens that give it an action.
+ */
+export const shortcuts = {
+  prev: { keys: ['ArrowLeft'], label: '←', description: 'Previous step' },
+  next: { keys: ['ArrowRight'], label: '→', description: 'Next step' },
+  playPause: { keys: [' '], label: 'Space', description: 'Play or pause' },
+  slower: { keys: ['['], label: '[', description: 'Slower' },
+  faster: { keys: [']'], label: ']', description: 'Faster' },
+  first: { keys: ['Home'], label: 'Home', description: 'First step' },
+  last: { keys: ['End'], label: 'End', description: 'Last step' },
+  chapters: { keys: ['c'], label: 'C', description: 'Chapters' },
+  code: { keys: ['k'], label: 'K', description: 'Show or hide the code' },
+  reference: { keys: ['r'], label: 'R', description: 'Reference sheet' },
+  legend: { keys: ['l'], label: 'L', description: 'Colour legend' },
+  help: { keys: ['?'], label: '?', description: 'Keyboard shortcuts' },
+} as const satisfies Record<
+  string,
+  { keys: readonly string[]; label: string; description: string }
+>;
+
+export type ShortcutId = keyof typeof shortcuts;

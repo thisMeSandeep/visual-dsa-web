@@ -6,10 +6,14 @@ import { Suspense, useEffect, useState } from 'react';
 import { IconButton } from '@/components/icon-button';
 import { RichText } from '@/components/rich-text';
 import { Scrubber } from '@/components/scrubber';
-import { captionText } from '@/content/captions';
+import { config } from '@/config';
+import { captionSegments, captionText } from '@/content/captions';
 import type { TopicMeta } from '@/content/schema';
 import { isChapterEnd, positionAt, startIndex as openingIndex } from '@/engine/lesson/position';
 import { chapterAt, type CompiledLesson } from '@/engine/lesson/types';
+import { adjacentSpeed } from '@/engine/player/machine';
+import type { ShortcutId } from '@/config/shortcuts';
+import { useHotkeys } from '@/hooks/use-hotkeys';
 import { getLesson } from '@/hooks/use-lesson';
 import { useMounted } from '@/hooks/use-mounted';
 import { useProgress } from '@/stores/progress';
@@ -29,6 +33,7 @@ import {
 import { Visualization } from '@/viz/visualization';
 
 import { ChapterPanel } from './chapter-panel';
+import { ShortcutsDialog } from './shortcuts-dialog';
 import { LessonTopBar } from './top-bar';
 import { useSwipeSteps } from './use-swipe-steps';
 
@@ -55,6 +60,43 @@ export function LessonScreen({ topic }: { topic: TopicMeta }) {
       <LessonPlayer topic={topic} lesson={lesson} />
     </Suspense>
   );
+}
+
+const keys = config.shortcuts;
+/** The shortcuts the lesson has so far, as the shortcuts dialog lists them. */
+const LESSON_SHORTCUTS: readonly ShortcutId[] = [
+  'playPause',
+  'prev',
+  'next',
+  'first',
+  'last',
+  'slower',
+  'faster',
+  'chapters',
+  'help',
+];
+
+/** Caption text without its `**bold**` markers, for screen readers. */
+const plainCaption = (text: string) =>
+  captionSegments(text)
+    .map((segment) => segment.text)
+    .join('');
+
+/** Copies the page's URL (which carries `?step=`); true while the done tick shows. */
+function useCopyLink() {
+  const [result, setResult] = useState<'copied' | 'failed' | null>(null);
+  useEffect(() => {
+    if (!result) return;
+    const timer = setTimeout(() => setResult(null), config.player.copiedMs);
+    return () => clearTimeout(timer);
+  }, [result]);
+  const copy = () => {
+    navigator.clipboard.writeText(window.location.href).then(
+      () => setResult('copied'),
+      () => setResult('failed'),
+    );
+  };
+  return { copy, result };
 }
 
 /** `?step=` (1-based) and `?chapter=` from the URL, then the saved position (startIndex). */
@@ -90,7 +132,24 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
   const canForward = useCanGoForward(player);
   const chapter = chapterAt(lesson, index);
   const [chaptersOpen, setChaptersOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+  const link = useCopyLink();
+  const changeSpeed = (next: number) => {
+    actions.setSpeed(next);
+    setDefaultSpeed(next);
+  };
+  useHotkeys({
+    prev: actions.prev,
+    next: actions.next,
+    playPause: () => (player.getState().status === 'playing' ? actions.pause() : actions.play()),
+    slower: () => changeSpeed(adjacentSpeed(player.getState().speed, -1)),
+    faster: () => changeSpeed(adjacentSpeed(player.getState().speed, 1)),
+    first: () => actions.seek(0),
+    last: () => actions.seek(lesson.steps.length - 1),
+    chapters: () => setChaptersOpen(true),
+    help: () => setShortcutsOpen(true),
+  });
   const swipe = useSwipeSteps({ enabled: !zoomed, onNext: actions.next, onPrev: actions.prev });
 
   // Each step: save the position (resume, F-104), complete the chapter on its last step, and
@@ -117,12 +176,12 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
         chapterTitle={chapter?.title ?? ''}
         player={{
           speed,
-          onSpeed: (next) => {
-            actions.setSpeed(next);
-            setDefaultSpeed(next);
-          },
+          onSpeed: changeSpeed,
           chaptersOpen,
           onChapters: () => setChaptersOpen(true),
+          copied: link.result === 'copied',
+          onCopyLink: link.copy,
+          onShortcuts: () => setShortcutsOpen(true),
         }}
       />
       <main className="flex min-h-0 flex-1 flex-col gap-3 px-3 pt-3 pb-safe-bottom md:px-6">
@@ -160,6 +219,7 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
             </p>
             <IconButton
               label="Previous step"
+              shortcut={keys.prev.label}
               icon="step-back"
               variant="step"
               disabled={!canBack}
@@ -170,12 +230,14 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
               label={playing ? 'Pause' : ended ? 'Replay' : 'Play'}
               icon={playing ? 'pause' : ended ? 'reset' : 'play'}
               variant="play"
+              shortcut={keys.playPause.label}
               disabled={status === 'awaiting-input'}
               onClick={playing ? actions.pause : actions.play}
               className="md:order-first md:-ml-1"
             />
             <IconButton
               label="Next step"
+              shortcut={keys.next.label}
               icon="step-forward"
               variant="step"
               disabled={!canForward}
@@ -184,6 +246,22 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
           </div>
         </div>
       </main>
+      {/* Read after each step: what the caption says, then what the drawing shows. */}
+      <p aria-live="polite" aria-atomic className="sr-only">
+        {step ? `${plainCaption(captionText(step.caption))} ${step.a11y}` : ''}
+      </p>
+      <p role="status" className="sr-only">
+        {link.result === 'copied'
+          ? 'Link to this step copied.'
+          : link.result === 'failed'
+            ? 'Couldn’t copy the link. Copy it from the address bar instead.'
+            : ''}
+      </p>
+      <ShortcutsDialog
+        open={shortcutsOpen}
+        onOpenChange={setShortcutsOpen}
+        available={LESSON_SHORTCUTS}
+      />
       <ChapterPanel
         topic={topic}
         chapters={lesson.chapters}

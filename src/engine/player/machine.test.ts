@@ -1,10 +1,12 @@
 import { describe, it, expect } from 'vitest';
+import { config } from '@/config';
 import type { PauseReason } from '../core/types';
 import {
   canGoBack,
   canGoForward,
   createPlayerState,
   nextSpeed,
+  adjacentSpeed,
   playerReducer,
   stepNumber,
   type PlayerAction,
@@ -210,5 +212,15 @@ describe('nextSpeed', () => {
 
   it('falls back to the first offered speed for an unknown one', () => {
     expect(nextSpeed(3)).toBe(0.25);
+  });
+});
+
+describe('adjacentSpeed', () => {
+  it('steps one speed slower or faster and stops at the ends', () => {
+    const speeds = config.player.speeds;
+    expect(adjacentSpeed(1, 1)).toBe(1.5);
+    expect(adjacentSpeed(1, -1)).toBe(0.5);
+    expect(adjacentSpeed(speeds[0], -1)).toBe(speeds[0]);
+    expect(adjacentSpeed(speeds.at(-1)!, 1)).toBe(speeds.at(-1));
   });
 });

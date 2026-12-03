@@ -139,6 +139,13 @@ export const canGoBack = (state: PlayerState) => state.index > 0;
 export const canGoForward = (state: PlayerState) =>
   state.status !== 'awaiting-input' && state.status !== 'ended' && state.totalSteps > 0;
 
+/** One speed slower (-1) or faster (+1), stopping at the ends (the `[` and `]` keys). */
+export function adjacentSpeed(speed: number, direction: -1 | 1): number {
+  const at = SPEEDS.indexOf(speed);
+  if (at === -1) return config.player.defaultSpeed;
+  return SPEEDS[Math.min(Math.max(at + direction, 0), SPEEDS.length - 1)] ?? speed;
+}
+
 /** The speed the speed button moves to next, wrapping from fastest back to slowest. */
 export function nextSpeed(speed: number): number {
   const at = SPEEDS.indexOf(speed);

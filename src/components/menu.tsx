@@ -15,14 +15,16 @@ export type MenuProps = {
   trigger: ReactElement;
   /** Names the menu, and the trigger's tooltip. */
   label: string;
+  /** Keys shown in the trigger's tooltip. */
+  shortcut?: string | undefined;
   children: ReactNode;
 };
 
 /** A dropdown menu: arrow keys move, Enter picks, Escape closes and returns focus. */
-export function Menu({ trigger, label, children }: MenuProps) {
+export function Menu({ trigger, label, shortcut, children }: MenuProps) {
   return (
     <DropdownMenu.Root>
-      <Tooltip text={label}>
+      <Tooltip text={label} shortcut={shortcut}>
         <DropdownMenu.Trigger asChild>{trigger}</DropdownMenu.Trigger>
       </Tooltip>
       <DropdownMenu.Portal>
@@ -57,6 +59,23 @@ export function MenuLink({
         <Icon name={icon} size="sm" />
         {children}
       </Link>
+    </DropdownMenu.Item>
+  );
+}
+
+export function MenuItem({
+  icon,
+  onSelect,
+  children,
+}: {
+  icon: IconName;
+  onSelect: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <DropdownMenu.Item onSelect={onSelect} className={ITEM}>
+      <Icon name={icon} size="sm" />
+      {children}
     </DropdownMenu.Item>
   );
 }

@@ -11,6 +11,7 @@ import { practice } from './practice';
 import { recursion } from './recursion';
 import { sandbox } from './sandbox';
 import { settings } from './settings';
+import { shortcuts } from './shortcuts';
 import { site } from './site';
 import { storage } from './storage';
 import { structures } from './structures';
@@ -33,6 +34,7 @@ export const config = Object.freeze({
   recursion,
   sandbox,
   settings,
+  shortcuts,
   site,
   storage,
   structures,

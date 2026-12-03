@@ -1,7 +1,7 @@
 'use client';
 
 import { Dialog as DialogPrimitive } from 'radix-ui';
-import type { ReactElement, ReactNode } from 'react';
+import { useRef, type ReactElement, type ReactNode } from 'react';
 
 import { IconButton } from './icon-button';
 
@@ -45,6 +45,9 @@ function Overlay({
   children,
 }: OverlayProps & { shell: keyof typeof SHELLS }) {
   const classes = SHELLS[shell];
+  // Opened without a Radix trigger (a key, or a button that isn't one), Radix would send focus to
+  // the missing trigger on close, so it'd land on <body>. Return it to whatever had it instead.
+  const returnTo = useRef<HTMLElement | null>(null);
   return (
     <DialogPrimitive.Root
       {...(open === undefined ? {} : { open })}
@@ -57,6 +60,16 @@ function Overlay({
         >
           <DialogPrimitive.Content
             {...(description ? {} : { 'aria-describedby': undefined })}
+            onOpenAutoFocus={() => {
+              const active = document.activeElement;
+              returnTo.current =
+                active instanceof HTMLElement && active !== document.body ? active : null;
+            }}
+            onCloseAutoFocus={(event) => {
+              if (trigger || !returnTo.current?.isConnected) return;
+              event.preventDefault();
+              returnTo.current.focus();
+            }}
             className={`flex flex-col gap-4 overflow-y-auto bg-background text-ink ${classes.content}`}
           >
             <div className="flex items-start justify-between gap-4">
