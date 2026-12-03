@@ -6,7 +6,6 @@ import { Button } from '@/components/button';
 import { Dialog } from '@/components/dialog';
 import { Icon } from '@/components/icon';
 import type { IconName } from '@/components/icons';
-import { OverMeadow } from '@/components/meadow-backdrop';
 import { SegmentedControl, type SegmentOption } from '@/components/segmented-control';
 import { Switch } from '@/components/switch';
 import { config, type CodeLanguage, type ReducedMotionChoice, type ThemeChoice } from '@/config';
@@ -47,7 +46,7 @@ const STORAGE_PROBLEMS: Record<Exclude<StorageStatus, 'saving'>, string> = {
   full: 'This browser’s storage for the site is full, so your latest changes last only until you close this tab. Freeing space, for example by clearing other sites’ data, lets saving resume.',
 };
 
-/** A group of settings laid on the meadow: its icon and name, then rows divided by rules. */
+/** A group of settings: its icon and name, then rows divided by rules. */
 function Section({
   title,
   icon,
@@ -105,18 +104,16 @@ function Row({
 export function SettingsScreen() {
   const mounted = useMounted();
   return (
-    <OverMeadow className="min-h-svh">
-      <div className="mx-auto flex w-full max-w-form flex-col gap-8 px-6 pt-28 pb-16 sm:px-10 md:pt-36 md:pb-24">
-        <header className="flex flex-col gap-2">
-          <h1 className="text-title">Settings</h1>
-          <p className="text-body text-ink-2">
-            Saved in this browser and used on every lesson. Nothing is sent anywhere.
-          </p>
-        </header>
-        {/* Saved values exist only in the browser: render them after hydration. */}
-        {mounted ? <SettingsForm /> : null}
-      </div>
-    </OverMeadow>
+    <div className="mx-auto flex w-full max-w-form flex-col gap-8 px-6 py-10 sm:px-10 md:py-14">
+      <header className="flex flex-col gap-2">
+        <h1 className="text-title">Settings</h1>
+        <p className="text-body text-ink-2">
+          Saved in this browser and used on every lesson. Nothing is sent anywhere.
+        </p>
+      </header>
+      {/* Saved values exist only in the browser: render them after hydration. */}
+      {mounted ? <SettingsForm /> : null}
+    </div>
   );
 }
 
@@ -132,7 +129,6 @@ function SettingsForm() {
       <Section title="Appearance" icon="appearance">
         <Row label="Theme" detail="System follows your device’s light or dark mode.">
           <SegmentedControl
-            frosted
             label="Theme"
             options={THEME_OPTIONS}
             value={settings.theme}
@@ -147,7 +143,6 @@ function SettingsForm() {
       <Section title="Lessons" icon="learn">
         <Row label="Code language" detail="The code panel opens in this language." stacked>
           <SegmentedControl
-            frosted
             label="Code language"
             options={LANGUAGE_OPTIONS}
             value={settings.codeLanguage}
@@ -157,7 +152,6 @@ function SettingsForm() {
         </Row>
         <Row label="Playback speed" detail="Lessons start at this speed." stacked>
           <SegmentedControl
-            frosted
             label="Playback speed"
             options={SPEED_OPTIONS}
             value={settings.defaultSpeed}
@@ -180,7 +174,6 @@ function SettingsForm() {
           detail="Steps fade instead of moving. System follows your device’s setting."
         >
           <SegmentedControl
-            frosted
             label="Reduce motion"
             options={MOTION_OPTIONS}
             value={settings.reducedMotion}
@@ -210,7 +203,7 @@ function SettingsForm() {
           </div>
           <Button
             label="Clear all progress"
-            variant="frost"
+            variant="secondary"
             className="self-start md:self-auto"
             onClick={() => {
               setCleared(false);

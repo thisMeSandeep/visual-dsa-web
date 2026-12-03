@@ -36,6 +36,7 @@ import { InlineLegend } from '@/viz/inline-legend';
 import { OperationCounters } from '@/viz/operation-counters';
 import { Visualization } from '@/viz/visualization';
 
+import { ChapterLine } from './chapter-line';
 import { ChapterPanel } from './chapter-panel';
 import { LegendDialog } from './legend-dialog';
 import { ReferenceDialog } from './reference-dialog';
@@ -155,6 +156,8 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
   const canBack = useCanGoBack(player);
   const canForward = useCanGoForward(player);
   const chapter = chapterAt(lesson, index);
+  const chapterNumber = chapter ? lesson.chapters.indexOf(chapter) + 1 : 0;
+  const chapterStarting = chapter !== undefined && chapter.firstStep === index;
   const [chaptersOpen, setChaptersOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [referenceOpen, setReferenceOpen] = useState(false);
@@ -255,11 +258,21 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
                 />
               ) : null}
             </div>
-            {/* The step's caption, centred under the drawing it describes. Two lines are kept
-                for it, so the canvas doesn't resize between steps. */}
-            <p className="mx-auto flex min-h-14 max-w-prose items-center justify-center px-2 text-center text-body text-balance text-ink-2 md:text-caption">
-              <span>{step ? <RichText text={captionText(step.caption)} /> : null}</span>
-            </p>
+            {/* The chapter, then the step's caption, centred under the drawing it describes. Two
+                lines are kept for the caption, so the canvas doesn't resize between steps. */}
+            <div className="mx-auto flex max-w-prose flex-col items-center gap-1 px-2">
+              {chapter ? (
+                <ChapterLine
+                  chapter={chapter}
+                  number={chapterNumber}
+                  count={lesson.chapters.length}
+                  starting={chapterStarting}
+                />
+              ) : null}
+              <p className="flex min-h-14 items-center justify-center text-center text-body text-balance text-ink-2 md:text-caption">
+                <span>{step ? <RichText text={captionText(step.caption)} /> : null}</span>
+              </p>
+            </div>
           </div>
           {sample ? (
             <section
@@ -324,7 +337,9 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
       </main>
       {/* Read after each step: what the caption says, then what the drawing shows. */}
       <p aria-live="polite" aria-atomic className="sr-only">
-        {step ? `${plainCaption(captionText(step.caption))} ${step.a11y}` : ''}
+        {step
+          ? `${chapter && chapterStarting ? `New chapter, ${chapterNumber} of ${lesson.chapters.length}: ${chapter.title}. ` : ''}${plainCaption(captionText(step.caption))} ${step.a11y}`
+          : ''}
       </p>
       <p role="status" className="sr-only">
         {link.result === 'copied'

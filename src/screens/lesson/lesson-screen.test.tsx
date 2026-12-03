@@ -97,6 +97,18 @@ describe('LessonScreen', () => {
     );
   });
 
+  it('says when a new chapter begins, then names the chapter quietly', () => {
+    const second = lesson.chapters[1]!;
+    const count = lesson.chapters.length;
+    open(`step=${second.firstStep}`);
+    expect(screen.getByText(`Chapter 1 of ${count} · ${lesson.chapters[0]!.title}`)).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
+    expect(screen.getByText(`New chapter · 2 of ${count} · ${second.title}`)).toBeDefined();
+    expect(screen.getByText(new RegExp(`^New chapter, 2 of ${count}: `))).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
+    expect(screen.getByText(`Chapter 2 of ${count} · ${second.title}`)).toBeDefined();
+  });
+
   it('opens the reference sheet with R and the legend with L; Escape closes them', async () => {
     open();
     fireEvent.keyDown(document.body, { key: 'r' });

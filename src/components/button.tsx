@@ -20,8 +20,6 @@ const VARIANTS = {
   glass: 'glass border-hairline border-glass-line text-on-image focus-visible:outline-on-image',
   /** Opaque and quiet: a second action on a tinted panel, where a tint on a tint loses contrast. */
   neutral: 'border-hairline border-line-input/40 bg-surface-raised text-ink',
-  /** Over the pastel meadow (Settings): frosted glass. */
-  frost: 'frost border-hairline border-line text-ink',
 } as const;
 
 const SIZES = {
