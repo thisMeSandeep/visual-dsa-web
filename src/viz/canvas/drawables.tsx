@@ -5,15 +5,24 @@
  * Motion values that Motion animates frame by frame; colours are `var(--color-…)` references
  * that CSS transitions, so a state change and a theme switch both cross-fade.
  */
-import { motion, useTransform } from 'motion/react';
-import type { CSSProperties } from 'react';
+import { animate, motion, useMotionValue, useTransform, type MotionValue } from 'motion/react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 
 import { colorVar, type VizSizes } from '@/theme';
 
 import { boxPaint, STATE_PAINT } from '../state-style';
 import { measureText } from './measure';
+import { mixPath, sameShape, splitPath } from './path-tween';
 import type { CanvasTimings } from './timing';
-import { cssEase, FADE_EASE, MOVE_EASE, TransformGroup, useArcLift, useTween } from './tween';
+import {
+  cssEase,
+  FADE_EASE,
+  MOVE_EASE,
+  seconds,
+  TransformGroup,
+  useArcLift,
+  useTween,
+} from './tween';
 import type {
   BoxDrawable,
   CalloutDrawable,
@@ -186,13 +195,40 @@ function Line({ drawable, exiting, context }: Props<LineDrawable>) {
   );
 }
 
-/* Path: fixed shapes such as the stack container ------------------------------------------------- */
+/* Path: containers, ground lines and curves -------------------------------------------------------- */
+
+/** A path's `d`, moving with the elements when it changes shape-for-shape (path-tween.ts). */
+function usePathTween(d: string, ms: number): MotionValue<string> {
+  const value = useMotionValue(d);
+  const shown = useRef(d);
+  useEffect(() => {
+    const from = splitPath(shown.current);
+    const to = splitPath(d);
+    if (ms <= 0 || !sameShape(from, to)) {
+      shown.current = d;
+      value.jump(d);
+      return;
+    }
+    const controls = animate(0, 1, {
+      duration: seconds(ms),
+      ease: [...MOVE_EASE],
+      onUpdate: (t) => {
+        shown.current = mixPath(from, to, t);
+        value.set(shown.current);
+      },
+    });
+    return () => controls.stop();
+  }, [d, ms, value]);
+  return value;
+}
+
 function Path({ drawable, exiting, context }: Props<PathDrawable>) {
   const { sizes, timings } = context;
   const opacity = usePresence(exiting, timings);
+  const d = usePathTween(drawable.path, timings.move);
   return (
     <motion.path
-      d={drawable.path}
+      d={d}
       style={{
         ...paintTransition(timings),
         opacity,

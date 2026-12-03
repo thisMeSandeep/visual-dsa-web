@@ -9,6 +9,8 @@ import type { RendererId } from '@/engine/core/renderer';
 import { PlaceholderRenderer } from './placeholder';
 import { AnalogyRenderer } from './analogy/renderer';
 import { ArrayRenderer } from './array/renderer';
+import { CallStackRenderer } from './call-stack/renderer';
+import { GrowthChartRenderer } from './growth-chart/renderer';
 import { HashTableRenderer } from './hash-table/renderer';
 import { LinkedListRenderer } from './linked-list/renderer';
 import { QueueRenderer } from './queue/renderer';
@@ -21,12 +23,12 @@ export const RENDERERS: Record<RendererId, ComponentType<RendererProps>> = {
   'linked-list': LinkedListRenderer,
   queue: QueueRenderer,
   'hash-table': HashTableRenderer,
-  'growth-chart': PlaceholderRenderer,
+  'growth-chart': GrowthChartRenderer,
   analogy: AnalogyRenderer,
   tree: PlaceholderRenderer,
   graph: PlaceholderRenderer,
   table: PlaceholderRenderer,
-  'call-stack': PlaceholderRenderer,
+  'call-stack': CallStackRenderer,
   forest: PlaceholderRenderer,
   'dp-table': PlaceholderRenderer,
   grid: PlaceholderRenderer,
