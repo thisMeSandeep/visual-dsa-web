@@ -2,7 +2,7 @@
 
 An independent web app that teaches data structures and algorithms through step-by-step animated visualisations. Each topic has **Learn** (guided lesson), **Play** (sandbox) and **Practice** (quizzes). It started from a one-time copy of the mobile app's platform-free code (`../visual-dsa`) and owns that code from then on. It has no backend, database or auth: everything a learner saves stays in their browser.
 
-**Status:** Steps 0.1–0.2 are done. Work proceeds one step at a time from `docs/Implementation-plan.md`. Find the current step by comparing `git log` with the plan's commit messages.
+**Status:** Phase 0 (Steps 0.1–0.3) is done. Work proceeds one step at a time from `docs/Implementation-plan.md`. Find the current step by comparing `git log` with the plan's commit messages.
 
 @AGENTS.md
 
@@ -26,7 +26,7 @@ The mobile app's `docs/VISUAL-SPEC.md` (the look) and `docs/ALGORITHM-CATALOG.md
 3. **Self-contained.** Nothing imports from, links to or reads from `../visual-dsa` at build or run time. Copying from it happens only in Step 0.2 or a deliberate porting step.
 4. **No backend.** No server, database or auth. Small state read at startup goes in `localStorage`; data that grows goes in IndexedDB. Only `src/stores/storage.ts` touches either (`docs/tech-stack.md` §9).
 5. **Bun, not npm.** `bun add` for packages, `bun run <script>` for scripts, and `bun run test` for tests (**never** `bun test`, which starts Bun's own runner instead of Vitest).
-6. **No hard-coded values.** Colours, fonts, sizes and breakpoints live only in `src/theme/tokens.css`. Tunable constants live only in `src/config/`. No arbitrary Tailwind values (`bg-[#…]`) and no Tailwind default palette. Lint enforces this from Step 0.3.
+6. **No hard-coded values.** Colours, fonts, sizes and breakpoints live only in `src/theme/tokens.css`. Tunable constants live only in `src/config/`. No arbitrary Tailwind values (`bg-[#…]`) and no Tailwind default palette. Lint enforces this.
 7. **Respect the boundaries** (`docs/tech-stack.md` §12): `src/engine/` is pure TypeScript (imports only `config/`, no React or DOM); `src/app/` holds routes only; `viz/` never imports `content/`; browser-only APIs only in client components.
 8. **Static export.** `next.config.ts` builds with `output: 'export'`. No middleware, server actions or request-time rendering. `cacheComponents` and `partialPrefetching` stay off, because static export doesn't support them. Dynamic routes need `generateStaticParams`, and `useSearchParams` needs a `<Suspense>` boundary.
 9. **Don't trust memory for library APIs.** Read the docs bundled in `node_modules/next/dist/docs/` for Next.js, and the current docs for Tailwind, Motion and Radix, before using an API.
@@ -50,7 +50,7 @@ bun install            # install dependencies
 bun run dev            # dev server at http://localhost:3000
 bun run build          # static export to out/
 bun run start          # serve out/ locally (after a build)
-bun run lint           # ESLint
+bun run lint           # ESLint, boundaries and no-hard-coding rules; warnings fail too
 bun run typecheck      # route types, then tsc on the app and on scripts/
 bun run format         # Prettier (format:check in CI)
 bun run test           # Vitest, once (test:watch to keep it running). Never `bun test`.

@@ -6,7 +6,7 @@
     "dev": "bun run highlight && next dev",
     "build": "bun run highlight && next build",
     "start": "serve out",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p scripts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
