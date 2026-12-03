@@ -7,14 +7,16 @@ import type { ComponentType } from 'react';
 import type { RendererId } from '@/engine/core/renderer';
 
 import { PlaceholderRenderer } from './placeholder';
+import { ArrayRenderer } from './array/renderer';
+import { QueueRenderer } from './queue/renderer';
 import { StackRenderer } from './stack/renderer';
 import type { RendererProps } from './types';
 
 export const RENDERERS: Record<RendererId, ComponentType<RendererProps>> = {
   stack: StackRenderer,
-  array: PlaceholderRenderer,
+  array: ArrayRenderer,
   'linked-list': PlaceholderRenderer,
-  queue: PlaceholderRenderer,
+  queue: QueueRenderer,
   'hash-table': PlaceholderRenderer,
   'growth-chart': PlaceholderRenderer,
   analogy: PlaceholderRenderer,

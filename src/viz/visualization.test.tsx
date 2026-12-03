@@ -12,7 +12,8 @@ describe('renderer registry', () => {
   it('has a component for every renderer id, and the real stack renderer', () => {
     for (const id of RENDERER_IDS) expect(RENDERERS[id]).toBeDefined();
     expect(RENDERERS.stack).toBe(StackRenderer);
-    expect(RENDERERS.queue).toBe(PlaceholderRenderer);
+    expect(RENDERERS.queue).not.toBe(PlaceholderRenderer);
+    expect(RENDERERS.tree).toBe(PlaceholderRenderer);
   });
 });
 

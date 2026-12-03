@@ -1,6 +1,15 @@
 import { useEffect, useState, useSyncExternalStore, type RefObject } from 'react';
 
-const fontsLoaded = () => document.fonts.status === 'loaded';
+/**
+ * Latched: once the page's fonts have loaded, later loads (a weight first used by a caption, say)
+ * flip `document.fonts.status` back to "loading" for a moment, and the canvas must not unmount
+ * and remount for that. Its text is mono, which is loaded by then.
+ */
+let fontsSettled = false;
+const fontsLoaded = () => {
+  if (!fontsSettled && document.fonts.status === 'loaded') fontsSettled = true;
+  return fontsSettled;
+};
 const subscribeFonts = (onChange: () => void) => {
   let live = true;
   void document.fonts.ready.then(() => live && onChange());
