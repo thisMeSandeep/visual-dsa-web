@@ -102,7 +102,6 @@ const TEXT_STYLES = [
   ['body-sm', 'Explanations, button labels', 'Continue where you left off'],
   ['label', 'Secondary lines, stat labels', '5 chapters · 12 minutes'],
   ['overline', 'Section labels', 'Linear structures'],
-  ['tab', 'Tab bar labels', 'Practice'],
   ['value-xl', 'Quiz answer numbers', 'O(log n)'],
   ['value-lg', 'Canvas cell values', '42'],
   ['value', 'Stack items, stats, callouts', 'h("Sid") = 288'],
@@ -119,7 +118,6 @@ const RADII = ['rounded-sm', 'rounded-md', 'rounded-lg', 'rounded-xl', 'rounded-
 const OTHER_VARS = [
   '--spacing-touch',
   '--spacing-top-bar',
-  '--spacing-tab-bar',
   '--container-content',
   '--container-prose',
   '--breakpoint-sm',
@@ -179,7 +177,7 @@ export function TokensScreen() {
     <main className="mx-auto flex max-w-content flex-col gap-12 px-6 py-10">
       <header className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
-          <h1 className="text-display font-bold">Design tokens</h1>
+          <h1 className="text-display">Design tokens</h1>
           <p className="max-w-prose text-body text-ink-2">
             Every colour, size and text style in src/theme/tokens.css, live. Switch the theme and
             accent to check each one; the values update with them.

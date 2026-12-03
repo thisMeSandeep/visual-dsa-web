@@ -51,7 +51,7 @@ export function CanvasScreen() {
 
   return (
     <main className="mx-auto flex max-w-content flex-col gap-6 px-6 py-10 text-ink">
-      <h1 className="text-title font-bold">Canvas</h1>
+      <h1 className="text-title">Canvas</h1>
       <div className="flex flex-wrap items-center gap-4">
         <SegmentedControl
           label="Theme"

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 // cover: the page runs under a notched phone's rounded corners, and env(safe-area-inset-*) keeps
-// the tab bar clear of the home indicator.
+// the players' bottom controls clear of the home indicator.
 export const viewport: Viewport = { viewportFit: 'cover' };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

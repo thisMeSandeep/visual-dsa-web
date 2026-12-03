@@ -293,15 +293,10 @@
   --spacing-touch: 2.75rem; /* 44px: the smallest target for a finger */
   --spacing-top-bar: 3.5rem; /* top bar, medium and wide screens */
   --spacing-canvas-stacked: 20rem; /* least canvas height when the sandbox dock sits under it */
-  --spacing-tab-bar: 4rem; /* floating tab bar, below md */
-  /* The tab bar's gap from the bottom edge, above the home indicator on notched phones. */
-  --spacing-tab-bar-gap: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
   --spacing-safe-bottom: max(
     1rem,
     env(safe-area-inset-bottom, 0px)
   ); /* bottom padding that clears a phone's home indicator */
-  /* Room kept under a page's content so the floating tab bar never covers its end. */
-  --spacing-tab-bar-room: calc(var(--spacing-tab-bar) + var(--spacing-tab-bar-gap) + 1.5rem);
   --container-content: 72rem; /* widest reading column: Home's grid, Practice, Settings */
   --container-prose: 40rem; /* running text: summaries, reference sheets */
   --container-dialog: 32rem; /* centred dialogs */
@@ -317,42 +312,55 @@
   --breakpoint-xl: 80rem;
 
   --radius-*: initial;
-  --radius-sm: 10px; /* canvas cells, nodes, callouts */
-  --radius-md: 12px; /* chapter rows, inputs, context blocks */
-  --radius-lg: 16px; /* buttons, quiz tiles */
-  --radius-xl: 24px; /* cards and panels */
+  /* Web scale: tight corners read crisp at desk distance. The canvas has its own (--viz-radius). */
+  --radius-sm: 6px; /* small controls, chips, callouts */
+  --radius-md: 8px; /* buttons, inputs, chapter rows, context blocks */
+  --radius-lg: 10px; /* quiz tiles, panels inside a page */
+  --radius-xl: 14px; /* cards and dialogs */
   --radius-full: 9999px; /* pills */
 
-  /* Font roles: Manrope and JetBrains Mono, loaded in src/theme/fonts.ts (font-sans, font-mono). */
+  /* Font roles: Schibsted Grotesk and JetBrains Mono, loaded in src/theme/fonts.ts (font-sans, font-mono). */
   --font-*: initial;
   --font-sans: var(--font-family-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-family-mono), ui-monospace, monospace;
 
-  /* Only the weights fonts.ts loads, so no weight is ever faked by the browser. */
+  /* The sans is a variable font (400–900); these are the only weights the site uses. The mono
+     loads these three too, so no weight is ever faked by the browser. */
   --font-weight-*: initial;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
-  --font-weight-bold: 700;
+  /* "Bold" is Schibsted's 600: firm enough for emphasis, never heavy. Headings take their weight
+     from the type scale below, so they don't need a weight class. */
+  --font-weight-bold: 600;
 
   /* Type scale. Each size carries its line height and letter spacing (em, so it scales with the size). */
   --text-*: initial;
 
-  --text-display: 2.125rem; /* 34px: screen titles */
-  --text-display--line-height: 2.375rem;
-  --text-display--letter-spacing: -0.02em;
+  /* Headings are medium (500) and tightly tracked: size carries them, not weight. */
+  --text-hero: 3.25rem; /* 52px: Home's headline, md and up */
+  --text-hero--line-height: 3.5rem;
+  --text-hero--letter-spacing: -0.035em;
+  --text-hero--font-weight: 500;
 
-  --text-title: 1.75rem; /* 28px: quiz questions */
-  --text-title--line-height: 2.1875rem;
-  --text-title--letter-spacing: -0.01em;
+  --text-display: 2.25rem; /* 36px: screen titles; Home's headline on a phone */
+  --text-display--line-height: 2.625rem;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 500;
 
-  --text-headline: 1.625rem; /* 26px: card titles */
-  --text-headline--line-height: 2rem;
+  --text-title: 1.75rem; /* 28px: page titles, quiz questions */
+  --text-title--line-height: 2.25rem;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 500;
+
+  --text-headline: 1.25rem; /* 20px: section headings */
+  --text-headline--line-height: 1.75rem;
   --text-headline--letter-spacing: -0.01em;
+  --text-headline--font-weight: 600;
 
-  --text-caption: 1.1875rem; /* 19px: lesson step captions, the main reading text */
+  --text-caption: 1.125rem; /* 18px: lesson step captions, the main reading text */
   --text-caption--line-height: 1.75rem;
 
-  --text-body: 1.0625rem; /* 17px: summaries, list titles */
+  --text-body: 1rem; /* 16px: summaries, list titles */
   --text-body--line-height: 1.625rem;
 
   --text-body-sm: 0.9375rem; /* 15px: explanations, button labels */
@@ -364,9 +372,6 @@
   --text-overline: 0.75rem; /* 12px: section labels */
   --text-overline--line-height: 1rem;
   --text-overline--letter-spacing: 0.1em;
-
-  --text-tab: 0.75rem; /* 12px: tab bar labels */
-  --text-tab--line-height: 1rem;
 
   --text-value-xl: 1.75rem; /* 28px: quiz answer numbers */
   --text-value-xl--line-height: 2.125rem;

@@ -4,12 +4,11 @@
  * contacts Google. Each family is a CSS variable on <html>; tokens.css maps the role tokens
  * (--font-sans, --font-mono) onto them, so swapping a typeface is a change here only.
  */
-import { JetBrains_Mono, Manrope } from 'next/font/google';
+import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
 
-/** UI text. */
-const sans = Manrope({
+/** UI text. One variable file (400–900); tokens.css names the weights the site uses. */
+const sans = Schibsted_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
   variable: '--font-family-sans',
   display: 'swap',
 });
@@ -17,7 +16,7 @@ const sans = Manrope({
 /** Values, indices, pointers, code and counters. */
 const mono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: ['400', '500', '700'],
   variable: '--font-family-mono',
   display: 'swap',
 });

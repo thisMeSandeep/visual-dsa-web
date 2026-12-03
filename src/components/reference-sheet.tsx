@@ -83,7 +83,7 @@ export function ReferenceSheet({ reference, level = 'h3' }: ReferenceSheetProps)
           aria-labelledby={`reference-${tab.id}`}
           className="flex flex-col gap-3 text-body text-ink-2"
         >
-          <Heading id={`reference-${tab.id}`} className="text-headline font-bold text-ink">
+          <Heading id={`reference-${tab.id}`} className="text-headline text-ink">
             {tab.title}
           </Heading>
           {tab.blocks.map((block, index) => (

@@ -8,7 +8,7 @@ import { ICONS, type IconName } from './icons';
  */
 export type IconWeight = 'regular' | 'fill' | 'duotone';
 
-/** xs 18 (in buttons) · sm 20 (small icon buttons) · md 22 (headers) · lg 24 (tab bar) */
+/** xs 18 (in buttons) · sm 20 (small icon buttons) · md 22 (headers) · lg 24 */
 export type IconSize = 'xs' | 'sm' | 'md' | 'lg';
 
 export type IconProps = {

@@ -79,9 +79,7 @@ function Overlay({
             className={`flex flex-col gap-4 overflow-y-auto bg-background text-ink ${classes.content} ${width}`}
           >
             <div className="flex items-start justify-between gap-4">
-              <DialogPrimitive.Title className="pt-2 text-headline font-bold">
-                {title}
-              </DialogPrimitive.Title>
+              <DialogPrimitive.Title className="pt-2 text-headline">{title}</DialogPrimitive.Title>
               <DialogPrimitive.Close asChild>
                 <IconButton icon="close" label="Close" tooltip={false} className="-mr-2.5" />
               </DialogPrimitive.Close>

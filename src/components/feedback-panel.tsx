@@ -57,7 +57,7 @@ export function FeedbackPanel({
   return (
     <div role="status" className={`flex flex-col gap-4 rounded-xl p-5 ${spec.surface}`}>
       <div className="flex flex-col gap-1.5">
-        <p className={`flex items-center gap-2 text-headline font-bold ${spec.title}`}>
+        <p className={`flex items-center gap-2 text-headline ${spec.title}`}>
           <Icon name={spec.icon} tone={spec.iconTone} />
           {title}
         </p>

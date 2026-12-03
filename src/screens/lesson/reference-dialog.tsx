@@ -29,7 +29,7 @@ export function ReferenceDialog({
       size="wide"
     >
       <section aria-labelledby="dialog-scales" className="flex flex-col gap-3">
-        <h3 id="dialog-scales" className="text-headline font-bold">
+        <h3 id="dialog-scales" className="text-headline">
           How it scales
         </h3>
         <StatStrip items={topic.complexity} />

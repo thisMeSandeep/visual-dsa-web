@@ -10,7 +10,6 @@ const VARIANTS = {
   'body-sm': 'text-body-sm font-sans',
   label: 'text-label font-sans',
   overline: 'text-overline font-sans uppercase',
-  tab: 'text-tab font-sans',
   // Mono: every figure the same width, so columns of numbers line up.
   'value-xl': 'text-value-xl font-mono tabular-nums',
   'value-lg': 'text-value-lg font-mono tabular-nums',

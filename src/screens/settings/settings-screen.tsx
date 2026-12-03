@@ -48,7 +48,7 @@ const STORAGE_PROBLEMS: Record<Exclude<StorageStatus, 'saving'>, string> = {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-6">
-      <h2 className="text-headline font-bold">{title}</h2>
+      <h2 className="text-headline">{title}</h2>
       {children}
     </section>
   );
@@ -72,7 +72,7 @@ export function SettingsScreen() {
   const mounted = useMounted();
   return (
     <div className="mx-auto flex max-w-prose flex-col gap-10 px-6 py-10">
-      <h1 className="text-title font-bold">Settings</h1>
+      <h1 className="text-title">Settings</h1>
       {/* Saved values exist only in the browser: render them after hydration. */}
       {mounted ? <SettingsForm /> : null}
     </div>

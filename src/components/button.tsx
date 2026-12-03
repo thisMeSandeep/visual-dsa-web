@@ -12,17 +12,19 @@ const VARIANTS = {
   /** Mode buttons on the Topic screen. */
   sandbox: 'bg-mode-sandbox-soft text-mode-sandbox-ink',
   practice: 'bg-mode-practice-soft text-mode-practice-ink',
+  /** Outlined: the second action beside a primary one. */
+  secondary: 'border-hairline border-line-input/40 text-ink',
   /** Opaque and quiet: a second action on a tinted panel, where a tint on a tint loses contrast. */
-  neutral: 'bg-surface-raised text-ink',
+  neutral: 'border-hairline border-line-input/40 bg-surface-raised text-ink',
 } as const;
 
 const SIZES = {
-  /** Height 56: main actions. */
-  md: 'h-14 rounded-lg px-6 text-body',
-  /** Height 52: buttons in a row or grid, often three to a row, so their sides stay tight. */
-  compact: 'h-13 rounded-lg px-3 text-body-sm',
-  /** Height 44 capsule, used inside cards (Resume). */
-  pill: 'h-11 rounded-full px-5 text-body-sm',
+  /** Height 44: main actions. */
+  md: 'h-11 rounded-md px-5 text-body-sm',
+  /** Height 40 (44 for a finger): buttons in a row or grid, often three to a row. */
+  compact: 'h-10 rounded-md px-3 text-body-sm pointer-coarse:h-11',
+  /** Height 36 capsule (44 for a finger), used inside cards (Resume). */
+  pill: 'h-9 rounded-full px-4 text-body-sm pointer-coarse:h-11',
 } as const;
 
 export type ButtonVariant = keyof typeof VARIANTS;
@@ -54,7 +56,7 @@ export function Button({
   className = '',
   ...rest
 }: ButtonProps) {
-  const classes = `pressable tint inline-flex shrink-0 items-center justify-center gap-2 font-bold whitespace-nowrap select-none disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
+  const classes = `pressable tint inline-flex shrink-0 items-center justify-center gap-2 font-medium whitespace-nowrap select-none disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
   const content = (
     <>
       {icon ? <Icon name={icon} size="xs" weight={iconWeight} /> : null}

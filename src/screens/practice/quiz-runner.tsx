@@ -128,7 +128,7 @@ export function QuizRunner({ title, items, closeHref, onAnswer, onFinish }: Quiz
             {title}, {QUESTION_KIND_LABELS[question.kind].toLowerCase()}
           </p>
           {/* Keyed by question, so a new one is read out when it arrives. */}
-          <h1 key={question.id} className="text-title font-bold text-balance">
+          <h1 key={question.id} className="text-title text-balance">
             {question.prompt}
           </h1>
         </div>
@@ -191,7 +191,7 @@ function Results({
     <main className="mx-auto flex min-h-dvh w-full max-w-prose flex-col gap-8 bg-background px-6 py-12 text-ink">
       <div className="flex flex-col gap-2">
         <p className="text-label text-muted">{title}</p>
-        <h1 className="text-title font-bold">{correct === total ? 'All correct' : 'Quiz done'}</h1>
+        <h1 className="text-title">{correct === total ? 'All correct' : 'Quiz done'}</h1>
         <p className="font-mono text-value-xl font-bold tabular-nums">
           {correct} / {total}
           <span className="sr-only"> correct</span>
@@ -199,7 +199,7 @@ function Results({
       </div>
       {missed.length > 0 ? (
         <section aria-labelledby="missed" className="flex flex-col gap-3">
-          <h2 id="missed" className="text-headline font-bold">
+          <h2 id="missed" className="text-headline">
             On your revise list
           </h2>
           <ul className="flex list-disc flex-col gap-2 pl-5 text-body text-ink-2">

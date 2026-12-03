@@ -16,7 +16,7 @@ export function PracticeScreen() {
   return (
     <div className="mx-auto flex max-w-content flex-col gap-10 px-6 py-8 md:py-12">
       <header className="flex max-w-prose flex-col gap-2">
-        <h1 className="text-title font-bold">Practice</h1>
+        <h1 className="text-title">Practice</h1>
         <p className="text-body text-ink-2">
           Quizzes for each topic, and the questions you missed.
         </p>
@@ -24,7 +24,7 @@ export function PracticeScreen() {
       <NextUpCard quizzes={QUIZZES} />
       <section aria-labelledby="quizzes" className="flex flex-col gap-4">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 id="quizzes" className="text-headline font-bold">
+          <h2 id="quizzes" className="text-headline">
             Topic quizzes
           </h2>
           <QuizzesTried quizzes={QUIZZES} />

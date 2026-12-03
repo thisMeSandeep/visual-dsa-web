@@ -31,7 +31,7 @@ The mobile app's `docs/VISUAL-SPEC.md` (the look) and `docs/ALGORITHM-CATALOG.md
 8. **Static export.** `next.config.ts` builds with `output: 'export'`. No middleware, server actions or request-time rendering. `cacheComponents` and `partialPrefetching` stay off, because static export doesn't support them. Dynamic routes need `generateStaticParams`, and `useSearchParams` needs a `<Suspense>` boundary.
 9. **Don't trust memory for library APIs.** Read the docs bundled in `node_modules/next/dist/docs/` for Next.js, and the current docs for Tailwind, Motion and Radix, before using an API.
 10. **Use skills.** Load the matching project skill before working in an area (table in the plan): `next-best-practices`, `vercel-react-best-practices`, `frontend-design`, `web-design-guidelines`, `vitest`, `playwright-best-practices`. `review-animations` can only be started by the user (`/review-animations`), so at the end of a step that adds motion, ask them to run it.
-11. **Distinctive, not generic.** Cream and charcoal neutrals (no pure white or black), the accent for actions, orange for "look here now", green for correct, Phosphor icons without background tiles, Manrope and JetBrains Mono. No shadcn defaults, Inter, Geist, Lucide, gradients or emoji.
+11. **Distinctive, not generic.** Cream and charcoal neutrals (no pure white or black), the accent for actions, orange for "look here now", green for correct, Phosphor icons without background tiles, Schibsted Grotesk and JetBrains Mono. No shadcn defaults, Inter, Geist, Lucide, gradients or emoji.
 
 ## Stack at a glance
 

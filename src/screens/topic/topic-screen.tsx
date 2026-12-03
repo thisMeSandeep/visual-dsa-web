@@ -27,12 +27,12 @@ export function TopicScreen({ topic }: { topic: TopicMeta }) {
             <TopicGlyph glyph={topic.glyph} category={topic.category} size="sm" />
             {CATEGORY_LABELS[topic.category]}
           </p>
-          <h1 className="text-display font-bold">{topic.title}</h1>
+          <h1 className="text-display">{topic.title}</h1>
           <p className="text-body text-ink-2">{topic.summary}</p>
         </header>
         <TopicActions topic={topic} />
         <section aria-labelledby="scales" className="flex flex-col gap-3">
-          <h2 id="scales" className="text-headline font-bold">
+          <h2 id="scales" className="text-headline">
             How it scales
           </h2>
           <StatStrip items={topic.complexity} />

@@ -4,6 +4,7 @@ import { code } from './code';
 import { engine } from './engine';
 import { features } from './features';
 import { graph } from './graph';
+import { home } from './home';
 import { motion } from './motion';
 import { patterns } from './patterns';
 import { player } from './player';
@@ -27,6 +28,7 @@ export const config = Object.freeze({
   engine,
   features,
   graph,
+  home,
   motion,
   patterns,
   player,

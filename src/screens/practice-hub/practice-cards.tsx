@@ -68,7 +68,7 @@ export function NextUpCard({ quizzes }: { quizzes: readonly QuizEntry[] }) {
       <div className="flex items-start gap-4">
         <div className="flex flex-1 flex-col gap-1">
           <p className="text-label font-bold text-mode-practice-ink">Next up</p>
-          <h2 id="next-up" className="text-headline font-bold">
+          <h2 id="next-up" className="text-headline">
             {title}
           </h2>
           <p className="text-body-sm text-ink-2">{detail}</p>

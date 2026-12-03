@@ -35,7 +35,7 @@ function Revise() {
     return (
       <main className="mx-auto flex min-h-dvh max-w-prose flex-col justify-center gap-6 px-6 text-ink">
         <div className="flex flex-col gap-2">
-          <h1 className="text-title font-bold">Nothing to revise</h1>
+          <h1 className="text-title">Nothing to revise</h1>
           <p className="text-body text-ink-2">
             Questions you miss in a quiz land here, ready to try again.
           </p>

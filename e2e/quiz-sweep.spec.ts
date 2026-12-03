@@ -49,6 +49,9 @@ for (const topicId of TOPIC_IDS) {
       await page.keyboard.press('Enter');
     }
     await expect(page.getByText(`${total - 1} / ${total}`)).toBeVisible();
+    // The score is the first text in mono bold; let its font finish loading before navigating, or
+    // Firefox logs the cut-off download as an error.
+    await page.evaluate(() => document.fonts.ready);
 
     // The best score shows on Practice after a reload.
     await page.goto('/practice');

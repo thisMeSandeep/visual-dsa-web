@@ -77,7 +77,7 @@ export function ChapterList({ topic }: { topic: TopicMeta }) {
   return (
     <section aria-labelledby="chapters" className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 id="chapters" className="text-headline font-bold">
+        <h2 id="chapters" className="text-headline">
           Chapters
         </h2>
         <p className="text-label text-muted">
