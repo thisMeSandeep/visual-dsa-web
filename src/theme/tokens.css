@@ -310,10 +310,16 @@
   --radius-xl: 24px; /* cards and panels */
   --radius-full: 9999px; /* pills */
 
-  /* Font roles. Step 1.2 fills them with Manrope and JetBrains Mono through next/font. */
+  /* Font roles: Manrope and JetBrains Mono, loaded in src/theme/fonts.ts (font-sans, font-mono). */
   --font-*: initial;
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, monospace;
+  --font-sans: var(--font-family-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-family-mono), ui-monospace, monospace;
+
+  /* Only the weights fonts.ts loads, so no weight is ever faked by the browser. */
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
 
   /* Type scale. Each size carries its line height and letter spacing (em, so it scales with the size). */
   --text-*: initial;

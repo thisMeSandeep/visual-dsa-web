@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 
+import { AppText, type TextVariant } from '@/components/app-text';
 import { config, type AccentChoice, type ThemeChoice } from '@/config';
 import { useSettings } from '@/stores/settings';
 import {
@@ -92,21 +93,24 @@ const UNGROUPED = COLOR_TOKENS.filter(
 
 /** Every text style, with what it's for. */
 const TEXT_STYLES = [
-  ['text-display', 'Screen titles', 'Data structures, step by step'],
-  ['text-title', 'Quiz questions', 'What does pop() return here?'],
-  ['text-headline', 'Card titles', 'Binary search tree'],
-  ['text-caption', 'Lesson captions', 'Push 7: it goes on top, and top now points at it.'],
-  ['text-body', 'Summaries, list titles', 'A stack keeps its items in the order they arrived.'],
-  ['text-body-sm', 'Explanations, button labels', 'Continue where you left off'],
-  ['text-label', 'Secondary lines, stat labels', '5 chapters · 12 minutes'],
-  ['text-overline', 'Section labels', 'Linear structures'],
-  ['text-tab', 'Tab bar labels', 'Practice'],
-  ['text-value-xl', 'Quiz answer numbers', 'O(log n)'],
-  ['text-value-lg', 'Canvas cell values', '42'],
-  ['text-value', 'Stack items, stats, callouts', 'h("Sid") = 288'],
-  ['text-code', 'Code panel', 'while (low <= high) {'],
-  ['text-index', 'Indices, step counters', '0 1 2 3 4'],
-] as const;
+  ['display', 'Screen titles', 'Data structures, step by step'],
+  ['title', 'Quiz questions', 'What does pop() return here?'],
+  ['headline', 'Card titles', 'Binary search tree'],
+  ['caption', 'Lesson captions', 'Push 7: it goes on top, and top now points at it.'],
+  ['body', 'Summaries, list titles', 'A stack keeps its items in the order they arrived.'],
+  ['body-sm', 'Explanations, button labels', 'Continue where you left off'],
+  ['label', 'Secondary lines, stat labels', '5 chapters · 12 minutes'],
+  ['overline', 'Section labels', 'Linear structures'],
+  ['tab', 'Tab bar labels', 'Practice'],
+  ['value-xl', 'Quiz answer numbers', 'O(log n)'],
+  ['value-lg', 'Canvas cell values', '42'],
+  ['value', 'Stack items, stats, callouts', 'h("Sid") = 288'],
+  ['code', 'Code panel', 'while (low <= high) {'],
+  ['index', 'Indices, step counters', '0 1 2 3 4'],
+] as const satisfies readonly (readonly [TextVariant, string, string])[];
+
+/** Mixed widths of digit, to show the mono figures stay in columns. */
+const FIGURES = ['1,111', '88,888', '4,096', '1,000,000', '70.5'] as const;
 
 const RADII = ['rounded-sm', 'rounded-md', 'rounded-lg', 'rounded-xl', 'rounded-full'] as const;
 
@@ -193,7 +197,7 @@ export function TokensScreen() {
         )}
         {COLOR_GROUPS.map((group) => (
           <div key={group.title} className="flex flex-col gap-3">
-            <h3 className="text-body font-semibold">{group.title}</h3>
+            <h3 className="text-body font-bold">{group.title}</h3>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {group.tokens.map((token) => (
                 <Swatch
@@ -215,7 +219,7 @@ export function TokensScreen() {
         <ul className="flex flex-col gap-4">
           {config.settings.accents.map((accent) => (
             <li key={accent} className="flex flex-col gap-2">
-              <h3 className="text-body font-semibold capitalize">{accent}</h3>
+              <h3 className="text-body font-bold capitalize">{accent}</h3>
               <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {ACCENT_ROLES.map((role) => (
                   <Swatch
@@ -233,16 +237,28 @@ export function TokensScreen() {
 
       <Section title="Text">
         <ul className="flex flex-col divide-y divide-line">
-          {TEXT_STYLES.map(([className, use, sample]) => (
-            <li key={className} className="grid gap-1 py-4 md:grid-cols-4 md:gap-6">
+          {TEXT_STYLES.map(([variant, use, sample]) => (
+            <li key={variant} className="grid gap-1 py-4 md:grid-cols-4 md:gap-6">
               <div className="flex flex-col">
-                <code className="text-label text-ink-2">{className}</code>
+                <code className="text-label text-ink-2">{variant}</code>
                 <span className="text-label text-muted">{use}</span>
               </div>
-              <p className={`${className} md:col-span-3`}>{sample}</p>
+              <AppText variant={variant} as="p" className="md:col-span-3">
+                {sample}
+              </AppText>
             </li>
           ))}
         </ul>
+        <div className="flex flex-col gap-2">
+          <h3 className="text-body font-bold">Mono figures line up</h3>
+          <div className="flex w-fit flex-col items-end rounded-md bg-surface px-4 py-3">
+            {FIGURES.map((figure) => (
+              <AppText key={figure} variant="value" weight="medium">
+                {figure}
+              </AppText>
+            ))}
+          </div>
+        </div>
       </Section>
 
       <Section title="Radii">
@@ -260,13 +276,13 @@ export function TokensScreen() {
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
-            className="min-h-touch rounded-lg bg-primary px-5 text-body-sm font-semibold text-on-primary"
+            className="min-h-touch rounded-lg bg-primary px-5 text-body-sm font-bold text-on-primary"
           >
             Primary action
           </button>
           <button
             type="button"
-            className="min-h-touch rounded-lg border-control border-line-input px-5 text-body-sm font-semibold hover:bg-hover active:bg-pressed"
+            className="min-h-touch rounded-lg border-control border-line-input px-5 text-body-sm font-bold hover:bg-hover active:bg-pressed"
           >
             Hover, press and Tab to me
           </button>
@@ -387,7 +403,7 @@ function Swatch({ fill, name, value }: { fill: string; name: string; value?: str
 function ValueTable({ rows, caption }: { rows: (readonly [string, string])[]; caption: string }) {
   return (
     <table className="w-full max-w-prose text-left text-label">
-      <caption className="mb-2 text-left text-body font-semibold">{caption}</caption>
+      <caption className="mb-2 text-left text-body font-bold">{caption}</caption>
       <tbody className="divide-y divide-line">
         {rows.map(([name, value]) => (
           <tr key={name}>
