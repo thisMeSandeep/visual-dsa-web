@@ -11,6 +11,22 @@ describe('progress store', () => {
     expect(parseProgress(undefined)).toEqual(EMPTY_PROGRESS);
   });
 
+  it('clears everything, including the topic to continue, and asks to keep data after a first chapter', async () => {
+    const persist = vi.fn(async () => true);
+    vi.stubGlobal('navigator', { storage: { persisted: async () => false, persist } });
+    const { completeChapter, savePosition, clearProgress } = useProgress.getState();
+    clearProgress();
+    savePosition('stack', { chapterId: 'lifo', offset: 1 });
+    completeChapter('stack', 'lifo');
+    completeChapter('stack', 'push-pop-peek');
+    await vi.waitFor(() => expect(persist).toHaveBeenCalledOnce());
+    clearProgress();
+    const { topics, revise, lastTopicId } = useProgress.getState();
+    expect({ topics, revise, lastTopicId }).toEqual({ ...EMPTY_PROGRESS, lastTopicId: undefined });
+    expect(typeof useProgress.getState().completeChapter).toBe('function');
+    vi.unstubAllGlobals();
+  });
+
   it('loads saved progress on launch', async () => {
     const topics = {
       stack: { completedChapters: ['lifo'], last: { chapterId: 'push-pop-peek', offset: 3 } },

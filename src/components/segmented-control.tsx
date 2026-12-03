@@ -17,6 +17,8 @@ export type SegmentedControlProps<T extends string | number> = {
   onChange: (value: T) => void;
   /** Names the group for screen readers, e.g. "Theme". */
   label: string;
+  /** Let options wrap onto more rows instead of sharing one (five languages on a phone). */
+  wrap?: boolean;
   /** Layout within the parent only. */
   className?: string;
 };
@@ -27,6 +29,7 @@ export function SegmentedControl<T extends string | number>({
   value,
   onChange,
   label,
+  wrap = false,
   className = '',
 }: SegmentedControlProps<T>) {
   return (
@@ -38,13 +41,13 @@ export function SegmentedControl<T extends string | number>({
         if (option) onChange(option.value);
       }}
       orientation="horizontal"
-      className={`flex gap-1 rounded-lg bg-surface p-1 ${className}`}
+      className={`flex gap-1 rounded-lg bg-surface p-1 ${wrap ? 'flex-wrap' : ''} ${className}`}
     >
       {options.map((option) => (
         <RadioGroup.Item
           key={option.value}
           value={String(option.value)}
-          className="pressable tint flex min-h-touch flex-1 items-center justify-center gap-2 rounded-md px-3 text-body-sm font-medium text-ink-2 aria-checked:bg-surface-raised aria-checked:font-bold aria-checked:text-primary"
+          className={`pressable tint flex min-h-touch items-center justify-center gap-2 rounded-md px-3 text-body-sm font-medium text-ink-2 aria-checked:bg-surface-raised aria-checked:font-bold aria-checked:text-primary ${wrap ? 'flex-auto' : 'flex-1'}`}
         >
           {option.icon ? <Icon name={option.icon} size="xs" /> : null}
           {option.label}

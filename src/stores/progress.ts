@@ -12,7 +12,7 @@ import { persist } from 'zustand/middleware';
 
 import { config } from '@/config';
 
-import { localJSONStorage } from './storage';
+import { localJSONStorage, requestPersistentStorage } from './storage';
 
 const PositionSchema = z.object({
   chapterId: z.string(),
@@ -69,6 +69,8 @@ export type ProgressState = ProgressValues & {
   recordAnswer: (topicId: string, questionId: string, correct: boolean) => void;
   /** Saves a finished topic quiz's score, keeping the best. */
   recordQuizScore: (topicId: string, correct: number, total: number) => void;
+  /** Settings' "Clear all progress": back to a first visit. Settings are kept. */
+  clearProgress: () => void;
 };
 
 const sameQuestion = (a: ReviseItem, b: ReviseItem) =>
@@ -99,10 +101,15 @@ export const useProgress = create<ProgressState>()(
         },
         completeChapter: (topicId, chapterId) => {
           if ((get().topics[topicId] ?? EMPTY_TOPIC).completedChapters.includes(chapterId)) return;
+          const first = Object.values(get().topics).every(
+            (topic) => topic.completedChapters.length === 0,
+          );
           updateTopic(topicId, (topic) => ({
             ...topic,
             completedChapters: [...topic.completedChapters, chapterId],
           }));
+          // Now there's something worth keeping: ask the browser not to evict it (tech-stack §9.3).
+          if (first) void requestPersistentStorage();
         },
         recordAnswer: (topicId, questionId, correct) => {
           const item = { topicId, questionId };
@@ -113,6 +120,9 @@ export const useProgress = create<ProgressState>()(
             set({ revise: [...get().revise, item] });
           }
         },
+        // Replaces the state (keeping the actions): a merge would leave `lastTopicId` behind.
+        clearProgress: () =>
+          set(({ lastTopicId: _last, ...state }) => ({ ...state, ...EMPTY_PROGRESS }), true),
         recordQuizScore: (topicId, correct, total) =>
           updateTopic(topicId, (topic) => ({
             ...topic,

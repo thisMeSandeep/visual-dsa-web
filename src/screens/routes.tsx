@@ -87,10 +87,6 @@ export function ReviseScreen() {
   return <PlaceholderScreen title="Revise" note="A mixed revision session (Phase 5)." />;
 }
 
-export function SettingsScreen() {
-  return <PlaceholderScreen title="Settings" note="Theme, accent, code and motion (Step 2.2)." />;
-}
-
 /** The themed 404: unknown topics and mistyped URLs. */
 export function NotFoundScreen() {
   return (
