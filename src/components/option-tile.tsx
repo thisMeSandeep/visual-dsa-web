@@ -39,6 +39,8 @@ export type OptionTileProps = {
    * which answer was right.
    */
   disabled?: boolean;
+  /** The number key that picks it, shown from md up (where there's a keyboard). */
+  keyHint?: string;
   className?: string;
 };
 
@@ -49,6 +51,7 @@ export function OptionTile({
   layout,
   onSelect,
   disabled = false,
+  keyHint,
   className = '',
 }: OptionTileProps) {
   const badge =
@@ -62,9 +65,20 @@ export function OptionTile({
     <button
       type="button"
       aria-disabled={disabled || undefined}
+      aria-keyshortcuts={keyHint}
       onClick={disabled ? undefined : onSelect}
       className={`pressable tint flex items-center rounded-lg text-ink aria-disabled:cursor-default ${STATE_CLASS[state]} ${LAYOUT_CLASS[layout]} ${className}`}
     >
+      {keyHint ? (
+        <kbd
+          aria-hidden
+          className={`hidden font-mono text-index font-medium text-muted md:block ${
+            layout === 'text' ? '' : 'absolute top-2.5 left-3'
+          }`}
+        >
+          {keyHint}
+        </kbd>
+      ) : null}
       <span className={layout === 'text' ? 'flex-1' : undefined}>{text}</span>
       {spoken ? <span className="sr-only">, {spoken}</span> : null}
       {badge ? (

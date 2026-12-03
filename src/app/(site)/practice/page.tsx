@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { PracticeScreen } from '@/screens/routes';
+import { PracticeScreen } from '@/screens/practice-hub/practice-screen';
 
 export const metadata: Metadata = { title: 'Practice' };
 

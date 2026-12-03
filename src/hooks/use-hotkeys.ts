@@ -3,12 +3,12 @@ import { useEffect, useRef } from 'react';
 import { config } from '@/config';
 import type { ShortcutId } from '@/config/shortcuts';
 
-export type HotkeyHandlers = Partial<Record<ShortcutId, () => void>>;
+/** Each gets the key pressed, for shortcuts with several (the quiz's 1–4). */
+export type HotkeyHandlers = Partial<Record<ShortcutId, (key: string) => void>>;
 
 const OWN_KEYS =
   '[role=dialog],[role=menu],[role=slider],[role=radiogroup],[role=tablist],[role=listbox]';
-const ACTIVATES_ON_SPACE =
-  'button,a[href],summary,[role=button],[role=link],[role=switch],[role=checkbox]';
+const ACTIVATES = 'button,a[href],summary,[role=button],[role=link],[role=switch],[role=checkbox]';
 
 /** True when the key belongs to whatever has focus, not to the page's shortcuts. */
 function ownedByTarget(event: KeyboardEvent): boolean {
@@ -18,8 +18,8 @@ function ownedByTarget(event: KeyboardEvent): boolean {
   if (target.closest('input,textarea,select')) return true;
   // Dialogs, menus and sliders use the arrow keys, Home and End themselves.
   if (target.closest(OWN_KEYS)) return true;
-  // Space presses a focused button; the page shouldn't also play or pause.
-  return event.key === ' ' && target.closest(ACTIVATES_ON_SPACE) !== null;
+  // Space and Enter press a focused button; the page shouldn't also play or continue.
+  return (event.key === ' ' || event.key === 'Enter') && target.closest(ACTIVATES) !== null;
 }
 
 const normalise = (key: string) => (key.length === 1 ? key.toLowerCase() : key);
@@ -43,7 +43,7 @@ export function useHotkeys(handlers: HotkeyHandlers) {
         const run = latest.current[id as ShortcutId];
         if (run && (shortcut.keys as readonly string[]).includes(key)) {
           event.preventDefault();
-          run();
+          run(key);
           return;
         }
       }

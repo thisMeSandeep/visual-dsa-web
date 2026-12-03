@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { getTopicMeta, topicStaticParams } from '@/content/registry';
-import { TopicQuizScreen } from '@/screens/routes';
+import { TopicQuizScreen } from '@/screens/practice/topic-quiz-screen';
 
 export const dynamicParams = false;
 export const generateStaticParams = topicStaticParams;

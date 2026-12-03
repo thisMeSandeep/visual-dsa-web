@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+
 import { Button } from './button';
 import { Icon } from './icon';
 
@@ -29,6 +31,10 @@ export type FeedbackPanelProps = {
   /** An optional second action beside the main one, e.g. "See in lesson". */
   secondaryLabel?: string;
   onSecondary?: () => void;
+  /** Makes the second action a link instead. */
+  secondaryHref?: string;
+  /** Takes focus as the panel appears, so Enter (or a screen reader) carries on from here. */
+  focusAction?: boolean;
 };
 
 /** The verdict after answering a question, announced to screen readers, with what to do next. */
@@ -40,7 +46,13 @@ export function FeedbackPanel({
   onAction,
   secondaryLabel,
   onSecondary,
+  secondaryHref,
+  focusAction = false,
 }: FeedbackPanelProps) {
+  const action = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (focusAction) action.current?.focus();
+  }, [focusAction]);
   const spec = RESULTS[result];
   return (
     <div role="status" className={`flex flex-col gap-4 rounded-xl p-5 ${spec.surface}`}>
@@ -58,10 +70,15 @@ export function FeedbackPanel({
             variant="neutral"
             size="compact"
             className="flex-1"
-            {...(onSecondary ? { onClick: onSecondary } : {})}
+            {...(secondaryHref
+              ? { href: secondaryHref }
+              : onSecondary
+                ? { onClick: onSecondary }
+                : {})}
           />
         ) : null}
         <Button
+          ref={action}
           label={actionLabel}
           size="compact"
           className="flex-1"

@@ -1,0 +1,145 @@
+'use client';
+
+import { Button } from '@/components/button';
+import { Icon } from '@/components/icon';
+import { QuizCard } from '@/components/quiz-card';
+import { TopicGlyph } from '@/components/topic-glyph';
+import { config } from '@/config';
+import { getTopicMeta } from '@/content/registry';
+import type { TopicMeta } from '@/content/schema';
+import { useMounted } from '@/hooks/use-mounted';
+import { useProgress } from '@/stores/progress';
+
+import { nextUp, type NextUp } from './next-up';
+
+export type QuizEntry = { topic: TopicMeta; questions: number };
+
+const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+const quizHref = (topicId: string) => `/topic/${topicId}/practice`;
+
+/** A quiz card whose best score fills in from saved progress after hydration. */
+export function PracticeQuizCard({ entry }: { entry: QuizEntry }) {
+  const mounted = useMounted();
+  const score = useProgress((state) => state.topics[entry.topic.id]?.quiz);
+  return (
+    <QuizCard
+      topicId={entry.topic.id}
+      title={entry.topic.title}
+      glyph={entry.topic.glyph}
+      category={entry.topic.category}
+      questions={entry.questions}
+      score={mounted ? score : undefined}
+      href={quizHref(entry.topic.id)}
+    />
+  );
+}
+
+/** "3 of 27 tried", after hydration. */
+export function QuizzesTried({ quizzes }: { quizzes: readonly QuizEntry[] }) {
+  const mounted = useMounted();
+  const topics = useProgress((state) => state.topics);
+  const tried = mounted ? quizzes.filter((entry) => topics[entry.topic.id]?.quiz).length : 0;
+  return (
+    <p className="text-label text-muted">
+      {tried} of {quizzes.length} tried
+    </p>
+  );
+}
+
+/** The one thing to practise next, with a button to start it. */
+export function NextUpCard({ quizzes }: { quizzes: readonly QuizEntry[] }) {
+  const mounted = useMounted();
+  const revise = useProgress((state) => state.revise);
+  const topics = useProgress((state) => state.topics);
+  const next = nextUp(
+    mounted ? revise : [],
+    quizzes.map((entry) => ({
+      topicId: entry.topic.id,
+      questions: entry.questions,
+      score: mounted ? topics[entry.topic.id]?.quiz : undefined,
+    })),
+  );
+  const { title, detail, action, glyphs } = describe(next);
+  return (
+    <section
+      aria-labelledby="next-up"
+      className="flex max-w-prose flex-col gap-4 rounded-xl border-hairline border-line-strong bg-surface-raised p-5"
+    >
+      <div className="flex items-start gap-4">
+        <div className="flex flex-1 flex-col gap-1">
+          <p className="text-label font-bold text-mode-practice-ink">Next up</p>
+          <h2 id="next-up" className="text-headline font-bold">
+            {title}
+          </h2>
+          <p className="text-body-sm text-ink-2">{detail}</p>
+        </div>
+        {glyphs.length > 0 ? (
+          <div className="flex gap-1.5 pt-1" aria-hidden>
+            {glyphs.map((topic) => (
+              <TopicGlyph key={topic.id} glyph={topic.glyph} category={topic.category} />
+            ))}
+          </div>
+        ) : (
+          <Icon name="done" size="md" tone="success" />
+        )}
+      </div>
+      {action ? (
+        <div>
+          <Button label={action.label} icon="play" iconWeight="fill" href={action.href} />
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+/** The Next up card's words, its glyphs, and where its button goes. */
+function describe(next: NextUp): {
+  title: string;
+  detail: string;
+  action?: { label: string; href: string };
+  glyphs: TopicMeta[];
+} {
+  const metas = (ids: readonly string[]) =>
+    ids.flatMap((id) => {
+      const meta = getTopicMeta(id);
+      return meta ? [meta] : [];
+    });
+  switch (next.kind) {
+    case 'revise': {
+      const named = metas(next.topicIds);
+      const shown = named.slice(0, config.practice.revisePreviewCount);
+      const more = named.length - shown.length;
+      const names = shown.map((meta) => meta.title).join(', ');
+      return {
+        title: `Revise ${plural(next.count, 'missed question', 'missed questions')}`,
+        detail: `From ${names}${more > 0 ? ` and ${more} more` : ''}.`,
+        action: { label: 'Start revising', href: '/revise' },
+        glyphs: shown,
+      };
+    }
+    case 'try': {
+      const [meta] = metas([next.topicId]);
+      return {
+        title: `Try the ${meta?.title ?? ''} quiz`,
+        detail: `${plural(next.questions, 'question', 'questions')} you haven’t tried yet.`,
+        action: { label: 'Start the quiz', href: quizHref(next.topicId) },
+        glyphs: meta ? [meta] : [],
+      };
+    }
+    case 'improve': {
+      const [meta] = metas([next.topicId]);
+      return {
+        title: `Beat your ${next.best}/${next.total} in ${meta?.title ?? ''}`,
+        detail: 'Your lowest score so far. Missed questions go on your revise list.',
+        action: { label: 'Try again', href: quizHref(next.topicId) },
+        glyphs: meta ? [meta] : [],
+      };
+    }
+    case 'all-perfect':
+      return {
+        title: 'Every quiz is perfect',
+        detail: 'Retake any quiz below to keep it fresh.',
+        glyphs: [],
+      };
+  }
+}

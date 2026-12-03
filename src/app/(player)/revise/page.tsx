@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { ReviseScreen } from '@/screens/routes';
+import { ReviseScreen } from '@/screens/practice/revise-screen';
 
 export const metadata: Metadata = { title: 'Revise' };
 

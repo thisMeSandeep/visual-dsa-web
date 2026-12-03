@@ -1,30 +1,4 @@
 import { Button } from '@/components/button';
-import type { TopicMeta } from '@/content/schema';
-
-import { PlaceholderScreen } from './placeholder-screen';
-
-/*
- * Placeholder screens for every route (Step 2.1). Each is replaced by its real screen, in its own
- * folder under src/screens/, by the step named in its note.
- */
-
-export function TopicQuizScreen({ topic }: { topic: TopicMeta }) {
-  return <PlaceholderScreen title={`${topic.title} quiz`} note="The topic quiz (Phase 5)." />;
-}
-
-export function PracticeScreen() {
-  return (
-    <PlaceholderScreen title="Practice" note="Next up and every topic's quiz (Phase 5).">
-      <div>
-        <Button label="Revise" variant="practice" href="/revise" />
-      </div>
-    </PlaceholderScreen>
-  );
-}
-
-export function ReviseScreen() {
-  return <PlaceholderScreen title="Revise" note="A mixed revision session (Phase 5)." />;
-}
 
 /** The themed 404: unknown topics and mistyped URLs. */
 export function NotFoundScreen() {
