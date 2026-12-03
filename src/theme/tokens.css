@@ -466,6 +466,7 @@
     --viz-font-index: 12px; /* indices and bucket numbers (mono 400) */
     --viz-font-callout: 15px; /* callouts such as h("Sid") = 288 (mono 500) */
     --viz-mono-advance: 0.6; /* width of one mono character, in ems: sizes callouts in layouts */
+    --viz-arrow-angle: 30; /* degrees each side of a line that an arrowhead opens */
     --viz-label-gap: 4px; /* between a cell and its index or pointer label */
     --viz-pointer-length: 16px; /* arrow from a pointer label to its element */
     --viz-pointer-label-width: 32px; /* space kept for a pointer label such as "top" */

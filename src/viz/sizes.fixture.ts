@@ -22,6 +22,7 @@ export const SIZES: VizSizes = {
   fontIndex: 12,
   fontCallout: 15,
   monoAdvance: 0.6,
+  arrowAngle: 30,
   labelGap: 4,
   pointerLength: 16,
   pointerLabelWidth: 32,
