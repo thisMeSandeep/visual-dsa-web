@@ -1,0 +1,29 @@
+// Vertices are named A, B, C…
+// Each edge is a pair (a, b): from a to b.
+
+function buildList(vertices, edges, directed)
+  adj = a map from each vertex to an empty list // @line list-start
+  for each edge (a, b) in edges
+    adj[a].append(b) // @line list-add
+    if not directed then adj[b].append(a) // @line list-add
+  end for
+  return adj
+end function
+
+function buildMatrix(vertices, edges, directed)
+  n = number of vertices
+  matrix = an n × n grid of 0s // @line matrix-start
+  for each edge (a, b, weight) in edges
+    matrix[a][b] = weight, or 1 if unweighted // @line matrix-set
+    if not directed then matrix[b][a] = matrix[a][b] // @line matrix-set
+  end for
+  return matrix
+end function
+
+function neighbours(adj, v)
+  return adj[v] // @line neighbours
+end function
+
+function degree(adj, v)
+  return length of adj[v] // @line degree
+end function

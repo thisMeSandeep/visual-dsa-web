@@ -1,0 +1,31 @@
+// adj[v] lists v's neighbours in A–Z order.
+// Stops early if it takes the target off the queue.
+
+function bfs(adj, start, target)
+  dist = { start: 0 } // seen vertices and their distance // @line bfs-start
+  parent = { start: none }
+  queue = [start] // @line bfs-start
+  while queue is not empty
+    v = queue.dequeue() // @line bfs-dequeue
+    if v is target then return parent // @line bfs-found
+    for each next in adj[v]
+      if next is in dist then continue // @line bfs-skip
+      dist[next] = dist[v] + 1 // @line bfs-discover
+      parent[next] = v // @line bfs-discover
+      queue.enqueue(next) // @line bfs-discover
+    end for
+  end while
+  return parent
+end function
+
+function shortestPath(adj, start, target)
+  parent = bfs(adj, start, target)
+  if target is not in parent then return none // @line path-none
+  path = []
+  v = target
+  while v is not none
+    path.prepend(v) // @line path-back
+    v = parent[v]
+  end while
+  return path
+end function

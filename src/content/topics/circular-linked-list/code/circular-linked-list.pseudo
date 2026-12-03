@@ -1,0 +1,61 @@
+// A singly linked list whose last node points back at the head.
+// It keeps a tail pointer, so tail.next is always the head.
+
+function insertHead(value): insert(value, atHead = true)
+function insertTail(value): insert(value, atHead = false)
+
+function insert(value, atHead)
+  node = new Node(value) // @line circ-create
+  if head is null then
+    node.next = node // @line circ-self
+    head = node; tail = node // @line circ-self
+    return
+  end if
+  node.next = head // @line circ-link
+  tail.next = node // @line circ-close
+  if atHead then head = node // @line circ-head
+  else tail = node // @line circ-tail
+end function
+
+// Walks once round from the head: the node holding value, and the one before it.
+function find(value)
+  if head is null then return null // @line circ-missing
+  prev = tail
+  cur = head
+  loop
+    if cur.value is value then return (prev, cur) // @line circ-found
+    prev = cur
+    cur = cur.next // @line circ-walk
+    if cur is head then return null // @line circ-missing
+  end loop
+end function
+
+function search(value): return find(value)
+
+function delete(value)
+  found = find(value)
+  if found is null then return
+  (prev, cur) = found
+  if cur.next is cur then head = null; tail = null; return // @line circ-unlink
+  prev.next = cur.next // @line circ-unlink
+  if cur is head then head = cur.next // @line circ-unlink
+  if cur is tail then tail = prev // @line circ-unlink
+end function
+
+function traverse()
+  if head is null then return
+  cur = head
+  do
+    visit(cur) // @line circ-visit
+    cur = cur.next
+  while cur is not head // @line circ-back
+end function
+
+// Round-robin: serve the head, then it's the next node's turn.
+function nextTurn()
+  if head is null then return null
+  served = head.value // @line circ-serve
+  tail = head // @line circ-rotate
+  head = head.next // @line circ-rotate
+  return served
+end function

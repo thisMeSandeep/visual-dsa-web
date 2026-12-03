@@ -1,0 +1,64 @@
+// adj[v] lists v's neighbours in A–Z order.
+
+function dfs(adj, v, visited)
+  visited.add(v) // @line dfs-visit
+  for each next in adj[v]
+    if next is in visited then continue // @line dfs-skip
+    dfs(adj, next, visited) // @line dfs-recurse
+  end for
+  return // back to the caller // @line dfs-return
+end function
+
+function dfsWithStack(adj, start)
+  visited = {}
+  stack = [start] // @line iter-start
+  while stack is not empty
+    v = stack.pop()
+    if v is in visited then continue // @line iter-skip
+    visited.add(v) // @line iter-visit
+    for each next in adj[v], last first
+      if next is not in visited then stack.push(next) // @line iter-push
+    end for
+  end while
+end function
+
+// Undirected: skip the edge back to the parent.
+// Directed: pass directed = true.
+function hasCycle(adj, directed)
+  visited = {}
+  onPath = {}
+  function visit(v, parent)
+    visited.add(v) // @line cycle-visit
+    onPath.add(v) // @line cycle-visit
+    for each next in adj[v]
+      if not directed and next is parent then continue // @line cycle-parent
+      if next is in onPath then return true // @line cycle-found
+      if next is not in visited and visit(next, v) then return true // @line cycle-recurse
+    end for
+    onPath.remove(v) // @line cycle-done
+    return false
+  end function
+  for each v in adj, A to Z
+    if v is not in visited and visit(v, none) then return true // @line cycle-start
+  end for
+  return false // @line cycle-none
+end function
+
+function countComponents(adj)
+  component = {}
+  count = 0
+  function visit(v)
+    for each next in adj[v]
+      if next is in component then continue
+      component[next] = count // @line comp-visit
+      visit(next)
+    end for
+  end function
+  for each v in adj, A to Z
+    if v is in component then continue
+    count = count + 1 // @line comp-start
+    component[v] = count // @line comp-start
+    visit(v)
+  end for
+  return count // @line comp-done
+end function

@@ -19,6 +19,9 @@ const eslintConfig = defineConfig([
     '.claude/**',
     '.agents/**',
     'docs/**',
+    // Code samples shown in lessons (authored as written), and generated files.
+    'src/content/topics/*/code/**',
+    'src/content/generated/**',
   ]),
 ]);
 

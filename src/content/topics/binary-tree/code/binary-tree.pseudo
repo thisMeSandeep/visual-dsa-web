@@ -1,0 +1,71 @@
+// Each node holds a value, left and right.
+// A missing child is null.
+
+function preorder(node)
+  if node is null then return
+  visit(node) // @line pre-visit
+  preorder(node.left)
+  preorder(node.right) // @line pre-right
+end function
+
+function inorder(node)
+  if node is null then return
+  inorder(node.left) // @line in-left
+  visit(node) // @line in-visit
+  inorder(node.right)
+end function
+
+function postorder(node)
+  if node is null then return
+  postorder(node.left) // @line post-left
+  postorder(node.right) // @line post-right
+  visit(node) // @line post-visit
+end function
+
+function levelOrder(root)
+  if root is null then return
+  queue = [root] // @line level-start
+  while queue is not empty
+    node = queue.dequeue() // @line level-dequeue
+    visit(node) // @line level-dequeue
+    if node.left is not null then queue.enqueue(node.left) // @line level-enqueue
+    if node.right is not null then queue.enqueue(node.right) // @line level-enqueue
+  end while
+end function
+
+function inorderIterative(root)
+  stack = []
+  cur = root
+  while cur is not null or stack is not empty
+    while cur is not null
+      stack.push(cur) // @line iter-push
+      cur = cur.left // @line iter-push
+    end while
+    cur = stack.pop() // @line iter-pop
+    visit(cur) // @line iter-pop
+    cur = cur.right
+  end while
+end function
+
+// Add a value at the first free spot, level by level.
+function add(value)
+  node = new Node(value)
+  if root is null then
+    root = node // @line add-root
+    return
+  end if
+  queue = [root]
+  while queue is not empty
+    parent = queue.dequeue() // @line add-find
+    if parent.left is null then
+      parent.left = node // @line add-link
+      return
+    end if
+    if parent.right is null then
+      parent.right = node // @line add-link
+      return
+    end if
+    queue.enqueue(parent.left)
+    queue.enqueue(parent.right)
+  end while
+end function

@@ -8,3 +8,6 @@ docs
 skills-lock.json
 AGENTS.md
 next-env.d.ts
+# Code samples keep their authored layout; generated tokens are compact JSON
+src/content/topics/*/code
+src/content/generated

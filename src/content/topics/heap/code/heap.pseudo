@@ -1,0 +1,51 @@
+// A min-heap kept in an array. For a max-heap, flip each < and <=.
+// Index i's children are at 2i + 1 and 2i + 2; its parent at (i - 1) / 2.
+
+function insert(value)
+  items.append(value) // @line ins-append
+  siftUp(items.length - 1)
+end function
+
+function siftUp(i)
+  while i > 0
+    p = (i - 1) / 2, rounded down // @line up-compare
+    if items[p] <= items[i] then return // @line up-done
+    swap items[i] and items[p] // @line up-swap
+    i = p
+  end while
+end function
+
+function extract()
+  if items is empty then return null // @line ext-empty
+  top = items[0] // @line ext-root
+  last = items.removeLast() // @line ext-move
+  if items is not empty then
+    items[0] = last // @line ext-move
+    siftDown(0)
+  end if
+  return top
+end function
+
+function siftDown(i)
+  loop
+    child = 2i + 1
+    if child >= items.length then return // @line down-done
+    if child + 1 < items.length and items[child + 1] < items[child] then child = child + 1 // @line down-compare
+    if items[i] <= items[child] then return // @line down-done
+    swap items[i] and items[child] // @line down-swap
+    i = child
+  end loop
+end function
+
+function peek()
+  if items is empty then return null // @line peek-empty
+  return items[0] // @line peek-read
+end function
+
+// Build a heap from any array in O(n): sift down every parent, last first.
+function build(values)
+  items = copy of values // @line build-start
+  for i from (items.length - 2) / 2 down to 0
+    siftDown(i) // @line build-node
+  end for
+end function

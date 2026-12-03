@@ -1,0 +1,34 @@
+// adj[v] lists (next, weight) pairs. Weights must not be negative.
+// Stops early once the target (if any) is settled.
+
+function dijkstra(adj, start, target)
+  dist = { start: 0 } // a missing vertex is ∞
+  via = {}
+  settled = {}
+  pq = a min-priority queue holding (start, 0) // @line dij-start
+  while pq is not empty
+    (v, d) = pq.popMin() // @line dij-pop
+    if v is in settled then continue // an old entry // @line dij-stale
+    settled.add(v) // @line dij-pop
+    if v is target then return dist, via // @line dij-found
+    for each (next, weight) in adj[v]
+      if next is in settled then continue // @line dij-settled
+      offer = d + weight
+      if offer >= dist[next] then continue // @line dij-keep
+      dist[next] = offer // @line dij-relax
+      via[next] = v // @line dij-relax
+      pq.push((next, offer)) // @line dij-relax
+    end for
+  end while
+  return dist, via
+end function
+
+function cheapestPath(adj, start, target)
+  dist, via = dijkstra(adj, start, target)
+  if target is not in dist then return none // @line path-none
+  path = [target]
+  while path[0] is in via
+    path.prepend(via[path[0]]) // @line path-back
+  end while
+  return path
+end function

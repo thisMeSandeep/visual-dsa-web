@@ -1,0 +1,23 @@
+// adj[v] lists the vertices v's edges lead to.
+// Kahn's algorithm: returns an order, or none if there's a cycle.
+
+function topoSort(adj)
+  indegree = 0 for every vertex
+  for each vertex v
+    for each next in adj[v]
+      indegree[next] = indegree[next] + 1 // @line topo-count
+    end for
+  end for
+  queue = every vertex with indegree 0 // @line topo-start
+  order = []
+  while queue is not empty
+    v = queue.dequeue() // @line topo-take
+    order.append(v) // @line topo-take
+    for each next in adj[v]
+      indegree[next] = indegree[next] - 1 // remove the edge // @line topo-drop
+      if indegree[next] is 0 then queue.enqueue(next) // @line topo-ready
+    end for
+  end while
+  if length of order < number of vertices then return none // a cycle // @line topo-cycle
+  return order // @line topo-done
+end function

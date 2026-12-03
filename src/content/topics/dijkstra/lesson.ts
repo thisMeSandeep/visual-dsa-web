@@ -1,0 +1,108 @@
+import type { LessonRecipe } from '../../schema';
+
+/**
+ * The Dijkstra lesson (ALGORITHM-CATALOG G5). Six towns joined by roads with lengths. Two routes
+ * from A to F take three roads each but cost 15 and 13; Dijkstra finds 13, improving B on the way
+ * (4 straight from A, 3 through C) and turning down a worse offer for E. Then a three-vertex graph
+ * with a negative edge shows it settling B too soon.
+ *
+ *          B ──5── D
+ *        4/ \2    3│ \6
+ *        A   │     │   F
+ *        1\ /     /  /3
+ *          C ──9── E
+ */
+const ROADS = {
+  nodes: {
+    A: [0.06, 0.5],
+    B: [0.36, 0.08],
+    C: [0.36, 0.92],
+    D: [0.66, 0.08],
+    E: [0.66, 0.92],
+    F: [0.94, 0.5],
+  },
+  edges: ['A-B:4', 'A-C:1', 'B-C:2', 'B-D:5', 'C-E:9', 'D-E:3', 'D-F:6', 'E-F:3'],
+  weighted: true,
+};
+const NEGATIVE = {
+  nodes: { A: [0.1, 0.5], B: [0.6, 0.08], C: [0.6, 0.92] },
+  edges: ['A-B:2', 'A-C:4', 'C-B:-3'],
+  weighted: true,
+  directed: true,
+};
+
+// Typed rather than `satisfies`, like the other lessons, so the recipe literal isn't widened.
+export const lesson: LessonRecipe = {
+  topicId: 'dijkstra',
+  segments: [
+    { kind: 'chapter', chapterId: 'weighted' },
+    { kind: 'setup', structure: 'graph', input: ROADS },
+    {
+      kind: 'say',
+      caption:
+        'Each road has a length, its **weight**. The best route from A to F has the smallest total.',
+    },
+    { kind: 'trace', operation: 'graph.walk', input: { through: ['A', 'B', 'D', 'F'] } },
+    { kind: 'trace', operation: 'graph.walk', input: { through: ['A', 'C', 'E', 'F'] } },
+    {
+      kind: 'say',
+      caption:
+        'Both take 3 roads, but one costs 15 and the other 13. BFS counts roads, so it can’t tell them apart.',
+    },
+
+    { kind: 'chapter', chapterId: 'distance-table' },
+    { kind: 'trace', operation: 'graph.distanceTable', input: { from: 'A' } },
+    {
+      kind: 'say',
+      caption:
+        '**Dijkstra’s algorithm** lowers these guesses until they’re right. **via** records where each best guess came from.',
+    },
+
+    { kind: 'chapter', chapterId: 'relaxing' },
+    {
+      kind: 'say',
+      caption:
+        '**Relaxing** an edge u–v asks: is going through u cheaper than v’s best so far? If so, update v.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'A **priority queue** hands out the closest vertex not yet settled. Its distance can’t get any lower.',
+    },
+    { kind: 'trace', operation: 'graph.dijkstra', input: { from: 'A' } },
+    {
+      kind: 'say',
+      caption:
+        'Each vertex settles once and each edge relaxes at most twice. With a binary heap: **O((V + E) log V)**.',
+    },
+
+    { kind: 'chapter', chapterId: 'path' },
+    { kind: 'trace', operation: 'graph.readPath', input: { from: 'A', to: 'F' } },
+    {
+      kind: 'say',
+      caption:
+        'One run gives the cheapest path from A to every vertex: follow **via** back from any of them.',
+    },
+
+    { kind: 'chapter', chapterId: 'negative' },
+    { kind: 'setup', structure: 'graph', input: NEGATIVE },
+    {
+      kind: 'say',
+      caption:
+        'Settling trusts that no detour can cost less. A **negative** weight, such as a refund, breaks that.',
+    },
+    {
+      kind: 'trace',
+      operation: 'graph.dijkstra',
+      input: { from: 'A' },
+      captions: {
+        '4': 'Take **B** (2), the closest. Dijkstra settles it, trusting that no detour can be cheaper.',
+      },
+    },
+    {
+      kind: 'say',
+      caption:
+        'The cheapest way to B is A→C→B: 4 + (−3) = 1. With negative weights, use **Bellman-Ford** instead.',
+    },
+  ],
+};

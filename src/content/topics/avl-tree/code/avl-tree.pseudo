@@ -1,0 +1,81 @@
+// Each node holds a value, left, right and its height:
+// a leaf is 1 tall, an empty subtree 0.
+
+function height(node): 0 if node is null, else node.height
+function balanceOf(node): height(node.left) - height(node.right)
+
+function insert(value)
+  if root is null then
+    root = new Node(value) // @line ins-root
+  else
+    root = insertAt(root, value)
+  end if
+end function
+
+function insertAt(node, value)
+  if node is null then return new Node(value) // @line ins-link
+  if value < node.value then node.left = insertAt(node.left, value) // @line ins-left
+  else if value > node.value then node.right = insertAt(node.right, value) // @line ins-right
+  else return node // @line ins-duplicate
+  return rebalance(node)
+end function
+
+function rebalance(node)
+  node.height = 1 + max(height(node.left), height(node.right)) // @line avl-update
+  balance = balanceOf(node) // @line avl-update
+  if balance > 1 then
+    if balanceOf(node.left) < 0 then node.left = rotateLeft(node.left) // @line avl-lr
+    return rotateRight(node) // @line avl-ll
+  end if
+  if balance < -1 then
+    if balanceOf(node.right) > 0 then node.right = rotateRight(node.right) // @line avl-rl
+    return rotateLeft(node) // @line avl-rr
+  end if
+  return node
+end function
+
+function rotateRight(z)
+  y = z.left
+  z.left = y.right
+  y.right = z // @line rot-right
+  update the heights of z, then y
+  return y
+end function
+
+function rotateLeft(z)
+  y = z.right
+  z.right = y.left
+  y.left = z // @line rot-left
+  update the heights of z, then y
+  return y
+end function
+
+function delete(value)
+  root = deleteAt(root, value)
+end function
+
+function deleteAt(node, value)
+  if node is null then return null // @line del-missing
+  if value < node.value then node.left = deleteAt(node.left, value) // @line del-left
+  else if value > node.value then node.right = deleteAt(node.right, value) // @line del-right
+  else
+    if node.left is null or node.right is null then // @line del-found
+      return node.left if it is not null, else node.right // @line del-unlink
+    end if
+    succ = node.right // @line del-succ
+    while succ.left is not null: succ = succ.left // @line del-succ
+    node.value = succ.value // @line del-copy
+    node.right = deleteAt(node.right, succ.value) // @line del-copy
+  end if
+  return rebalance(node)
+end function
+
+function search(value)
+  node = root
+  while node is not null
+    if value = node.value then return node // @line bst-found
+    if value < node.value then node = node.left // @line bst-left
+    else node = node.right // @line bst-right
+  end while
+  return null // @line bst-missing
+end function

@@ -1,0 +1,51 @@
+// A deque in a circular buffer: slots[0 .. capacity - 1].
+// front is the slot of the front item; size counts the items.
+
+function pushFront(value)
+  checkRoom()
+  front = (front - 1 + capacity) mod capacity // @line push-front
+  slots[front] = value // @line push-front
+  size = size + 1 // @line push-front
+end function
+
+function pushBack(value)
+  checkRoom()
+  slots[(front + size) mod capacity] = value // @line push-back
+  size = size + 1 // @line push-back
+end function
+
+function popFront()
+  checkItems()
+  value = slots[front] // @line read-front
+  slots[front] = empty // @line pop-front
+  front = (front + 1) mod capacity // @line pop-front
+  size = size - 1 // @line pop-front
+  return value
+end function
+
+function popBack()
+  checkItems()
+  back = (front + size - 1) mod capacity // @line read-back
+  value = slots[back] // @line read-back
+  slots[back] = empty // @line pop-back
+  size = size - 1 // @line pop-back
+  return value
+end function
+
+function peekFront()
+  checkItems()
+  return slots[front] // @line peek-front
+end function
+
+function peekBack()
+  checkItems()
+  return slots[(front + size - 1) mod capacity] // @line peek-back
+end function
+
+function checkRoom()
+  if size = capacity then error "the deque is full" // @line full
+end function
+
+function checkItems()
+  if size = 0 then error "the deque is empty" // @line empty
+end function
