@@ -136,7 +136,7 @@ export function HomeScreen() {
                     <div className="flex flex-col gap-2 lg:sticky lg:top-24 lg:col-span-3 lg:self-start">
                       <h2
                         id={`category-${category}`}
-                        className="flex min-h-9 items-center gap-2.5 text-headline"
+                        className="flex min-h-9 scroll-mt-24 items-center gap-2.5 text-headline"
                       >
                         <span className={CATEGORY_TEXT_CLASS[category]}>
                           <Icon name={`cat-${category}`} size="md" weight="duotone" />
