@@ -1,11 +1,35 @@
 /** The site's name and how it describes itself: page titles, metadata and share cards (W-102). */
 export const site = {
   name: 'Visual DSA',
+  /**
+   * Where the site lives, for canonical URLs, the sitemap and share cards. Set
+   * NEXT_PUBLIC_SITE_URL when deploying; the fallback is a placeholder until the domain is
+   * chosen at launch (Step 8.5).
+   */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://visualdsa.app',
   /** The default page title, and the suffix of every other page's title. */
   title: 'Visual DSA',
   /** Every other page's title: `%s` is the page's own title. */
   titleTemplate: '%s – Visual DSA',
   description: 'Data structures and algorithms, step by step.',
+  /** British spelling throughout the lessons (neighbour, memoisation). */
+  locale: 'en_GB',
+  /**
+   * Share images (Open Graph and X cards): one PNG per topic plus one for the site, drawn by
+   * /dev/share and saved to public/<folder>/ by `bun run share-images`. The cards are laid out at
+   * width ÷ scale CSS pixels (the share-card-* tokens) and captured at `scale`, so the site's
+   * own type sizes come out large enough to read in a feed.
+   */
+  shareImage: {
+    width: 1200,
+    height: 630,
+    scale: 2,
+    folder: 'og',
+    /** The site's own card, beside one per topic id. */
+    siteId: 'home',
+    /** A port of its own, so capturing never collides with a running `bun run dev`. */
+    capturePort: 3100,
+  },
   /** Who made the site, credited in the footer with a link to their X profile. */
   author: {
     name: 'Sandeep Singh',

@@ -3,16 +3,14 @@ import type { Metadata, Viewport } from 'next';
 import { THEME_OPTIONS } from '@/components/theme-options';
 import { ThemeSync } from '@/components/theme-sync';
 import { TooltipProvider } from '@/components/tooltip';
-import { config } from '@/config';
+import { siteMetadata } from '@/content/seo';
 import { fontVariables } from '@/theme/fonts';
 import { themeScript } from '@/theme/theme-script';
 
 import './globals.css';
 
-export const metadata: Metadata = {
-  title: { default: config.site.title, template: config.site.titleTemplate },
-  description: config.site.description,
-};
+// The site-wide defaults; each page adds its own title, description, canonical URL and share card.
+export const metadata: Metadata = siteMetadata;
 
 // cover: the page runs under a notched phone's rounded corners, and env(safe-area-inset-*) keeps
 // the players' bottom controls clear of the home indicator.

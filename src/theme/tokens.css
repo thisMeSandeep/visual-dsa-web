@@ -338,6 +338,8 @@
     1rem,
     env(safe-area-inset-bottom, 0px)
   ); /* bottom padding that clears a phone's home indicator */
+  --spacing-share-card-w: 37.5rem; /* share images: 1200 × 630 captured at 2× (config.site.shareImage) */
+  --spacing-share-card-h: 19.6875rem;
   --container-content: 72rem; /* widest reading column: Home's grid, Practice, Settings */
   --container-prose: 40rem; /* running text: summaries, reference sheets */
   --container-dialog: 32rem; /* centred dialogs */

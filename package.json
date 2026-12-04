@@ -15,6 +15,7 @@
     "e2e": "playwright test",
     "highlight": "bun scripts/highlight-code.ts",
     "validate:content": "bun run highlight && bun scripts/validate-content.ts",
+    "share-images": "bun scripts/share-images.ts",
     "postinstall": "bun run highlight"
   },
   "dependencies": {

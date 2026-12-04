@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { getTopicMeta, topicStaticParams } from '@/content/registry';
+import { lessonMetadata } from '@/content/seo';
 import { LessonScreen } from '@/screens/lesson/lesson-screen';
 
 export const dynamicParams = false;
@@ -11,7 +12,7 @@ export async function generateMetadata({
   params,
 }: PageProps<'/topic/[topicId]/learn'>): Promise<Metadata> {
   const topic = getTopicMeta((await params).topicId);
-  return topic ? { title: `${topic.title} lesson` } : {};
+  return topic ? lessonMetadata(topic) : {};
 }
 
 export default async function Page({ params }: PageProps<'/topic/[topicId]/learn'>) {

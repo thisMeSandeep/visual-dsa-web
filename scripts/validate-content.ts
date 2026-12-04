@@ -3,13 +3,15 @@
  *
  * Checks every topic against the content schemas and compiles every lesson, plus what content
  * alone can't see: every folder under src/content/topics is registered, every glyph name exists,
- * and every lesson scene exists with one caption per step.
+ * every lesson scene exists with one caption per step, and every share image (public/og/) exists
+ * at the right size.
  * Exits with code 1 when anything is wrong, so CI fails before broken content ships.
  */
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { GLYPH_NAMES } from '@/components/topic-glyph/glyphs';
+import { config } from '@/config';
 import {
   TOPIC_IDS,
   TOPIC_LESSONS,
@@ -21,8 +23,11 @@ import { validateContent, type ContentIssue } from '@/content/validate';
 import { SCENES } from '@/viz/scenes';
 
 import { sceneIssues } from './lib/check-scenes';
+import { pngSize } from './lib/png-size';
 
 const TOPICS_DIR = join(import.meta.dirname, '..', 'src', 'content', 'topics');
+const SHARE = config.site.shareImage;
+const SHARE_DIR = join(import.meta.dirname, '..', 'public', SHARE.folder);
 
 const registered = new Set<string>(TOPIC_IDS);
 const glyphs = new Set<string>(GLYPH_NAMES);
@@ -44,11 +49,37 @@ const unknownGlyphs: ContentIssue[] = Object.entries(TOPIC_METAS)
     message: `No glyph named "${meta.glyph}". Known glyphs: ${GLYPH_NAMES.join(', ')}`,
   }));
 
+/** One share image per topic and one for the site, each the size share cards expect. */
+const shareImageIssues: ContentIssue[] = [SHARE.siteId, ...TOPIC_IDS].flatMap((id) => {
+  const file = join(SHARE_DIR, `${id}.png`);
+  const fix = 'Run `bun run share-images`.';
+  if (!existsSync(file)) {
+    return [
+      {
+        topicId: id,
+        path: 'share image',
+        message: `public/${SHARE.folder}/${id}.png is missing. ${fix}`,
+      },
+    ];
+  }
+  const { width, height } = pngSize(readFileSync(file));
+  return width === SHARE.width && height === SHARE.height
+    ? []
+    : [
+        {
+          topicId: id,
+          path: 'share image',
+          message: `Is ${width} × ${height}, not ${SHARE.width} × ${SHARE.height}. ${fix}`,
+        },
+      ];
+});
+
 const issues = [
   ...validateContent(),
   ...unregisteredFolders,
   ...unknownGlyphs,
   ...sceneIssues(TOPIC_LESSONS, SCENES),
+  ...shareImageIssues,
 ];
 
 if (issues.length > 0) {
@@ -62,6 +93,6 @@ if (issues.length > 0) {
 
 console.log(
   `✓ ${TOPIC_IDS.length} topics valid, ${Object.keys(TOPIC_LESSONS).length} lesson(s) compiled, ` +
-    `${Object.keys(TOPIC_QUIZZES).length} quiz(zes) and ` +
-    `${Object.keys(TOPIC_REFERENCES).length} reference sheet(s) checked`,
+    `${Object.keys(TOPIC_QUIZZES).length} quiz(zes), ` +
+    `${Object.keys(TOPIC_REFERENCES).length} reference sheet(s) and ${TOPIC_IDS.length + 1} share images checked`,
 );

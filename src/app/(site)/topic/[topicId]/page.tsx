@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { JsonLd } from '@/components/json-ld';
 import { getTopicMeta, topicStaticParams } from '@/content/registry';
+import { topicJsonLd, topicMetadata } from '@/content/seo';
 import { TopicScreen } from '@/screens/topic/topic-screen';
 
 export const dynamicParams = false;
@@ -11,11 +13,16 @@ export async function generateMetadata({
   params,
 }: PageProps<'/topic/[topicId]'>): Promise<Metadata> {
   const topic = getTopicMeta((await params).topicId);
-  return topic ? { title: topic.title, description: topic.summary } : {};
+  return topic ? topicMetadata(topic) : {};
 }
 
 export default async function Page({ params }: PageProps<'/topic/[topicId]'>) {
   const topic = getTopicMeta((await params).topicId);
   if (!topic) notFound();
-  return <TopicScreen topic={topic} />;
+  return (
+    <>
+      <JsonLd data={topicJsonLd(topic)} />
+      <TopicScreen topic={topic} />
+    </>
+  );
 }
