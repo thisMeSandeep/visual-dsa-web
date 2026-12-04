@@ -40,14 +40,14 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Each road has a length, its **weight**. The best route from A to F has the smallest total.',
+        'Each road has a length, called its **weight**. The best route from A to F is the one with the smallest total weight.',
     },
     { kind: 'trace', operation: 'graph.walk', input: { through: ['A', 'B', 'D', 'F'] } },
     { kind: 'trace', operation: 'graph.walk', input: { through: ['A', 'C', 'E', 'F'] } },
     {
       kind: 'say',
       caption:
-        'Both take 3 roads, but one costs 15 and the other 13. BFS counts roads, so it can’t tell them apart.',
+        'Both routes use 3 roads, but one costs 15 and the other costs 13. BFS only counts roads, so it cannot tell which route is cheaper.',
     },
 
     { kind: 'chapter', chapterId: 'distance-table' },
@@ -55,25 +55,25 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        '**Dijkstra’s algorithm** lowers these guesses until they’re right. **via** records where each best guess came from.',
+        '**Dijkstra’s algorithm** keeps lowering these guesses until they are correct. For each vertex, **via** records which vertex its best guess came from.',
     },
 
     { kind: 'chapter', chapterId: 'relaxing' },
     {
       kind: 'say',
       caption:
-        '**Relaxing** an edge u–v asks: is going through u cheaper than v’s best so far? If so, update v.',
+        '**Relaxing** an edge from u to v means asking one question. Is the path through u cheaper than the best path to v found so far? If it is, update v.',
     },
     {
       kind: 'say',
       caption:
-        'A **priority queue** hands out the closest vertex not yet settled. Its distance can’t get any lower.',
+        'A **priority queue** always gives us the closest vertex that is not yet settled. Its distance cannot get any lower, so it can be settled.',
     },
     { kind: 'trace', operation: 'graph.dijkstra', input: { from: 'A' } },
     {
       kind: 'say',
       caption:
-        'Each vertex settles once and each edge relaxes at most twice. With a binary heap: **O((V + E) log V)**.',
+        'Each vertex is settled once, and each edge is relaxed at most twice. When the priority queue is a binary heap, the total time is **O((V + E) log V)**.',
     },
 
     { kind: 'chapter', chapterId: 'path' },
@@ -81,7 +81,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'One run gives the cheapest path from A to every vertex: follow **via** back from any of them.',
+        'One run gives the cheapest path from A to every other vertex. To find a path, start at any vertex and follow **via** back to A.',
     },
 
     { kind: 'chapter', chapterId: 'negative' },
@@ -89,20 +89,20 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Settling trusts that no detour can cost less. A **negative** weight, such as a refund, breaks that.',
+        'When Dijkstra’s algorithm settles a vertex, it assumes that no detour can be cheaper. A **negative** weight, such as a refund, breaks this assumption.',
     },
     {
       kind: 'trace',
       operation: 'graph.dijkstra',
       input: { from: 'A' },
       captions: {
-        '4': 'Take **B** (2), the closest. Dijkstra settles it, trusting that no detour can be cheaper.',
+        '4': '**B** is the closest vertex, at a distance of 2, so Dijkstra’s algorithm settles it. It assumes that no detour can be cheaper.',
       },
     },
     {
       kind: 'say',
       caption:
-        'The cheapest way to B is A→C→B: 4 + (−3) = 1. With negative weights, use **Bellman-Ford** instead.',
+        'But the cheapest way to B is really A→C→B, which costs 4 + (−3) = 1. When a graph has negative weights, use the **Bellman-Ford** algorithm instead.',
     },
   ],
 };

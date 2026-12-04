@@ -12,26 +12,30 @@ export const lesson = {
     { kind: 'setup', structure: 'stack', input: { capacity: 4 } },
     {
       kind: 'say',
-      caption: 'A **stack** is a pile: you add to the top and take from the top. This one holds 4.',
+      caption:
+        'A **stack** works like a pile of plates. You add new items to the top, and you also take items from the top. This stack has room for 4 items.',
     },
     { kind: 'trace', operation: 'stack.push', input: { value: '23' } },
     { kind: 'trace', operation: 'stack.push', input: { value: '8' } },
     { kind: 'trace', operation: 'stack.push', input: { value: '42' } },
     {
       kind: 'say',
-      caption: '42 went in last, so it comes out first. That’s **last in, first out**.',
+      caption:
+        '42 was added last, so it will be the first to come out. This rule is called **last in, first out**.',
     },
 
     { kind: 'chapter', chapterId: 'push-pop-peek' },
     {
       kind: 'say',
-      caption: 'Three operations, all at the **top**: push adds, pop removes, peek only looks.',
+      caption:
+        'A stack has three main operations, and all of them work on the **top** item. Push adds an item. Pop removes the top item. Peek looks at the top item without removing it.',
     },
     { kind: 'trace', operation: 'stack.pop' },
     { kind: 'trace', operation: 'stack.peek' },
     {
       kind: 'say',
-      caption: 'Each one touches only the top item, so push, pop and peek all take **O(1)** time.',
+      caption:
+        'Each operation only touches the top item, so push, pop and peek all take **O(1)** time.',
     },
 
     { kind: 'chapter', chapterId: 'browser-back' },
@@ -39,14 +43,26 @@ export const lesson = {
       kind: 'scene',
       sceneId: 'browser-back',
       steps: [
-        { caption: 'Your browser keeps the pages you came from on a stack: the **back stack**.' },
-        { caption: 'Open **news**. The page you leave, **home**, is pushed onto the back stack.' },
-        { caption: 'Open **sport**. **news** is pushed on top of home.' },
-        { caption: 'Open **scores**. Now **sport** is on top of the back stack.' },
-        { caption: 'Press **Back**: the top page, **sport**, is popped and shown again.' },
         {
           caption:
-            'Back again pops **news**. The page you left last is the first one Back returns to.',
+            'Your web browser uses a stack to remember the pages you have visited. This stack is called the **back stack**.',
+        },
+        {
+          caption:
+            'You open the **news** page. The page you just left, **home**, is pushed onto the back stack.',
+        },
+        {
+          caption:
+            'You open the **sport** page. The **news** page is pushed onto the stack, on top of home.',
+        },
+        { caption: 'You open the **scores** page. Now **sport** is on top of the back stack.' },
+        {
+          caption:
+            'You press **Back**. The top page, **sport**, is popped off the stack and shown again.',
+        },
+        {
+          caption:
+            'You press Back again, and **news** is popped. The page you left most recently is always the first one that Back returns to.',
         },
       ],
     },
@@ -56,11 +72,14 @@ export const lesson = {
     {
       kind: 'say',
       caption:
-        'Code editors check brackets with a stack. Every **opening** bracket needs a **closing** partner.',
+        'Code editors use a stack to check that brackets match. Every **opening** bracket needs a matching **closing** bracket.',
     },
     { kind: 'trace', operation: 'brackets.check' },
     { kind: 'setup', structure: 'brackets', input: { expression: '(()' } },
-    { kind: 'say', caption: 'Now **(()**, where one bracket never closes.' },
+    {
+      kind: 'say',
+      caption: 'Now let’s check **(()**. In this expression, one opening bracket is never closed.',
+    },
     { kind: 'trace', operation: 'brackets.check' },
 
     { kind: 'chapter', chapterId: 'implementations' },
@@ -69,27 +88,29 @@ export const lesson = {
     {
       kind: 'say',
       caption:
-        '**Array-backed**: items sit side by side in one block, and an index marks the top. That’s the code here.',
-    },
-    {
-      kind: 'say',
-      caption: 'An array has a fixed size. Growing it means copying every item to a bigger block.',
+        'The first way is **array-backed**. The items sit side by side in one block of memory, and an index marks the top. The code on this page works this way.',
     },
     {
       kind: 'say',
       caption:
-        '**Linked-list-backed**: each push adds a node that points to the one below. The list’s head is the top.',
+        'An array has a fixed size. To make it bigger, you have to copy every item into a new, larger block of memory.',
     },
     {
       kind: 'say',
       caption:
-        'A linked list never fills up, but every item also stores a pointer. Both push and pop in **O(1)**.',
+        'The second way is **linked-list-backed**. Each push adds a new node, and that node points to the node below it. The first node of the list, called its head, is the top of the stack.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'A linked list never fills up, but every item needs extra memory to store its pointer. With either way, push and pop both take **O(1)** time.',
     },
 
     { kind: 'chapter', chapterId: 'overflow-underflow' },
     {
       kind: 'say',
-      caption: 'A fixed-size stack can run out of room, and any stack can run out of items.',
+      caption:
+        'A fixed-size stack can run out of room. Any kind of stack can also run out of items.',
     },
     { kind: 'trace', operation: 'stack.push', input: { value: '5' } },
     { kind: 'trace', operation: 'stack.push', input: { value: '9' } },
@@ -98,7 +119,7 @@ export const lesson = {
     {
       kind: 'say',
       caption:
-        'That’s the stack: push, pop and peek at the top, all **O(1)**. Try your own in the **Sandbox**.',
+        'To sum up, a stack lets you push, pop and peek at the top, and each of these takes **O(1)** time. You can try your own stack in the **Sandbox**.',
     },
   ],
 } satisfies LessonRecipe;

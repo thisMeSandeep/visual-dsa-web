@@ -16,18 +16,19 @@ export const lesson: LessonRecipe = {
     },
     {
       kind: 'say',
-      caption: 'A **sliding window** is a run of neighbouring items that moves along the array.',
+      caption:
+        'A **sliding window** is a group of neighbouring items that moves along the array, one step at a time.',
     },
     {
       kind: 'say',
       caption:
-        'Which 3 neighbours have the biggest sum? Adding up every window from scratch is **O(n·k)**.',
+        'Which 3 neighbouring items have the biggest sum? Adding up every window from scratch takes **O(n·k)** time, where k is the window size.',
     },
     { kind: 'trace', operation: 'sliding-window.maxSum' },
     {
       kind: 'say',
       caption:
-        'Each slide added one item and took one away: two reads, whatever k is. That’s **O(n)**.',
+        'Each slide added one new item and removed one old item. That is only two reads, no matter how big k is. So the whole search takes **O(n)** time.',
     },
 
     { kind: 'chapter', chapterId: 'variable-window' },
@@ -38,13 +39,14 @@ export const lesson: LessonRecipe = {
     },
     {
       kind: 'say',
-      caption: 'A window can change size too. Find the longest run of letters with **no repeats**.',
+      caption:
+        'A window can also change size. Let’s find the longest run of letters that has **no repeats**.',
     },
     { kind: 'trace', operation: 'sliding-window.longestUnique' },
     {
       kind: 'say',
       caption:
-        'The window **grew** on the right until a letter repeated, then **shrank** from the left past it.',
+        'The window **grew** on the right until a letter repeated. Then it **shrank** from the left until it had moved past the earlier copy of that letter.',
     },
 
     { kind: 'chapter', chapterId: 'expand-shrink' },
@@ -55,18 +57,19 @@ export const lesson: LessonRecipe = {
     },
     {
       kind: 'say',
-      caption: 'When the repeat is further in, the window shrinks by several items at once.',
+      caption:
+        'When the earlier copy is further inside the window, the window shrinks by several items at once.',
     },
     { kind: 'trace', operation: 'sliding-window.longestUnique' },
     {
       kind: 'say',
       caption:
-        '**left** and **right** only ever move forwards. Each item enters once and leaves once: **O(n)**.',
+        '**left** and **right** only ever move forwards. Each item enters the window once and leaves it once, so this takes **O(n)** time.',
     },
     {
       kind: 'say',
       caption:
-        'A set of what’s inside makes each repeat check O(1). Checking every run instead would be O(n²).',
+        'A set stores the letters inside the window, so each check for a repeat takes O(1) time. Checking every possible run instead would take O(n²) time.',
     },
 
     { kind: 'chapter', chapterId: 'window-max' },
@@ -78,23 +81,23 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'What’s the biggest item in each window of 3? Rescanning every window again costs **O(n·k)**.',
+        'What is the biggest item in each window of 3? Scanning every window from scratch would take **O(n·k)** time.',
     },
     {
       kind: 'say',
       caption:
-        'A **deque** keeps the candidates. A smaller item behind a newer, bigger one can never win, so it goes.',
+        'A **deque** keeps the items that could still be the maximum. If a newer item is bigger than an older one, the older item can never be the maximum again, so it is removed.',
     },
     { kind: 'trace', operation: 'sliding-window.windowMax' },
     {
       kind: 'say',
       caption:
-        'The deque’s values only go down from front to back, so its front is always the window’s maximum.',
+        'The values in the deque always get smaller from front to back. So the front of the deque is always the maximum of the window.',
     },
     {
       kind: 'say',
       caption:
-        'That’s a **monotonic deque**: O(n) for every window. Try your own numbers in the **Sandbox**.',
+        'This is called a **monotonic deque**. It finds the maximum of every window in O(n) time in total. You can try your own numbers in the **Sandbox**.',
     },
   ],
 };

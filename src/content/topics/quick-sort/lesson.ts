@@ -18,31 +18,32 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        '**Quick sort** picks one item, the **pivot**, and moves it straight to its final place.',
+        '**Quick sort** picks one item, called the **pivot**, and moves it straight to its final place.',
     },
     {
       kind: 'say',
       caption:
-        'Smaller items end up to its left, bigger ones to its right. Here the pivot is the last item: 5.',
+        'Smaller items end up to the left of the pivot, and bigger items end up to its right. Here, the pivot is the last item, 5.',
     },
 
     { kind: 'chapter', chapterId: 'partition' },
     {
       kind: 'say',
       caption:
-        'This is **partitioning**. **j** walks the range; each item ≤ the pivot is swapped down to **i**.',
+        'This step is called **partitioning**. The pointer **j** moves through the range. Each item that is smaller than or equal to the pivot is swapped down to position **i**.',
     },
     { kind: 'trace', operation: 'quick-sort.pass' },
     {
       kind: 'say',
       caption:
-        'One walk over the range, **O(n)**, and 5 is in place for good: 2 4 3 on its left, 9 8 7 on its right.',
+        'Partitioning takes one walk over the range, which is **O(n)** time. Now 5 is in its final place, with 2 4 3 on its left and 9 8 7 on its right.',
     },
 
     { kind: 'chapter', chapterId: 'recurse' },
     {
       kind: 'say',
-      caption: 'Now quick sort each side on its own. Items never cross the pivot again.',
+      caption:
+        'Next, quick sort sorts each side separately. Items never move past the pivot again.',
     },
     // `from` replays the first partition out of sight, so it starts from the original array.
     {
@@ -54,7 +55,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Each partition placed one more pivot and split what was left in two. A side of one is done already.',
+        'Each partition put one more pivot in its final place and split the rest into two parts. A part with only one item is already sorted.',
     },
 
     { kind: 'chapter', chapterId: 'worst-case' },
@@ -66,41 +67,41 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'On a sorted array the last item is the **worst pivot**: it’s the biggest, so nothing goes right of it.',
+        'On a sorted array, the last item is the **worst pivot**. It is the biggest item, so nothing goes to its right.',
     },
     { kind: 'trace', operation: 'quick-sort.sort' },
     {
       kind: 'say',
       caption:
-        'Each partition peeled off just one item: 6 + 5 + 4 + 3 + 2 + 1 = 21 comparisons. That’s **O(n²)**.',
+        'Each partition removed just one item from the problem. That took 6 + 5 + 4 + 3 + 2 + 1 = 21 comparisons, which is **O(n²)**.',
     },
     {
       kind: 'say',
       caption:
-        'Good pivots split the range near the middle: about log n levels of O(n) work, **O(n log n)**.',
+        'A good pivot splits the range near the middle. Then there are about log n levels, and each level does O(n) work, so the total is **O(n log n)**.',
     },
 
     { kind: 'chapter', chapterId: 'random-pivot' },
     {
       kind: 'say',
       caption:
-        'A **random pivot** makes a run of bad splits very unlikely, whatever order the input is in.',
+        'Choosing a **random pivot** makes many bad splits in a row very unlikely, whatever order the input is in.',
     },
     { kind: 'trace', operation: 'quick-sort.sortRandom' },
     {
       kind: 'say',
       caption:
-        'Far fewer comparisons on the same sorted array. On average it’s **O(n log n)**, for any input.',
+        'This time, the same sorted array needed far fewer comparisons. With a random pivot, quick sort takes **O(n log n)** time on average, for any input.',
     },
     {
       kind: 'say',
       caption:
-        'It sorts in place, with an **O(log n)** recursion stack on average, but it isn’t **stable**.',
+        'Quick sort sorts in place, and its recursion uses **O(log n)** stack space on average. However, it is not **stable**.',
     },
     {
       kind: 'say',
       caption:
-        'Often the fastest sort in practice. **Hoare’s** partition, from both ends, swaps less. Try the **Sandbox**.',
+        'In practice, quick sort is often the fastest sort. Another method, **Hoare’s** partition, works from both ends and makes fewer swaps. Try quick sort in the **Sandbox**.',
     },
   ],
 };

@@ -24,18 +24,18 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A **binary search tree** (BST) is a binary tree with a rule: smaller values go left, larger go right.',
+        'A **binary search tree** (BST) is a binary tree that follows one rule. Smaller values go to the left, and larger values go to the right.',
     },
     {
       kind: 'say',
       caption:
-        'The rule holds at **every** node: all of 3’s left side is below 3, all of its right side is above it.',
+        'This rule holds at **every** node. Every value in 3’s left subtree is smaller than 3, and every value in its right subtree is larger than 3.',
     },
     { kind: 'trace', operation: 'bst.inorder' },
     {
       kind: 'say',
       caption:
-        'In-order visits left, node, right, so a BST comes out **sorted**. That’s the rule at work.',
+        'An in-order traversal visits the left subtree, then the node, then the right subtree. Because of the BST rule, the values come out in **sorted** order.',
     },
 
     { kind: 'chapter', chapterId: 'search' },
@@ -43,7 +43,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Each comparison rules out a whole subtree. In a balanced tree, that halves what’s left: **O(log n)**.',
+        'Each comparison rules out a whole subtree. In a balanced tree, this cuts the remaining nodes roughly in half each time, so search takes **O(log n)** time.',
     },
     { kind: 'trace', operation: 'bst.search', input: { value: '5' } },
 
@@ -51,13 +51,13 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'To insert, search for the value. Where the search falls off the tree is where it belongs.',
+        'To insert a value, first search for it. The search ends at an empty spot, and that empty spot is where the new value belongs.',
     },
     { kind: 'trace', operation: 'bst.insert', input: { value: '5' } },
     {
       kind: 'say',
       caption:
-        'A new value always becomes a **leaf**, and nothing else moves. The cost is the walk down: **O(h)**.',
+        'A new value always becomes a **leaf**, which is a node with no children, and no other node moves. The only cost is the walk down the tree, which takes **O(h)** time, where h is the height.',
     },
 
     { kind: 'chapter', chapterId: 'min-max' },
@@ -66,21 +66,21 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'No comparisons at all: keep going left for the smallest, right for the largest. **O(h)**.',
+        'Finding the smallest or largest value needs no comparisons. For the smallest, keep going left until you can’t. For the largest, keep going right. Both take **O(h)** time.',
     },
 
     { kind: 'chapter', chapterId: 'delete' },
     {
       kind: 'say',
       caption:
-        'Deleting has three cases, by how many children the node has. The rule must still hold after.',
+        'Deleting has three cases, depending on how many children the node has. In every case, the BST rule must still hold afterwards.',
     },
     { kind: 'trace', operation: 'bst.delete', input: { value: '1' } },
     { kind: 'trace', operation: 'bst.delete', input: { value: '10' } },
     {
       kind: 'say',
       caption:
-        'Either way only one pointer changes, and everything under the removed node keeps its order.',
+        'In both of these cases, only one pointer changes, and all the nodes below the removed node keep their order.',
     },
 
     { kind: 'chapter', chapterId: 'delete-two' },
@@ -88,13 +88,13 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A node with **two children** can’t just be unlinked: its parent has room for only one of them.',
+        'A node with **two children** cannot simply be removed, because its parent has room for only one child in that place.',
     },
     { kind: 'trace', operation: 'bst.delete', input: { value: '3' } },
     {
       kind: 'say',
       caption:
-        'The successor is the next value up, so it fits between the two subtrees. It never has a left child.',
+        'The successor is the next larger value in the tree, so it fits neatly between the two subtrees. The successor never has a left child, so it is easy to remove from its old place.',
     },
     { kind: 'trace', operation: 'bst.delete', input: { value: '8' } },
 
@@ -103,13 +103,13 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'The shape depends on the insert order. Insert in **sorted** order and every node is a right child: a line.',
+        'The shape of a BST depends on the order of inserts. If you insert values in **sorted** order, every new node becomes a right child, and the tree becomes a straight line.',
     },
     { kind: 'trace', operation: 'bst.search', input: { value: '6' } },
     {
       kind: 'say',
       caption:
-        'Now search checks every node, like a linked list: **O(n)**. Balanced trees such as AVL stop this happening.',
+        'Now a search may have to check every node, just like in a linked list, so it takes **O(n)** time. Balanced trees, such as AVL trees, prevent this from happening.',
     },
   ],
 };

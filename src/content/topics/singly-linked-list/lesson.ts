@@ -14,23 +14,23 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A **linked list** is a chain of **nodes**. Each holds a value and a **next** pointer to the node after it.',
+        'A **linked list** is a chain of **nodes**. Each node holds a value and a **next** pointer, which points to the node after it.',
     },
     {
       kind: 'say',
       caption:
-        'Unlike an array’s slots, the nodes can sit anywhere in memory. Only the pointers keep them in order.',
+        'Unlike the slots of an array, the nodes can be anywhere in memory. Only the pointers keep them in order.',
     },
     {
       kind: 'say',
-      caption: 'The last node’s next is **null**: nothing comes after it.',
+      caption: 'The last node’s next pointer is **null**, which means nothing comes after it.',
     },
 
     { kind: 'chapter', chapterId: 'head-and-tail' },
     {
       kind: 'say',
       caption:
-        'The list itself only remembers where it starts: the **head** pointer. Lose that and you lose the list.',
+        'The list itself only remembers where it starts, using the **head** pointer. If you lose the head pointer, you can no longer reach any of the nodes.',
     },
     {
       kind: 'setup',
@@ -48,26 +48,28 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'There are no indices. To visit every node, start **cur** at the head and follow **next** until it’s null.',
+        'A linked list has no indices. To visit every node, start a pointer called **cur** at the head, and keep following **next** until it becomes null.',
     },
     { kind: 'trace', operation: 'linked-list.traverse' },
     {
       kind: 'say',
       caption:
-        'To reach the 4th node you must pass the first 3: getting to position i is **O(n)**, not O(1) as in an array.',
+        'To reach the 4th node, you must go through the first 3 nodes. So getting to position i takes **O(n)** time, not O(1) time as it does in an array.',
     },
 
     { kind: 'chapter', chapterId: 'insert-head' },
     { kind: 'trace', operation: 'linked-list.insertHead', input: { value: '4' } },
     {
       kind: 'say',
-      caption: 'Adding at the head never touches the rest of the list, however long it is.',
+      caption:
+        'Adding a node at the head never touches the rest of the list, no matter how long the list is.',
     },
 
     { kind: 'chapter', chapterId: 'insert-tail' },
     {
       kind: 'say',
-      caption: 'Adding at the tail is different. This list keeps no tail pointer…',
+      caption:
+        'Adding at the tail is different. This list does not keep a tail pointer, so it must walk to the end first.',
     },
     { kind: 'trace', operation: 'linked-list.insertTail', input: { value: '9' } },
     {
@@ -75,11 +77,16 @@ export const lesson: LessonRecipe = {
       structure: 'linked-list',
       input: { values: ['4', '12', '7', '30', '5'], tail: true },
     },
-    { kind: 'say', caption: 'This list keeps a **tail** pointer. Watch the difference.' },
+    {
+      kind: 'say',
+      caption:
+        'This list does keep a **tail** pointer. Watch how much quicker adding at the tail is now.',
+    },
     { kind: 'trace', operation: 'linked-list.insertTail', input: { value: '9' } },
     {
       kind: 'say',
-      caption: 'To insert in the middle, find the node first, then link the new one in after it.',
+      caption:
+        'To insert a node in the middle, first find the node it should go after. Then link the new node in after it.',
     },
     {
       kind: 'trace',
@@ -89,7 +96,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Only two pointers changed, and nothing shifted as it would in an array. The cost was finding 7.',
+        'Only two pointers changed, and no items had to shift, as they would in an array. The slow part was finding the node 7.',
     },
 
     { kind: 'chapter', chapterId: 'delete' },
@@ -101,14 +108,14 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'To delete a node, find it and the node **before** it: that node’s next is what changes.',
+        'To delete a node, you need to find it and also the node **before** it. That earlier node’s next pointer is the one that changes.',
     },
     { kind: 'trace', operation: 'linked-list.delete', input: { value: '7' } },
     { kind: 'trace', operation: 'linked-list.delete', input: { value: '4' } },
     {
       kind: 'say',
       caption:
-        'Deleting the head is **O(1)**. Anywhere else, finding the node is O(n); the re-link itself is O(1).',
+        'Deleting the head takes **O(1)** time. Anywhere else, finding the node takes O(n) time, but changing the pointers takes only O(1) time.',
     },
 
     { kind: 'chapter', chapterId: 'search' },
@@ -118,7 +125,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Search checks nodes one by one: **O(n)**. A list can’t jump to its middle, so binary search can’t help.',
+        'Search checks the nodes one by one, so it takes **O(n)** time. A linked list cannot jump straight to its middle node, so binary search does not work on it.',
     },
 
     { kind: 'chapter', chapterId: 'reverse' },
@@ -126,12 +133,13 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A classic interview question: reverse the list in place with three pointers, **prev**, **cur** and **next**.',
+        'Here is a common interview question: reverse the list in place. The solution uses three pointers, called **prev**, **cur** and **next**.',
     },
     { kind: 'trace', operation: 'linked-list.reverse' },
     {
       kind: 'say',
-      caption: 'One pass, one arrow flipped per node: **O(n)** time and **O(1)** extra space.',
+      caption:
+        'The algorithm walks the list once and flips one arrow at each node. It takes **O(n)** time and only **O(1)** extra space.',
     },
   ],
 };

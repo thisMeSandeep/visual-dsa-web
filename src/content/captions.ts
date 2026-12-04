@@ -7,857 +7,941 @@ import type { Caption } from '@/engine/core/types';
 
 export const CAPTIONS: Readonly<Record<string, string>> = {
   // Stack (engine/structures/stack/operations.ts)
-  'stack.push.check': 'Push **{value}**. First, check there’s room on the stack.',
-  'stack.pushed': '**{value}** goes on top. It’s the new **top**.',
+  'stack.push.check': 'Push **{value}**. First, check that there is room on the stack.',
+  'stack.pushed': '**{value}** goes on top. It is now the **top** item.',
   'stack.overflow':
-    'The stack is full ({capacity} items), so **{value}** doesn’t fit. That’s an **overflow**.',
-  'stack.pop.check': 'Pop. First, check the stack isn’t empty.',
+    'The stack is full ({capacity} items), so **{value}** does not fit. This is called an **overflow**.',
+  'stack.pop.check': 'Pop. First, check that the stack is not empty.',
   'stack.pop.read': 'The **top** item is **{value}**.',
   'stack.popped': '**{value}** comes off the top and is returned.',
-  'stack.underflow': 'The stack is empty, so there’s nothing to pop. That’s an **underflow**.',
+  'stack.underflow':
+    'The stack is empty, so there is nothing to pop. This is called an **underflow**.',
   'stack.peeked': 'Peek shows the **top** item, **{value}**, without removing it.',
-  'stack.empty': 'The stack is empty, so there’s no top to peek at.',
+  'stack.empty': 'The stack is empty, so there is no top item to peek at.',
   'stack.clear.start': 'Clear removes all {count} items at once.',
   'stack.cleared': 'The stack is empty again.',
   'stack.already-empty': 'The stack is already empty.',
 
   // Array (engine/structures/array/operations.ts)
-  'array.get.check': 'Get index {index}. First, check it’s less than the size, {size}.',
+  'array.get.check':
+    'Get the item at index {index}. First, check that the index is less than the size, {size}.',
   'array.got':
-    'Index {index} holds **{value}**. One step, wherever it is: its address is start + {index} × slot size.',
+    'Index {index} holds **{value}**. This takes one step wherever the item is, because its address is start + {index} × slot size.',
   'array.set.check':
-    'Set index {index} to **{value}**. First, check it’s less than the size, {size}.',
-  'array.set': '**{old}** at index {index} is overwritten with **{value}**. Also one step.',
+    'Set index {index} to **{value}**. First, check that the index is less than the size, {size}.',
+  'array.set': '**{old}** at index {index} is replaced with **{value}**. This also takes one step.',
   'array.out-of-bounds':
-    'Index {index} is **out of bounds**: there are {size} items, so the indices are 0 to {last}.',
+    'Index {index} is **out of bounds**. There are {size} items, so the valid indices are 0 to {last}.',
   'array.out-of-bounds.empty':
-    'The array is empty, so there’s no index {index}: **out of bounds**.',
-  'array.push.check': 'Push **{value}** onto the end. First, check there’s a free slot.',
-  'array.pushed': '**{value}** goes in slot {index}, the first free one. Nothing has to move.',
-  'array.grow': 'All {from} slots are full. Make a new array twice the size: {to} slots.',
+    'The array is empty, so there is no index {index}. It is **out of bounds**.',
+  'array.push.check': 'Push **{value}** onto the end. First, check that there is a free slot.',
+  'array.pushed':
+    '**{value}** goes into slot {index}, the first free slot. No other item has to move.',
+  'array.grow':
+    'All {from} slots are full. So make a new array that is twice the size, with {to} slots.',
   'array.grow.limit':
-    'All {from} slots are full. Make a new array of {to} slots, the most this app draws.',
+    'All {from} slots are full. So make a new array with {to} slots, which is the most this app can draw.',
   'array.copy': 'Copy **{value}** into slot {index} of the new array.',
   'array.grown':
-    'The old array is let go. Copying took one step per item, {count} in all: **O(n)**, but only now and then.',
+    'The old array is no longer needed. Copying took one step per item, {count} steps in all. That is **O(n)**, but it only happens now and then.',
   'array.limit':
-    'All {capacity} slots are full, and {capacity} is the most this app draws, so **{value}** can’t be added.',
+    'All {capacity} slots are full, and {capacity} is the most this app can draw. So **{value}** cannot be added.',
   'array.insert.check':
-    'Insert **{value}** at index {index}. First, check the index is from 0 to the size, {size}.',
+    'Insert **{value}** at index {index}. First, check that the index is between 0 and the size, {size}.',
   'array.insert.out-of-bounds':
-    'Index {index} would leave a gap: with {size} items you can insert at 0 to {size}. **Out of bounds**.',
+    'Inserting at index {index} would leave a gap. With {size} items, you can only insert at index 0 to {size}. This index is **out of bounds**.',
   'array.shift-right': 'Move **{value}** right, from index {from} to {to}, to make room.',
   'array.inserted':
-    '**{value}** goes in at index {index}, after shifting {shifted} along. Inserting is **O(n)**.',
-  'array.inserted.end': '**{value}** goes in at index {index}, the end. Nothing had to move.',
-  'array.remove.check': 'Remove index {index}. First, check it’s less than the size, {size}.',
+    '**{value}** goes in at index {index}. Items moved to make room: {shifted}. Inserting takes **O(n)** time.',
+  'array.inserted.end': '**{value}** goes in at index {index}, at the end. No items had to move.',
+  'array.remove.check':
+    'Remove the item at index {index}. First, check that the index is less than the size, {size}.',
   'array.remove.read': 'Index {index} holds **{value}**. Take it out.',
-  'array.removed': '**{value}** is gone, leaving a gap at index {index}.',
-  'array.removed.end': '**{value}** was the last item, so nothing has to move.',
+  'array.removed': '**{value}** is removed, which leaves a gap at index {index}.',
+  'array.removed.end': '**{value}** was the last item, so no other items have to move.',
   'array.shift-left': 'Move **{value}** left, from index {from} to {to}, to close the gap.',
-  'array.remove.done': 'The gap is closed after shifting {shifted} along. Removing is **O(n)**.',
-  'array.search.compare': 'Index {index}: is **{item}** equal to **{value}**? No, move on.',
-  'array.found': 'Index {index} holds **{value}**. Found it, so the search stops here.',
+  'array.remove.done':
+    'The gap is closed. Items moved to close it: {shifted}. Removing takes **O(n)** time.',
+  'array.search.compare':
+    'Is **{item}** at index {index} equal to **{value}**? No, so move on to the next item.',
+  'array.found': 'Index {index} holds **{value}**. We found it, so the search stops here.',
   'array.not-found':
-    '**{value}** isn’t here: all {size} items were checked. That’s the worst case, **O(n)**.',
-  'array.search.empty': 'The array is empty, so **{value}** isn’t in it.',
-  'array.visit': 'Index {index}: visit **{value}**.',
-  'array.traversed': 'All {size} items visited once, front to back. Traversal is **O(n)**.',
-  'array.traverse.empty': 'The array is empty: nothing to visit.',
+    '**{value}** is not in the array. All {size} items were checked. This is the worst case, **O(n)**.',
+  'array.search.empty': 'The array is empty, so **{value}** is not in it.',
+  'array.visit': 'Visit **{value}** at index {index}.',
+  'array.traversed':
+    'All {size} items were visited once, from front to back. Traversal takes **O(n)** time.',
+  'array.traverse.empty': 'The array is empty, so there is nothing to visit.',
 
   // Binary search (engine/algorithms/searching/operations.ts)
   'binary-search.start':
-    'Look for **{value}** among {size} items. **low** starts at index 0, **high** at index {high}.',
+    'Look for **{value}** among {size} items. **low** starts at index 0, and **high** starts at index {high}.',
   'binary-search.first.start':
-    'Look for the **first {value}**. **low** starts at 0, **high** at {high}, and there’s no answer yet.',
+    'Look for the **first {value}**. **low** starts at 0 and **high** starts at {high}. No answer has been found yet.',
   'binary-search.last.start':
-    'Look for the **last {value}**. **low** starts at 0, **high** at {high}, and there’s no answer yet.',
+    'Look for the **last {value}**. **low** starts at 0 and **high** starts at {high}. No answer has been found yet.',
   'binary-search.empty':
-    'The array is empty, so there’s nothing to search: **{value}** isn’t here.',
+    'The array is empty, so there is nothing to search. **{value}** is not here.',
   'binary-search.mid':
     'The middle of index {low} to {high} is ({low} + {high}) ÷ 2 = **{mid}**, rounded down. It holds **{item}**.',
   'binary-search.found': '**{value}** is at index {mid}. Found it! Checks made: {checks}.',
   'binary-search.go-right':
-    '**{item}** is less than **{value}**, so {value} can only be further right. **low** moves to {low}.',
+    '**{item}** is less than **{value}**, so {value} can only be further to the right. **low** moves to {low}.',
   'binary-search.go-left':
-    '**{item}** is more than **{value}**, so {value} can only be further left. **high** moves to {high}.',
+    '**{item}** is more than **{value}**, so {value} can only be further to the left. **high** moves to {high}.',
   'binary-search.not-found':
-    '**low** ({low}) has passed **high** ({high}): nothing is left. **{value}** isn’t here. Checks made: {checks}.',
+    '**low** ({low}) has passed **high** ({high}), so there is nothing left to search. **{value}** is not here. Checks made: {checks}.',
   'binary-search.not-found.unsorted':
-    'Nothing is left, so it says **{value}** isn’t here. But the array isn’t **sorted**, so that may be wrong.',
+    'Nothing is left to search, so binary search says **{value}** is not here. But the array is not **sorted**, so this answer may be wrong.',
   'binary-search.first.match':
-    'A **{value}** at index {mid}. Remember it, but an earlier one could be to the left: **high** moves to {high}.',
+    'There is a **{value}** at index {mid}. Remember it, but an earlier one could be to the left. So **high** moves to {high}.',
   'binary-search.last.match':
-    'A **{value}** at index {mid}. Remember it, but a later one could be to the right: **low** moves to {low}.',
+    'There is a **{value}** at index {mid}. Remember it, but a later one could be to the right. So **low** moves to {low}.',
   'binary-search.first.done':
-    'Nothing is left. The **first {value}** is the one remembered, at index {result}. Checks made: {checks}.',
+    'Nothing is left to search. The **first {value}** is the one we remembered, at index {result}. Checks made: {checks}.',
   'binary-search.last.done':
-    'Nothing is left. The **last {value}** is the one remembered, at index {result}. Checks made: {checks}.',
+    'Nothing is left to search. The **last {value}** is the one we remembered, at index {result}. Checks made: {checks}.',
 
   // Sorting (engine/algorithms/sorting/operations.ts)
-  'sort.trivial.empty': 'An empty array is already sorted: there’s nothing to do.',
-  'sort.trivial.one': 'One item is already sorted: there’s nothing to compare it with.',
+  'sort.trivial.empty': 'An empty array is already sorted, so there is nothing to do.',
+  'sort.trivial.one':
+    'A single item is already sorted, because there is nothing to compare it with.',
   'sort.done': 'Sorted! Comparisons: {comparisons}. Swaps: {swaps}.',
   'sort.done.rest': 'Sorted! These last rounds took comparisons: {comparisons}, swaps: {swaps}.',
   'bubble.start':
-    'Bubble sort {size} items: compare each pair of neighbours, and swap them if they’re out of order.',
+    'Bubble sort these {size} items. Compare each pair of neighbours, and swap them if they are in the wrong order.',
   'bubble.compare.swap': 'Compare **{a}** and **{b}**. {a} is bigger, so they swap.',
-  'bubble.compare.keep': 'Compare **{a}** and **{b}**. They’re in order, so leave them.',
-  'bubble.swapped': '**{a}** moves one place right, **{b}** one place left.',
+  'bubble.compare.keep': 'Compare **{a}** and **{b}**. They are already in order, so leave them.',
+  'bubble.swapped':
+    '**{a}** moves one place to the right, and **{b}** moves one place to the left.',
   'bubble.pass-done':
-    'Pass {pass} done: **{value}**, the biggest of the rest, has bubbled to index {index}. It’s in place.',
-  'bubble.last-pass': 'Pass {pass} done: the last two items are in place, so everything is.',
+    'Pass {pass} is done. **{value}**, the biggest of the remaining items, has bubbled up to index {index}. It is now in its final place.',
+  'bubble.last-pass':
+    'Pass {pass} is done. The last two items are in place, so every item is now in place.',
   'bubble.early-exit':
-    'Pass {pass} made **no swaps**, so every pair is in order. The array is sorted: stop early.',
+    'Pass {pass} made **no swaps**, so every pair is in order. The array is sorted, so we can stop early.',
   'selection.start':
-    'Selection sort {size} items: find the smallest, swap it to the front, then repeat on the rest.',
+    'Selection sort these {size} items. Find the smallest item, swap it to the front, and then repeat on the rest.',
   'selection.scan':
-    'Find the smallest from index {i} to {last}. **min** starts on **{value}**, at index {i}.',
-  'selection.new-min': '**{value}** is smaller than **{min}**: it’s the new **min**.',
-  'selection.not-smaller': '**{value}** isn’t smaller than **{min}**. Keep looking.',
+    'Find the smallest item from index {i} to {last}. **min** starts on **{value}**, at index {i}.',
+  'selection.new-min': '**{value}** is smaller than **{min}**, so it becomes the new **min**.',
+  'selection.not-smaller': '**{value}** is not smaller than **{min}**. Keep looking.',
   'selection.in-place':
-    'The smallest, **{min}**, is already at index {i}. No swap needed: it’s in place.',
+    'The smallest item, **{min}**, is already at index {i}. No swap is needed, because it is already in place.',
   'selection.swap':
-    'The smallest is **{min}**. Swap it with **{value}** at index {i}: {min} is now in place.',
+    'The smallest item is **{min}**. Swap it with **{value}** at index {i}. Now {min} is in its final place.',
   'insertion.start':
-    'Insertion sort {size} items: take each item in turn and slide it into place among those before it.',
+    'Insertion sort these {size} items. Take each item in turn, and slide it into the right place among the items before it.',
   'insertion.take':
-    'Take out **{key}**, the item at index {i}. Everything to its left is sorted so far.',
-  'insertion.shift': '**{value}** is bigger than **{key}**, so shift it one place right.',
+    'Take out **{key}**, the item at index {i}. Everything to its left is already sorted.',
+  'insertion.shift': '**{value}** is bigger than **{key}**, so shift it one place to the right.',
   'insertion.insert':
-    '**{value}** isn’t bigger than **{key}**, so {key} drops into the gap at index {index}.',
+    '**{value}** is not bigger than **{key}**, so {key} drops into the gap at index {index}.',
   'insertion.stay':
-    '**{value}** isn’t bigger than **{key}**, so {key} goes back where it was. Nothing moved.',
-  'insertion.front': 'Nothing is left to compare, so **{key}** drops in at the front, index 0.',
+    '**{value}** is not bigger than **{key}**, so {key} goes back where it was. Nothing moved.',
+  'insertion.front':
+    'There is nothing left to compare, so **{key}** drops in at the front, at index 0.',
   'insertion.done': 'Sorted! Comparisons: {comparisons}. Shifts: {shifts}.',
   'insertion.done.rest':
     'Sorted! These last rounds took comparisons: {comparisons}, shifts: {shifts}.',
 
   'quick.start':
-    'Quick sort {size} items: pick a **pivot**, put smaller items left of it and bigger ones right, then repeat.',
+    'Quick sort these {size} items. Pick a **pivot**, put smaller items to its left and bigger items to its right, and then repeat on each side.',
   'quick.start.random':
-    'Quick sort {size} items, with a **random pivot** each time instead of the last item.',
+    'Quick sort these {size} items. This time, pick a **random pivot** each time instead of the last item.',
   'quick.partition':
-    'Partition index {lo} to {hi} around the **pivot**, **{pivot}**. **i** marks where the next small item goes.',
-  'quick.small': '**{value}** ≤ **{pivot}**: it belongs on the left, so swap it to index {i}.',
+    'Partition index {lo} to {hi} around the **pivot**, which is **{pivot}**. **i** marks where the next small item will go.',
+  'quick.small':
+    '**{value}** is smaller than or equal to **{pivot}**, so it belongs on the left. Swap it to index {i}.',
   'quick.small.stay':
-    '**{value}** ≤ **{pivot}**: it belongs on the left, and it’s already there. **i** moves on.',
-  'quick.big': '**{value}** > **{pivot}**: it stays on the right side for now.',
-  'quick.swapped': '**{value}** swaps with **{other}**, into index {i}. **i** moves on.',
+    '**{value}** is smaller than or equal to **{pivot}**, so it belongs on the left, and it is already there. **i** moves on.',
+  'quick.big': '**{value}** is bigger than **{pivot}**, so it stays on the right side for now.',
+  'quick.swapped': '**{value}** swaps with **{other}** and moves into index {i}. **i** moves on.',
   'quick.place':
-    'Swap the pivot **{pivot}** into index {index}: smaller or equal on its left, bigger on its right. It’s in place.',
+    'Swap the pivot **{pivot}** into index {index}. Everything to its left is smaller or equal, and everything to its right is bigger. The pivot is now in its final place.',
   'quick.place.end':
-    '**{pivot}** is the biggest here, so it stays at index {index}, with everything left of it smaller. In place.',
-  'quick.single': 'Only **{value}** is left between placed items, so it’s in place too.',
+    '**{pivot}** is the biggest item here, so it stays at index {index}. Everything to its left is smaller. It is in its final place.',
+  'quick.single':
+    'Only **{value}** is left between items that are already placed, so it is in place too.',
   'quick.random':
-    'Pick a **random pivot**: **{pivot}**. Swap it to the end, then partition as usual.',
-  'quick.random.last': 'Pick a **random pivot**: **{pivot}**, which is already at the end.',
+    'Pick a **random pivot**, which is **{pivot}**. Swap it to the end, and then partition as usual.',
+  'quick.random.last': 'Pick a **random pivot**, which is **{pivot}**. It is already at the end.',
   'merge.start':
-    'Merge sort {size} items: split in half until each piece is one item, then merge the pieces back in order.',
-  'merge.split': 'Split into two halves: **{left}** and **{right}**.',
+    'Merge sort these {size} items. Split them in half again and again until each piece has one item, and then merge the pieces back together in order.',
+  'merge.split': 'Split into two halves, **{left}** and **{right}**.',
   'merge.take': '**{value}** is smaller than **{other}**, so it goes up next.',
   'merge.take.equal':
-    '**{value}** and **{other}** are equal: take the left one first, so equal values keep their order.',
-  'merge.rest': 'One half is used up, so the rest of the other, **{items}**, goes up in order.',
-  'merge.merged': 'Merged: **{items}** is one sorted run.',
+    '**{value}** and **{other}** are equal. Take the one from the left first, so that equal values keep their original order.',
+  'merge.rest':
+    'One half is used up, so the rest of the other half, **{items}**, goes up in order.',
+  'merge.merged': 'Merged. **{items}** is now one sorted run.',
   'merge.done': 'Sorted! Comparisons: {comparisons}.',
 
   // Two pointers (engine/algorithms/patterns/two-pointers.ts)
   'pointers.reverse.start':
-    'Reverse in place: **left** starts at the first item, **right** at the last.',
-  'pointers.reverse.swap': 'Swap **{a}** and **{b}**, then move both pointers one step in.',
+    'Reverse the array in place. **left** starts at the first item, and **right** starts at the last.',
+  'pointers.reverse.swap':
+    'Swap **{a}** and **{b}**, and then move both pointers one step inwards.',
   'pointers.reverse.done':
-    '**left** and **right** have met in the middle, so it’s reversed. Swaps made: {swaps}.',
-  'pointers.reverse.trivial': 'With {size} items there’s nothing to reverse.',
+    '**left** and **right** have met in the middle, so the array is reversed. Swaps made: {swaps}.',
+  'pointers.reverse.trivial': 'With {size} items, there is nothing to reverse.',
   'pointers.pair.start':
-    'Find two items that add up to **{target}**. **left** starts at the smallest, **right** at the biggest.',
+    'Find two items that add up to **{target}**. **left** starts at the smallest item, and **right** starts at the biggest.',
   'pointers.pair.small':
-    '{a} + {b} = **{sum}**, less than {target}. For a bigger sum, **left** moves right.',
+    '{a} + {b} = **{sum}**, which is less than {target}. To get a bigger sum, move **left** to the right.',
   'pointers.pair.big':
-    '{a} + {b} = **{sum}**, more than {target}. For a smaller sum, **right** moves left.',
-  'pointers.pair.found': '{a} + {b} = **{sum}**. Found the pair, at index {left} and {right}.',
-  'pointers.pair.none': '**left** and **right** have met: no two items add up to **{target}**.',
+    '{a} + {b} = **{sum}**, which is more than {target}. To get a smaller sum, move **right** to the left.',
+  'pointers.pair.found':
+    '{a} + {b} = **{sum}**. We found the pair, at index {left} and index {right}.',
+  'pointers.pair.none': '**left** and **right** have met, so no two items add up to **{target}**.',
   'pointers.pair.unsorted':
-    'The pointers have met with no pair for **{target}**. But the array isn’t sorted, so one may be missed.',
-  'pointers.pair.too-short': 'With {size} items there’s no pair to add up to **{target}**.',
+    'The pointers have met without finding a pair for **{target}**. But the array is not sorted, so a pair may have been missed.',
+  'pointers.pair.too-short': 'With {size} items, there is no pair that can add up to **{target}**.',
   'pointers.dedupe.start':
-    'Remove repeats in place. **{value}** is kept; **write** marks where the next new value goes.',
-  'pointers.dedupe.repeat': '**{value}** is the same as the last value kept: skip it.',
+    'Remove repeats in place. **{value}** is kept, and **write** marks where the next new value will go.',
+  'pointers.dedupe.repeat': '**{value}** is the same as the last value kept, so skip it.',
   'pointers.dedupe.keep':
-    '**{value}** is new: copy it down to index {write}, and **write** moves on.',
+    '**{value}** is a new value. Copy it down to index {write}, and move **write** on.',
   'pointers.dedupe.keep-in-place':
-    '**{value}** is new, and it’s already at index {write}: keep it, and **write** moves on.',
+    '**{value}** is a new value, and it is already at index {write}. Keep it, and move **write** on.',
   'pointers.dedupe.done':
-    'The first {count} items are the unique values; the other {dropped} are dropped. One pass, no new array.',
-  'pointers.dedupe.trivial': 'With {size} items there can’t be any repeats.',
+    'The first {count} items are the unique values, and the other {dropped} are dropped. This took one pass and no new array.',
+  'pointers.dedupe.trivial': 'With {size} items, there cannot be any repeats.',
 
   // Sliding window (engine/algorithms/patterns/sliding-window.ts)
-  'window.sum.start': 'A window of **{k}**: add up the first {k} items. Sum: **{sum}**.',
+  'window.sum.start':
+    'The window holds **{k}** items. Add up the first {k} items. The sum is **{sum}**.',
   'window.sum.slide':
-    'Slide right: add **{entering}**, take away **{leaving}**. Sum: **{sum}**, without adding the rest again.',
+    'Slide the window right. Add **{entering}** and take away **{leaving}**. The sum is now **{sum}**, and we did not have to add up the other items again.',
   'window.sum.slide.best':
-    'Slide right: add **{entering}**, take away **{leaving}**. Sum: **{sum}**, the best so far.',
+    'Slide the window right. Add **{entering}** and take away **{leaving}**. The sum is now **{sum}**, which is the best so far.',
   'window.sum.done':
-    'The biggest sum of {k} in a row is **{best}**, at index {start} to {end}. One pass: **O(n)**.',
-  'window.too-small': 'A window of {k} doesn’t fit in {size} items: there’s nothing to slide.',
-  'window.not-numbers': 'This needs numbers to add up, and **{value}** isn’t one.',
+    'The biggest sum of {k} items in a row is **{best}**, from index {start} to {end}. It took one pass, so it is **O(n)**.',
+  'window.too-small':
+    'A window of {k} items does not fit in {size} items, so there is nothing to slide.',
+  'window.not-numbers': 'This needs numbers to add up, and **{value}** is not a number.',
   'window.empty': 'The array is empty, so there’s no window.',
   'window.unique.start':
-    'Find the longest run with no repeats. The window starts empty, at index 0.',
+    'Find the longest run of items with no repeats. The window starts empty, at index 0.',
   'window.unique.grow':
-    'Add **{value}**: it’s not in the window yet, so the window grows to {length}.',
+    'Add **{value}**. It is not in the window yet, so the window grows to {length}.',
   'window.unique.grow.best':
-    'Add **{value}**: no repeat, so the window grows to {length}, the longest so far.',
+    'Add **{value}**. There is no repeat, so the window grows to {length}, the longest so far.',
   'window.unique.repeat':
-    '**{value}** is already in the window. Shrink it from the left until it isn’t.',
-  'window.unique.shrink': 'Drop **{value}** from the left. The window is now {length} long.',
+    '**{value}** is already in the window. Shrink the window from the left until it no longer contains a repeat.',
+  'window.unique.shrink': 'Drop **{value}** from the left. The window is now {length} items long.',
   'window.unique.shrink.empty':
     'Drop **{value}** from the left. For a moment, the window is empty.',
   'window.unique.done':
-    'The longest run with no repeats has **{best}** items, index {start} to {end}. Each item went in and out once.',
+    'The longest run with no repeats has **{best}** items, from index {start} to {end}. Each item went into and out of the window only once.',
   'window.max.start':
-    'Find the biggest item in each window of **{k}**. The **deque** keeps only items that could still be the biggest.',
+    'Find the biggest item in each window of **{k}** items. The **deque** keeps only the items that could still be the biggest.',
   'window.max.expire':
-    '**{value}** has slid out of the window, so it leaves the front of the deque.',
+    '**{value}** has slid out of the window, so remove it from the front of the deque.',
   'window.max.pop':
-    '**{value}** ≤ **{incoming}** and leaves sooner, so it can never be the biggest again: pop it.',
-  'window.max.push': 'Push **{value}** onto the back of the deque. Deque: {deque}.',
+    '**{value}** is not bigger than **{incoming}**, and it will leave the window sooner. So it can never be the biggest again. Pop it.',
+  'window.max.push': 'Push **{value}** onto the back of the deque. The deque is now {deque}.',
   'window.max.max':
-    'Window {start} to {end}: the biggest is at the front of the deque, **{value}**.',
+    'In the window from {start} to {end}, the biggest item is at the front of the deque. It is **{value}**.',
   'window.max.done':
-    'Window maxima: **{maxima}**. Each item joined and left the deque at most once: **O(n)**.',
+    'The window maximums are **{maxima}**. Each item joined and left the deque at most once, so this is **O(n)**.',
   'window.k': 'The window is now **{k}** items wide.',
-  'window.k.limit': 'The window can’t be {k} items wide: it must be 1 to {size}.',
+  'window.k.limit': 'The window cannot be {k} items wide. It must be from 1 to {size} items wide.',
 
   // Linked lists (engine/structures/linked-list/operations.ts)
   'list.create': 'Make a new node for **{value}**. Nothing points to it yet.',
   'list.search.compare':
-    'Is **cur** ({current}) the **{value}** we’re looking for? No: follow **next**.',
-  'list.search.found': '**cur** holds **{value}**. Found it.',
+    'Is **cur** ({current}) the **{value}** we are looking for? No, so follow **next**.',
+  'list.search.found': '**cur** holds **{value}**. We found it.',
   'list.search.not-found':
-    '**cur** fell off the end (null): **{value}** isn’t in the list. That took **O(n)**.',
-  'list.search.empty': 'The list is empty (head is null), so **{value}** isn’t in it.',
-  'list.head.link': 'Point its **next** at the current head, {head}.',
-  'list.head.link-back': 'And point {head}’s **prev** back at the new node.',
-  'list.first': 'The list was empty: **{value}** is now the only node.',
-  'list.head.moved': 'Move **head** to the new node. Nothing else moved: **O(1)**.',
-  'list.walk.start': 'No tail pointer, so start **cur** at the head, {value}, and walk.',
-  'list.walk': 'Its next isn’t null, so follow it: **cur** is at {value}.',
-  'list.walk.end': '**cur** is at {value}, whose next is null: the last node.',
+    '**cur** has gone past the end and is null. **{value}** is not in the list. This search took **O(n)** time.',
+  'list.search.empty': 'The list is empty, because the head is null. So **{value}** is not in it.',
+  'list.head.link': 'Point the new node’s **next** at the current head, {head}.',
+  'list.head.link-back': 'Then point {head}’s **prev** back at the new node.',
+  'list.first': 'The list was empty, so **{value}** is now the only node.',
+  'list.head.moved':
+    'Move **head** to the new node. No other node moved, so this takes **O(1)** time.',
+  'list.walk.start':
+    'There is no tail pointer, so start **cur** at the head, {value}, and walk along the list.',
+  'list.walk': 'Its next pointer is not null, so follow it. **cur** is now at {value}.',
+  'list.walk.end': '**cur** is at {value}, and its next pointer is null. This is the last node.',
   'list.tail.link':
-    'The **tail** pointer finds the last node, {last}, at once. Point its **next** at the new node.',
+    'The **tail** pointer finds the last node, {last}, straight away. Point its **next** at the new node.',
   'list.tail.link.walked': 'Point {last}’s **next** at the new node.',
-  'list.tail.link-back': 'And point the new node’s **prev** back at {last}.',
-  'list.tail.moved': 'Move **tail** to the new node. No walking: **O(1)** with a tail pointer.',
+  'list.tail.link-back': 'Then point the new node’s **prev** back at {last}.',
+  'list.tail.moved':
+    'Move **tail** to the new node. There was no walking, so this takes **O(1)** time with a tail pointer.',
   'list.tail.walked':
-    'Done, but reaching the end took {count} steps: **O(n)** without a tail pointer.',
-  'list.after.not-found': '**{target}** isn’t in the list, so there’s nothing to insert after.',
+    'Done. But reaching the end took {count} steps, so this takes **O(n)** time without a tail pointer.',
+  'list.after.not-found': '**{target}** is not in the list, so there is nothing to insert after.',
   'list.after.link': 'Point the new node’s **next** at {next}, the node after {target}.',
-  'list.after.link.last': '{target} is last, so the new node’s **next** stays null.',
+  'list.after.link.last': '{target} is the last node, so the new node’s **next** stays null.',
   'list.after.link.doubly': 'Point the new node’s **next** at {next} and its **prev** at {target}.',
   'list.after.link.last.doubly':
-    '{target} is last: the new node’s **prev** points at it, and its **next** stays null.',
+    '{target} is the last node. The new node’s **prev** points at it, and its **next** stays null.',
   'list.after.relinked':
-    'Now point {target}’s **next** at **{value}**. Pointers changed; nothing moved.',
+    'Now point {target}’s **next** at **{value}**. Only pointers changed, and no nodes moved.',
   'list.after.relinked.doubly':
-    'Now {target}’s **next** and the following node’s **prev** point at **{value}**. Nothing moved.',
+    'Now {target}’s **next** and the following node’s **prev** both point at **{value}**. No nodes moved.',
   'list.before.singly':
-    'A singly linked list has no **prev** pointers, so it can’t step back from {target}.',
-  'list.before.not-found': '**{target}** isn’t in the list, so there’s nothing to insert before.',
+    'A singly linked list has no **prev** pointers, so it cannot step back from {target}.',
+  'list.before.not-found': '**{target}** is not in the list, so there is nothing to insert before.',
   'list.before.link': 'Point the new node’s **next** at {target} and its **prev** at {prev}.',
   'list.before.link.first':
-    'Point the new node’s **next** at {target}. {target} is the head, so its **prev** stays null.',
-  'list.before.relinked': 'Now {prev}’s **next** and {target}’s **prev** point at **{value}**.',
+    'Point the new node’s **next** at {target}. {target} is the head, so the new node’s **prev** stays null.',
+  'list.before.relinked':
+    'Now {prev}’s **next** and {target}’s **prev** both point at **{value}**.',
   'list.before.relinked.head':
-    'Now {target}’s **prev** points at **{value}**, and **head** moves to it.',
-  'list.delete.empty': 'The list is empty, so there’s no **{value}** to delete.',
+    'Now {target}’s **prev** points at **{value}**, and **head** moves to the new node.',
+  'list.delete.empty': 'The list is empty, so there is no **{value}** to delete.',
   'list.delete.found': '**cur** holds **{value}**. This is the node to remove.',
-  'list.delete.not-found': '**{value}** isn’t in the list, so nothing is deleted.',
-  'list.delete.only': '**{value}** is the only node: **head** becomes null.',
-  'list.delete.head': '**{value}** is the head: move **head** on to {next}.',
+  'list.delete.not-found': '**{value}** is not in the list, so nothing is deleted.',
+  'list.delete.only': '**{value}** is the only node, so **head** becomes null.',
+  'list.delete.head': '**{value}** is the head, so move **head** on to {next}.',
   'list.delete.unlink': 'Point {prev}’s **next** past **{value}**, straight to {next}.',
   'list.delete.unlink.tail':
-    'Point {prev}’s **next** past **{value}**, to null, and move **tail** back to {prev}.',
+    'Point {prev}’s **next** past **{value}** to null, and move **tail** back to {prev}.',
   'list.delete.forward': 'Point {prev}’s **next** past **{value}**, to {next}.',
-  'list.delete.forward.head': '**{value}** is the head: move **head** on to {next}.',
+  'list.delete.forward.head': '**{value}** is the head, so move **head** on to {next}.',
   'list.delete.back':
-    'Point {next}’s **prev** past **{value}**, back to {prev}. The node knew both neighbours: **O(1)**.',
-  'list.delete.back.tail': '**{value}** is the tail: move **tail** back to {prev}.',
-  'list.delete.freed': 'Nothing points to **{value}** any more, so it’s gone.',
+    'Point {next}’s **prev** past **{value}**, back to {prev}. The node already knew both of its neighbours, so this takes **O(1)** time.',
+  'list.delete.back.tail': '**{value}** is the tail, so move **tail** back to {prev}.',
+  'list.delete.freed': 'Nothing points to **{value}** any more, so it is gone from the list.',
   'list.back.singly':
-    'A singly linked list has no **prev** pointers: it can only be walked from the head.',
-  'list.traverse.empty': 'The list is empty: head is null, so there’s nothing to visit.',
+    'A singly linked list has no **prev** pointers, so it can only be walked from the head.',
+  'list.traverse.empty':
+    'The list is empty, because the head is null. So there is nothing to visit.',
   'list.visit': 'Visit **{value}**.',
   'list.traversed':
-    '**cur** reached null: all {count} nodes visited, from the head. That’s **O(n)**.',
+    '**cur** has reached null. All {count} nodes were visited, starting from the head. This takes **O(n)** time.',
   'list.traversed.back':
-    '**cur** reached null: all {count} nodes visited backwards, from the tail.',
-  'list.reverse.short': 'With fewer than two nodes, the list is already its own reverse.',
-  'list.reverse.save': 'Save **next** = {next}, so the rest of the list isn’t lost.',
-  'list.reverse.save.last': '{cur} is the last node: **next** is null.',
+    '**cur** has reached null. All {count} nodes were visited backwards, starting from the tail.',
+  'list.reverse.short': 'A list with fewer than two nodes is already the same as its reverse.',
+  'list.reverse.save': 'Save **next** = {next}, so that the rest of the list is not lost.',
+  'list.reverse.save.last': '{cur} is the last node, so **next** is null.',
   'list.reverse.flip': 'Flip {cur}’s **next** to point back at **prev**, {prev}.',
   'list.reverse.flip.first':
-    'Flip {cur}’s **next** to **prev**, which is null: {cur} will be the new tail.',
-  'list.reverse.advance': 'Step forward: **prev** = {prev}, **cur** = {cur}.',
+    'Flip {cur}’s **next** to point at **prev**, which is null. {cur} will become the new tail.',
+  'list.reverse.advance': 'Step forward. Now **prev** = {prev} and **cur** = {cur}.',
   'list.reverse.advance.end':
-    'Step forward: **prev** = {prev}, and **cur** is null. Every arrow is flipped.',
+    'Step forward. Now **prev** = {prev}, and **cur** is null. Every arrow has been flipped.',
   'list.reverse.head':
-    'Make **head** point at **prev**, {head}. Each node was visited once: **O(n)**.',
-  'list.reverse.done': 'Redrawn with the head on the left: the same nodes, in reverse order.',
+    'Make **head** point at **prev**, which is {head}. Each node was visited once, so this takes **O(n)** time.',
+  'list.reverse.done':
+    'The list is redrawn with the head on the left. It has the same nodes, but in reverse order.',
 
   // Hash table (engine/structures/hash-table/operations.ts)
-  'hash.fn.sum': 'Add up the letter codes of **{key}**: h("{key}") = {hash}.',
+  'hash.fn.sum': 'Add up the letter codes of **{key}**. This gives h("{key}") = {hash}.',
   'hash.fn.polynomial':
-    'Mix the letter codes of **{key}**, multiplying by {base} at each letter: h("{key}") = {hash}.',
-  'hash.fn.length': 'This **bad hash** only counts the letters of **{key}**: h("{key}") = {hash}.',
+    'Mix the letter codes of **{key}**, multiplying by {base} at each letter. This gives h("{key}") = {hash}.',
+  'hash.fn.length':
+    'This **bad hash** only counts the letters in **{key}**, so h("{key}") = {hash}.',
   'hash.index': '{hash} mod {size} = {bucket}, so **{key}** belongs in bucket {bucket}.',
   'hash.resize.check':
-    '{count} keys in {size} buckets would make the **load factor** {load}, over the limit of {limit}.',
-  'hash.resize': 'So first, make a bigger table: {to} buckets instead of {from}.',
-  'hash.rehash': '**Rehash** {key}: with {size} buckets it belongs in bucket {bucket}.',
-  'hash.rehash.probed': '**Rehash** {key}: bucket {home} is taken, so it probes on to {bucket}.',
+    'With {count} keys in {size} buckets, the **load factor** would be {load}. That is over the limit of {limit}.',
+  'hash.resize': 'So first, make a bigger table with {to} buckets instead of {from}.',
+  'hash.rehash': '**Rehash** {key}. With {size} buckets, it belongs in bucket {bucket}.',
+  'hash.rehash.probed':
+    '**Rehash** {key}. Bucket {home} is taken, so it probes on to bucket {bucket}.',
   'hash.resized':
-    'All {count} keys moved: **O(n)**, but only now and then, so put is still **O(1)** on average.',
-  'hash.updated': '**{key}** is already here, so its value changes from {old} to {value}.',
+    'All {count} keys have moved. This takes **O(n)** time, but it only happens now and then, so put is still **O(1)** on average.',
+  'hash.updated': '**{key}** is already in the table, so its value changes from {old} to {value}.',
   'hash.collision':
-    'Bucket {bucket} already holds **{other}**: a **collision**. Is {other} the key **{key}**? No.',
-  'hash.chain.next': 'Is **{other}** the key **{key}**? No: next in the chain.',
+    'Bucket {bucket} already holds **{other}**. This is a **collision**. Is {other} the key **{key}**? No.',
+  'hash.chain.next': 'Is **{other}** the key **{key}**? No, so move to the next key in the chain.',
   'hash.placed': 'Bucket {bucket} is empty, so **{key}** goes straight in.',
   'hash.chain.appended':
-    '**{key}** isn’t in the chain yet, so it joins the end of bucket {bucket}’s chain.',
+    '**{key}** is not in the chain yet, so it joins the end of bucket {bucket}’s chain.',
   'hash.probe.tombstone':
-    'Bucket {bucket} has a **tombstone**. Remember it, but check on: **{key}** may be further along.',
+    'Bucket {bucket} has a **tombstone**. Remember this bucket, but keep checking, because **{key}** may be further along.',
   'hash.collision.probe':
-    'Bucket {bucket} holds **{other}**: a **collision**. Probe the next bucket, {next}.',
+    'Bucket {bucket} holds **{other}**. This is a **collision**, so probe the next bucket, {next}.',
   'hash.probe.next': 'Bucket {bucket} holds **{other}**. Try bucket {next}.',
   'hash.probe.reuse':
-    '**{key}** isn’t in the table, so it takes the tombstone’s place in bucket {bucket}.',
+    '**{key}** is not in the table, so it takes the tombstone’s place in bucket {bucket}.',
   'hash.probe.placed':
-    'Bucket {bucket} is empty: **{key}** goes in here, away from its home bucket.',
-  'hash.full': 'All {size} buckets are taken, so **{key}** has nowhere to go: the table is full.',
-  'hash.found': 'Found **{key}**: {value}.',
-  'hash.missing.chain': 'The chain ends without **{key}**, so it isn’t in the table.',
-  'hash.missing.empty': 'Bucket {bucket} is empty, so **{key}** isn’t in the table.',
-  'hash.missing.everywhere': 'Every bucket has been checked: **{key}** isn’t in the table.',
-  'hash.probe.skip': 'Bucket {bucket} holds **{other}**, not **{key}**. Probe on to {next}.',
+    'Bucket {bucket} is empty, so **{key}** goes in here, away from its home bucket.',
+  'hash.full': 'All {size} buckets are taken, so **{key}** has nowhere to go. The table is full.',
+  'hash.found': 'Found **{key}**. Its value is {value}.',
+  'hash.missing.chain': 'The chain ends without **{key}**, so it is not in the table.',
+  'hash.missing.empty': 'Bucket {bucket} is empty, so **{key}** is not in the table.',
+  'hash.missing.everywhere': 'Every bucket has been checked, and **{key}** is not in the table.',
+  'hash.probe.skip': 'Bucket {bucket} holds **{other}**, not **{key}**. Probe on to bucket {next}.',
   'hash.probe.past-tombstone':
-    'Bucket {bucket} is a **tombstone**: a key was removed here, so keep going to {next}.',
-  'hash.remove.missing': '**{key}** isn’t in the table, so there’s nothing to remove.',
+    'Bucket {bucket} has a **tombstone**, which means a key was removed here. Keep going to bucket {next}.',
+  'hash.remove.missing': '**{key}** is not in the table, so there is nothing to remove.',
   'hash.chain.removed':
-    'Unlink **{key}** from bucket {bucket}’s chain. The rest of the chain closes up.',
+    'Remove **{key}** from bucket {bucket}’s chain. The rest of the chain closes up.',
   'hash.tombstone':
-    '**{key}** is replaced by a **tombstone**, not emptied, so searches for keys further on keep going.',
+    '**{key}** is replaced by a **tombstone** instead of being emptied. This way, searches for keys further along keep going.',
 
   // Big O (engine/foundations/big-o/operations.ts)
   'bigo.n-range': 'n must be a whole number from 1 to {max}.',
   'bigo.n': 'n = {n}. The dots show how many steps each curve takes at this size.',
-  'bigo.n.zoom': 'n = {n}. The chart zooms out to show n up to {xMax}.',
+  'bigo.n.zoom': 'n = {n}. The chart zooms out to show values of n up to {xMax}.',
   'bigo.show.constant':
-    '**{label}**, constant: the same work whatever n is, like reading an array item by its index.',
+    '**{label}** is constant time. It does the same amount of work whatever n is, like reading an array item by its index.',
   'bigo.show.logarithmic':
-    '**{label}**: halve the problem every step, like binary search. At n = {n}, about {steps} steps.',
+    '**{label}** is logarithmic time. It halves the problem at every step, like binary search. At n = {n}, it takes about {steps} steps.',
   'bigo.show.linear':
-    '**{label}**, linear: one step per item, like a single loop. {steps} steps at n = {n}.',
+    '**{label}** is linear time. It takes one step per item, like a single loop. At n = {n}, it takes {steps} steps.',
   'bigo.show.linearithmic':
-    '**{label}**: a little more than linear. The best general sorting algorithms land here.',
+    '**{label}** grows a little faster than linear. The best general sorting algorithms take this much time.',
   'bigo.show.quadratic':
-    '**{label}**, quadratic: a loop inside a loop. Already {steps} steps at n = {n}.',
+    '**{label}** is quadratic time, like a loop inside a loop. At n = {n}, it already takes {steps} steps.',
   'bigo.show.exponential':
-    '**{label}**, exponential: each extra item doubles the work. Only tiny inputs are practical.',
+    '**{label}** is exponential time. Each extra item doubles the work, so it is only practical for very small inputs.',
   'bigo.show.scaled-linear':
-    '**{label}**: a few steps per item, plus a few more. Still a straight line.',
-  'bigo.show.scaled-quadratic': '**{label}**: half of n², so it starts out small…',
-  'bigo.run.lookup': 'Run a **constant lookup**: read one item by its index, with n = {n}.',
+    '**{label}** takes a few steps per item, plus a few more. It is still a straight line.',
+  'bigo.show.scaled-quadratic':
+    '**{label}** is half of n², so it starts out small. Watch what happens as n grows.',
+  'bigo.run.lookup': 'Run a **constant lookup**. It reads one item by its index, with n = {n}.',
   'bigo.run.loop': 'Run a **single loop** over n = {n} items, counting each step.',
-  'bigo.run.nested': 'Run a **nested loop**: for each of the {n} items, loop over all {n} again.',
-  'bigo.run.halving': 'Run a **halving loop**: start at n = {n} and halve it until it reaches 1.',
+  'bigo.run.nested':
+    'Run a **nested loop**. For each of the {n} items, it loops over all {n} items again.',
+  'bigo.run.halving':
+    'Run a **halving loop**. It starts at n = {n} and halves it until it reaches 1.',
   'bigo.count': 'Steps so far: **{count}**.',
-  'bigo.count.skip': 'Steps so far: **{count}** (skipping ahead).',
+  'bigo.count.skip': 'Steps so far: **{count}**. Some steps are skipped to save time.',
   'bigo.done.lookup':
-    'Done in **{count}** step, whatever n is: the dot sits on the **{label}** line.',
-  'bigo.done.loop': 'Done: **{count}** steps for n = {n}. The dot lands on the **{label}** curve.',
+    'Done in **{count}** step, whatever n is. The dot sits on the **{label}** line.',
+  'bigo.done.loop':
+    'Done. It took **{count}** steps for n = {n}. The dot lands on the **{label}** curve.',
   'bigo.done.nested':
-    'Done: **{count}** steps for n = {n}, that’s n × n. The dot lands on the **{label}** curve.',
+    'Done. It took **{count}** steps for n = {n}, which is n × n. The dot lands on the **{label}** curve.',
   'bigo.done.halving':
-    'Done: **{count}** halvings for n = {n}: log₂ n, rounded down. The dot sits on the **{label}** curve.',
+    'Done. It took **{count}** halvings for n = {n}, which is log₂ n rounded down. The dot sits on the **{label}** curve.',
 
   // Recursion (engine/foundations/recursion/operations.ts)
   'recursion.call.fact':
-    'Call **fact({n})**. {n} is more than 1, so it needs **fact({m})** first: {n} × fact({m}).',
+    'Call **fact({n})**. {n} is more than 1, so it needs the answer to **fact({m})** first, to work out {n} × fact({m}).',
   'recursion.base.fact':
-    'Call **fact({n})**. {n} ≤ 1 is the **base case**: it returns 1 straight away, with no more calls.',
+    'Call **fact({n})**. {n} ≤ 1 is the **base case**, so it returns 1 straight away and makes no more calls.',
   'recursion.return.fact':
-    '**fact({m})** returned {child}, so fact({n}) = {n} × {child} = **{result}**. It returns that.',
+    '**fact({m})** returned {child}, so fact({n}) = {n} × {child} = **{result}**. It returns that answer.',
   'recursion.call.fib':
-    'Call **fib({n})** = fib({a}) + fib({b}). It calls **fib({a})** first and waits.',
-  'recursion.base.fib': 'Call **fib({n})**: a **base case**, so it returns {n} straight away.',
+    'Call **fib({n})**, which equals fib({a}) + fib({b}). It calls **fib({a})** first and waits for the answer.',
+  'recursion.base.fib':
+    'Call **fib({n})**. This is a **base case**, so it returns {n} straight away.',
   'recursion.resume.fib': 'fib({a}) returned **{left}**. Now fib({n}) calls **fib({b})**.',
   'recursion.return.fib':
     'fib({b}) returned **{right}**, so fib({n}) = {left} + {right} = **{result}**.',
   'recursion.return.memo':
-    'fib({n}) = {left} + {right} = **{result}**. Save it in the **memo** before returning.',
-  'recursion.memo.hit': '**fib({n})** is already in the memo: **{result}**. No more calls needed.',
+    'fib({n}) = {left} + {right} = **{result}**. Save this answer in the **memo** before returning it.',
+  'recursion.memo.hit':
+    '**fib({n})** is already in the memo, so its answer is **{result}**. No more calls are needed.',
   'recursion.call.broken':
-    'Call **fact({n})**. With no base case, it always calls **fact({m})** next, and waits.',
+    'Call **fact({n})**. There is no base case, so it always calls **fact({m})** next, and waits.',
   'recursion.overflow':
-    'The stack is full after {depth} frames, with no base case in sight. That’s a **stack overflow**.',
-  'recursion.too-big': '**{label}** would be too big to draw. Try n from 0 to {max}.',
+    'The stack is full after {depth} frames, and there is still no base case. This is called a **stack overflow**.',
+  'recursion.too-big': '**{label}** would be too big to draw. Try a value of n from 0 to {max}.',
   'recursion.done': '**{label}** = {result}. Calls made: {calls}. Deepest stack: {depth}.',
 
   // Trees: parts and traversals (engine/structures/tree/traversals.ts)
-  'tree.parts.empty': 'An empty tree: the **root** is null.',
+  'tree.parts.empty': 'This tree is empty, so the **root** is null.',
   'tree.parts.root': 'The top node, **{value}**, is the **root**. Every other node hangs below it.',
   'tree.parts.children':
-    '{value} has two **children**: {children}. In a binary tree, a node has at most two.',
-  'tree.parts.child': '{value} has one **child**, {children}. A node can have none, one or two.',
-  'tree.parts.leaves': 'Nodes with no children are **leaves**: {leaves}.',
+    '{value} has two **children**, {children}. In a binary tree, a node can have at most two children.',
+  'tree.parts.child':
+    '{value} has one **child**, {children}. A node can have no children, one child or two children.',
+  'tree.parts.leaves': 'Nodes with no children are called **leaves**. Here they are {leaves}.',
   'tree.parts.height':
-    'The longest path down is {path}: **{height}** edges. That’s the tree’s **height**.',
-  'tree.traverse.empty': 'The tree is empty: the root is null, so there’s nothing to visit.',
-  'tree.traverse.done': 'Every node visited once: **{order}**.',
-  'tree.pre.visit': 'Pre-order: visit **{value}** first, then its left and right subtrees.',
-  'tree.pre.visit.leaf': 'Visit **{value}**. It’s a leaf, so there’s nothing below it.',
-  'tree.back.right': 'Back up at {value}: its left side is done, so go right to {right}.',
-  'tree.in.left': 'At {value}. In-order visits the **left subtree first**, so go left.',
-  'tree.in.visit': 'Left of {value} is done, so visit **{value}**. Then its right subtree.',
+    'The longest path down from the root is {path}, which has **{height}** edges. This is the tree’s **height**.',
+  'tree.traverse.empty':
+    'The tree is empty, because the root is null. So there is nothing to visit.',
+  'tree.traverse.done': 'Every node has been visited once, in this order: **{order}**.',
+  'tree.pre.visit': 'In pre-order, visit **{value}** first, and then its left and right subtrees.',
+  'tree.pre.visit.leaf': 'Visit **{value}**. It is a leaf, so there is nothing below it.',
+  'tree.back.right': 'Go back up to {value}. Its left side is done, so now go right to {right}.',
+  'tree.in.left': 'We are at {value}. In-order visits the **left subtree first**, so go left.',
+  'tree.in.visit':
+    'Everything to the left of {value} is done, so visit **{value}**. Then visit its right subtree.',
   'tree.in.visit.no-left': '{value} has no left child, so visit **{value}** now.',
-  'tree.post.left': 'At {value}. Post-order visits **both children first**, so go left.',
-  'tree.post.right-only': 'At {value}. It has only a right child: visit that first.',
-  'tree.post.visit': 'Both of {value}’s subtrees are done, so visit **{value}** last.',
-  'tree.post.visit.leaf': '{value} is a leaf: no children to wait for, so visit **{value}**.',
-  'tree.level.start': 'Put the root, {value}, in a **queue**. Nodes wait there for their turn.',
+  'tree.post.left': 'We are at {value}. Post-order visits **both children first**, so go left.',
+  'tree.post.right-only':
+    'We are at {value}. It only has a right child, so visit that child first.',
+  'tree.post.visit': 'Both of {value}’s subtrees are done, so now visit **{value}** last.',
+  'tree.post.visit.leaf':
+    '{value} is a leaf, so it has no children to wait for. Visit **{value}**.',
+  'tree.level.start':
+    'Put the root, {value}, in a **queue**. Nodes wait in the queue until it is their turn.',
   'tree.level.dequeue': 'Take **{value}** from the front of the queue and visit it.',
   'tree.level.enqueue.both': 'Add {value}’s children, {children}, to the back of the queue.',
   'tree.level.enqueue.one': 'Add {value}’s child, {children}, to the back of the queue.',
-  'tree.iter.push': 'Push **{value}** on the stack and go left.',
-  'tree.iter.push.right': 'Go right to {value}: push **{value}** and go left from there.',
-  'tree.iter.pop': 'Nothing more to the left: pop **{value}**, visit it, then go right.',
+  'tree.iter.push': 'Push **{value}** onto the stack, and go left.',
+  'tree.iter.push.right':
+    'Go right to {value}. Push **{value}** onto the stack, and go left from there.',
+  'tree.iter.pop':
+    'There is nothing more to the left. Pop **{value}**, visit it, and then go right.',
   'tree.iter.pop.no-right': 'Pop **{value}** and visit it. It has no right child.',
-  'tree.add.root': 'The tree was empty: **{value}** becomes the root.',
+  'tree.add.root': 'The tree was empty, so **{value}** becomes the root.',
   'tree.add.find.left':
-    'Look level by level for the first free spot: {parent} has no left child. **{value}** goes there.',
+    'Look level by level for the first free spot. {parent} has no left child, so **{value}** goes there.',
   'tree.add.find.right':
-    'Look level by level for the first free spot: {parent} has no right child. **{value}** goes there.',
+    'Look level by level for the first free spot. {parent} has no right child, so **{value}** goes there.',
   'tree.add.linked': '**{value}** is now {parent}’s child.',
-  'tree.full': 'The tree holds {limit} nodes, the most that fits, so **{value}** isn’t added.',
+  'tree.full':
+    'The tree holds {limit} nodes, which is the most that fits, so **{value}** is not added.',
 
   // Binary search tree (engine/structures/tree/bst.ts)
-  'bst.search.empty': 'The tree is empty, so **{value}** isn’t in it.',
-  'bst.search.left': '{value} < {current}, so it can only be in the **left** subtree.',
-  'bst.search.right': '{value} > {current}, so it can only be in the **right** subtree.',
-  'bst.search.left.end': '{value} < {current}, so go **left**.',
-  'bst.search.right.end': '{value} > {current}, so go **right**.',
-  'bst.search.found': 'Found **{value}** after {steps} comparisons, one per level of the tree.',
+  'bst.search.empty': 'The tree is empty, so **{value}** is not in it.',
+  'bst.search.left': '{value} is less than {current}, so it can only be in the **left** subtree.',
+  'bst.search.right':
+    '{value} is greater than {current}, so it can only be in the **right** subtree.',
+  'bst.search.left.end': '{value} is less than {current}, so go **left**.',
+  'bst.search.right.end': '{value} is greater than {current}, so go **right**.',
+  'bst.search.found':
+    'Found **{value}** after {steps} comparisons, one for each level of the tree.',
   'bst.search.missing':
-    '{parent} has no {side} child, so **{value}** isn’t in the tree. It would be right here.',
-  'bst.insert.root': 'The tree was empty: **{value}** becomes the root.',
-  'bst.insert.left': 'Insert {value}: {value} < {current}, so go **left**.',
-  'bst.insert.right': 'Insert {value}: {value} > {current}, so go **right**.',
-  'bst.insert.left.end': '{value} < {current}, and {current} has no left child.',
-  'bst.insert.right.end': '{value} > {current}, and {current} has no right child.',
-  'bst.insert.duplicate': '**{value}** is already in the tree. A BST keeps one of each, so stop.',
+    '{parent} has no {side} child, so **{value}** is not in the tree. If it were added, it would go right here.',
+  'bst.insert.root': 'The tree was empty, so **{value}** becomes the root.',
+  'bst.insert.left': 'Insert {value}. It is less than {current}, so go **left**.',
+  'bst.insert.right': 'Insert {value}. It is greater than {current}, so go **right**.',
+  'bst.insert.left.end': '{value} is less than {current}, and {current} has no left child.',
+  'bst.insert.right.end': '{value} is greater than {current}, and {current} has no right child.',
+  'bst.insert.duplicate':
+    '**{value}** is already in the tree. A BST keeps only one copy of each value, so stop here.',
   'bst.insert.linked':
-    '**{value}** becomes {parent}’s {side} child: a new leaf, exactly where a search will look.',
-  'bst.min.empty': 'The tree is empty, so there’s no smallest value.',
-  'bst.min.walk': 'Smaller values are always to the left: go from {current} to {next}.',
-  'bst.min.found': '**{value}** has no left child: it’s the **smallest** value.',
-  'bst.max.empty': 'The tree is empty, so there’s no largest value.',
-  'bst.max.walk': 'Larger values are always to the right: go from {current} to {next}.',
-  'bst.max.found': '**{value}** has no right child: it’s the **largest** value.',
-  'bst.delete.empty': 'The tree is empty, so there’s no **{value}** to delete.',
-  'bst.delete.left': 'Delete {value}: {value} < {current}, so go **left**.',
-  'bst.delete.right': 'Delete {value}: {value} > {current}, so go **right**.',
-  'bst.delete.left.end': '{value} < {current}, and {current} has no left child.',
-  'bst.delete.right.end': '{value} > {current}, and {current} has no right child.',
-  'bst.delete.missing': '**{value}** isn’t in the tree, so nothing is deleted.',
-  'bst.delete.found.0': 'Found **{value}**. It’s a **leaf**: the easy case.',
+    '**{value}** becomes {parent}’s {side} child. It is a new leaf, in exactly the place where a search will look for it.',
+  'bst.min.empty': 'The tree is empty, so there is no smallest value.',
+  'bst.min.walk': 'Smaller values are always to the left, so go from {current} to {next}.',
+  'bst.min.found': '**{value}** has no left child, so it is the **smallest** value.',
+  'bst.max.empty': 'The tree is empty, so there is no largest value.',
+  'bst.max.walk': 'Larger values are always to the right, so go from {current} to {next}.',
+  'bst.max.found': '**{value}** has no right child, so it is the **largest** value.',
+  'bst.delete.empty': 'The tree is empty, so there is no **{value}** to delete.',
+  'bst.delete.left': 'Delete {value}. It is less than {current}, so go **left**.',
+  'bst.delete.right': 'Delete {value}. It is greater than {current}, so go **right**.',
+  'bst.delete.left.end': '{value} is less than {current}, and {current} has no left child.',
+  'bst.delete.right.end': '{value} is greater than {current}, and {current} has no right child.',
+  'bst.delete.missing': '**{value}** is not in the tree, so nothing is deleted.',
+  'bst.delete.found.0': 'Found **{value}**. It is a **leaf**, which is the easy case.',
   'bst.delete.found.1': 'Found **{value}**. It has **one child**, {child}.',
   'bst.delete.found.2':
-    'Found **{value}**. It has **two children**, so it can’t just be taken out.',
-  'bst.delete.leaf': 'Remove **{value}**. Nothing hangs below it, so it just goes.',
-  'bst.delete.child': 'Point {parent} past **{value}**, straight to {child}. Its subtree moves up.',
-  'bst.delete.child.root': '**{value}** was the root: its child {child} becomes the new root.',
+    'Found **{value}**. It has **two children**, so it cannot simply be removed.',
+  'bst.delete.leaf': 'Remove **{value}**. Nothing hangs below it, so it can simply be removed.',
+  'bst.delete.child':
+    'Point {parent} past **{value}**, straight to {child}. The child’s subtree moves up one level.',
+  'bst.delete.child.root': '**{value}** was the root, so its child {child} becomes the new root.',
   'bst.delete.succ.start':
-    'Use its **in-order successor**: the smallest value right of {value}. Start at {right}.',
-  'bst.delete.succ.left': 'Keep going left: **succ** is at {succ}.',
+    'Use its **in-order successor**, which is the smallest value to the right of {value}. Start at {right}.',
+  'bst.delete.succ.left': 'Keep going left. **succ** is now at {succ}.',
   'bst.delete.copy':
-    '{succ} has no left child: it’s the successor. Copy **{succ}** into {value}’s node.',
-  'bst.delete.succ.removed': 'Now remove the old **{value}**. It’s a leaf, so it just goes.',
-  'bst.delete.succ.child': 'Now remove the old **{value}**: its right child, {child}, moves up.',
+    '{succ} has no left child, so it is the successor. Copy **{succ}** into {value}’s node.',
+  'bst.delete.succ.removed':
+    'Now remove the old **{value}**. It is a leaf, so it can simply be removed.',
+  'bst.delete.succ.child':
+    'Now remove the old **{value}**. Its right child, {child}, moves up into its place.',
 
   // AVL tree (engine/structures/tree/avl.ts). Heights count levels: an empty subtree is 0.
   'avl.check':
-    '{value}: left subtree {left} tall, right {right}. Balance **{balance}**, which is fine.',
+    'At {value}, the left subtree is {left} tall and the right is {right} tall. The balance is **{balance}**, which is fine.',
   'avl.check.off':
-    '{value}: left subtree {left} tall, right {right}. Balance **{balance}**: out of balance.',
+    'At {value}, the left subtree is {left} tall and the right is {right} tall. The balance is **{balance}**, so this node is out of balance.',
   'avl.unbalanced.ll':
-    '{value}: left {left} tall, right {right}. Balance **{balance}**: left-heavy, and {child} leans left too. **LL**.',
+    'At {value}, the left subtree is {left} tall and the right is {right} tall. The balance is **{balance}**, so it is left-heavy, and {child} also leans left. This is the **LL** case.',
   'avl.unbalanced.rr':
-    '{value}: left {left} tall, right {right}. Balance **{balance}**: right-heavy, and {child} leans right too. **RR**.',
+    'At {value}, the left subtree is {left} tall and the right is {right} tall. The balance is **{balance}**, so it is right-heavy, and {child} also leans right. This is the **RR** case.',
   'avl.unbalanced.lr':
-    '{value}: balance **{balance}**, left-heavy. But {child} leans right ({lean}): a zig-zag. **LR**.',
+    '{value} has a balance of **{balance}**, so it is left-heavy. But {child} leans right ({lean}), which makes a zig-zag. This is the **LR** case.',
   'avl.unbalanced.rl':
-    '{value}: balance **{balance}**, right-heavy. But {child} leans left ({lean}): a zig-zag. **RL**.',
+    '{value} has a balance of **{balance}**, so it is right-heavy. But {child} leans left ({lean}), which makes a zig-zag. This is the **RL** case.',
   'avl.rotate.right':
-    '**Rotate right** at {value}: {child} rises into its place, {value} becomes its right child.',
+    '**Rotate right** at {value}. {child} rises into its place, and {value} becomes its right child.',
   'avl.rotate.left':
-    '**Rotate left** at {value}: {child} rises into its place, {value} becomes its left child.',
+    '**Rotate left** at {value}. {child} rises into its place, and {value} becomes its left child.',
   'avl.rotate.left.first':
-    'First **rotate left** at {value}, so {child} rises. Now the zig-zag is a straight line.',
+    'First, **rotate left** at {value}, so that {child} rises. Now the zig-zag is a straight line.',
   'avl.rotate.right.first':
-    'First **rotate right** at {value}, so {child} rises. Now the zig-zag is a straight line.',
+    'First, **rotate right** at {value}, so that {child} rises. Now the zig-zag is a straight line.',
   'avl.rotate.right.then':
-    'Then **rotate right** at {value}: {child} rises to the top of this subtree.',
+    'Then **rotate right** at {value}, so that {child} rises to the top of this subtree.',
   'avl.rotate.left.then':
-    'Then **rotate left** at {value}: {child} rises to the top of this subtree.',
+    'Then **rotate left** at {value}, so that {child} rises to the top of this subtree.',
   'avl.fixed.insert':
-    'Balanced again under **{value}**, and as tall as before the insert, so nothing above needs checking.',
+    'The subtree under **{value}** is balanced again, and it is as tall as it was before the insert. So nothing above it needs checking.',
   'avl.fixed.delete':
-    'Balanced again under **{value}**. It may be shorter now, so keep checking upwards.',
+    'The subtree under **{value}** is balanced again. It may be shorter now, so keep checking upwards.',
   'avl.fixed.root':
-    'Balanced again, with **{value}** as the new root. Nothing is above it to check.',
-  'avl.balanced': 'Every node on the path is balanced: −1, 0 or +1. Still an **AVL tree**.',
-  'avl.balances.ok': 'Every balance is −1, 0 or +1: this is a valid **AVL tree**.',
-  'avl.balances.off': 'Some node’s balance is beyond ±1: this tree needs **rebalancing**.',
+    'The tree is balanced again, with **{value}** as the new root. There is nothing above it to check.',
+  'avl.balanced':
+    'Every node on the path is balanced, with a balance of −1, 0 or +1. This is still an **AVL tree**.',
+  'avl.balances.ok': 'Every balance is −1, 0 or +1, so this is a valid **AVL tree**.',
+  'avl.balances.off':
+    'At least one node has a balance outside −1 to +1, so this tree needs **rebalancing**.',
 
   // Heap (engine/structures/heap/operations.ts). {top} is smallest or largest, {better} smaller
   // or larger, {lt} < or >, {name} min or max.
   'heap.empty': 'The heap is empty.',
   'heap.order.root': 'Index **0** is the root, {value}.',
-  'heap.order.next': 'Index **{index}** is {value}: the next spot, level by level, left to right.',
-  'heap.order.done': 'Read level by level, the tree **is** the array. No pointers needed.',
-  'heap.no-index': 'There’s no index {index}: the heap has {size} items.',
+  'heap.order.next':
+    'Index **{index}** is {value}. It is the next spot, going level by level and from left to right.',
+  'heap.order.done':
+    'If you read the tree level by level, you get the array. So the tree **is** the array, and no pointers are needed.',
+  'heap.no-index': 'There is no index {index}, because the heap has {size} items.',
   'heap.family.children':
-    'Index {index} holds {value}. Its children are at 2×{index}+1 = {left} and 2×{index}+2 = {right}: {children}.',
+    'Index {index} holds {value}. Its children are at 2×{index}+1 = {left} and 2×{index}+2 = {right}. They are {children}.',
   'heap.family.child':
-    'Index {index} holds {value}. Its one child is at 2×{index}+1 = {left}: {children}.',
+    'Index {index} holds {value}. Its one child is at 2×{index}+1 = {left}. It is {children}.',
   'heap.family.leaf':
-    'Index {index} holds {value}. 2×{index}+1 = {left} is past the end, so it’s a leaf.',
-  'heap.family.root': 'Index 0 is the root: it has no parent.',
+    'Index {index} holds {value}. 2×{index}+1 = {left} is past the end of the array, so this node is a leaf.',
+  'heap.family.root': 'Index 0 is the root, so it has no parent.',
   'heap.family.parent':
-    'Its parent is at (i − 1) ÷ 2, rounded down: ({index} − 1) ÷ 2 = {parent}, holding {value}.',
-  'heap.full': 'The heap holds {limit} items, the most that fits, so **{value}** isn’t added.',
-  'heap.insert.first': 'The heap was empty: **{value}** goes in at index 0, the root.',
+    'Its parent is at (i − 1) ÷ 2, rounded down. That is ({index} − 1) ÷ 2 = {parent}, which holds {value}.',
+  'heap.full':
+    'The heap holds {limit} items, which is the most that fits, so **{value}** is not added.',
+  'heap.insert.first': 'The heap was empty, so **{value}** goes in at index 0, which is the root.',
   'heap.insert.append':
-    'Add **{value}** at the end, index {index}: the next free spot in the tree.',
-  'heap.up.compare': '{value} {lt} {parent}: it belongs above its parent, so they **swap**.',
+    'Add **{value}** at the end, at index {index}. This is the next free spot in the tree.',
+  'heap.up.compare': '{value} {lt} {parent}, so it belongs above its parent. They **swap**.',
   'heap.up.swap': 'Swap: **{value}** moves up to index {index}.',
-  'heap.up.stop': '{parent}, its parent, already belongs above **{value}**: the heap is in order.',
-  'heap.up.root': '**{value}** reached the root: it’s the new {top} value.',
+  'heap.up.stop':
+    '{parent}, its parent, already belongs above **{value}**, so the heap is in order.',
+  'heap.up.root': '**{value}** has reached the root, so it is the new {top} value.',
   'heap.down.compare':
     'Of its children, **{child}** is {better}. {child} {lt} {value}, so they **swap**.',
   'heap.down.compare.one': 'Its only child is **{child}**. {child} {lt} {value}, so they **swap**.',
   'heap.down.swap': 'Swap: **{value}** moves down to index {index}.',
   'heap.down.stop':
-    'Its {better} child, {child}, doesn’t belong above **{value}**: the heap is in order.',
-  'heap.down.leaf': '**{value}** has no children below it now: the heap is in order.',
-  'heap.extract.empty': 'The heap is empty, so there’s no {name} to extract.',
+    'Its {better} child, {child}, does not belong above **{value}**, so the heap is in order.',
+  'heap.down.leaf': '**{value}** has no children below it now, so the heap is in order.',
+  'heap.extract.empty': 'The heap is empty, so there is no {name} to extract.',
   'heap.extract.root': 'The root, **{value}**, is the {top}. Take it out.',
-  'heap.extract.only': '**{value}** was the only item: the heap is empty now.',
+  'heap.extract.only': '**{value}** was the only item, so the heap is now empty.',
   'heap.extract.move':
-    '{value} is out. Move the last item, **{last}**, into the root’s place: the tree stays complete.',
-  'heap.peek': 'The {top} is always at the root: **{value}**. One step, **O(1)**.',
-  'heap.peek.empty': 'The heap is empty, so there’s nothing to peek at.',
-  'heap.build.small': 'One item or none is already a heap.',
+    '{value} has been removed. Move the last item, **{last}**, into the root’s place, so that the tree stays complete.',
+  'heap.peek':
+    'The {top} value is always at the root, so it is **{value}**. This takes one step, **O(1)**.',
+  'heap.peek.empty': 'The heap is empty, so there is nothing to peek at.',
+  'heap.build.small': 'A list with one item or none is already a heap.',
   'heap.build.start':
-    'The numbers as given: a complete tree, but not a heap. From index {first} on are leaves, already heaps.',
+    'Here are the numbers as given. They form a complete tree, but not a heap yet. The nodes from index {first} onwards are leaves, and each leaf is already a heap.',
   'heap.build.node':
-    'Sift down from index {index}, **{value}**: each parent in turn, the last one first.',
-  'heap.build.done': 'Done: a {name}-heap, with **{value}** on top. Built bottom up in **O(n)**.',
+    'Sift down from index {index}, which holds **{value}**. Each parent is handled in turn, starting with the last one.',
+  'heap.build.done':
+    'Done. This is now a {name}-heap, with **{value}** on top. Building it from the bottom up took **O(n)** time.',
 
   // Graph edits (engine/structures/graph/operations.ts). {arrow} is – or →.
   'graph.node.added': 'Added node **{label}**.',
-  'graph.full': 'A graph here has at most {limit} nodes, so there’s no room for another.',
-  'graph.crowded': 'That’s too close to **{near}**: nodes need room around them.',
-  'graph.missing': 'There’s no node **{label}**.',
+  'graph.full': 'A graph here can have at most {limit} nodes, so there is no room for another.',
+  'graph.crowded': 'That is too close to **{near}**. Nodes need some space around them.',
+  'graph.missing': 'There is no node **{label}**.',
   'graph.edge.added': 'Added the edge **{from}{arrow}{to}**.',
   'graph.edge.added.weighted': 'Added the edge **{from}{arrow}{to}**, with weight {weight}.',
-  'graph.edge.self': 'An edge joins two different nodes, so **{from}** can’t join itself.',
+  'graph.edge.self': 'An edge must join two different nodes, so **{from}** cannot join itself.',
   'graph.edge.exists': '**{from}{arrow}{to}** is already an edge.',
-  'graph.edge.missing': 'There’s no edge **{from}{arrow}{to}**.',
+  'graph.edge.missing': 'There is no edge **{from}{arrow}{to}**.',
   'graph.node.removed': 'Removed node **{label}**.',
   'graph.node.removed.edge': 'Removed node **{label}** and the edge that touched it.',
   'graph.node.removed.edges': 'Removed node **{label}** and the {edges} edges that touched it.',
   'graph.edge.removed': 'Removed the edge **{from}{arrow}{to}**.',
   'graph.node.moved': 'Moved node **{label}**. Its edges move with it.',
   'graph.weight.set': '**{from}{arrow}{to}** now has weight **{weight}**.',
-  'graph.weight.bad': 'A weight is a whole number from {min} to {max}, so {weight} won’t do.',
+  'graph.weight.bad':
+    'A weight must be a whole number from {min} to {max}, so {weight} is not allowed.',
   'graph.directed.on':
-    'Now **directed**: each edge goes one way, from its first node to its second.',
-  'graph.directed.off': 'Now **undirected**: every edge goes both ways.',
+    'The graph is now **directed**. Each edge goes one way, from its first node to its second.',
+  'graph.directed.off': 'The graph is now **undirected**. Every edge goes both ways.',
   'graph.directed.off.merged':
-    'Now **undirected**: every edge goes both ways, so opposite pairs merged ({merged} merged).',
-  'graph.weighted.on': 'Now **weighted**: each edge has a number, such as a distance or a cost.',
-  'graph.weighted.off': 'Now **unweighted**: every edge counts the same.',
+    'The graph is now **undirected**, so every edge goes both ways. Pairs of edges in opposite directions were merged ({merged} merged).',
+  'graph.weighted.on':
+    'The graph is now **weighted**. Each edge has a number, such as a distance or a cost.',
+  'graph.weighted.off': 'The graph is now **unweighted**. Every edge counts the same.',
 
   // Graph basics (engine/structures/graph/basics.ts)
-  'graph.empty': 'The graph is empty: there’s nothing to look at yet.',
+  'graph.empty': 'The graph is empty, so there is nothing to look at yet.',
   'graph.parts.vertices':
-    '{count} **vertices**, also called nodes: {labels}. Each stands for a thing, such as a place.',
+    'This graph has {count} **vertices**, which are also called nodes. They are {labels}. Each vertex stands for a thing, such as a place.',
   'graph.parts.edge':
-    '1 **edge** joins two vertices. Vertices joined by an edge are **neighbours**.',
+    'There is 1 **edge**, and it joins two vertices. Vertices joined by an edge are called **neighbours**.',
   'graph.parts.edges':
-    '{count} **edges**, each joining two vertices. Vertices joined by an edge are **neighbours**.',
-  'graph.neighbours': '**{label}**’s **neighbours** are {list}: each one edge away.',
+    'There are {count} **edges**, and each one joins two vertices. Vertices joined by an edge are called **neighbours**.',
+  'graph.neighbours': '**{label}**’s **neighbours** are {list}. Each of them is one edge away.',
   'graph.neighbours.directed':
-    '**{label}**’s edges lead out to {list}. Edges coming in go the other way, so they don’t count.',
-  'graph.neighbours.none': '**{label}** has no edges out, so it has no neighbours.',
-  'graph.degree': '**{label}** has {degree} edges: its **degree** is {degree}.',
-  'graph.degree.one': '**{label}** has 1 edge: its **degree** is 1.',
+    '**{label}**’s edges lead out to {list}. Edges coming into {label} point the other way, so they do not count.',
+  'graph.neighbours.none': '**{label}** has no edges going out, so it has no neighbours.',
+  'graph.degree': '**{label}** has {degree} edges, so its **degree** is {degree}.',
+  'graph.degree.one': '**{label}** has 1 edge, so its **degree** is 1.',
   'graph.degree.directed':
-    '**{label}** has {into} edges in and {out} out, shown as in/out: its **in-degree** and **out-degree**.',
+    '**{label}** has {into} edges coming in and {out} going out, shown as in/out. These are its **in-degree** and **out-degree**.',
   'graph.degree.done':
-    'The degrees add up to {total}: twice the {edges} edges, as every edge has two ends.',
+    'The degrees add up to {total}. That is twice the number of edges, {edges}, because every edge has two ends.',
   'graph.degree.done.directed':
-    'Ins and outs each add up to {edges}, the number of edges: each leaves one vertex and enters one.',
+    'The in-degrees add up to {edges}, and so do the out-degrees. That is the number of edges, because each edge leaves one vertex and enters one.',
   'graph.list.start':
-    'An **adjacency list**: a list for each vertex of the vertices it links to. All empty so far.',
-  'graph.list.add': 'Edge **{from}–{to}**: add {to} to {from}’s list, and {from} to {to}’s.',
+    'An **adjacency list** keeps a list for each vertex, holding the vertices it links to. All the lists are empty so far.',
+  'graph.list.add':
+    'For the edge **{from}–{to}**, add {to} to {from}’s list, and add {from} to {to}’s list.',
   'graph.list.add.directed':
-    'Edge **{from}→{to}**: add {to} to {from}’s list. The edge goes one way only.',
+    'For the edge **{from}→{to}**, add {to} to {from}’s list. The edge only goes one way.',
   'graph.list.done':
-    '{entries} entries for {edges} edges: **O(V + E)** space, and each vertex’s neighbours are together.',
+    'There are {entries} entries for {edges} edges. This uses **O(V + E)** space, and each vertex’s neighbours are kept together.',
   'graph.list.done.weighted':
-    '{entries} entries for {edges} edges, each also holding its weight: **O(V + E)** space.',
+    'There are {entries} entries for {edges} edges, and each entry also holds its weight. This uses **O(V + E)** space.',
   'graph.matrix.start':
-    'An **adjacency matrix**: a {n} × {n} grid. Row A, column B says if there’s an edge from A to B.',
+    'An **adjacency matrix** is a {n} × {n} grid. The cell at row A, column B says whether there is an edge from A to B.',
   'graph.matrix.set':
-    'Edge **{from}–{to}**: put {value} at row {from}, column {to}, and at row {to}, column {from}.',
+    'For the edge **{from}–{to}**, put {value} at row {from}, column {to}, and also at row {to}, column {from}.',
   'graph.matrix.set.directed':
-    'Edge **{from}→{to}**: put {value} at row {from}, column {to}. Row {to}, column {from} stays 0.',
+    'For the edge **{from}→{to}**, put {value} at row {from}, column {to}. Row {to}, column {from} stays 0.',
   'graph.matrix.done':
-    '{cells} cells for {edges} edges: **O(V²)** space, mostly 0s. But any pair is checked in **O(1)**.',
+    'There are {cells} cells for {edges} edges, so this uses **O(V²)** space, and most cells are 0. But you can check any pair of vertices in **O(1)** time.',
   'graph.walk.short': 'A walk needs at least two vertices.',
-  'graph.walk.missing': 'There’s no edge **{from}{arrow}{to}**, so the walk can’t go that way.',
+  'graph.walk.missing': 'There is no edge **{from}{arrow}{to}**, so the walk cannot go that way.',
   'graph.walk.start': 'Start at **{label}**.',
   'graph.walk.step': 'Follow the edge **{from}{arrow}{to}**.',
   'graph.walk.cycle':
-    'Back at **{label}** after {count} edges, with no edge used twice: that’s a **cycle**.',
+    'We are back at **{label}** after {count} edges, without using any edge twice. This is called a **cycle**.',
   'graph.walk.path':
-    'A **path** from {from} to {to}, with no vertex twice. It has {count} edges: its **length** is {count}.',
-  'graph.walk.path.one': 'A **path** from {from} to {to} of just 1 edge: they’re neighbours.',
+    'This is a **path** from {from} to {to}, because no vertex appears twice. It has {count} edges, so its **length** is {count}.',
+  'graph.walk.path.one':
+    'This is a **path** from {from} to {to} with just 1 edge, so they are neighbours.',
   'graph.walk.path.weighted':
-    'A **path** from {from} to {to}: {count} edges, with weights adding up to **{total}**.',
+    'This is a **path** from {from} to {to}. It has {count} edges, and their weights add up to **{total}**.',
   'graph.walk.repeats':
-    'That walk visits a vertex twice, so it’s neither a simple path nor a cycle.',
+    'That walk visits a vertex twice, so it is neither a simple path nor a cycle.',
 
   // Breadth-first search (engine/structures/graph/search.ts)
   'graph.bfs.start':
-    'Start at **{label}**, distance 0. Mark it **seen** and put it in the **queue**.',
+    'Start at **{label}**, at distance 0. Mark it as **seen** and put it in the **queue**.',
   'graph.bfs.dequeue':
-    'Take **{label}** from the front of the queue and visit it (distance {distance}). Check its neighbours.',
+    'Take **{label}** from the front of the queue and visit it. Its distance is {distance}. Now check its neighbours.',
   'graph.bfs.dequeue.none':
-    'Take **{label}** from the front of the queue and visit it. It has no edges out.',
-  'graph.bfs.found': '**{label}** is the target: found it, so stop searching.',
-  'graph.bfs.skip': '**{label}** is already seen, so skip it.',
+    'Take **{label}** from the front of the queue and visit it. It has no edges going out.',
+  'graph.bfs.found': '**{label}** is the target. We found it, so the search stops.',
+  'graph.bfs.skip': '**{label}** has already been seen, so skip it.',
   'graph.bfs.discover':
-    '**{label}** is new: mark it seen, at distance {distance}, and add it to the back of the queue.',
+    '**{label}** is new. Mark it as seen, at distance {distance}, and add it to the back of the queue.',
   'graph.bfs.done':
-    'The queue is empty: done. Visit order: {order}. Each vertex and edge once: **O(V + E)**.',
+    'The queue is empty, so the search is done. The visit order was {order}. Each vertex and edge was handled once, so this is **O(V + E)**.',
   'graph.bfs.done.unreached':
-    'The queue is empty: done. No path leads from {label} to {missed}, so BFS never saw them.',
-  'graph.path.same': '**{label}** is already the target: the path is just {label}, with 0 edges.',
+    'The queue is empty, so the search is done. There is no path from {label} to {missed}, so BFS never saw them.',
+  'graph.path.same': '**{label}** is already the target. The path is just {label}, with 0 edges.',
   'graph.path.none':
-    'The queue ran out without reaching **{to}**: there’s no path from {from} to {to}.',
-  'graph.path.back': '**{label}** was found from **{parent}**: step back to it.',
+    'The queue ran out without reaching **{to}**. There is no path from {from} to {to}.',
+  'graph.path.back': '**{label}** was found from **{parent}**, so step back to it.',
   'graph.path.done':
-    'Shortest path: **{path}**, {count} edges. BFS reaches each vertex by the fewest edges.',
-  'graph.path.done.one': 'Shortest path: **{path}**, a single edge.',
+    'The shortest path is **{path}**, with {count} edges. BFS always reaches each vertex using the fewest edges.',
+  'graph.path.done.one': 'The shortest path is **{path}**, which is a single edge.',
   'graph.levels.start': 'Level 0 is the start, **{label}**, 0 edges away.',
-  'graph.levels.one': 'Level 1: {list}, the neighbours of {label}. Each is 1 edge away.',
+  'graph.levels.one': 'Level 1 is {list}, the neighbours of {label}. Each one is 1 edge away.',
   'graph.levels.next':
-    'Level {level}: {list}, one edge past the level before, so {level} edges from {label}.',
-  'graph.levels.done': '**Breadth-first**: every vertex in one level comes before any in the next.',
-  'graph.levels.unreached': 'No level holds {missed}: no path leads there from {label}.',
+    'Level {level} is {list}. These are one edge past the level before, so they are {level} edges from {label}.',
+  'graph.levels.done':
+    'This is what **breadth-first** means. Every vertex in one level comes before any vertex in the next level.',
+  'graph.levels.unreached': 'No level holds {missed}, because no path leads there from {label}.',
   'graph.tree.edges':
-    'The {count} edges BFS found new vertices through form the **BFS tree**, rooted at {label}.',
+    'BFS found new vertices through {count} edges. These edges form the **BFS tree**, with {label} as its root.',
   'graph.tree.others':
-    'The other {count} edges led to vertices already seen. Each tree path from {label} is a shortest path.',
+    'The other {count} edges led to vertices that were already seen. Each path in the tree from {label} is a shortest path.',
   'graph.tree.others.one':
-    'The other edge led to a vertex already seen. Each tree path from {label} is a shortest path.',
+    'The other edge led to a vertex that was already seen. Each path in the tree from {label} is a shortest path.',
   'graph.tree.others.none':
-    'No edges are left over: the graph is a tree. Each path from {label} is a shortest path.',
+    'No edges are left over, so the graph is itself a tree. Each path from {label} is a shortest path.',
 
   // Depth-first search (engine/structures/graph/search.ts)
   'graph.dfs.start':
-    'Start at **{label}**: visit it and mark it **visited**. Its call goes on the **call stack**.',
+    'Start at **{label}**. Visit it and mark it as **visited**. Its call goes on the **call stack**.',
   'graph.dfs.visit':
-    'Visit **{label}** and mark it visited. Its call goes on top of the call stack.',
-  'graph.dfs.skip': '**{label}** is already visited: skip it.',
-  'graph.dfs.deeper': '**{label}** isn’t visited yet: go **deeper**, calling dfs on {label}.',
+    'Visit **{label}** and mark it as visited. Its call goes on top of the call stack.',
+  'graph.dfs.skip': '**{label}** has already been visited, so skip it.',
+  'graph.dfs.deeper':
+    '**{label}** has not been visited yet, so go **deeper** by calling dfs on {label}.',
   'graph.dfs.back':
-    'Nothing new from **{label}**: its call returns, and we **backtrack** to {back}.',
+    'There is nothing new to visit from **{label}**. Its call returns, and we **backtrack** to {back}.',
   'graph.dfs.finish':
-    'Nothing new from **{label}** either: the first call returns, and the call stack is empty.',
-  'graph.dfs.done': 'Done. Visit order: {order}. Each vertex and edge once: **O(V + E)**.',
+    'There is nothing new to visit from **{label}** either. The first call returns, and the call stack is now empty.',
+  'graph.dfs.done':
+    'Done. The visit order was {order}. Each vertex and edge was handled once, so this is **O(V + E)**.',
   'graph.dfs.done.unreached':
-    'Done. No path leads from {label} to {missed}, so the search never reached them.',
-  'graph.iter.start': 'Push **{label}** onto a **stack** of our own. It does the call stack’s job.',
-  'graph.iter.skip': 'Pop **{label}**: it was visited since it was pushed, so skip it.',
+    'Done. There is no path from {label} to {missed}, so the search never reached them.',
+  'graph.iter.start':
+    'Push **{label}** onto a **stack** of our own. This stack does the same job as the call stack.',
+  'graph.iter.skip': 'Pop **{label}**. It was visited after it was pushed, so skip it.',
   'graph.iter.visit': 'Pop **{label}** off the top and visit it.',
   'graph.iter.visit.none':
-    'Pop **{label}** off the top and visit it. Its neighbours are all visited: nothing to push.',
+    'Pop **{label}** off the top and visit it. All its neighbours are already visited, so there is nothing to push.',
   'graph.iter.push':
-    'Push its unvisited neighbours, {list}, last first, so **{first}** comes off next.',
+    'Push its unvisited neighbours, {list}, in reverse order, so that **{first}** comes off next.',
   'graph.iter.push.one': 'Push its unvisited neighbour, **{first}**.',
-  'graph.iter.done': 'The stack is empty: done. Visit order: {order}, the same as with recursion.',
-  'graph.cycle.visit': 'Visit **{label}**. The **path** so far: {path}.',
+  'graph.iter.done':
+    'The stack is empty, so the search is done. The visit order was {order}, the same as with recursion.',
+  'graph.cycle.visit': 'Visit **{label}**. The **path** so far is {path}.',
   'graph.cycle.parent':
-    '**{label}** is where we just came from. Going back along that edge isn’t a cycle.',
+    '**{label}** is the vertex we just came from. Going back along the same edge is not a cycle.',
   'graph.cycle.found':
-    '**{label}** is already on the path, so this edge closes a **cycle**: {cycle}.',
+    '**{label}** is already on the path, so this edge closes a **cycle**. The cycle is {cycle}.',
   'graph.cycle.finished':
-    '**{label}** was finished earlier and isn’t on the path: no cycle through it.',
-  'graph.cycle.deeper': '**{label}** isn’t visited yet: go deeper.',
-  'graph.cycle.back': 'Nothing new from **{label}**: take it off the path.',
-  'graph.cycle.start': '**{label}** isn’t visited yet: start a new search from it.',
-  'graph.cycle.none': 'Every vertex visited, and no edge led back onto the path: **no cycle**.',
+    '**{label}** was finished earlier and is not on the current path, so there is no cycle through it.',
+  'graph.cycle.deeper': '**{label}** has not been visited yet, so go deeper.',
+  'graph.cycle.back': 'There is nothing new to visit from **{label}**, so take it off the path.',
+  'graph.cycle.start': '**{label}** has not been visited yet, so start a new search from it.',
+  'graph.cycle.none':
+    'Every vertex has been visited, and no edge led back onto the path. So there is **no cycle**.',
   'graph.cycle.none.directed':
-    'No edge led back onto the path: **no cycle**. A directed graph like this is a **DAG**.',
-  'graph.comp.directed': 'Components here are for undirected graphs. Make the edges two-way first.',
+    'No edge led back onto the path, so there is **no cycle**. A directed graph like this is called a **DAG**.',
+  'graph.comp.directed':
+    'Components are shown here only for undirected graphs. Make the edges two-way first.',
   'graph.comp.start':
-    '**{label}** isn’t in a component yet: start component **{count}** there, and find all it reaches.',
-  'graph.comp.visit': '**{label}** is reachable, so it’s in component {count} too.',
-  'graph.comp.done': '**{count} connected components**: no edge joins one to another.',
+    '**{label}** is not in a component yet. Start component **{count}** there, and find every vertex it can reach.',
+  'graph.comp.visit': '**{label}** can be reached, so it is in component {count} too.',
+  'graph.comp.done':
+    'There are **{count} connected components**. No edge joins one component to another.',
   'graph.comp.done.one':
-    'One component: every vertex reaches every other. The graph is **connected**.',
+    'There is only one component, because every vertex can reach every other vertex. The graph is **connected**.',
 
   // Topological sort (engine/structures/graph/topo.ts)
   'topo.undirected':
-    'A topological order needs one-way edges: a two-way edge has no before and after.',
+    'A topological order needs one-way edges. A two-way edge has no “before” and “after”.',
   'topo.indegree.zero':
-    '**{label}** has no edges coming in: its **in-degree** is 0. Nothing has to come first.',
-  'topo.indegree.one': '**{label}** has 1 edge coming in: its **in-degree** is 1.',
-  'topo.indegree': '**{label}** has {count} edges coming in: its **in-degree** is {count}.',
+    '**{label}** has no edges coming in, so its **in-degree** is 0. Nothing has to come before it.',
+  'topo.indegree.one': '**{label}** has 1 edge coming in, so its **in-degree** is 1.',
+  'topo.indegree': '**{label}** has {count} edges coming in, so its **in-degree** is {count}.',
   'topo.indegree.none':
-    'Every vertex has an edge coming in, so none can go first: there must be a **cycle**.',
-  'topo.indegree.done': '{list} can go first: nothing has to come before them.',
-  'topo.start.count': 'Count each vertex’s **in-degree**: how many edges come into it.',
-  'topo.start.none': 'No vertex has in-degree 0: each one waits for another. Nothing can start.',
-  'topo.start.one': '**{list}** has in-degree 0: nothing comes before it. It joins the **queue**.',
-  'topo.start': '**{list}** have in-degree 0: nothing comes before them. They join the **queue**.',
-  'topo.take': 'Take **{label}** from the queue: it’s next in the order. Now remove its edges.',
+    'Every vertex has an edge coming in, so none of them can go first. This means there must be a **cycle**.',
+  'topo.indegree.done': '{list} can go first, because nothing has to come before them.',
+  'topo.start.count':
+    'Count each vertex’s **in-degree**, which is the number of edges coming into it.',
+  'topo.start.none':
+    'No vertex has an in-degree of 0. Each one waits for another, so nothing can start.',
+  'topo.start.one':
+    '**{list}** has an in-degree of 0, so nothing comes before it. It joins the **queue**.',
+  'topo.start':
+    '**{list}** have an in-degree of 0, so nothing comes before them. They join the **queue**.',
+  'topo.take': 'Take **{label}** from the queue. It is next in the order. Now remove its edges.',
   'topo.ready':
-    'Remove {from}→{to}: {to}’s in-degree drops to 0. All it needs is done, so it joins the queue.',
-  'topo.drop.one': 'Remove {from}→{to}: {to}’s in-degree drops to 1. It still waits for one more.',
+    'Remove {from}→{to}. {to}’s in-degree drops to 0. Everything it needs is done, so it joins the queue.',
+  'topo.drop.one':
+    'Remove {from}→{to}. {to}’s in-degree drops to 1, so it still waits for one more.',
   'topo.drop':
-    'Remove {from}→{to}: {to}’s in-degree drops to {count}. It still waits for {count} more.',
+    'Remove {from}→{to}. {to}’s in-degree drops to {count}, so it still waits for {count} more.',
   'topo.cycle':
-    'The queue is empty, but {list} still wait: they’re on or behind a **cycle**. No order exists.',
+    'The queue is empty, but {list} are still waiting. They are on a **cycle**, or they come after one. No valid order exists.',
   'topo.done':
-    'Order: **{order}**. Every edge points forward along it. Each vertex and edge once: **O(V + E)**.',
+    'The order is **{order}**. Every edge points forward in this order. Each vertex and edge was handled once, so this is **O(V + E)**.',
 
   // Dijkstra's algorithm (engine/structures/graph/dijkstra.ts)
   'dij.table':
-    'The **distance table**: {label} is 0 from itself; every other vertex is ∞ until a path is found.',
+    'This is the **distance table**. {label} is 0 away from itself. Every other vertex is ∞ (infinity) until a path to it is found.',
   'dij.start':
-    'Start at **{label}**, distance 0. The rest are ∞ for now. {label} goes in the **priority queue**.',
-  'dij.pop.start': 'Take **{label}** (0), the closest. It’s **settled**: its distance is final.',
+    'Start at **{label}**, at distance 0. The other vertices are ∞ for now. {label} goes into the **priority queue**.',
+  'dij.pop.start':
+    'Take **{label}** (distance 0), the closest vertex. It is now **settled**, which means its distance is final.',
   'dij.pop':
-    'Take **{label}** ({distance}), the closest unsettled vertex. No way round can be cheaper: it’s **settled**.',
+    'Take **{label}** (distance {distance}), the closest vertex that is not settled yet. No other route can be cheaper, so it is now **settled**.',
   'dij.stale':
-    'Take {label} ({distance}): an old entry. {label} was settled at {best}, so skip it.',
-  'dij.found': '**{label}** is settled at {distance}: that’s the target, so stop.',
-  'dij.settled': '**{to}** is settled already: skip it.',
+    'Take {label} (distance {distance}). This is an old entry. {label} was already settled at {best}, so skip it.',
+  'dij.found': '**{label}** is settled at {distance}. It is the target, so stop.',
+  'dij.settled': '**{to}** is already settled, so skip it.',
   'dij.settled.late':
-    '{from}{arrow}{to}: {distance} + {weight} = {offer} beats {best}, but **{to}** is settled. Dijkstra never looks back.',
+    '{from}{arrow}{to}: {distance} + {weight} = {offer}, which beats {best}. But **{to}** is already settled, and Dijkstra’s algorithm never goes back to change it.',
   'dij.keep':
-    '{from}{arrow}{to}: {distance} + {weight} = {offer}, no better than {best}. Keep {best}.',
+    '{from}{arrow}{to}: {distance} + {weight} = {offer}, which is not better than {best}. Keep {best}.',
   'dij.relax.first':
-    '{from}{arrow}{to}: {distance} + {weight} = {offer}, better than ∞. **{to}** gets {offer}, via {from}.',
+    '{from}{arrow}{to}: {distance} + {weight} = {offer}, which is better than ∞. **{to}** gets the distance {offer}, via {from}.',
   'dij.relax':
-    '{from}{arrow}{to}: {distance} + {weight} = {offer}, better than {best}. **{to}** drops to {offer}, via {from}.',
+    '{from}{arrow}{to}: {distance} + {weight} = {offer}, which is better than {best}. **{to}** drops to {offer}, via {from}.',
   'dij.done':
-    'Every vertex is settled: the table holds the cheapest distance from {label} to each.',
-  'dij.done.unreached': 'The queue is empty. {list} can’t be reached: their distance stays ∞.',
+    'Every vertex is settled. The table now holds the cheapest distance from {label} to each vertex.',
+  'dij.done.unreached': 'The queue is empty. {list} cannot be reached, so their distance stays ∞.',
   'dij.done.wrong':
-    'Done, but **wrong** for {list}: a negative edge found a cheaper way after settling. Dijkstra can’t fix it.',
-  'dij.path.none': '**{to}** was never reached: there’s no path from {from} to {to}.',
+    'Done, but the answer is **wrong** for {list}. A negative edge found a cheaper way after the vertex was settled, and Dijkstra’s algorithm cannot fix that.',
+  'dij.path.none': '**{to}** was never reached, so there is no path from {from} to {to}.',
   'dij.path.read':
-    'After Dijkstra, **{label}**’s distance is {distance}. Its via column says where it came from.',
-  'dij.path.back': '**{label}** came via **{via}**: step back to it.',
-  'dij.path.done': 'Cheapest path: **{path}**, total **{total}**.',
+    'After Dijkstra’s algorithm, **{label}**’s distance is {distance}. Its via column shows which vertex it came from.',
+  'dij.path.back': '**{label}** came via **{via}**, so step back to it.',
+  'dij.path.done': 'The cheapest path is **{path}**, with a total of **{total}**.',
 
   // Circular linked list (engine/structures/linked-list/circular.ts)
   'circ.first':
-    'The list was empty: **{value}** is the only node, so its next points back at **itself**.',
-  'circ.link': 'Point its **next** at the head, {head}.',
-  'circ.close.head': 'Point the tail, {tail}, at the new node: the circle now closes through it.',
-  'circ.close.tail': 'Point the old tail, {tail}, at the new node, so the circle runs through it.',
-  'circ.head.moved': 'Move **head** to the new node. The tail pointer made this **O(1)**.',
-  'circ.tail.moved': 'Move **tail** to the new node. No walking: both ends are **O(1)**.',
+    'The list was empty, so **{value}** is the only node. Its next pointer points back at **itself**.',
+  'circ.link': 'Point the new node’s **next** at the head, {head}.',
+  'circ.close.head':
+    'Point the tail, {tail}, at the new node. The circle now closes through the new node.',
+  'circ.close.tail':
+    'Point the old tail, {tail}, at the new node, so that the circle runs through it.',
+  'circ.head.moved':
+    'Move **head** to the new node. Thanks to the tail pointer, this takes **O(1)** time.',
+  'circ.tail.moved':
+    'Move **tail** to the new node. There was no walking, so both ends take **O(1)** time.',
   'circ.search.missing':
-    'Back at the head, {head}, without finding **{value}**: it isn’t in the list.',
+    'We are back at the head, {head}, without finding **{value}**. So it is not in the list.',
   'circ.delete.head':
-    '**{value}** is the head: move **head** on to {next}, and point the tail, {prev}, at it.',
+    '**{value}** is the head. Move **head** on to {next}, and point the tail, {prev}, at the new head.',
   'circ.delete.tail':
-    '**{value}** is the tail: point {prev} back at the head, {next}, and move **tail** to {prev}.',
+    '**{value}** is the tail. Point {prev} back at the head, {next}, and move **tail** to {prev}.',
   'circ.delete.middle': 'Point {prev}’s **next** past **{value}**, straight to {next}.',
   'circ.traverse.back':
-    '**cur** is back at the head, {value}. There’s no null to stop at, so stop here: all visited.',
-  'circ.rotate.empty': 'The list is empty: nobody is waiting for a turn.',
-  'circ.serve': 'It’s **{value}**’s turn: serve the head.',
+    '**cur** is back at the head, {value}. There is no null to stop at, so we stop here. Every node has been visited.',
+  'circ.rotate.empty': 'The list is empty, so nobody is waiting for a turn.',
+  'circ.serve': 'It is **{value}**’s turn. Serve the head.',
   'circ.rotated':
-    'Move on: **head** = {next}, **tail** = {value}. {value} waits at the back for another turn.',
+    'Move on. Now **head** = {next} and **tail** = {value}. {value} waits at the back for another turn.',
 
   // Deque (engine/structures/queue/deque.ts)
-  'deque.full': 'All {capacity} slots are taken, so **{value}** can’t join at either end.',
+  'deque.full': 'All {capacity} slots are taken, so **{value}** cannot join at either end.',
   'deque.pushed.first':
-    'The deque was empty: **{value}** goes in slot {slot}, both front and back.',
+    'The deque was empty, so **{value}** goes in slot {slot}. It is both the front and the back.',
   'deque.pushed.front':
-    '**{value}** joins at the **front**, in slot {slot}: the front index steps back.',
+    '**{value}** joins at the **front**, in slot {slot}. The front index moves back one slot.',
   'deque.pushed.front.wrap':
-    'Slot 0 was the front, so step back round to slot {slot}: **{value}** is the new **front**.',
+    'Slot 0 was the front, so the front index goes back round to slot {slot}. **{value}** is the new **front**.',
   'deque.pushed.back': '**{value}** joins at the **back**, in slot {slot}.',
-  'deque.pushed.back.wrap': '**{value}** joins at the **back**, wrapping round to slot {slot}.',
-  'deque.pop.empty': 'The deque is empty, so there’s nothing to pop from the {end}.',
-  'deque.peek.empty': 'The deque is empty, so there’s nothing at the {end}.',
+  'deque.pushed.back.wrap':
+    '**{value}** joins at the **back**. The index goes back round to slot {slot}.',
+  'deque.pop.empty': 'The deque is empty, so there is nothing to pop from the {end}.',
+  'deque.peek.empty': 'The deque is empty, so there is nothing at the {end}.',
   'deque.pop.read.front': 'The **front** item is **{value}**.',
   'deque.pop.read.back': 'The **back** item is **{value}**.',
-  'deque.popped.front': '**{value}** leaves from the front. The next item is the new **front**.',
-  'deque.popped.back': '**{value}** leaves from the back. The one before it is the new **back**.',
-  'deque.peek.front': 'Front shows **{value}** without removing it.',
-  'deque.peek.back': 'Back shows **{value}** without removing it.',
+  'deque.popped.front':
+    '**{value}** leaves from the front. The next item becomes the new **front**.',
+  'deque.popped.back':
+    '**{value}** leaves from the back. The item before it becomes the new **back**.',
+  'deque.peek.front': 'Peeking at the front shows **{value}** without removing it.',
+  'deque.peek.back': 'Peeking at the back shows **{value}** without removing it.',
 
   // Queue (engine/structures/queue/operations.ts)
-  'queue.enqueue.check': 'Enqueue **{value}**. First, check there’s a free slot.',
+  'queue.enqueue.check': 'Enqueue **{value}**. First, check that there is a free slot.',
   'queue.enqueued': '**{value}** joins at the **rear**.',
   'queue.enqueued.wrap':
-    '**{value}** goes in slot {slot}: the **rear** wrapped round to the start.',
+    '**{value}** goes into slot {slot}. The **rear** went back round to the start of the array.',
   'queue.full':
-    'All {capacity} slots are taken, so **{value}** can’t join. That’s an **overflow**.',
+    'All {capacity} slots are taken, so **{value}** cannot join. This is called an **overflow**.',
   'queue.full.wasted':
-    'The rear has hit the last slot, so **{value}** can’t join, though {free} slots at the start are free.',
-  'queue.dequeue.check': 'Dequeue. First, check the queue isn’t empty.',
+    'The rear has reached the last slot, so **{value}** cannot join, even though {free} slots at the start are free.',
+  'queue.dequeue.check': 'Dequeue. First, check that the queue is not empty.',
   'queue.dequeue.read': 'The **front** item is **{value}**.',
-  'queue.dequeued': '**{value}** leaves from the front. The next item is the new **front**.',
-  'queue.underflow': 'The queue is empty, so there’s nothing to dequeue. That’s an **underflow**.',
-  'queue.front': 'Front shows **{value}**, the next to leave, without removing it.',
-  'queue.empty': 'The queue is empty, so there’s no front to show.',
+  'queue.dequeued': '**{value}** leaves from the front. The next item becomes the new **front**.',
+  'queue.underflow':
+    'The queue is empty, so there is nothing to dequeue. This is called an **underflow**.',
+  'queue.front': 'Front shows **{value}**, the next item to leave, without removing it.',
+  'queue.empty': 'The queue is empty, so there is no front item to show.',
   'queue.clear.start': 'Clear removes all {count} items at once.',
   'queue.cleared': 'The queue is empty again.',
   'queue.already-empty': 'The queue is already empty.',
 
   // Bracket checker (engine/structures/stack/brackets.ts)
-  'brackets.start': 'Read **{expression}** left to right. Opening brackets wait on the stack.',
-  'brackets.open': '**{bracket}** opens a group, so push it.',
-  'brackets.match': '**{bracket}** closes the **{open}** on top. They match.',
-  'brackets.popped': 'Pop **{open}**: that pair is done.',
-  'brackets.unmatched': '**{bracket}** has nothing to close: the stack is empty. **Unbalanced**.',
-  'brackets.mismatch': '**{bracket}** can’t close the **{open}** on top. **Unbalanced**.',
+  'brackets.start': 'Read **{expression}** from left to right. Opening brackets wait on the stack.',
+  'brackets.open': '**{bracket}** opens a group, so push it onto the stack.',
+  'brackets.match': '**{bracket}** closes the **{open}** on top of the stack. They match.',
+  'brackets.popped': 'Pop **{open}**. That pair is done.',
+  'brackets.unmatched':
+    '**{bracket}** has nothing to close, because the stack is empty. The brackets are **unbalanced**.',
+  'brackets.mismatch':
+    '**{bracket}** cannot close the **{open}** on top of the stack. The brackets are **unbalanced**.',
   'brackets.unclosed':
-    'The end, but the stack isn’t empty: an opening bracket never closed. **Unbalanced**.',
+    'We reached the end, but the stack is not empty. An opening bracket was never closed, so the brackets are **unbalanced**.',
   'brackets.balanced':
-    'The end, and the stack is empty: every bracket found its partner. **Balanced**.',
+    'We reached the end, and the stack is empty. Every bracket found its partner, so the brackets are **balanced**.',
 
   // Lessons (engine/lesson/compile.ts)
   'lesson.predict': 'What happens next?',
 
   // Engine (engine/core)
   'engine.step-limit': 'This run is too long to show step by step. Try a smaller input.',
-  'engine.too-many-items': 'That’s {count} items. The most that fits is {limit}.',
+  'engine.too-many-items': 'That is {count} items, but the most that fits is {limit}.',
   'engine.value-out-of-range': '{value} is outside the range {min}–{max}.',
-  'engine.not-a-whole-number': '{value} isn’t a whole number.',
+  'engine.not-a-whole-number': '{value} is not a whole number.',
 };
 
 /** The text to show for a caption, with params filled in. Unknown keys show the key itself. */

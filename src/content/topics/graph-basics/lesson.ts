@@ -27,7 +27,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A **graph** is a set of things and the links between them: cities and roads, people and friendships.',
+        'A **graph** is a set of things and the links between them. For example, cities can be linked by roads, and people can be linked by friendships.',
     },
     { kind: 'trace', operation: 'graph.parts' },
     { kind: 'trace', operation: 'graph.neighbours', input: { from: 'B' } },
@@ -40,14 +40,15 @@ export const lesson: LessonRecipe = {
     { kind: 'chapter', chapterId: 'directed' },
     {
       kind: 'say',
-      caption: 'So far every edge goes both ways, like a friendship. That graph is **undirected**.',
+      caption:
+        'So far, every edge goes both ways, like a friendship. A graph like this is called **undirected**.',
     },
     { kind: 'trace', operation: 'graph.setDirected', input: { directed: true } },
     { kind: 'trace', operation: 'graph.neighbours', input: { from: 'B' } },
     {
       kind: 'say',
       caption:
-        'A **directed** graph suits one-way links: following someone online, a web link, a task that must come first.',
+        'A **directed** graph has one-way links. It is useful for things like following someone online, links between web pages, or a task that must be done before another.',
     },
 
     { kind: 'chapter', chapterId: 'weighted' },
@@ -55,31 +56,33 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Edges can carry a number, a **weight**: the length of a road, a travel time, a price.',
+        'An edge can also carry a number, called its **weight**. A weight might be the length of a road, a travel time or a price.',
     },
     { kind: 'trace', operation: 'graph.setWeight', input: { from: 'A', to: 'B', weight: 7 } },
     {
       kind: 'say',
       caption:
-        'A to D to B now costs 2 + 5 = 7, the same as A to B. With weights, fewest edges isn’t always cheapest.',
+        'The route from A to D to B costs 2 + 5 = 7, which is the same as going straight from A to B. When edges have weights, the path with the fewest edges is not always the cheapest.',
     },
 
     { kind: 'chapter', chapterId: 'representations' },
     { kind: 'setup', structure: 'graph', input: GRAPH },
     {
       kind: 'say',
-      caption: 'A program needs the graph in memory. There are two usual layouts. First, a grid.',
+      caption:
+        'A program needs to store the graph in memory. There are two common ways to do this. The first way uses a grid.',
     },
     { kind: 'trace', operation: 'graph.adjacencyMatrix' },
     {
       kind: 'say',
-      caption: 'Now the other layout: for each vertex, just the vertices it links to.',
+      caption:
+        'The second way stores a list for each vertex. The list holds only the vertices that it links to.',
     },
     { kind: 'trace', operation: 'graph.adjacencyList' },
     {
       kind: 'say',
       caption:
-        'Most graphs have few edges per vertex (**sparse**), so the list is the usual choice. A matrix suits dense graphs.',
+        'Most graphs have only a few edges per vertex. These graphs are called **sparse**, and the list is the usual choice for them. A matrix is better for dense graphs, which have many edges.',
     },
 
     { kind: 'chapter', chapterId: 'degree-paths-cycles' },
@@ -89,7 +92,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A connected graph with no cycles is a **tree**. Next, BFS and DFS: two ways to explore any graph.',
+        'A connected graph with no cycles is called a **tree**. In the next topics, you will learn BFS and DFS, which are two ways to explore any graph.',
     },
   ],
 };

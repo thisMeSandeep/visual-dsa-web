@@ -23,31 +23,31 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A **binary tree** is made of **nodes**. Each holds a value and points to at most two **children**, left and right.',
+        'A **binary tree** is made of **nodes**. Each node holds a value and points to at most two **children**, called left and right.',
     },
     { kind: 'trace', operation: 'binary-tree.parts' },
     {
       kind: 'say',
       caption:
-        'Every node is the root of its own **subtree**: B, D and E form B’s. Trees are made of smaller trees.',
+        'Every node is the root of its own **subtree**. For example, B, D and E together form B’s subtree. In this way, a tree is made of smaller trees.',
     },
     {
       kind: 'say',
       caption:
-        'That’s why trees suit **recursion**: to handle a tree, handle the root, then its two subtrees.',
+        'This is why trees work well with **recursion**. To process a tree, you process the root, and then process its two subtrees in the same way.',
     },
 
     { kind: 'chapter', chapterId: 'preorder' },
     {
       kind: 'say',
       caption:
-        'To **traverse** a tree is to visit every node once. Unlike a list, there’s more than one natural order.',
+        'To **traverse** a tree means to visit every node once. A list has only one natural order, but a tree has several.',
     },
     { kind: 'trace', operation: 'binary-tree.preorder' },
     {
       kind: 'say',
       caption:
-        '**Pre-order**: node, left, right. Parents come before children, so it copies a tree or prints an outline.',
+        '**Pre-order** visits the node first, then its left subtree, then its right subtree. Parents come before children, so it is useful for copying a tree or printing an outline.',
     },
 
     { kind: 'chapter', chapterId: 'inorder' },
@@ -55,7 +55,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        '**In-order**: left, node, right. On a binary search tree, it visits the values in **sorted** order.',
+        '**In-order** visits the left subtree first, then the node, then the right subtree. On a binary search tree, this order visits the values in **sorted** order.',
     },
 
     { kind: 'chapter', chapterId: 'postorder' },
@@ -63,33 +63,47 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        '**Post-order**: left, right, node. Children come first, as when deleting a tree or adding up folder sizes.',
+        '**Post-order** visits the left subtree, then the right subtree, and the node last. Children come before parents, which you need when deleting a tree or adding up folder sizes.',
     },
 
     { kind: 'chapter', chapterId: 'level-order' },
     {
       kind: 'say',
       caption:
-        'Those three go **deep** first. Level order goes **wide**: all of each level, top to bottom, left to right.',
+        'Those three orders go **deep** into the tree first. Level order goes **wide** instead.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'Level order visits every node on one level before moving down to the next, from top to bottom and from left to right.',
     },
     { kind: 'trace', operation: 'binary-tree.levelOrder' },
     {
       kind: 'say',
       caption:
-        'A **queue** keeps the levels in order: first in, first out. It can hold a whole level, **O(w)** for width w.',
+        'Level order uses a **queue** to keep the levels in order, because the first node added is the first one visited.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'The queue may hold a whole level at once. So it needs **O(w)** space, where w is the width of the widest level.',
     },
 
     { kind: 'chapter', chapterId: 'iterative' },
     {
       kind: 'say',
       caption:
-        'Recursive traversals use the **call stack** to remember where to come back to. Your own stack works too.',
+        'Recursive traversals use the **call stack** to remember which node to return to. You can also use your own stack to do the same job without recursion.',
     },
     { kind: 'trace', operation: 'binary-tree.inorderIterative' },
     {
       kind: 'say',
       caption:
-        'The same order as recursive in-order. Either way: every node once, **O(n)**, with at most **O(h)** on the stack.',
+        'This gives the same order as the recursive in-order traversal. Both versions visit every node once, which takes **O(n)** time.',
+    },
+    {
+      kind: 'say',
+      caption: 'The stack holds at most **O(h)** nodes, where h is the height of the tree.',
     },
   ],
 };

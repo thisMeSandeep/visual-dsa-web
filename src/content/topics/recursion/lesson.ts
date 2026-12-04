@@ -18,88 +18,93 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'It needs a **base case**, small enough to answer directly, and a **recursive case** that calls itself.',
+        'A recursive function needs two parts. The **base case** is small enough to answer directly. The **recursive case** calls the function again on a smaller problem.',
     },
     { kind: 'trace', operation: 'recursion.factorial', input: { n: 1 } },
     {
       kind: 'say',
       caption:
-        'fact(1) is the base case: 1, with no more calls. Bigger n takes the recursive case.',
+        'For factorial, fact(1) is the base case. It simply returns 1 and makes no more calls. Any bigger n uses the recursive case.',
     },
 
     { kind: 'chapter', chapterId: 'call-stack' },
     {
       kind: 'say',
       caption:
-        'Each call gets a **frame** on the **call stack**: its own n, and what it’s waiting for.',
+        'Each call gets its own **frame** on the **call stack**. The frame stores that call’s own n and what the call is waiting for.',
     },
     { kind: 'trace', operation: 'recursion.factorial', input: { n: 3 } },
     {
       kind: 'say',
       caption:
-        'Frames piled up on the way down and came off in reverse on the way back: last in, first out.',
+        'The frames piled up as the calls went down, and they came off in reverse order on the way back. This is last in, first out, just like a stack.',
     },
 
     { kind: 'chapter', chapterId: 'factorial' },
     {
       kind: 'say',
-      caption: 'fact(n) = n × fact(n − 1), and fact(1) = 1. Watch fact(5).',
+      caption:
+        'The rule is fact(n) = n × fact(n − 1), and fact(1) = 1. Watch how fact(5) is worked out.',
     },
     { kind: 'trace', operation: 'recursion.factorial', input: { n: 5 } },
     {
       kind: 'say',
-      caption: 'n calls, and at most n frames at once: **O(n)** time and **O(n)** stack space.',
+      caption:
+        'This makes n calls, with at most n frames on the stack at once. So it takes **O(n)** time and **O(n)** stack space.',
     },
 
     { kind: 'chapter', chapterId: 'fibonacci' },
     {
       kind: 'say',
       caption:
-        'fib(n) = fib(n − 1) + fib(n − 2), with fib(0) = 0 and fib(1) = 1. Each call makes two more.',
+        'The Fibonacci rule is fib(n) = fib(n − 1) + fib(n − 2), with fib(0) = 0 and fib(1) = 1. Each call makes two more calls.',
     },
     { kind: 'trace', operation: 'recursion.fib', input: { n: 5 } },
     {
       kind: 'say',
       caption:
-        'Look at the tree: fib(2) was worked out 3 times and fib(3) twice. That **repeated work** adds up.',
+        'Look at the tree of calls. fib(2) was worked out 3 times, and fib(3) was worked out twice. This **repeated work** adds up quickly.',
     },
     {
       kind: 'say',
       caption:
-        'The calls almost double with each n: about **O(2ⁿ)**. fib(30) makes over a million calls.',
+        'The number of calls almost doubles each time n goes up by one. That is about **O(2ⁿ)** time. fib(30) makes over a million calls.',
     },
 
     { kind: 'chapter', chapterId: 'memoisation' },
     {
       kind: 'say',
-      caption: '**Memoisation** saves each answer the first time, and looks it up after that.',
+      caption:
+        '**Memoisation** fixes this. It saves each answer the first time it is worked out, and looks it up after that.',
     },
     { kind: 'trace', operation: 'recursion.fibMemo', input: { n: 5 } },
     {
       kind: 'say',
       caption:
-        '9 calls instead of 15. Each fib(k) is worked out once: **O(n)** time, plus O(n) space for the memo.',
+        'This time it made 9 calls instead of 15. Each fib(k) is worked out only once, so it takes **O(n)** time, plus O(n) space to store the saved answers.',
     },
     {
       kind: 'say',
-      caption: 'Solving each smaller problem only once is the heart of **dynamic programming**.',
+      caption:
+        'Solving each smaller problem only once is the main idea behind **dynamic programming**.',
     },
 
     { kind: 'chapter', chapterId: 'stack-overflow' },
     {
       kind: 'say',
-      caption: 'What if there’s no base case? Every call makes another, and none ever returns.',
+      caption:
+        'What happens if there is no base case? Every call makes another call, and none of them ever returns.',
     },
     { kind: 'trace', operation: 'recursion.noBaseCase', input: { n: 3 } },
     {
       kind: 'say',
       caption:
-        'Real stacks hold thousands of frames, but not endless ones. Without a base case, they always run out.',
+        'A real call stack can hold thousands of frames, but not an unlimited number. Without a base case, the stack always runs out of space.',
     },
     {
       kind: 'say',
       caption:
-        'Very deep recursion can overflow even with a base case. A loop does the same work in O(1) stack.',
+        'Even with a base case, very deep recursion can overflow the stack. A loop can do the same work using only O(1) stack space.',
     },
     { kind: 'say', caption: 'Try factorial, Fibonacci and the memo in the **Sandbox**.' },
   ],

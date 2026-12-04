@@ -14,24 +14,25 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A **circular linked list** has no end: the last node’s next points back at the **head**, not at null.',
+        'A **circular linked list** has no end. The last node’s next pointer points back to the **head** instead of to null.',
     },
     {
       kind: 'say',
       caption:
-        'It keeps a **tail** pointer too. Since tail.next is the head, one pointer is enough to reach both ends.',
+        'The list keeps a **tail** pointer. Because tail.next is the head, this one pointer is enough to reach both ends of the list.',
     },
 
     { kind: 'chapter', chapterId: 'traversal' },
     {
       kind: 'say',
       caption:
-        'A walk that waits for null would go round forever. So stop when you get back to the head.',
+        'If a walk through this list waited for null, it would go round forever, because there is no null. Instead, the walk stops when it gets back to the head.',
     },
     { kind: 'trace', operation: 'circular-list.traverse' },
     {
       kind: 'say',
-      caption: 'Any node works as a starting point: walk until you’re back where you began.',
+      caption:
+        'You can start a walk from any node. Just keep walking until you are back at the node where you began.',
     },
 
     { kind: 'chapter', chapterId: 'insert-delete' },
@@ -40,12 +41,13 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Both ends cost **O(1)**: the new node goes between the tail and the head either way.',
+        'Adding at either end takes **O(1)** time. In both cases, the new node goes in between the tail and the head.',
     },
     { kind: 'trace', operation: 'circular-list.delete', input: { value: '4' } },
     {
       kind: 'say',
-      caption: 'Every change at an end also re-aims the tail’s next, so the circle stays closed.',
+      caption:
+        'Every change at either end also updates the tail’s next pointer. This keeps the circle closed.',
     },
 
     { kind: 'chapter', chapterId: 'round-robin' },
@@ -57,7 +59,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        '**Round-robin**: everyone takes a turn, in order, again and again. A circle is exactly that shape.',
+        'In **round-robin** scheduling, everyone takes a turn in order, and then the order starts again from the beginning. A circular list fits this pattern exactly.',
     },
     { kind: 'trace', operation: 'circular-list.rotate' },
     { kind: 'trace', operation: 'circular-list.rotate' },
@@ -65,7 +67,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Each turn moves two pointers, nothing else: **O(1)**. Operating systems share the processor this way.',
+        'Moving to the next turn only changes two pointers, so it takes **O(1)** time. Operating systems use this method to share the processor between programs.',
     },
   ],
 };

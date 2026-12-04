@@ -18,48 +18,49 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Think of sorting a hand of cards: pick up the next card and slide it into place among those you hold.',
+        'Think about how you sort a hand of playing cards. You pick up the next card and slide it into the right place among the cards you are already holding.',
     },
     {
       kind: 'say',
       caption:
-        '**Insertion sort** does the same. The left part is sorted so far; on its own, the first item already is.',
+        '**Insertion sort** works the same way. The left part of the array is the sorted part. At the start, it holds only the first item, and a single item is always sorted.',
     },
     { kind: 'trace', operation: 'insertion-sort.pass' },
     {
       kind: 'say',
-      caption: 'The sorted part is now 3 and 7. Each round grows it by one item, the **key**.',
+      caption:
+        'The sorted part now holds 3 and 7. Each round adds one more item to it. That item is called the **key**.',
     },
 
     { kind: 'chapter', chapterId: 'shift-right' },
     {
       kind: 'say',
       caption:
-        'Next key: 5. Items in the sorted part that are **bigger** than it shift one place right.',
+        'The next key is 5. Every item in the sorted part that is **bigger** than 5 shifts one place to the right.',
     },
     { kind: 'trace', operation: 'insertion-sort.pass', input: { from: 1 } },
     {
       kind: 'say',
       caption:
-        'Each shift opens the gap one place further left. The key waits above until the gap is in the right place.',
+        'Each shift moves the gap one place further to the left. The key waits above the array until the gap is in the right place.',
     },
 
     { kind: 'chapter', chapterId: 'insert-key' },
     {
       kind: 'say',
-      caption: 'Key 2 is smaller than everything so far. Watch it go all the way to the front.',
+      caption: 'The key 2 is smaller than every item so far. Watch it go all the way to the front.',
     },
     { kind: 'trace', operation: 'insertion-sort.pass', input: { from: 2 } },
     {
       kind: 'say',
       caption:
-        'It stops at the first item that isn’t bigger, or at the front. A shift is one write, not a swap.',
+        'The key stops at the first item that is not bigger than it, or at the front of the array. Each shift is a single write, not a full swap.',
     },
     { kind: 'trace', operation: 'insertion-sort.sort', input: { from: 3 } },
     {
       kind: 'say',
       caption:
-        '9 stayed put: nothing before it was bigger. 4 shifted three items. Insertion sort is **stable** too.',
+        '9 stayed where it was, because nothing before it was bigger. 4 had to shift three items. Insertion sort is also **stable**, because equal items never pass each other.',
     },
 
     { kind: 'chapter', chapterId: 'nearly-sorted' },
@@ -71,35 +72,35 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'On **nearly sorted** input most keys are already in place: one comparison, and they stay.',
+        'When the input is **nearly sorted**, most keys are already in the right place. Each of them needs only one comparison, and then it stays where it is.',
     },
     { kind: 'trace', operation: 'insertion-sort.sort' },
     {
       kind: 'say',
       caption:
-        '9 comparisons and 2 shifts for 8 items. On sorted input it’s n − 1 comparisons: **O(n)**.',
+        'Sorting these 8 items took 9 comparisons and 2 shifts. On input that is already sorted, it takes only n − 1 comparisons, so the best case is **O(n)**.',
     },
     {
       kind: 'say',
       caption:
-        'Reversed input is the worst: every key shifts to the front, n(n − 1) ÷ 2 shifts, **O(n²)**.',
+        'Reversed input is the worst case. Every key has to shift all the way to the front, which makes n(n − 1) ÷ 2 shifts in total. So the worst case is **O(n²)**.',
     },
 
     { kind: 'chapter', chapterId: 'hybrid-sorts' },
     {
       kind: 'say',
       caption:
-        'On small arrays its tight loop beats cleverer sorts, which have more overhead per item.',
+        'On small arrays, insertion sort is often faster than more advanced sorts. Its loop is very simple, while the advanced sorts do more extra work for each item.',
     },
     {
       kind: 'say',
       caption:
-        'So fast sorts like **Timsort** (Python) and **introsort** (C++) hand short runs to insertion sort.',
+        'Because of this, fast sorting algorithms such as **Timsort** (used in Python) and **introsort** (used in C++) use insertion sort for short sections of the array.',
     },
     {
       kind: 'say',
       caption:
-        'It’s stable, sorts in place with **O(1)** extra space, and can sort items as they arrive.',
+        'Insertion sort is stable and sorts in place, using only **O(1)** extra space. It can also sort items one by one as they arrive.',
     },
     {
       kind: 'say',

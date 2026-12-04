@@ -14,17 +14,18 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'The **two pointers** pattern walks an array with two indices at once, so one pass does more.',
+        'The **two pointers** pattern moves through an array using two indices at the same time. This lets one pass through the array do more work.',
     },
     {
       kind: 'say',
-      caption: 'Start one at each end and move them inwards. Reversing is the simplest example.',
+      caption:
+        'One common way is to start one pointer at each end and move them towards each other. Reversing an array is the simplest example.',
     },
     { kind: 'trace', operation: 'two-pointers.reverse' },
     {
       kind: 'say',
       caption:
-        'Each swap moved both pointers in: n ÷ 2 swaps, **O(n)** time, and no second array, **O(1)** space.',
+        'Each swap moved both pointers one step inwards. Reversing takes n ÷ 2 swaps, which is **O(n)** time. It needs no second array, so it uses **O(1)** space.',
     },
 
     { kind: 'chapter', chapterId: 'pair-sum' },
@@ -36,17 +37,18 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Which two items add up to **10**? Trying every pair is **O(n²)**. A sorted array gives a shortcut.',
+        'Which two items add up to **10**? Trying every possible pair takes **O(n²)** time. If the array is sorted, there is a quicker way.',
     },
     { kind: 'trace', operation: 'two-pointers.pairSum', input: { value: '10' } },
     {
       kind: 'say',
-      caption: 'Each step ruled one item out for good, so it takes at most n − 1 checks: **O(n)**.',
+      caption:
+        'Each step ruled out one item for good. So the search takes at most n − 1 checks, which is **O(n)** time.',
     },
     {
       kind: 'say',
       caption:
-        'It works because the array is **sorted**: moving left can only raise the sum, moving right only lowers it.',
+        'This works because the array is **sorted**. Moving the left pointer to the right can only make the sum bigger, and moving the right pointer to the left can only make it smaller.',
     },
 
     { kind: 'chapter', chapterId: 'remove-duplicates' },
@@ -58,30 +60,30 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Pointers can also move at different speeds. **read** checks every item; **write** moves only to keep one.',
+        'The two pointers can also move at different speeds. Here, **read** checks every item, but **write** only moves forward when an item should be kept.',
     },
     { kind: 'trace', operation: 'two-pointers.removeDuplicates' },
     {
       kind: 'say',
       caption:
-        'The unique values are packed at the front in one pass, with no second array: **O(n)** time, **O(1)** space.',
+        'In one pass, the unique values were packed together at the front of the array. No second array was needed, so this takes **O(n)** time and **O(1)** space.',
     },
 
     { kind: 'chapter', chapterId: 'when-it-applies' },
     {
       kind: 'say',
       caption:
-        'Reach for two pointers when the data is **in order**, or the work goes from both ends inwards.',
+        'Use two pointers when the data is **sorted**, or when the work naturally moves from both ends towards the middle.',
     },
     {
       kind: 'say',
       caption:
-        'Classic uses: pair sums, reversing, removing repeats, merging sorted lists, checking palindromes.',
+        'Common uses include finding pairs with a given sum, reversing an array, removing repeats, merging sorted lists and checking whether a word is a palindrome.',
     },
     {
       kind: 'say',
       caption:
-        'If the brute-force answer checks every pair, order plus two pointers often cuts O(n²) to **O(n)**.',
+        'If the simple solution checks every pair, it takes O(n²) time. With sorted data and two pointers, you can often reduce this to **O(n)**.',
     },
     { kind: 'say', caption: 'Try your own arrays and targets in the **Sandbox**.' },
   ],

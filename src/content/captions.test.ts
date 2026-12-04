@@ -84,7 +84,7 @@ import { meta as stackMeta } from './topics/stack/meta';
 describe('captionText', () => {
   it('fills params into a template', () => {
     expect(captionText({ key: 'stack.pushed', params: { value: '42' } })).toBe(
-      '**42** goes on top. It’s the new **top**.',
+      '**42** goes on top. It is now the **top** item.',
     );
   });
 
@@ -97,7 +97,7 @@ describe('captionText', () => {
   it('shows the key for an unknown caption, and leaves missing params visible', () => {
     expect(captionText({ key: 'stack.nope' })).toBe('stack.nope');
     expect(captionText({ key: 'stack.pushed' })).toBe(
-      '**{value}** goes on top. It’s the new **top**.',
+      '**{value}** goes on top. It is now the **top** item.',
     );
   });
 });
@@ -184,7 +184,7 @@ describe('binary search captions', () => {
         if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
         const text = captionText(step.caption);
         expect(text).not.toMatch(/\{\w+\}/);
-        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(120);
+        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
       }
     }
   });
@@ -208,7 +208,7 @@ describe('sorting captions', () => {
             if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
             const text = captionText(step.caption);
             expect(text).not.toMatch(/\{\w+\}/);
-            expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(120);
+            expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
           }
         }
       }
@@ -231,7 +231,7 @@ describe('merge sort captions', () => {
           if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
           const text = captionText(step.caption);
           expect(text).not.toMatch(/\{\w+\}/);
-          expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(120);
+          expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
         }
       }
     }
@@ -244,7 +244,7 @@ describe('two pointers and sliding window captions', () => {
       if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
       const text = captionText(step.caption);
       expect(text).not.toMatch(/\{\w+\}/);
-      expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(120);
+      expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
     }
   };
 
@@ -287,7 +287,7 @@ describe('recursion captions', () => {
           if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
           const text = captionText(step.caption);
           expect(text).not.toMatch(/\{\w+\}/);
-          expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(120);
+          expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
         }
       }
     }
@@ -453,7 +453,7 @@ describe('tree captions', () => {
         if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
         const text = captionText(step.caption);
         expect(text).not.toMatch(/\{\w+\}/);
-        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(120);
+        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
       }
     }
   });
@@ -490,7 +490,7 @@ describe('heap captions', () => {
         if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
         const text = captionText(step.caption);
         expect(text).not.toMatch(/\{\w+\}/);
-        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(120);
+        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
       }
     }
   });
@@ -521,7 +521,7 @@ describe('AVL captions', () => {
         if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
         const text = captionText(step.caption);
         expect(text).not.toMatch(/\{\w+\}/);
-        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(120);
+        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
       }
     }
   });
@@ -533,7 +533,7 @@ describe('circular list and deque captions', () => {
       if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
       const text = captionText(step.caption);
       expect(text).not.toMatch(/\{\w+\}/);
-      expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(120);
+      expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
     }
   };
 
@@ -622,7 +622,7 @@ describe('graph captions', () => {
           if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
           const text = captionText(step.caption);
           expect(text).not.toMatch(/\{\w+\}/);
-          expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(120);
+          expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
         }
       }
     }
@@ -730,7 +730,7 @@ describe('graph captions', () => {
           }
           const text = captionText(step.caption);
           expect(text).not.toMatch(/\{\w+\}/);
-          expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(120);
+          expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
         }
       }
     }

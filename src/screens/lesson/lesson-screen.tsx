@@ -258,7 +258,7 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
                 />
               ) : null}
             </div>
-            {/* The chapter, then the step's caption, centred under the drawing it describes. Two
+            {/* The chapter, then the step's caption, centred under the drawing it describes. Three
                 lines are kept for the caption, so the canvas doesn't resize between steps. */}
             <div className="mx-auto flex max-w-prose flex-col items-center gap-1 px-2">
               {chapter ? (
@@ -269,7 +269,7 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
                   starting={chapterStarting}
                 />
               ) : null}
-              <p className="flex min-h-14 items-center justify-center text-center text-body text-balance text-ink-2 md:text-caption">
+              <p className="flex min-h-21 items-center justify-center text-center text-body text-balance text-ink-2 md:text-caption">
                 <span>{step ? <RichText text={captionText(step.caption)} /> : null}</span>
               </p>
             </div>

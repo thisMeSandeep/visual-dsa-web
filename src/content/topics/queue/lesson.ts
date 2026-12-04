@@ -14,21 +14,22 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A **queue** is a line: you join at the **rear** and leave from the **front**. This one has 6 slots.',
+        'A **queue** works like a line of people waiting. New items join at the **rear**, and items leave from the **front**. This queue has 6 slots.',
     },
     { kind: 'trace', operation: 'queue.enqueue', input: { value: '23' } },
     { kind: 'trace', operation: 'queue.enqueue', input: { value: '8' } },
     { kind: 'trace', operation: 'queue.enqueue', input: { value: '42' } },
     {
       kind: 'say',
-      caption: '23 joined first, so it will leave first. That’s **first in, first out**.',
+      caption:
+        '23 joined first, so it will be the first to leave. This rule is called **first in, first out**.',
     },
 
     { kind: 'chapter', chapterId: 'operations' },
     {
       kind: 'say',
       caption:
-        '**Enqueue** joins at the rear, **dequeue** leaves from the front, and **front** only looks.',
+        'A queue has three main operations. **Enqueue** adds an item at the rear. **Dequeue** removes the item at the front. **Front** looks at the front item without removing it.',
     },
     { kind: 'trace', operation: 'queue.dequeue' },
     { kind: 'trace', operation: 'queue.front' },
@@ -36,14 +37,15 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Each one touches a single end, so enqueue, dequeue and front all take **O(1)** time.',
+        'Each operation only works at one end of the queue, so enqueue, dequeue and front all take **O(1)** time.',
     },
 
     { kind: 'chapter', chapterId: 'printer' },
     { kind: 'setup', structure: 'queue', input: { capacity: 4 } },
     {
       kind: 'say',
-      caption: 'A printer handles jobs in the order they were sent. The jobs waiting form a queue.',
+      caption:
+        'A printer handles jobs in the order they were sent. The jobs that are waiting to print form a queue.',
     },
     {
       kind: 'trace',
@@ -55,26 +57,28 @@ export const lesson: LessonRecipe = {
       kind: 'trace',
       operation: 'queue.enqueue',
       input: { value: 'Ben' },
-      captions: { '1': '**Ben** sends one next. He waits behind Ana.' },
+      captions: { '1': '**Ben** sends a page next. His job waits behind Ana’s.' },
     },
     {
       kind: 'trace',
       operation: 'queue.enqueue',
       input: { value: 'Mia' },
-      captions: { '1': 'Then **Mia**. Three jobs are waiting.' },
+      captions: { '1': 'Then **Mia** sends a page. Now three jobs are waiting.' },
     },
     {
       kind: 'trace',
       operation: 'queue.dequeue',
       captions: {
-        '1': 'The printer is free. It takes the job at the front: **Ana**’s.',
+        '1': 'The printer is now free. It takes the job at the front of the queue, which is **Ana**’s.',
         '2': '**Ana**’s page prints. **Ben** is next in line.',
       },
     },
     {
       kind: 'trace',
       operation: 'queue.dequeue',
-      captions: { '2': '**Ben**’s page prints. First sent, first printed: that’s fair.' },
+      captions: {
+        '2': '**Ben**’s page prints next. The job that was sent first is printed first, which is fair to everyone.',
+      },
     },
 
     { kind: 'chapter', chapterId: 'naive-array' },
@@ -82,7 +86,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'The simplest queue uses a plain array and moves the **front** forward as items leave.',
+        'The simplest way to build a queue is with a plain array. Each time an item leaves, the **front** moves one slot forward.',
     },
     { kind: 'trace', operation: 'queue.enqueue', input: { value: '1' } },
     { kind: 'trace', operation: 'queue.enqueue', input: { value: '2' } },
@@ -95,7 +99,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Slots 0 and 1 sit empty but can never be used again. A plain array **wastes** space.',
+        'Slots 0 and 1 are now empty, but this queue can never use them again. A queue built on a plain array **wastes** space like this.',
     },
 
     { kind: 'chapter', chapterId: 'circular-buffer' },
@@ -103,19 +107,25 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A **circular buffer** treats the array as a ring, so the rear can wrap round to slot 0.',
+        'A **circular buffer** fixes this problem. It treats the array as a ring, so when the rear reaches the last slot, it goes back round to slot 0.',
     },
     { kind: 'trace', operation: 'queue.enqueue', input: { value: '6' } },
     { kind: 'trace', operation: 'queue.enqueue', input: { value: '7' } },
     {
       kind: 'say',
       caption:
-        'The front is at slot 2 and the rear at slot 1. Every slot is used, and nothing moves.',
+        'Now the front is at slot 2 and the rear is at slot 1. Every slot is in use, and no items had to move.',
     },
     { kind: 'trace', operation: 'queue.dequeue' },
     {
       kind: 'say',
-      caption: 'The next slot is (head + size) mod capacity. That one line is the whole trick.',
+      caption:
+        'To find the next free slot, the queue works out (head + size) mod capacity. The mod gives the remainder after dividing.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'Because of the remainder, the index goes back to 0 after the last slot. This one calculation is what makes the ring work.',
     },
 
     { kind: 'chapter', chapterId: 'bfs-preview' },
@@ -123,7 +133,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Queues power **breadth-first search**: exploring a graph level by level, starting at A.',
+        'Queues are used in **breadth-first search**. This algorithm explores a graph one level at a time. Here it starts at A.',
     },
     {
       kind: 'trace',
@@ -140,12 +150,12 @@ export const lesson: LessonRecipe = {
       kind: 'trace',
       operation: 'queue.enqueue',
       input: { value: 'C' },
-      captions: { '1': 'So does its neighbour **C**.' },
+      captions: { '1': 'A’s other neighbour, **C**, also joins the queue.' },
     },
     {
       kind: 'say',
       caption:
-        'Visit the front, queue its neighbours, repeat. You’ll see it in full in the graph topics.',
+        'The search keeps repeating the same steps. It visits the vertex at the front, then adds that vertex’s neighbours to the queue. You will see the full algorithm in the graph topics.',
     },
   ],
 };

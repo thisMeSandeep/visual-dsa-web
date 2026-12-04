@@ -30,62 +30,69 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Some tasks must wait for others: courses with prerequisites, steps in a build, socks before shoes.',
+        'Some tasks must wait until other tasks are done. For example, some courses have prerequisites, a program is built in steps, and you put on socks before shoes.',
     },
     {
       kind: 'say',
-      caption: 'Here each vertex is a course, and an edge A→C means “take A before C”.',
+      caption: 'In this graph, each vertex is a course. An edge A→C means “take A before C”.',
     },
     {
       kind: 'trace',
       operation: 'graph.walk',
       input: { through: ['B', 'D', 'E', 'F'] },
       captions: {
-        '4': 'So B comes before D, D before E, and E before F: a chain of prerequisites.',
+        '4': 'So B must come before D, D before E, and E before F. This is a chain of prerequisites.',
       },
     },
     {
       kind: 'say',
       caption:
-        'A **topological order** lists every vertex so that each edge points forward, from earlier to later.',
+        'A **topological order** is a list of every vertex in which each edge points forward, from an earlier vertex to a later one.',
     },
 
     { kind: 'chapter', chapterId: 'in-degree' },
     {
       kind: 'say',
-      caption: 'Which course can go first? One that nothing points into.',
+      caption:
+        'Which course can go first? It must be a course that no edge points into, because it has no prerequisites.',
     },
     { kind: 'trace', operation: 'graph.inDegrees' },
     {
       kind: 'say',
       caption:
-        'Take a course, and every edge out of it is satisfied: its targets each wait for one fewer.',
+        'When you take a course, every edge leaving it is satisfied. Each course it points to now waits for one fewer prerequisite.',
     },
 
     { kind: 'chapter', chapterId: 'kahn' },
     {
       kind: 'say',
       caption:
-        '**Kahn’s algorithm**: queue the in-degree 0 vertices, take one, remove its edges, queue any that reach 0.',
+        'This method is called **Kahn’s algorithm**. First, put every vertex with in-degree 0 into a queue.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'Then take one out, remove its edges, and add any vertex whose in-degree drops to 0. Repeat until the queue is empty.',
     },
     { kind: 'trace', operation: 'graph.topoSort' },
     {
       kind: 'say',
       caption:
-        'Other orders work too, such as B, D, A, C, E, F. Any vertex with in-degree 0 may go next.',
+        'Other orders are also correct, such as B, D, A, C, E, F. At each step, any vertex with in-degree 0 can go next.',
     },
 
     { kind: 'chapter', chapterId: 'cycle' },
     { kind: 'setup', structure: 'graph', input: CYCLE },
     {
       kind: 'say',
-      caption: 'Add one edge, F→C. Now C needs F, F needs E, and E needs C: a cycle.',
+      caption:
+        'Now add one more edge, F→C. C needs F, F needs E, and E needs C. These three courses form a cycle.',
     },
     { kind: 'trace', operation: 'graph.topoSort' },
     {
       kind: 'say',
       caption:
-        'With a cycle, no order exists. Kahn spots it for free: fewer than V vertices come out.',
+        'When there is a cycle, no valid order exists. Kahn’s algorithm notices this without any extra work, because fewer than V vertices come out of the queue.',
     },
   ],
 };

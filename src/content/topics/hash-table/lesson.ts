@@ -21,16 +21,17 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A **hash table** stores **key–value pairs**: here, names and phone numbers, like a phone book.',
+        'A **hash table** stores **key–value pairs**. In this example, the keys are names and the values are phone numbers, like in a phone book.',
     },
     {
       kind: 'say',
       caption:
-        'It has a column of **buckets**. Each name lives in one bucket, so you can go straight to it.',
+        'The table has a column of **buckets**. Each name is stored in one bucket, so you can go straight to that bucket to find it.',
     },
     {
       kind: 'say',
-      caption: 'Which bucket? The key itself decides, through a **hash function**.',
+      caption:
+        'How do we know which bucket to use? The key itself decides, using a **hash function**.',
     },
 
     { kind: 'chapter', chapterId: 'hash-function' },
@@ -44,7 +45,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'There are only 5 buckets, and the remainder after dividing by 5 (**mod 5**) is always 0 to 4.',
+        'There are only 5 buckets, so we divide the number by 5 and keep the remainder. This is written **mod 5**. The remainder is always between 0 and 4, so it always matches a bucket.',
     },
     {
       kind: 'say',
@@ -58,32 +59,33 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Each put is the same: hash the key, go to its bucket, store it there. No searching: **O(1)**.',
+        'Each put follows the same steps. Hash the key, go to its bucket, and store the pair there. There is no searching, so it takes **O(1)** time.',
     },
 
     { kind: 'chapter', chapterId: 'collision' },
     {
       kind: 'say',
-      caption: 'Now Jim. J, i and m happen to add up to 288, just like S, i and d…',
+      caption:
+        'Now let’s add Jim. The letter codes of J, i and m happen to add up to 288, which is the same total as S, i and d.',
     },
     { kind: 'trace', operation: 'hash-table.put', input: { key: 'Jim', value: '555-0110' } },
     {
       kind: 'say',
       caption:
-        'Two keys, one bucket: a **collision**. With far more possible keys than buckets, collisions are unavoidable.',
+        'Two keys now want the same bucket. This is called a **collision**. There are far more possible keys than buckets, so collisions cannot be avoided.',
     },
 
     { kind: 'chapter', chapterId: 'chaining' },
     {
       kind: 'say',
       caption:
-        'This table uses **separate chaining**: each bucket holds a chain of every key that lands there.',
+        'This table handles collisions with **separate chaining**. Each bucket holds a chain, which is a list of all the keys that land in that bucket.',
     },
     { kind: 'trace', operation: 'hash-table.put', input: { key: 'Kat', value: '555-0101' } },
     {
       kind: 'say',
       caption:
-        'A good hash spreads keys out so chains stay short. This one is weak: Sid, Jim and Kat all make 288.',
+        'A good hash function spreads the keys out, so the chains stay short. This hash function is weak, because Sid, Jim and Kat all add up to 288.',
     },
 
     { kind: 'chapter', chapterId: 'search' },
@@ -92,14 +94,19 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Search hashes straight to one bucket and checks only its chain: **O(1)** on average, **O(n)** if every key collides.',
+        'Search hashes the key to find its bucket, and then checks only that bucket’s chain. This takes **O(1)** time on average.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'In the worst case, every key lands in the same bucket. Then search has to check every key, which takes **O(n)** time.',
     },
 
     { kind: 'chapter', chapterId: 'delete' },
     { kind: 'trace', operation: 'hash-table.remove', input: { key: 'Jim' } },
     {
       kind: 'say',
-      caption: 'Delete finds the key the same way, then unlinks it from its chain.',
+      caption: 'Delete finds the key in the same way, and then removes it from its chain.',
     },
 
     { kind: 'chapter', chapterId: 'load-factor' },
@@ -111,18 +118,18 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'The **load factor** is keys ÷ buckets: here 3 ÷ 4 = 0.75. The fuller the table, the longer its chains.',
+        'The **load factor** is the number of keys divided by the number of buckets. Here it is 3 ÷ 4 = 0.75. The fuller the table is, the longer its chains become.',
     },
     {
       kind: 'say',
       caption:
-        'So a table sets a limit, often 0.75. A put that would go over it makes the table bigger first.',
+        'So a hash table sets a limit on its load factor, often 0.75. If a new put would go over this limit, the table makes itself bigger first.',
     },
     { kind: 'trace', operation: 'hash-table.put', input: { key: 'Sid', value: '555-0199' } },
     {
       kind: 'say',
       caption:
-        'Every key was **rehashed**, because its bucket depends on the table’s size. Doubling keeps that rare.',
+        'Every key had to be **rehashed**, because a key’s bucket depends on the size of the table. The table doubles its size each time, so this slow step happens rarely.',
     },
 
     { kind: 'chapter', chapterId: 'open-addressing' },
@@ -134,7 +141,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        '**Open addressing** keeps every key in the buckets themselves, one per bucket. No chains.',
+        '**Open addressing** is another way to handle collisions. It stores every key directly in the buckets, with only one key per bucket. There are no chains.',
     },
     { kind: 'trace', operation: 'hash-table.put', input: { key: 'Sid', value: '555-0199' } },
     { kind: 'trace', operation: 'hash-table.put', input: { key: 'Jim', value: '555-0110' } },
@@ -142,19 +149,20 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'On a collision, **linear probing** tries the next bucket, then the next, until one is free.',
+        'When a collision happens, **linear probing** tries the next bucket. If that one is full, it tries the one after it, and so on, until it finds a free bucket.',
     },
     { kind: 'trace', operation: 'hash-table.get', input: { key: 'Kat' } },
     {
       kind: 'say',
-      caption: 'Search follows the same path, and stops at the first empty bucket.',
+      caption:
+        'Search follows the same path as insert. If it reaches an empty bucket, it stops, because the key cannot be any further along.',
     },
 
     { kind: 'chapter', chapterId: 'tombstones' },
     {
       kind: 'say',
       caption:
-        'Now delete Jim. If bucket 2 were simply emptied, a search for Kat would stop there and miss it.',
+        'Now let’s delete Jim. If we simply emptied bucket 2, a later search for Kat would stop at that empty bucket and never find Kat.',
     },
     { kind: 'trace', operation: 'hash-table.remove', input: { key: 'Jim' } },
     { kind: 'trace', operation: 'hash-table.get', input: { key: 'Kat' } },
@@ -162,7 +170,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Searches skip tombstones and inserts reuse them. A resize clears them away for good.',
+        'Searches skip over tombstones and keep going. Inserts can reuse a tombstone’s bucket. When the table is resized, all the tombstones are removed.',
     },
   ],
 };

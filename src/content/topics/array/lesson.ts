@@ -27,20 +27,21 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Under each index is the slot’s memory **address**. Each slot takes 4 bytes, so they go up by 4.',
+        'Under each index is the slot’s memory **address**, which is its location in memory. Each slot takes 4 bytes, so each address is 4 more than the one before it.',
     },
 
     { kind: 'chapter', chapterId: 'access' },
     {
       kind: 'say',
-      caption: 'To find index i, the computer works out 1000 + 4 × i. No searching: it’s one sum.',
+      caption:
+        'To find the slot at index i, the computer calculates 1000 + 4 × i. It does not need to search for the slot, because one simple calculation gives the address.',
     },
     { kind: 'trace', operation: 'array.get', input: { index: 3 } },
     { kind: 'trace', operation: 'array.set', input: { index: 1, value: '99' } },
     {
       kind: 'say',
       caption:
-        'Reading or writing any index takes **O(1)**, however long the array is. That’s **random access**.',
+        'Reading or writing any index takes **O(1)** time, no matter how long the array is. This is called **random access**.',
     },
     { kind: 'trace', operation: 'array.get', input: { index: 7 } },
 
@@ -61,14 +62,14 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Where is 42? Index access needs the index. To find a **value**, check the items one by one.',
+        'Where is 42 in this array? Fast access only works when you already know the index. To find a **value** when you don’t know its index, you have to check the items one by one.',
     },
     { kind: 'trace', operation: 'array.search', input: { value: '42' } },
     { kind: 'trace', operation: 'array.search', input: { value: '50' } },
     {
       kind: 'say',
       caption:
-        'That’s **linear search**: **O(n)**. A sorted array can do much better, with binary search.',
+        'This is called **linear search**, and it takes **O(n)** time. If the array is sorted, you can search much faster with binary search.',
     },
 
     { kind: 'chapter', chapterId: 'insert' },
@@ -80,26 +81,28 @@ export const lesson: LessonRecipe = {
     { kind: 'trace', operation: 'array.push', input: { value: '25' } },
     {
       kind: 'say',
-      caption: 'Adding at the end is easy. But the items must stay side by side, with no gaps…',
+      caption:
+        'Adding an item at the end is easy. But what about adding one in the middle? The items must stay side by side, with no gaps between them.',
     },
     { kind: 'trace', operation: 'array.insert', input: { index: 1, value: '5' } },
     {
       kind: 'say',
       caption:
-        'So inserting at index 1 moved every later item one slot right. Near the front, that’s almost all of them.',
+        'To insert at index 1, every item after it had to move one slot to the right. When you insert near the front, almost every item has to move.',
     },
 
     { kind: 'chapter', chapterId: 'delete' },
     {
       kind: 'say',
-      caption: 'Deleting works the other way: the items after the gap shift left to close it.',
+      caption:
+        'Deleting works the other way round. The items after the gap shift left to close it.',
     },
     { kind: 'trace', operation: 'array.removeAt', input: { index: 1 } },
     { kind: 'trace', operation: 'array.removeAt', input: { index: 4 } },
     {
       kind: 'say',
       caption:
-        'Deleting from the end moves nothing. From the front, it moves everything: **O(n)**.',
+        'Deleting the last item moves nothing. Deleting the first item moves every other item, so deleting takes **O(n)** time in the worst case.',
     },
 
     { kind: 'chapter', chapterId: 'dynamic-arrays' },
@@ -111,19 +114,19 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'All 4 slots are full. A fixed-size array would refuse another item. A **dynamic array** grows.',
+        'All 4 slots are full. A fixed-size array would not accept another item. A **dynamic array** solves this by growing when it is full.',
     },
     { kind: 'trace', operation: 'array.push', input: { value: '5' } },
     { kind: 'trace', operation: 'array.push', input: { value: '6' } },
     {
       kind: 'say',
       caption:
-        'That push was quick: there was room. Doubling means copies get rarer as the array grows.',
+        'That push was quick, because there was already a free slot. The array doubles in size each time it grows, so copying happens less and less often as the array gets bigger.',
     },
     {
       kind: 'say',
       caption:
-        'Spread over every push, the copying costs **O(1)** each on average: **amortised O(1)**.',
+        'If you spread the cost of copying over all the pushes, each push costs **O(1)** on average. This is called **amortised O(1)** time.',
     },
   ],
 };

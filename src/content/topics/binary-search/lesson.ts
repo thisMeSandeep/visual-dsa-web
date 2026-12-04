@@ -18,12 +18,12 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        '**Binary search** finds a value in a **sorted** array, throwing away half of what’s left at each step.',
+        '**Binary search** finds a value in a **sorted** array. At each step, it rules out half of the items that are left.',
     },
     {
       kind: 'say',
       caption:
-        'Sorted means smallest to largest. Pick any item: everything to its left is smaller, everything right is bigger.',
+        'Sorted means the items go from smallest to largest. So if you pick any item, everything to its left is smaller, and everything to its right is bigger.',
     },
     {
       kind: 'setup',
@@ -33,13 +33,13 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'This array isn’t sorted. Watch what happens when binary search looks for **5** anyway.',
+        'This array is not sorted. Watch what happens when binary search looks for **5** in it anyway.',
     },
     { kind: 'trace', operation: 'sorted-array.binarySearch', input: { value: '5' } },
     {
       kind: 'say',
       caption:
-        '5 was at index 4 all along. Without sorted order, throwing half away can throw the answer away.',
+        '5 was at index 4 the whole time, but binary search missed it. When the array is not sorted, the half that gets ruled out might contain the answer.',
     },
 
     { kind: 'chapter', chapterId: 'pointers' },
@@ -51,17 +51,18 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Two pointers mark the part still worth searching: **low** at its start and **high** at its end.',
+        'Two pointers mark the part of the array that is still worth searching. **low** marks its start, and **high** marks its end.',
     },
     {
       kind: 'say',
       caption:
-        'Each step checks the item in the middle, **mid**. One comparison says which half could hold the target.',
+        'Each step checks the item in the middle, called **mid**. One comparison tells us which half could contain the target.',
     },
     { kind: 'trace', operation: 'sorted-array.binarySearch', input: { value: '42' } },
     {
       kind: 'say',
-      caption: 'Found in 3 checks, never looking at the five items it threw away.',
+      caption:
+        'It found the value in 3 checks. It never had to look at the five items it ruled out.',
     },
 
     { kind: 'chapter', chapterId: 'halving' },
@@ -75,22 +76,23 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Each check halves what’s left: 12 items, then 6, then 3, then 1. Find **91**, the last.',
+        'Each check cuts the remaining items in half. 12 items become 6, then 3, then 1. Now let’s find **91**, the last item.',
     },
     { kind: 'trace', operation: 'sorted-array.binarySearch', input: { value: '91' } },
     {
       kind: 'say',
-      caption: 'Found in 4 checks. A **linear search** would have checked all 12 to get there.',
+      caption:
+        'It found 91 in 4 checks. A **linear search** would have checked all 12 items to reach it.',
     },
     {
       kind: 'say',
       caption:
-        'Doubling the items adds just one check. A million sorted items take about 20: that’s **O(log n)**.',
+        'Doubling the number of items adds only one more check. A million sorted items need only about 20 checks. This is **O(log n)** time.',
     },
     {
       kind: 'say',
       caption:
-        'It only keeps low, mid and high, whatever the size, so the extra space is **O(1)**.',
+        'Binary search only stores low, mid and high, no matter how big the array is. So it uses only **O(1)** extra space.',
     },
 
     { kind: 'chapter', chapterId: 'not-found' },
@@ -102,11 +104,12 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'The range shrank to nothing, so 50 isn’t here. **low** stopped at index 8: where 50 would go to keep order.',
+        'The range shrank until nothing was left, so 50 is not in the array. **low** stopped at index 8, which is where 50 would go to keep the array sorted.',
     },
     {
       kind: 'say',
-      caption: 'A miss costs the same few checks as a hit. That’s still **O(log n)**.',
+      caption:
+        'A search that fails takes about the same few checks as one that succeeds. It is still **O(log n)**.',
     },
 
     { kind: 'chapter', chapterId: 'variants' },
@@ -117,29 +120,31 @@ export const lesson: LessonRecipe = {
     },
     {
       kind: 'say',
-      caption: 'With **duplicates**, plain binary search stops at whichever 7 it lands on first.',
+      caption:
+        'When the array has **duplicates**, plain binary search stops at whichever 7 it happens to land on first.',
     },
     { kind: 'trace', operation: 'sorted-array.binarySearch', input: { value: '7' } },
     {
       kind: 'say',
       caption:
-        'To find the **first** 7, don’t stop at a match: remember it and keep searching to its left.',
+        'To find the **first** 7, don’t stop when you find a match. Remember where it is, and keep searching to its left.',
     },
     { kind: 'trace', operation: 'sorted-array.findFirst', input: { value: '7' } },
     {
       kind: 'say',
-      caption: 'For the **last** 7, remember each match and keep searching to its right instead.',
+      caption:
+        'To find the **last** 7, remember each match and keep searching to its right instead.',
     },
     { kind: 'trace', operation: 'sorted-array.findLast', input: { value: '7' } },
     {
       kind: 'say',
       caption:
-        'First at 2, last at 5: so there are 5 − 2 + 1 = 4 sevens, counted in **O(log n)** time.',
+        'The first 7 is at index 2 and the last is at index 5. So there are 5 − 2 + 1 = 4 sevens, and we counted them in **O(log n)** time.',
     },
     {
       kind: 'say',
       caption:
-        'Sorted input, check the middle, keep the half that can hold the target. Try your own searches in the **Sandbox**.',
+        'To sum up, binary search needs sorted input. It checks the middle item and keeps only the half that could contain the target. You can try your own searches in the **Sandbox**.',
     },
   ],
 };

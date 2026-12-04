@@ -13,16 +13,18 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        '**Merge sort** splits the array in half, sorts each half, then **merges** the two sorted halves.',
+        '**Merge sort** splits the array in half and sorts each half. Then it **merges** the two sorted halves into one sorted array.',
     },
     {
       kind: 'say',
-      caption: 'The faint rows under the array are where halves wait. Watch it sort two items.',
+      caption:
+        'The faint rows under the array show where the halves are kept while they wait. Watch merge sort sort two items.',
     },
     { kind: 'trace', operation: 'merge-sort.sort' },
     {
       kind: 'say',
-      caption: 'Split, then merge: the smaller of the two went back up first.',
+      caption:
+        'The array was split, and then the halves were merged. The smaller of the two items went back up first.',
     },
 
     { kind: 'chapter', chapterId: 'recurse' },
@@ -30,13 +32,13 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Each half is split again, until every piece is a **single item**, which is already sorted.',
+        'Each half is split again and again, until every piece is a **single item**. A single item is always sorted.',
     },
     { kind: 'trace', operation: 'merge-sort.sort' },
     {
       kind: 'say',
       caption:
-        'Single items merged into pairs, pairs into four. The sorting happens on the way back up.',
+        'Single items were merged into pairs, and pairs were merged into groups of four. The actual sorting happens while merging, on the way back up.',
     },
 
     { kind: 'chapter', chapterId: 'merge-halves' },
@@ -48,20 +50,20 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Merging is the heart of it. These halves are sorted already: 3 27 38 43 and 9 10 15 82.',
+        'Merging is the most important part of merge sort. These two halves are already sorted. One is 3 27 38 43, and the other is 9 10 15 82.',
     },
     {
       kind: 'trace',
       operation: 'merge-sort.sort',
       input: { depth: 1 },
       captions: {
-        '0': 'Merge sort these 8 items, but split just once: the two halves are taken as sorted.',
+        '0': 'We will merge sort these 8 items, but split them only once. The two halves are treated as already sorted.',
       },
     },
     {
       kind: 'say',
       caption:
-        'Compare the two front items and send the smaller up. Each step places one item: merging is **O(n)**.',
+        'Compare the front items of the two halves, and move the smaller one up. Each step places one item, so merging takes **O(n)** time.',
     },
 
     { kind: 'chapter', chapterId: 'levels' },
@@ -72,53 +74,55 @@ export const lesson: LessonRecipe = {
     },
     {
       kind: 'say',
-      caption: 'Now the whole thing. Count the rows: pieces of 8, then 4, 2 and 1.',
+      caption:
+        'Now let’s sort the whole array. Count the rows. The pieces have 8 items, then 4, then 2, then 1.',
     },
     { kind: 'trace', operation: 'merge-sort.sort' },
     {
       kind: 'say',
       caption:
-        'Halving 8 takes 3 levels: **log₂ n**. Each level merges all n items once, O(n) per level.',
+        'Halving 8 down to 1 takes 3 levels, which is **log₂ n**. Each level merges all n items once, so each level costs O(n) time.',
     },
     {
       kind: 'say',
       caption:
-        'So merge sort is **O(n log n)**, and always: sorted, reversed or mixed, the splits are the same.',
+        'So merge sort takes **O(n log n)** time. This is true for every input, whether it is sorted, reversed or mixed, because the splits are always the same.',
     },
 
     { kind: 'chapter', chapterId: 'extra-space' },
     {
       kind: 'say',
       caption:
-        'Those rows are real memory: a merge copies its halves out, then writes them back in order.',
+        'Those rows are real memory. A merge copies its two halves out, and then writes them back in sorted order.',
     },
     {
       kind: 'say',
       caption:
-        'That buffer holds up to n items, so merge sort needs **O(n)** extra space, unlike the simple sorts.',
+        'This extra memory is called a buffer, and it holds up to n items. So merge sort needs **O(n)** extra space, unlike the simpler sorts.',
     },
     {
       kind: 'say',
       caption:
-        'Quick sort and heap sort sort in place instead. Linked lists can be merged without a buffer.',
+        'Quick sort and heap sort do not need this extra space, because they sort in place. Linked lists can also be merged without a buffer.',
     },
 
     { kind: 'chapter', chapterId: 'stability' },
     { kind: 'setup', structure: 'merge-sort', input: { values: ['5a', '3', '5b', '1'] } },
     {
       kind: 'say',
-      caption: 'Two equal 5s, tagged **a** and **b**. Will a still come before b?',
+      caption:
+        'This array has two equal 5s, labelled **a** and **b**. Will a still come before b after sorting?',
     },
     { kind: 'trace', operation: 'merge-sort.sort' },
     {
       kind: 'say',
       caption:
-        'On a tie, the merge takes the **left** one first, so a stays before b: merge sort is **stable**.',
+        'When two items are equal, the merge takes the one from the **left** half first. So a stays before b, which means merge sort is **stable**.',
     },
     {
       kind: 'say',
       caption:
-        'Stable and always O(n log n): Timsort, in Python and Java, is built on merging. Try the **Sandbox**.',
+        'Merge sort is stable and always O(n log n), so it is widely used. Timsort, the sort used in Python and Java, is built on merging. You can try it yourself in the **Sandbox**.',
     },
   ],
 };

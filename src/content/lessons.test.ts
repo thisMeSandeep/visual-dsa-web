@@ -42,10 +42,10 @@ describe.each(Object.entries(TOPIC_LESSONS))('the %s lesson', (topicId, recipe) 
     expect(used).toEqual([...used].sort((a, b) => a - b));
   });
 
-  it('keeps every caption to about two lines (ALGORITHM-CATALOG §2.2)', () => {
+  it('keeps every caption to about three lines (plain, complete sentences need the room)', () => {
     const long = lesson.steps
       .map((step) => captionText(step.caption).replaceAll('**', ''))
-      .filter((text) => text.length > 120);
+      .filter((text) => text.length > 180);
     expect(long).toEqual([]);
   });
 

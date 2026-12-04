@@ -47,46 +47,47 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        '**Depth-first search** (DFS) follows one path as far as it goes, then backs up to try another, like exploring a maze.',
+        '**Depth-first search** (DFS) follows one path as far as it can go. Then it goes back and tries another path. This is like exploring a maze.',
     },
     { kind: 'trace', operation: 'graph.dfs', input: { from: 'A' } },
     {
       kind: 'say',
       caption:
-        'DFS went A, B, D, C, E, F: one long path, then **backtracked**. BFS goes A, B, C, D, E, F, nearest first.',
+        'DFS visited A, B, D, C, E, F. It followed one long path and then went back, which is called **backtracking**. BFS would visit A, B, C, D, E, F, with the nearest vertices first.',
     },
 
     { kind: 'chapter', chapterId: 'stack' },
     {
       kind: 'say',
       caption:
-        'The recursion kept its place on the **call stack**. A stack of our own can do the same job, with no recursion.',
+        'The recursive version kept track of its place using the **call stack**. We can use our own stack to do the same job without recursion.',
     },
     { kind: 'trace', operation: 'graph.dfsIterative', input: { from: 'A' } },
     {
       kind: 'say',
       caption:
-        'Last in, first out: the newest vertex is explored first. Use a queue instead, and you get BFS.',
+        'A stack is last in, first out, so the newest vertex is explored first. If you used a queue instead of a stack, you would get BFS.',
     },
 
     { kind: 'chapter', chapterId: 'visited' },
     { kind: 'setup', structure: 'graph', input: TRIANGLE },
     {
       kind: 'say',
-      caption: 'Graphs have cycles, so DFS marks each vertex **visited**. A triangle shows why.',
+      caption:
+        'Graphs can have cycles, so DFS marks each vertex as **visited**. This triangle shows why.',
     },
     {
       kind: 'trace',
       operation: 'graph.dfs',
       input: { from: 'A' },
       captions: {
-        '6': '**A** is visited, so DFS doesn’t go round the triangle again. Without the mark, it would loop forever.',
+        '6': '**A** is already visited, so DFS does not go round the triangle again. Without the mark, it would loop forever.',
       },
     },
     {
       kind: 'say',
       caption:
-        'Each vertex is visited once and each edge checked from both ends: **O(V + E)** time, **O(V)** stack.',
+        'Each vertex is visited once, and each edge is checked once from each end. So DFS takes **O(V + E)** time and uses up to **O(V)** space on the stack.',
     },
 
     { kind: 'chapter', chapterId: 'cycles' },
@@ -94,19 +95,24 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'DFS can find a **cycle**: keep the path it’s on, and watch for an edge leading back onto it.',
+        'DFS can also find a **cycle**. It keeps track of the path it is currently on, and watches for an edge that leads back to a vertex on that path.',
     },
     { kind: 'trace', operation: 'graph.cycle' },
     { kind: 'setup', structure: 'graph', input: TREE },
     {
       kind: 'say',
-      caption: 'Take out the edges that made cycles, and check again.',
+      caption: 'Now let’s remove the edges that made cycles, and check again.',
     },
     { kind: 'trace', operation: 'graph.cycle' },
     {
       kind: 'say',
       caption:
-        'In a directed graph, an edge back onto the path is a cycle too. With none, the graph is a **DAG**.',
+        'In a directed graph, an edge that leads back onto the current path also means there is a cycle.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'A directed graph with no cycles is called a **DAG**, which is short for directed acyclic graph.',
     },
 
     { kind: 'chapter', chapterId: 'components' },
@@ -114,13 +120,13 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A graph can come in separate pieces: **connected components**. No edge joins one piece to another.',
+        'A graph can be made of separate pieces, called **connected components**. No edge joins one piece to another.',
     },
     { kind: 'trace', operation: 'graph.components' },
     {
       kind: 'say',
       caption:
-        'One DFS per piece, started from each vertex not yet in a component: still **O(V + E)** in all.',
+        'To find them, start a new DFS from each vertex that is not yet in a component. Each DFS finds one whole piece. In total, this still takes **O(V + E)** time.',
     },
   ],
 };

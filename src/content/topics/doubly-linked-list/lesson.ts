@@ -17,12 +17,12 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'In a **doubly linked list** each node also has a **prev** pointer, back to the node before it.',
+        'In a **doubly linked list**, each node also has a **prev** pointer, which points back to the node before it.',
     },
     {
       kind: 'say',
       caption:
-        'So arrows go both ways: **next** along the top, **prev** underneath. The list keeps a **head** and a **tail**.',
+        'So the arrows go both ways. The **next** arrows run along the top, and the **prev** arrows run underneath. The list keeps a pointer to both the **head** and the **tail**.',
     },
 
     { kind: 'chapter', chapterId: 'insert-ends' },
@@ -30,12 +30,13 @@ export const lesson: LessonRecipe = {
     { kind: 'trace', operation: 'linked-list.insertTail', input: { value: '9' } },
     {
       kind: 'say',
-      caption: 'Both ends are **O(1)**: there’s a pointer to each, and only a few pointers change.',
+      caption:
+        'Adding or removing at either end takes **O(1)** time. The list has a pointer to each end, and only a few pointers need to change.',
     },
     {
       kind: 'say',
       caption:
-        'With prev pointers you can also insert **before** a node, which a singly linked list can’t.',
+        'Because each node has a prev pointer, you can also insert a new node **before** a given node. A singly linked list cannot do this without walking from the head.',
     },
     {
       kind: 'trace',
@@ -47,19 +48,20 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A singly linked list needs the node **before** the one it deletes. Here every node knows both neighbours.',
+        'To delete a node, a singly linked list has to find the node **before** it. In a doubly linked list, every node already knows both of its neighbours.',
     },
     { kind: 'trace', operation: 'linked-list.delete', input: { value: '7' } },
     {
       kind: 'say',
       caption:
-        'Once you have the node, unlinking it is **O(1)**: ideal when something else, like a hash table, hands you the node.',
+        'Once you have the node, removing it takes **O(1)** time. This is very useful when another structure, such as a hash table, gives you the node directly.',
     },
 
     { kind: 'chapter', chapterId: 'traverse-backwards' },
     {
       kind: 'say',
-      caption: 'Start **cur** at the tail and follow **prev** to walk the list backwards.',
+      caption:
+        'To walk the list backwards, start **cur** at the tail and keep following the **prev** pointers.',
     },
     { kind: 'trace', operation: 'linked-list.traverseBackward' },
 
@@ -67,12 +69,12 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'The price: every node stores two pointers instead of one. More memory, and more pointers to keep right.',
+        'There is a cost. Every node stores two pointers instead of one. This uses more memory, and there are more pointers to keep correct when the list changes.',
     },
     {
       kind: 'say',
       caption:
-        'Choose a doubly linked list when you need to go backwards or delete known nodes fast, like a browser’s history.',
+        'Use a doubly linked list when you need to move backwards, or when you need to delete a node quickly once you have it. A browser’s history is one example.',
     },
   ],
 };

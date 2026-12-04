@@ -36,25 +36,26 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        '**Breadth-first search** (BFS) explores a graph from one start, nearest vertices first.',
+        '**Breadth-first search** (BFS) explores a graph from a starting vertex. It visits the nearest vertices first.',
     },
     { kind: 'trace', operation: 'graph.levels', input: { from: 'A' } },
     {
       kind: 'say',
-      caption: 'Like a ripple on a pond, the search spreads out one edge further at a time.',
+      caption:
+        'Like a ripple spreading across a pond, the search moves outwards, one edge further at a time.',
     },
 
     { kind: 'chapter', chapterId: 'queue' },
     {
       kind: 'say',
       caption:
-        'BFS keeps a **queue** of vertices found but not yet visited. First found, first visited.',
+        'BFS keeps a **queue** of vertices that have been found but not yet visited. The vertex that was found first is visited first.',
     },
     { kind: 'trace', operation: 'graph.bfs', input: { from: 'A' } },
     {
       kind: 'say',
       caption:
-        'A whole level joins the queue before the next level starts, so the levels come out in order.',
+        'Every vertex in one level joins the queue before any vertex in the next level. So the levels are visited in order.',
     },
 
     { kind: 'chapter', chapterId: 'visited' },
@@ -62,25 +63,30 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'BFS marks a vertex **seen** as soon as it’s found, not when it’s visited. A triangle shows why.',
+        'BFS marks a vertex as **seen** as soon as it is found, not when it is visited. This triangle shows why that matters.',
     },
     {
       kind: 'trace',
       operation: 'graph.bfs',
       input: { from: 'A' },
       captions: {
-        '6': '**C** is in the queue, not visited yet. But it’s already **seen**, so it doesn’t join the queue twice.',
+        '6': '**C** is in the queue and has not been visited yet. But it is already marked as **seen**, so it does not join the queue a second time.',
       },
     },
     {
       kind: 'say',
       caption:
-        'Without the mark, vertices would queue again and again, and on a cycle BFS would never stop.',
+        'Without this mark, vertices would join the queue again and again. On a graph with a cycle, BFS would never stop.',
     },
     {
       kind: 'say',
       caption:
-        'With it, each vertex is queued once and each edge checked from both ends: **O(V + E)** time.',
+        'With the mark, each vertex joins the queue only once, and each edge is checked once from each end.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'So BFS takes **O(V + E)** time, where V is the number of vertices and E is the number of edges.',
     },
 
     { kind: 'chapter', chapterId: 'shortest-path' },
@@ -88,18 +94,18 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'Remember which vertex found each one, and BFS gives the **shortest path**: the fewest edges.',
+        'If BFS remembers which vertex found each vertex, it can give you the **shortest path**, meaning the path with the fewest edges.',
     },
     { kind: 'trace', operation: 'graph.path', input: { from: 'A', to: 'E' } },
     {
       kind: 'say',
       caption:
-        'It works because a vertex is first found from the level before it, by the fewest edges possible.',
+        'This works because BFS always finds a vertex first from the level just before it. That path uses the fewest edges possible.',
     },
     {
       kind: 'say',
       caption:
-        'With **weights**, fewest edges isn’t cheapest. That needs Dijkstra’s algorithm, which builds on BFS.',
+        'When edges have **weights**, the path with the fewest edges is not always the cheapest. For weighted graphs, you need Dijkstra’s algorithm, which builds on the ideas of BFS.',
     },
 
     { kind: 'chapter', chapterId: 'bfs-tree' },
@@ -107,7 +113,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'BFS finds fewest moves in a puzzle, friends of friends in a network, and routes on unweighted maps.',
+        'BFS is used to find the fewest moves needed to solve a puzzle, to find friends of friends in a social network, and to find routes on maps where every step costs the same.',
     },
   ],
 };

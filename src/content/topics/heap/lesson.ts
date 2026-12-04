@@ -22,12 +22,12 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A **heap** is a binary tree with two rules. First, it’s **complete**: every level is full, except the last.',
+        'A **heap** is a binary tree that follows two rules. The first rule is that the tree is **complete**. This means every level is full, except possibly the last one.',
     },
     {
       kind: 'say',
       caption:
-        'The last level fills from the **left**, with no gaps. So the tree’s shape depends only on its size.',
+        'The last level is filled from the **left**, with no gaps. Because of this, the shape of the tree depends only on how many nodes it has.',
     },
     { kind: 'trace', operation: 'heap.order' },
 
@@ -35,7 +35,7 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A complete tree needs no pointers: where a node’s children are can be **worked out** from its index.',
+        'A complete tree does not need pointers. The position of a node’s children can be **worked out** from the node’s index.',
     },
     { kind: 'trace', operation: 'heap.family', input: { index: 1 } },
     { kind: 'trace', operation: 'heap.family', input: { index: 2 } },
@@ -44,31 +44,31 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'The second rule: in a **min-heap**, every parent is ≤ its children. So the smallest is always at the root.',
+        'The second rule is about order. In a **min-heap**, every parent is smaller than or equal to its children. This means the smallest value is always at the root.',
     },
     {
       kind: 'say',
       caption:
-        'To insert, add at the end (keeping the tree complete), then **sift up** while it beats its parent.',
+        'To insert a value, add it at the end, which keeps the tree complete. Then **sift up**. This means you keep swapping the new value with its parent while it is smaller than its parent.',
     },
     { kind: 'trace', operation: 'heap.insert', input: { value: '1' } },
     {
       kind: 'say',
       caption:
-        'At most one swap per level, and a complete tree has about log₂ n levels: **O(log n)**.',
+        'There is at most one swap per level, and a complete tree has about log₂ n levels. So inserting takes **O(log n)** time.',
     },
 
     { kind: 'chapter', chapterId: 'extract' },
     {
       kind: 'say',
       caption:
-        'Extract takes the root, the smallest. The gap is filled from the end, which then **sifts down**.',
+        'Extract removes the root, which is the smallest value. The last item in the heap moves into the root’s place, and then it **sifts down** to where it belongs.',
     },
     { kind: 'trace', operation: 'heap.extract' },
     {
       kind: 'say',
       caption:
-        'Swapping with the **smaller** child keeps the rule: it becomes the parent of the other. Also **O(log n)**.',
+        'When sifting down, always swap with the **smaller** child. That child becomes the parent of the other child, so the rule still holds. Extracting also takes **O(log n)** time.',
     },
 
     { kind: 'chapter', chapterId: 'build' },
@@ -76,13 +76,13 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'To make a heap from an unsorted array, n inserts would cost O(n log n). There’s a faster way.',
+        'To build a heap from an unsorted array, you could insert the n items one at a time, but that costs O(n log n) time. There is a faster way.',
     },
     { kind: 'trace', operation: 'heap.build' },
     {
       kind: 'say',
       caption:
-        'Most nodes are near the bottom and sift only a level or two. Added up, that’s **O(n)** in total.',
+        'Most nodes are near the bottom of the tree, so they only sift down one or two levels. When you add up all the work, building the heap takes only **O(n)** time.',
     },
 
     { kind: 'chapter', chapterId: 'priority-queue' },
@@ -90,18 +90,18 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A **priority queue** hands out the most urgent item next, whatever order they came in: a heap does exactly that.',
+        'A **priority queue** always gives you the most urgent item next, no matter what order the items arrived in. A heap is a natural way to build one.',
     },
     {
       kind: 'say',
       caption:
-        'Think of an emergency room: lower number, more urgent. **Insert** adds a patient, **extract** calls the next.',
+        'Think of a hospital emergency room, where a lower number means a more urgent patient. **Insert** adds a new patient, and **extract** calls the most urgent patient next.',
     },
     { kind: 'trace', operation: 'heap.peek' },
     {
       kind: 'say',
       caption:
-        'Heaps schedule tasks, merge sorted lists, and drive Dijkstra’s shortest paths and heap sort.',
+        'Heaps are used to schedule tasks and to merge sorted lists. They are also used in Dijkstra’s shortest path algorithm and in heap sort.',
     },
 
     { kind: 'chapter', chapterId: 'min-max' },
@@ -113,13 +113,13 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'A **max-heap** flips the rule: every parent is ≥ its children, so the **largest** is on top.',
+        'A **max-heap** reverses the rule. Every parent is greater than or equal to its children, so the **largest** value is at the top.',
     },
     { kind: 'trace', operation: 'heap.insert', input: { value: '9' } },
     {
       kind: 'say',
       caption:
-        'Same code with the comparison flipped. Pick min or max by which end you need to reach fast.',
+        'The code is the same, except that the comparison is reversed. Choose a min-heap when you need the smallest value quickly, and a max-heap when you need the largest.',
     },
   ],
 };
