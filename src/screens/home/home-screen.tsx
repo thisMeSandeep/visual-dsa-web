@@ -116,25 +116,22 @@ export function HomeScreen() {
       <div id="topics" className="scroll-mt-top-bar">
         <div className="mx-auto flex w-full max-w-content flex-col gap-16 px-6 pt-14 pb-16 sm:px-10 md:pt-20 md:pb-24">
           <ContinueRow />
-          {/* The learning path: the categories in curriculum order, one numbered step each, joined
-              by a line. Each step's name, blurb and progress stay in view beside its topics. */}
+          {/* The learning path: the categories in curriculum order, one numbered step each, with a
+              hairline under each. Each step's name, blurb and progress stay in view beside its topics. */}
           <ol aria-label="Learning path" className="flex flex-col">
             {groups.map(({ category, topics }, index) => {
               const last = index === groups.length - 1;
               return (
-                <li key={category} className="flex gap-4 sm:gap-8">
-                  <div className="relative flex w-9 shrink-0 flex-col items-center">
-                    {last ? null : (
-                      <span
-                        aria-hidden
-                        className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-line-strong"
-                      />
-                    )}
+                <li
+                  key={category}
+                  className={`flex gap-4 sm:gap-8 ${index ? 'pt-16' : ''} ${last ? '' : 'border-b-hairline border-line pb-16'}`}
+                >
+                  <div className="flex w-9 shrink-0 flex-col items-center">
                     <StepMarker step={index + 1} topics={topics} />
                   </div>
                   <section
                     aria-labelledby={`category-${category}`}
-                    className={`grid min-w-0 flex-1 gap-6 lg:grid-cols-12 lg:gap-10 ${last ? '' : 'pb-16'}`}
+                    className="grid min-w-0 flex-1 gap-6 lg:grid-cols-12 lg:gap-10"
                   >
                     <div className="flex flex-col gap-2 lg:sticky lg:top-24 lg:col-span-3 lg:self-start">
                       <h2

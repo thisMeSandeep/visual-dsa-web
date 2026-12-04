@@ -46,7 +46,7 @@ export function TopicCard({
     <Link
       href={href}
       aria-label={`${title}, ${subtitle}, ${statusText(status)}`}
-      className={`frost group flex h-full gap-4 rounded-xl border-hairline border-line p-3 transition duration-press hover:-translate-y-0.5 hover:border-line-strong ${
+      className={`frost group flex h-full gap-4 rounded-xl border-hairline border-line p-3 hover:border-line-strong ${
         wide ? 'flex-col sm:flex-row sm:items-center' : 'flex-col'
       }`}
     >
