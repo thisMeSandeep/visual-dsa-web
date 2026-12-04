@@ -72,23 +72,26 @@ export function HomeScreen() {
         */}
           <div className="mx-auto grid w-full max-w-content flex-1 content-center items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-12">
             <div className="flex flex-col gap-5 lg:col-span-7">
+              {/* The price, said up front. The margin keeps the heading's sparkle clear of it. */}
+              <p className="glass flex min-h-touch items-center gap-2 self-start rounded-full border-hairline border-glass-line px-4 text-label font-medium text-on-image md:mb-4">
+                <Icon name="done" size="xs" tone="hero-highlight" />
+                Completely free, forever
+              </p>
               <h1
                 id="home-title"
-                className="relative text-display font-bold text-balance md:text-hero"
+                className="relative text-display leading-headline font-bold text-balance md:text-hero md:leading-headline"
               >
                 <Sparkle className="absolute -top-7 -left-6 hidden size-8 text-hero-highlight md:block" />
-                <span className="lg:block">Watch algorithms work,</span>{' '}
-                <span className="lg:block">
-                  <span className="relative inline-block text-hero-highlight">
-                    one step
-                    <Squiggle className="absolute inset-x-0 -bottom-1.5 h-3 w-full" />
-                  </span>{' '}
-                  at a time
+                Learn data structures and algorithms,{' '}
+                <span className="relative inline-block text-hero-highlight">
+                  step by step
+                  <Squiggle className="absolute inset-x-0 -bottom-1.5 h-3 w-full" />
                 </span>
               </h1>
               <p className="max-w-prose text-body text-pretty md:text-caption">
-                {TOPICS.length} topics, from arrays to Dijkstra. Each lesson draws the structure and
-                moves it while you read why.
+                Each lesson shows how a data structure or algorithm works, one step at a time, with
+                a clear explanation of every move. There are {TOPICS.length} topics, from arrays to
+                Dijkstra’s algorithm.
               </p>
               <div className="pt-3">
                 <HeroActions first={TOPICS[0]!} />

@@ -384,6 +384,10 @@
   --text-hero--letter-spacing: -0.035em;
   --text-hero--font-weight: 500;
 
+  /* Home's headline wraps to two lines or more, so it gets more room between them than the
+     one-line titles that share its size (leading-headline: 1.2 × the size). */
+  --leading-headline: 1.2;
+
   --text-display: 2.25rem; /* 36px: screen titles; Home's headline on a phone */
   --text-display--line-height: 2.625rem;
   --text-display--letter-spacing: -0.03em;
