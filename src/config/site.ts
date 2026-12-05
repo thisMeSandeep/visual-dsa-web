@@ -33,7 +33,8 @@ export const site = {
   /** Who made the site, credited in the footer with a link to their X profile. */
   author: {
     name: 'Sandeep Singh',
-    /** Placeholder: swap in the real profile URL. */
-    xUrl: 'https://x.com/your-handle',
+    /** Their X handle, shown in the footer and set as the share cards' creator. */
+    xHandle: '@DevSandeepSingh',
+    xUrl: 'https://x.com/DevSandeepSingh',
   },
 } as const;

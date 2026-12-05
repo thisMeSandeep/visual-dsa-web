@@ -99,8 +99,8 @@ export function SiteFooter() {
               className="pressable tint inline-flex min-h-touch items-center gap-2 rounded-full px-3 font-medium text-ink-2 hover:text-ink"
             >
               <XLogo className="size-3" />
-              {author.name}
-              <span className="sr-only"> on X (opens in a new tab)</span>
+              {author.xHandle}
+              <span className="sr-only"> ({author.name}) on X (opens in a new tab)</span>
             </a>
           </p>
         </div>

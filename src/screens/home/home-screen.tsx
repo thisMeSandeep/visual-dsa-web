@@ -64,7 +64,7 @@ export function HomeScreen() {
               <p className="max-w-prose text-body text-pretty md:text-caption">
                 Each lesson shows how a data structure or algorithm works, one step at a time, with
                 a clear explanation of every move. There are {TOPICS.length} topics, from arrays to
-                Dijkstra’s algorithm.
+                Dynamic Programming.
               </p>
               <div className="pt-3">
                 <HeroActions first={TOPICS[0]!} />

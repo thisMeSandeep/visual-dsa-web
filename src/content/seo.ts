@@ -64,7 +64,13 @@ export function pageMetadata({
       description,
       images: [image],
     },
-    twitter: { card: 'summary_large_image', title: fullTitle, description, images: [image] },
+    twitter: {
+      card: 'summary_large_image',
+      title: fullTitle,
+      description,
+      images: [image],
+      creator: site.author.xHandle,
+    },
     ...(index ? {} : { robots: { index: false, follow: true } }),
   };
 }
