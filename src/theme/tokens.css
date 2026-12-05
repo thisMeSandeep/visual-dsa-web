@@ -350,6 +350,7 @@
   --container-dialog: 32rem; /* centred dialogs */
   --container-form: 44rem; /* a page of settings */
   --container-dialog-wide: 48rem; /* dialogs holding a document (the reference sheet) */
+  --container-dialog-video: 64rem; /* the dialog playing Home's tour video */
   --container-panel: 24rem; /* side panels (the lesson's chapter list) */
   --container-dock: 21rem; /* the sandbox's controls beside the canvas (md and up) */
 
@@ -367,6 +368,7 @@
   --radius-lg: 10px; /* quiz tiles, panels inside a page */
   --radius-xl: 14px; /* cards and dialogs */
   --radius-full: 9999px; /* pills */
+  --radius-track: 26px; /* a segmented control that may wrap: a pill while on one row (44px options + 4px inset) */
 
   /* Font roles: Schibsted Grotesk and JetBrains Mono, loaded in src/theme/fonts.ts (font-sans, font-mono). */
   --font-*: initial;
@@ -632,6 +634,9 @@
     --duration-panel-out: 200ms;
     --duration-dock: 250ms; /* the code panel opening beside or under the canvas */
     --duration-slide: 380ms; /* the chosen-option pill of a segmented control or tab list */
+    --duration-reveal: 320ms; /* a nav link's name sliding out beside its icon */
+    --motion-reveal-offset: -0.5rem; /* the name starts this far back, behind the icon */
+    --motion-reveal-blur: 2px; /* and slightly out of focus */
     --motion-panel-offset: 100%; /* side panels and bottom sheets slide in from off screen */
     --motion-dialog-scale: 0.96; /* centred dialogs grow from this */
 
@@ -652,6 +657,9 @@
     --motion-dialog-scale: 1;
     --duration-dock: 0ms;
     --duration-slide: 0ms;
+    --duration-reveal: 0ms;
+    --motion-reveal-offset: 0rem;
+    --motion-reveal-blur: 0px;
   }
 }
 
@@ -744,6 +752,60 @@
   transition-duration: var(--duration-slide);
   transition-timing-function: var(--ease-spring);
   pointer-events: none;
+}
+
+/* The site nav's links are icons; a link's name slides out beside its icon on hover or keyboard
+   focus, and stays out on the current page. nav-reveal goes on the name's wrapper, a direct child
+   of the link: the wrapper's one column grows from 0fr to 1fr (an animatable "auto" width) while
+   the name fades in from behind the icon. The name is always in the DOM, so it stays the link's
+   accessible name. */
+@utility nav-reveal {
+  display: grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns var(--duration-reveal) var(--ease-out-strong);
+  & > * {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(var(--motion-reveal-offset));
+    filter: blur(var(--motion-reveal-blur));
+    transition-property: opacity, transform, filter;
+    transition-duration: var(--duration-reveal);
+    transition-timing-function: var(--ease-out-strong);
+  }
+  :is(:focus-visible, [aria-current='page']) > & {
+    grid-template-columns: 1fr;
+    & > * {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+  @media (hover: hover) {
+    :hover > & {
+      grid-template-columns: 1fr;
+      & > * {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+    }
+  }
+}
+
+/* Home's tour video: Video.js's Neutral skin, branded through its public custom properties
+   (node_modules/@videojs/react/docs/guides/customize-skins.md). Its controls stay dark over the
+   video in both themes; the accent, font and corners are ours. */
+@utility tour-player {
+  --media-accent-color: var(--color-primary);
+  --media-accent-text-color: var(--color-on-primary);
+  --media-font-family: var(--font-sans);
+  --media-border-radius: var(--radius-lg);
+  /* The skin's hairline, in our line colour: it also covers the dark fringe a rounded clip leaves
+     at the corners over a light frame of video. */
+  --media-border-color: var(--color-line);
+  --media-focus-ring-color: var(--color-primary);
 }
 
 /* Press feedback for anything clickable: a slight scale (an opacity change with reduced motion). */

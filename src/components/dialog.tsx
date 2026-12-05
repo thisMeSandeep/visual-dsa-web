@@ -18,8 +18,8 @@ type OverlayProps = {
 };
 
 type DialogOnlyProps = {
-  /** `wide` for a document (the reference sheet); from md up only. */
-  size?: 'default' | 'wide';
+  /** `wide` for a document (the reference sheet), `video` for a 16:9 player; from md up only. */
+  size?: 'default' | 'wide' | 'video';
 };
 
 export type DialogProps = OverlayProps & DialogOnlyProps;
@@ -101,14 +101,14 @@ function Overlay({
  * A modal: focus moves in and is trapped, Escape or the close button dismisses it, and focus
  * returns to whatever opened it.
  */
+const DIALOG_WIDTHS = {
+  default: 'md:max-w-dialog',
+  wide: 'md:max-w-dialog-wide',
+  video: 'md:max-w-dialog-video',
+} as const;
+
 export function Dialog({ size = 'default', ...props }: DialogProps) {
-  return (
-    <Overlay
-      shell="dialog"
-      width={size === 'wide' ? 'md:max-w-dialog-wide' : 'md:max-w-dialog'}
-      {...props}
-    />
-  );
+  return <Overlay shell="dialog" width={DIALOG_WIDTHS[size]} {...props} />;
 }
 
 /** A modal panel sliding in from the right edge. Same behaviour as Dialog. */

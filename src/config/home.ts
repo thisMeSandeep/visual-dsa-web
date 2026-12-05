@@ -15,4 +15,13 @@ export const home = {
     /** How long two tiles take to change places, in seconds (Motion's unit). */
     swapSeconds: 0.45,
   },
+  /**
+   * The hero's "Watch the tour": the promo video, played in a dialog. The files are in
+   * public/tour/: a 720p H.264 copy of the promo (about 2.8 MB, `+faststart` so it plays while it
+   * downloads) and a still from it as the poster. Neither is precached for offline use.
+   */
+  tour: {
+    src: '/tour/visual-dsa-tour.mp4',
+    poster: '/tour/poster.jpg',
+  },
 } as const;

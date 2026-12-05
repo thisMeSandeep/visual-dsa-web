@@ -6,7 +6,12 @@ import type { TopicMeta } from '@/content/schema';
 import { useMounted } from '@/hooks/use-mounted';
 import { useProgress } from '@/stores/progress';
 
-/** The hero's actions: start with the first topic, or continue the last one opened. */
+import { TourButton } from './tour-button';
+
+/**
+ * The hero's actions: start with the first topic, or continue the last one opened; try a quiz; or
+ * watch the tour video.
+ */
 export function HeroActions({ first }: { first: TopicMeta }) {
   const mounted = useMounted();
   const lastId = useProgress((state) => state.lastTopicId);
@@ -23,6 +28,7 @@ export function HeroActions({ first }: { first: TopicMeta }) {
         iconWeight="fill"
       />
       <Button label="Try a quiz" href="/practice" variant="glass" size="lg" icon="practice" />
+      <TourButton />
     </div>
   );
 }

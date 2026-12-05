@@ -5,26 +5,36 @@ import { usePathname } from 'next/navigation';
 
 import { config } from '@/config';
 
+import { Icon } from './icon';
+import type { IconName } from './icons';
 import { Tooltip } from './tooltip';
 
-type Section = { href: string; label: string; matches: (path: string) => boolean };
+type Section = {
+  href: string;
+  label: string;
+  icon: IconName;
+  matches: (path: string) => boolean;
+};
 
 /** The three sections. A topic's quiz counts as Practice; the rest of a topic as Learn. */
 const SECTIONS: readonly Section[] = [
   {
     href: '/',
     label: 'Learn',
+    icon: 'learn',
     matches: (path) => path === '/' || (path.startsWith('/topic/') && !path.endsWith('/practice')),
   },
   {
     href: '/practice',
     label: 'Practice',
+    icon: 'practice',
     matches: (path) =>
       path === '/practice' || path === '/revise' || /^\/topic\/[^/]+\/practice$/.test(path),
   },
   {
     href: '/settings',
     label: 'Settings',
+    icon: 'settings',
     matches: (path) => path === '/settings',
   },
 ];
@@ -52,9 +62,12 @@ export function SiteMark({ className = '' }: { className?: string }) {
   );
 }
 
-/** The section links: pills, the current one solid. */
+/**
+ * The section links: round icon buttons whose name slides out on hover or focus (nav-reveal),
+ * pills with the name out on the current page, which is solid.
+ */
 const LINK = {
-  base: 'pressable flex h-9 items-center rounded-full px-4 text-body-sm font-medium pointer-coarse:h-11 max-sm:px-3',
+  base: 'pressable flex h-9 items-center rounded-full px-2 text-body-sm font-medium pointer-coarse:h-11 pointer-coarse:px-3',
   current: 'bg-ink text-background',
   other: 'tint text-ink-2 hover:text-ink',
 } as const;
@@ -78,8 +91,8 @@ export function HomeLink() {
 }
 
 /**
- * The site's top bar, at every width: the logo on the left, the three sections as pills on the
- * right. Solid on every page; Home's hero is a panel below it.
+ * The site's top bar, at every width: the logo on the left, the three sections as icons on the
+ * right, each one's name sliding out on hover. Solid on every page; Home's hero is a panel below it.
  */
 export function SiteNav() {
   const pathname = usePathname();
@@ -108,7 +121,10 @@ export function SiteNav() {
                   aria-current={active ? 'page' : undefined}
                   className={`${LINK.base} ${active ? LINK.current : LINK.other}`}
                 >
-                  {section.label}
+                  <Icon name={section.icon} size="sm" weight={active ? 'fill' : 'regular'} />
+                  <span className="nav-reveal">
+                    <span className="pr-1 pl-1.5">{section.label}</span>
+                  </span>
                 </Link>
               </li>
             );

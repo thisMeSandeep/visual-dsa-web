@@ -1,6 +1,5 @@
 'use client';
 
-import { Icon } from '@/components/icon';
 import { ProgressBar } from '@/components/progress-bar';
 import type { TopicMeta } from '@/content/schema';
 import { useMounted } from '@/hooks/use-mounted';
@@ -34,41 +33,14 @@ function useStepState(topics: readonly TopicMeta[]): StepState | undefined {
 
 const plural = (count: number) => `${count} ${count === 1 ? 'topic' : 'topics'}`;
 
-/**
- * A step's marker on the path: its number, a tick once every topic in it is done, the accent
- * while one is under way. Stays in view beside its step.
- */
-export function StepMarker({ step, topics }: { step: number; topics: readonly TopicMeta[] }) {
-  const state = useStepState(topics);
-  const complete = state !== undefined && state.done === topics.length;
-  const active = !complete && state !== undefined && (state.started > 0 || state.done > 0);
-  const look = complete
-    ? 'border-success bg-success-soft text-success-ink'
-    : active
-      ? 'border-primary bg-primary-soft text-primary'
-      : 'border-line-strong text-muted';
-  return (
-    <span
-      aria-hidden
-      className="sticky top-24 z-10 flex size-9 items-center justify-center rounded-full bg-background"
-    >
-      <span
-        className={`flex size-full items-center justify-center rounded-full border-control font-mono text-index font-bold tabular-nums ${look}`}
-      >
-        {complete ? <Icon name="done" size="xs" /> : step}
-      </span>
-    </span>
-  );
-}
-
-/** Under a step's name: its topic count until begun, then a bar and "x of n topics done". */
+/** Beside a step's name: its topic count until begun, then a bar and "x of n topics done". */
 export function StepProgress({ topics }: { topics: readonly TopicMeta[] }) {
   const state = useStepState(topics);
   const begun = state !== undefined && (state.chaptersDone > 0 || state.started > 0);
-  if (!begun) return <p className="text-label text-muted">{plural(topics.length)}</p>;
+  if (!begun) return <p className="shrink-0 text-label text-muted">{plural(topics.length)}</p>;
   return (
-    <div className="flex flex-col gap-2 pt-1">
-      <ProgressBar value={state.chaptersDone / state.chapters} className="max-w-48" />
+    <div className="flex shrink-0 items-center gap-3">
+      <ProgressBar value={state.chaptersDone / state.chapters} className="w-32" />
       <p className="text-label text-muted">
         {state.done} of {plural(topics.length)} done
       </p>

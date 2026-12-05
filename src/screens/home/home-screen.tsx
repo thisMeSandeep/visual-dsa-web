@@ -13,7 +13,7 @@ import { ContinueRow } from './continue-row';
 import { HeroActions } from './hero-actions';
 import { HeroBubbleSort } from './hero-bubble-sort';
 import { HomeTopicCard } from './home-topic-card';
-import { StepMarker, StepProgress } from './path-progress';
+import { StepProgress } from './path-progress';
 
 /**
  * Home (F-101): a full-screen hero over a pixel-art meadow, the nav laid on it, with a bubble
@@ -89,49 +89,39 @@ export function HomeScreen() {
       <div id="topics" className="scroll-mt-top-bar">
         <div className="mx-auto flex w-full max-w-content flex-col gap-16 px-6 pt-14 pb-16 sm:px-10 md:pt-20 md:pb-24">
           <ContinueRow />
-          {/* The learning path: the categories in curriculum order, one numbered step each, with a
-              hairline under each. Each step's name, blurb and progress stay in view beside its topics. */}
-          <ol aria-label="Learning path" className="flex flex-col">
-            {groups.map(({ category, topics }, index) => {
-              const last = index === groups.length - 1;
-              return (
-                <li
-                  key={category}
-                  className={`flex gap-4 sm:gap-8 ${index ? 'pt-16' : ''} ${last ? '' : 'border-b-hairline border-line pb-16'}`}
-                >
-                  <div className="flex w-9 shrink-0 flex-col items-center">
-                    <StepMarker step={index + 1} topics={topics} />
-                  </div>
-                  <section
-                    aria-labelledby={`category-${category}`}
-                    className="grid min-w-0 flex-1 gap-6 lg:grid-cols-12 lg:gap-10"
-                  >
-                    <div className="flex flex-col gap-2 lg:sticky lg:top-24 lg:col-span-3 lg:self-start">
+          {/* The learning path: the categories in curriculum order. Each one's name, blurb and
+              progress sit above its topics, so the grid gets the full width. */}
+          <ol aria-label="Learning path" className="flex flex-col gap-16 md:gap-20">
+            {groups.map(({ category, topics }) => (
+              <li key={category}>
+                <section aria-labelledby={`category-${category}`} className="flex flex-col gap-6">
+                  <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+                    <div className="flex flex-col gap-2">
                       <h2
                         id={`category-${category}`}
-                        className="flex min-h-9 scroll-mt-24 items-center gap-2.5 text-headline"
+                        className="flex scroll-mt-24 items-center gap-2.5 text-headline"
                       >
                         <span className={CATEGORY_TEXT_CLASS[category]}>
                           <Icon name={`cat-${category}`} size="md" weight="duotone" />
                         </span>
                         {CATEGORY_LABELS[category]}
                       </h2>
-                      <p className="text-body-sm text-pretty text-ink-2">
+                      <p className="max-w-prose text-body-sm text-pretty text-ink-2">
                         {CATEGORY_BLURBS[category]}
                       </p>
-                      <StepProgress topics={topics} />
                     </div>
-                    <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:col-span-9">
-                      {topics.map((topic) => (
-                        <li key={topic.id}>
-                          <HomeTopicCard topic={topic} />
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                </li>
-              );
-            })}
+                    <StepProgress topics={topics} />
+                  </header>
+                  <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+                    {topics.map((topic) => (
+                      <li key={topic.id}>
+                        <HomeTopicCard topic={topic} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </li>
+            ))}
           </ol>
         </div>
       </div>
