@@ -1,3 +1,4 @@
+import { analytics } from './analytics';
 import { app } from './app';
 import { bigO } from './big-o';
 import { code } from './code';
@@ -24,6 +25,7 @@ import { structures } from './structures';
  * never inline in code (CLAUDE.md, rule 6).
  */
 export const config = Object.freeze({
+  analytics,
   app,
   bigO,
   code,

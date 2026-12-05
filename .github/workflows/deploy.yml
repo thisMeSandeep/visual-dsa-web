@@ -5,7 +5,9 @@
 #   secrets   DEPLOY_SSH_KEY      the deploy user's private key
 #             DEPLOY_HOST         the VM's IP address
 #             DEPLOY_KNOWN_HOSTS  `ssh-keyscan -t ed25519 <ip>` output, checked against the VM
-#   variable  NEXT_PUBLIC_SITE_URL  https://visualdsa.site (optional: it's the default)
+#   variables NEXT_PUBLIC_SITE_URL       https://visualdsa.site (optional: it's the default)
+#             NEXT_PUBLIC_ANALYTICS_SRC  https://stats.visualdsa.site/script.js (docs/umami.md)
+#             NEXT_PUBLIC_ANALYTICS_ID   the website ID in Umami
 name: Deploy
 
 on:
@@ -57,6 +59,9 @@ jobs:
         run: bun run build
         env:
           NEXT_PUBLIC_SITE_URL: ${{ env.SITE_URL }}
+          # Umami (docs/umami.md). Unset variables leave the site without analytics.
+          NEXT_PUBLIC_ANALYTICS_SRC: ${{ vars.NEXT_PUBLIC_ANALYTICS_SRC }}
+          NEXT_PUBLIC_ANALYTICS_ID: ${{ vars.NEXT_PUBLIC_ANALYTICS_ID }}
 
       - name: Set up SSH
         env:

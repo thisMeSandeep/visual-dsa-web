@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 
+import { Analytics } from '@/components/analytics';
 import { THEME_OPTIONS } from '@/components/theme-options';
 import { ServiceWorker } from '@/components/service-worker';
 import { ThemeSync } from '@/components/theme-sync';
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <ThemeSync />
         <TooltipProvider>{children}</TooltipProvider>
         <ServiceWorker />
+        <Analytics />
       </body>
     </html>
   );
