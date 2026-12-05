@@ -621,6 +621,23 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'heap.build.done':
     'Done. This is now a {name}-heap, with **{value}** on top. Building it from the bottom up took **O(n)** time.',
 
+  // Heap sort (engine/structures/heap/sort.ts)
+  'heap-sort.swap':
+    'The root, **{value}**, is the largest item in the heap. Swap it with the heap’s last item, {last}, at index {index}.',
+  'heap-sort.swap.two':
+    'Two items are left in the heap. The root, **{value}**, is the larger, so swap it with {last} at index {index}.',
+  'heap-sort.placed':
+    '**{value}** is now in its **final place**, at index {index}. The heap shrinks to {size} items, and the sorted part grows by one.',
+  'heap-sort.placed.one':
+    '**{value}** is now in its **final place**, at index {index}. The heap is down to one item.',
+  'heap-sort.sift':
+    '**{value}** is at the root now, but it is probably too small to stay there. Sift it down, inside the heap only.',
+  'heap-sort.last':
+    'Only **{value}** is left in the heap. It is the smallest item, so it is already in place. The array is **sorted**.',
+  'heap-sort.already': 'Every item is already in its sorted place, so there is nothing to do.',
+  'heap-sort.not-heap':
+    'This is not a max-heap yet, so the root, {value}, may not be the largest. **Build** the heap first.',
+
   // Graph edits (engine/structures/graph/operations.ts). {arrow} is – or →.
   'graph.node.added': 'Added node **{label}**.',
   'graph.full': 'A graph here can have at most {limit} nodes, so there is no room for another.',

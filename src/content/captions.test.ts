@@ -3,9 +3,12 @@ import { compileLesson } from '@/engine/lesson/compile';
 import { createGraph, traceGraph, type GraphOperation } from '@/engine/structures/graph';
 import {
   createHeap,
+  createHeapSort,
   traceHeap,
+  traceHeapSort,
   type HeapModel,
   type HeapOperation,
+  type HeapSortOperation,
 } from '@/engine/structures/heap';
 import {
   createAvl,
@@ -491,6 +494,42 @@ describe('heap captions', () => {
         const text = captionText(step.caption);
         expect(text).not.toMatch(/\{\w+\}/);
         expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
+      }
+    }
+  });
+});
+
+describe('heap sort captions', () => {
+  it('has a caption for every key heap sort uses, with every placeholder filled', () => {
+    const arrays = [
+      createHeapSort(['4', '10', '3', '5', '1', '8', '7']),
+      createHeapSort(['7', '6', '5', '4', '3', '2', '1']),
+      createHeapSort(['2', '1']),
+      createHeapSort(['5']),
+      createHeapSort(),
+    ];
+    const operations: HeapSortOperation[] = [
+      { type: 'sort' },
+      { type: 'build' },
+      { type: 'round' },
+      { type: 'sort', values: ['3', '1', '3', '2', '1', '3', '2', '1'] },
+    ];
+    const check = (steps: readonly { caption: Parameters<typeof captionText>[0] }[]) => {
+      for (const step of steps) {
+        if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
+        const text = captionText(step.caption);
+        expect(text).not.toMatch(/\{\w+\}/);
+        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
+      }
+    };
+    for (const array of arrays) {
+      for (const operation of operations) check(traceHeapSort(array, operation).trace.steps);
+      // Rounds after the build, and once everything is sorted.
+      let model = traceHeapSort(array, { type: 'build' }).model;
+      for (let i = 0; i <= array.items.length; i++) {
+        const { trace, model: next } = traceHeapSort(model, { type: 'round' });
+        check(trace.steps);
+        model = next;
       }
     }
   });

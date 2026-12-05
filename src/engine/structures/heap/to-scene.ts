@@ -1,5 +1,5 @@
 import type { ElementState, Scene, SceneElement } from '../../core/types';
-import { parentIndex, type HeapModel } from './model';
+import { heapSize, parentIndex, type HeapModel } from './model';
 
 /** The row under the tree: the same items, in array order. */
 export const ARRAY_ROW = 'array';
@@ -24,9 +24,15 @@ export const arrayCellId = (itemId: string) => `${ARRAY_ROW}-${itemId}`;
  * cell of the array row under it, in the same state, so the two views move together. Nodes keep
  * their item's id, so a swap shows two nodes trading places; edges belong to positions (index i's
  * edge runs up to (i − 1) / 2), so they stay still while items move along them.
+ *
+ * Heap sort's sorted tail stays where it is in both views, in `sorted`, its edges dimmed, so the
+ * tree keeps its shape while the heap inside it shrinks.
  */
 export function heapToScene(model: HeapModel, annotations: HeapAnnotations = {}): Scene {
-  const stateOf = (i: number) => annotations.highlight?.[i] ?? annotations.allItems ?? 'default';
+  const size = heapSize(model);
+  const sorted = model.sorted ?? 0;
+  const stateOf = (i: number) =>
+    annotations.highlight?.[i] ?? (i >= size ? 'sorted' : (annotations.allItems ?? 'default'));
   const nodes: SceneElement[] = model.items.map((item, i) => ({
     kind: 'cell',
     id: item.id,
@@ -47,7 +53,7 @@ export function heapToScene(model: HeapModel, annotations: HeapAnnotations = {})
       from: model.items[parentIndex(i)]!.id,
       to: item.id,
       directed: false,
-      state: annotations.edges?.[i] ?? 'default',
+      state: annotations.edges?.[i] ?? (i >= size ? 'dimmed' : 'default'),
     };
   });
   const cells: SceneElement[] = model.items.map((item, i) => ({
@@ -58,7 +64,7 @@ export function heapToScene(model: HeapModel, annotations: HeapAnnotations = {})
     slot: { type: 'row', row: ARRAY_ROW, index: i },
   }));
 
-  const top = model.items[0]?.value;
+  const top = size > 0 ? model.items[0]?.value : undefined;
   return {
     renderer: 'tree',
     elements: [...nodes, ...edges, ...cells],
@@ -71,6 +77,7 @@ export function heapToScene(model: HeapModel, annotations: HeapAnnotations = {})
       indexed: ARRAY_ROW,
       container: annotations.container ?? 'default',
       ...(top === undefined ? {} : { top }),
+      ...(model.sorted === undefined ? {} : { heapSize: size, sorted }),
     },
   };
 }

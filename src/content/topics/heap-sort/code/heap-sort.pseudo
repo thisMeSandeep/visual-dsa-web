@@ -1,0 +1,29 @@
+// Heap sort: build a max-heap in the array, then swap the largest item to the end, round by round.
+// Index i's children are at 2i + 1 and 2i + 2.
+
+function heapSort(items)
+  n = items.length
+  // Build the max-heap in O(n): sift down every parent, last first.
+  for i from (n - 2) / 2 down to 0 // @line build-start
+    siftDown(items, i, n) // @line build-node
+  end for
+  size = n
+  while size > 1
+    swap items[0] and items[size - 1] // @line sort-swap
+    size = size - 1 // @line sort-placed
+    siftDown(items, 0, size) // @line sort-sift
+  end while
+  return items // @line sort-done
+end function
+
+// Moves items[i] down while a child is larger. Only the first `size` items are the heap.
+function siftDown(items, i, size)
+  loop
+    child = 2i + 1
+    if child >= size then return // @line down-done
+    if child + 1 < size and items[child + 1] > items[child] then child = child + 1 // @line down-compare
+    if items[i] >= items[child] then return // @line down-done
+    swap items[i] and items[child] // @line down-swap
+    i = child
+  end loop
+end function

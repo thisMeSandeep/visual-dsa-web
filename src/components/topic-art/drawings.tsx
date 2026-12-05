@@ -386,6 +386,20 @@ const quickSort: Drawing = (p) => (
   </g>
 );
 
+/* Heap sort: the root swaps to the end of the heap; the sorted part grows at the back. */
+const HEAP_SORT_VALUES = ['7', '5', '6', '1', '3', '8', '9'];
+const heapSort: Drawing = (p) => (
+  <g>
+    {QUICK_X.map((x, i) => sortCell(p, x, HEAP_SORT_VALUES[i] ?? '', i >= 5 ? p.accent : p.ink))}
+    <path d="M 19 38 Q 59 8 99 38" stroke={p.accent} />
+    <path d={head(99, 39, 96, 32)} stroke={p.accent} />
+    <path d="M 10 70 H 106" stroke={p.muted} />
+    <path d="M 110 70 H 148" stroke={p.accent} />
+    {label(p, 58, 84, 'heap')}
+    {label(p, 129, 84, 'sorted', p.accent)}
+  </g>
+);
+
 /* Two pointers: left and right closing in from both ends of a sorted row. */
 const POINTER_VALUES = ['1', '3', '4', '6', '8', '11', '14'];
 const twoPointers: Drawing = (p) => (
@@ -784,6 +798,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'insertion-sort': insertionSort,
   'merge-sort': mergeSort,
   'quick-sort': quickSort,
+  'heap-sort': heapSort,
   'two-pointers': twoPointers,
   'sliding-window': slidingWindow,
   recursion,

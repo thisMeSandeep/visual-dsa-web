@@ -18,6 +18,7 @@ import {
   createHeap,
   goesAbove,
   heapItemId,
+  heapSize,
   leftIndex,
   parentIndex,
   rightIndex,
@@ -92,8 +93,11 @@ function siftUp(t: HeapTracer, start: number): void {
   });
 }
 
-/** Moves the item at `start` down while a child belongs above it. */
-function siftDown(t: HeapTracer, start: number): void {
+/**
+ * Moves the item at `start` down while a child in the heap belongs above it. `settled` is the
+ * state of the item where it stops: heap sort passes 'visited', since its green means sorted.
+ */
+export function siftDown(t: HeapTracer, start: number, settled: ElementState = 'found'): void {
   const w = words(t.model.kind);
   let i = start;
   for (;;) {
@@ -103,13 +107,13 @@ function siftDown(t: HeapTracer, start: number): void {
       t.step({
         line: 'down-done',
         caption: { key: 'heap.down.leaf', params: { value } },
-        annotations: pair({ [i]: 'found' }),
+        annotations: pair({ [i]: settled }),
         vars: { i },
       });
       return;
     }
     const childValue = valueAt(t, child);
-    const hasTwo = rightIndex(i) < t.model.items.length;
+    const hasTwo = rightIndex(i) < heapSize(t.model);
     // Reads the item and each child; with two children, compares them first.
     const children = hasTwo ? 2 : 1;
     t.count('comparisons', children);
@@ -119,7 +123,7 @@ function siftDown(t: HeapTracer, start: number): void {
       t.step({
         line: 'down-done',
         caption: { key: 'heap.down.stop', params: { value, child: childValue, ...w } },
-        annotations: pair({ [i]: 'found', [child]: 'visited' }, child, 'visited'),
+        annotations: pair({ [i]: settled, [child]: 'visited' }, child, 'visited'),
         vars,
       });
       return;

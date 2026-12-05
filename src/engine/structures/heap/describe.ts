@@ -11,13 +11,26 @@ export function describeHeap(scene: Scene): string {
   const meta = scene.meta ?? {};
   const name = meta.heap === 'max' ? 'Max-heap' : 'Min-heap';
   const count = Number(meta.size ?? 0);
+  const top =
+    meta.top === undefined
+      ? ''
+      : ` Root ${meta.top}, the ${meta.heap === 'max' ? 'largest' : 'smallest'}.`;
   const parts = [
     count === 0
       ? `Empty ${name.toLowerCase()}.`
-      : `${name} of ${count} ${count === 1 ? 'item' : 'items'}. Array: ${meta.values}. Root ${meta.top}, the ${
-          meta.heap === 'max' ? 'largest' : 'smallest'
-        }.`,
+      : `${name} of ${count} ${count === 1 ? 'item' : 'items'}. Array: ${meta.values}.${top}`,
   ];
+  // Heap sort: the heap is the front of the array, the sorted part the back.
+  if (meta.sorted !== undefined && Number(meta.sorted) > 0) {
+    const inHeap = Number(meta.heapSize ?? 0);
+    parts.push(
+      inHeap === 0
+        ? 'Every item is sorted.'
+        : `The first ${inHeap} ${inHeap === 1 ? 'is' : 'are'} the heap; the last ${meta.sorted} ${
+            Number(meta.sorted) === 1 ? 'is' : 'are'
+          } sorted.`,
+    );
+  }
   const cells = scene.elements.filter(
     (e): e is Cell => e.kind === 'cell' && e.slot.type === 'row' && e.slot.row === ARRAY_ROW,
   );

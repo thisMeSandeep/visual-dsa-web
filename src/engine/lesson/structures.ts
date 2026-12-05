@@ -101,9 +101,11 @@ import {
 } from '../structures/graph';
 import {
   createHeap,
+  createHeapSort,
   describeHeap,
   heapToScene,
   traceHeap,
+  traceHeapSort,
   type HeapKind,
   type HeapModel,
 } from '../structures/heap';
@@ -813,6 +815,33 @@ const heap: StructureDefinition<HeapModel> = (() => {
   };
 })();
 
+/**
+ * Heap sort: an array of numbers drawn as the heap's tree and array, sorted in place. `build`
+ * makes the max-heap, `round` takes one item off it, `sort` does the rest (building first if no
+ * round has run).
+ */
+const heapSort: StructureDefinition<HeapModel> = {
+  /** { values?: string[] } */
+  create: (input, at) => {
+    const values = optionalTextList(record(input, at), 'values', at);
+    return atSegment(at, () => createHeapSort(values));
+  },
+  toScene: (model) => heapToScene(model),
+  describe: describeHeap,
+  operations: {
+    /** Sorts the current array, or `{ values }` when given (the sandbox's typed numbers). */
+    sort: (model, input, at) => {
+      const fields = record(input, at);
+      if (fields.values === undefined) return traceHeapSort(model, { type: 'sort' });
+      const values = optionalTextList(fields, 'values', at);
+      atSegment(at, () => createHeapSort(values));
+      return traceHeapSort(model, { type: 'sort', values });
+    },
+    build: (model) => traceHeapSort(model, { type: 'build' }),
+    round: (model) => traceHeapSort(model, { type: 'round' }),
+  },
+};
+
 /** An AVL tree: a binary search tree that rebalances by rotations after every change. */
 const avlTree: StructureDefinition<TreeModel> = {
   /** { values?: string[] } inserted in order, rebalancing as they go */
@@ -1018,6 +1047,7 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   'binary-tree': binaryTree as StructureDefinition<unknown>,
   bst: bst as StructureDefinition<unknown>,
   heap: heap as StructureDefinition<unknown>,
+  'heap-sort': heapSort as StructureDefinition<unknown>,
   avl: avlTree as StructureDefinition<unknown>,
   'circular-list': circularList as StructureDefinition<unknown>,
   deque: deque as StructureDefinition<unknown>,

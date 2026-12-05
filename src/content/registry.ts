@@ -122,6 +122,11 @@ import { meta as quickSort } from './topics/quick-sort/meta';
 import { reference as quickSortReference } from './topics/quick-sort/reference';
 import { quiz as quickSortQuiz } from './topics/quick-sort/quiz';
 import { sandbox as quickSortSandbox } from './topics/quick-sort/sandbox';
+import { lesson as heapSortLesson } from './topics/heap-sort/lesson';
+import { meta as heapSort } from './topics/heap-sort/meta';
+import { reference as heapSortReference } from './topics/heap-sort/reference';
+import { quiz as heapSortQuiz } from './topics/heap-sort/quiz';
+import { sandbox as heapSortSandbox } from './topics/heap-sort/sandbox';
 import { lesson as queueLesson } from './topics/queue/lesson';
 import { meta as queue } from './topics/queue/meta';
 import { reference as queueReference } from './topics/queue/reference';
@@ -174,6 +179,7 @@ export const TOPIC_IDS = [
   'insertion-sort',
   'merge-sort',
   'quick-sort',
+  'heap-sort',
   'two-pointers',
   'sliding-window',
   'recursion',
@@ -207,6 +213,7 @@ export const TOPIC_METAS: Record<TopicId, TopicMeta> = {
   'insertion-sort': insertionSort,
   'merge-sort': mergeSort,
   'quick-sort': quickSort,
+  'heap-sort': heapSort,
   'two-pointers': twoPointers,
   'sliding-window': slidingWindow,
   recursion: recursion,
@@ -241,6 +248,7 @@ export const TOPIC_LESSONS: Partial<Record<TopicId, LessonRecipe & LessonRecipeI
   'insertion-sort': insertionSortLesson,
   'merge-sort': mergeSortLesson,
   'quick-sort': quickSortLesson,
+  'heap-sort': heapSortLesson,
   'two-pointers': twoPointersLesson,
   'sliding-window': slidingWindowLesson,
   recursion: recursionLesson,
@@ -272,6 +280,7 @@ export const TOPIC_SANDBOXES: Partial<Record<TopicId, readonly SandboxConfig[]>>
   'insertion-sort': insertionSortSandbox,
   'merge-sort': mergeSortSandbox,
   'quick-sort': quickSortSandbox,
+  'heap-sort': heapSortSandbox,
   'two-pointers': twoPointersSandbox,
   'sliding-window': slidingWindowSandbox,
   recursion: recursionSandbox,
@@ -303,6 +312,7 @@ export const TOPIC_QUIZZES: Partial<Record<TopicId, Quiz>> = {
   'insertion-sort': insertionSortQuiz,
   'merge-sort': mergeSortQuiz,
   'quick-sort': quickSortQuiz,
+  'heap-sort': heapSortQuiz,
   'two-pointers': twoPointersQuiz,
   'sliding-window': slidingWindowQuiz,
   recursion: recursionQuiz,
@@ -334,6 +344,7 @@ export const TOPIC_REFERENCES: Partial<Record<TopicId, Reference>> = {
   'insertion-sort': insertionSortReference,
   'merge-sort': mergeSortReference,
   'quick-sort': quickSortReference,
+  'heap-sort': heapSortReference,
   'two-pointers': twoPointersReference,
   'sliding-window': slidingWindowReference,
   recursion: recursionReference,

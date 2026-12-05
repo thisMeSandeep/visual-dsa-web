@@ -124,6 +124,15 @@ export const GLYPHS = {
     'M10.25 16.5h3.5a1 1 0 0 1 1 1v2.5a1 1 0 0 1 -1 1h-3.5a1 1 0 0 1 -1 -1v-2.5a1 1 0 0 1 1 -1z',
     'M16.5 16.5h3.5a1 1 0 0 1 1 1v2.5a1 1 0 0 1 -1 1h-3.5a1 1 0 0 1 -1 -1v-2.5a1 1 0 0 1 1 -1z',
   ],
+  // The heap's root, curving down to the end of the array, where it stays.
+  'heap-sort': [
+    'M6 2.5a2 2 0 1 1 0 4a2 2 0 1 1 0 -4z',
+    'M8.5 4.5C14 4.5 18.25 8 18.25 14',
+    'M16.75 12.5l1.5 1.5l1.5 -1.5',
+    'M4 16.5h3.5a1 1 0 0 1 1 1v2.5a1 1 0 0 1 -1 1h-3.5a1 1 0 0 1 -1 -1v-2.5a1 1 0 0 1 1 -1z',
+    'M10.25 16.5h3.5a1 1 0 0 1 1 1v2.5a1 1 0 0 1 -1 1h-3.5a1 1 0 0 1 -1 -1v-2.5a1 1 0 0 1 1 -1z',
+    'M16.5 16.5h3.5a1 1 0 0 1 1 1v2.5a1 1 0 0 1 -1 1h-3.5a1 1 0 0 1 -1 -1v-2.5a1 1 0 0 1 1 -1z',
+  ],
   // A balanced tree with a rotation arrow over it.
   'avl-tree': [
     'M12 7a2 2 0 1 1 0 4a2 2 0 1 1 0 -4z',

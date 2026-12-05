@@ -20,11 +20,19 @@ export type HeapModel = Readonly<{
   kind: HeapKind;
   /** Next item id number; only ever grows. */
   nextId: number;
+  /**
+   * Heap sort: how many items at the end of the array are sorted and no longer part of the heap.
+   * Absent (0) for a plain heap.
+   */
+  sorted?: number;
 }>;
 
 const { maxItems } = config.engine;
 
 export const heapItemId = (n: number) => `item-${n}`;
+
+/** How many items are in the heap: all of them, less heap sort's sorted tail. */
+export const heapSize = (heap: HeapModel) => heap.items.length - (heap.sorted ?? 0);
 
 export const parentIndex = (i: number) => Math.floor((i - 1) / 2);
 export const leftIndex = (i: number) => 2 * i + 1;
@@ -41,11 +49,13 @@ export function swapped(heap: HeapModel, i: number, j: number): HeapModel {
   return { ...heap, items };
 }
 
-/** Whether every parent belongs above its children. */
+/** Whether every parent in the heap belongs above its children (a sorted tail isn't checked). */
 export function isHeap(heap: HeapModel): boolean {
-  return heap.items.every(
-    (item, i) => i === 0 || !goesAbove(heap.kind, item.value, heap.items[parentIndex(i)]!.value),
-  );
+  return heap.items
+    .slice(0, heapSize(heap))
+    .every(
+      (item, i) => i === 0 || !goesAbove(heap.kind, item.value, heap.items[parentIndex(i)]!.value),
+    );
 }
 
 /**
@@ -88,11 +98,15 @@ function siftedDown(heap: HeapModel, i: number): HeapModel {
   }
 }
 
-/** The child of `i` that belongs higher (the smaller in a min-heap), if it has any. */
+/**
+ * The child of `i` that belongs higher (the smaller in a min-heap), if it has any in the heap.
+ * Heap sort's sorted tail doesn't count.
+ */
 export function betterChild(heap: HeapModel, i: number): number | undefined {
   const left = leftIndex(i);
   const right = rightIndex(i);
-  if (left >= heap.items.length) return undefined;
-  if (right >= heap.items.length) return left;
+  const size = heapSize(heap);
+  if (left >= size) return undefined;
+  if (right >= size) return left;
   return goesAbove(heap.kind, heap.items[right]!.value, heap.items[left]!.value) ? right : left;
 }

@@ -44,6 +44,7 @@ describe('registered content', () => {
       'insertion-sort',
       'merge-sort',
       'quick-sort',
+      'heap-sort',
       'two-pointers',
       'sliding-window',
       'recursion',
