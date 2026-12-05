@@ -1,0 +1,98 @@
+# Builds the site and ships it to the VM : after CI passes on main, or by
+# hand from main (Actions → Deploy → Run workflow).
+#
+# Needs, in the `production` environment (Settings → Environments):
+#   secrets   DEPLOY_SSH_KEY      the deploy user's private key
+#             DEPLOY_HOST         the VM's IP address
+#             DEPLOY_KNOWN_HOSTS  `ssh-keyscan -t ed25519 <ip>` output, checked against the VM
+#   variable  NEXT_PUBLIC_SITE_URL  https://visualdsa.site (optional: it's the default)
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+# Never two deploys at once; a second one waits for the first instead of cancelling it.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    # A green CI run from a push to main, or a manual run from main. The event check keeps a pull
+    # request from a fork's own `main` branch out.
+    if: >-
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://visualdsa.site' }}
+    env:
+      SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://visualdsa.site' }}
+      # The commit CI tested, not whatever main points at by now.
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SHA }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+
+      - name: Build
+        run: bun run build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ env.SITE_URL }}
+
+      - name: Set up SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host vm
+            HostName $DEPLOY_HOST
+            User deploy
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            BatchMode yes
+          EOF
+
+      - name: Upload the release
+        run: |
+          REL="$(date -u +%Y%m%d-%H%M%S)-${SHA::7}"
+          echo "REL=$REL" >> "$GITHUB_ENV"
+          rsync -az --delete out/ "vm:/var/www/visualdsa/releases/$REL/"
+
+      - name: Switch to it
+        run: |
+          # $REL expands here on the runner on purpose: it's the release name the script gets.
+          # shellcheck disable=SC2029
+          ssh vm "bash -s -- $REL" < deploy/release.sh
+
+      - name: Smoke test
+        run: |
+          for path in / /sitemap.xml /sw.js /topic/heap-sort/learn; do
+            curl -fsS -o /dev/null --retry 3 --retry-delay 2 "$SITE_URL$path"
+            echo "ok $path"
+          done

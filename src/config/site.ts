@@ -2,11 +2,10 @@
 export const site = {
   name: 'Visual DSA',
   /**
-   * Where the site lives, for canonical URLs, the sitemap and share cards. Set
-   * NEXT_PUBLIC_SITE_URL when deploying; the fallback is a placeholder until the domain is
-   * chosen at launch (Step 8.5).
+   * Where the site lives, for canonical URLs, the sitemap and share cards: the official domain.
+   * NEXT_PUBLIC_SITE_URL overrides it for a build served elsewhere, such as a staging site.
    */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://visualdsa.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://visualdsa.site',
   /** The default page title, and the suffix of every other page's title. */
   title: 'Visual DSA',
   /** Every other page's title: `%s` is the page's own title. */
