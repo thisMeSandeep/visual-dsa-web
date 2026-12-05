@@ -48,6 +48,7 @@ describe('registered content', () => {
       'heap-sort',
       'two-pointers',
       'sliding-window',
+      'dynamic-programming',
       'recursion',
     ]);
   });

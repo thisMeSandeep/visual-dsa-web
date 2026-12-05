@@ -54,5 +54,8 @@ export const SIZES: VizSizes = {
   charWidth: 28,
   charHeight: 40,
   charGap: 4,
+  dpColGap: 20,
+  dpRowGap: 28,
+  dpArc: 16,
   sceneGap: 32,
 };

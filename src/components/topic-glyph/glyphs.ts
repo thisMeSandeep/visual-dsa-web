@@ -188,6 +188,16 @@ export const GLYPHS = {
     'M19 16a2 2 0 1 1 0 4a2 2 0 1 1 0 -4z',
     'M7 6h10M5 8v8M7 18h10',
   ],
+  // A table's last cell, worked out from the cells above, to the left and up to the left.
+  'dynamic-programming': [
+    'M4 3h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1z',
+    'M16 3h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1z',
+    'M4 15h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1z',
+    'M16 15h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1z',
+    'M18 10v4M16.5 12.5l1.5 1.5l1.5 -1.5',
+    'M10 18h4M12.5 16.5l1.5 1.5l-1.5 1.5',
+    'M10 10l4 4M14 11.5v2.5h-2.5',
+  ],
   // Three linked boxes, the last one's arrow looping back round to the first.
   'circular-linked-list': [
     'M2.5 6.5h3a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z',

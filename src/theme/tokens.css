@@ -587,6 +587,11 @@
     --viz-char-height: 40px;
     --viz-char-gap: 4px;
 
+    /* DP table: cells are cell-width × node-height, with room between them for arrows */
+    --viz-dp-col-gap: 20px; /* between columns: an arrow from the cell to the left */
+    --viz-dp-row-gap: 28px; /* between rows: an arrow from the row above */
+    --viz-dp-arc: 16px; /* how far an arrow from further along the row dips below it */
+
     /* Analogy scenes (browser back button…) */
     --viz-scene-gap: 32px; /* between the parts of a scene, e.g. the browser and its back stack */
 

@@ -400,6 +400,30 @@ const heapSort: Drawing = (p) => (
   </g>
 );
 
+/* Dynamic programming: a table filling row by row, the newest cell built from above and left. */
+const DP_X = [22, 50, 78, 106, 134];
+const DP_Y = [12, 42, 72];
+const DP_VALUES = [
+  ['0', '0', '0', '0', '0'],
+  ['0', '1', '1', '1', '1'],
+  ['0', '1', '2', '2', ''],
+];
+const dynamicProgramming: Drawing = (p) => (
+  <g>
+    {DP_Y.map((y, r) =>
+      DP_X.map((x, c) => {
+        const value = DP_VALUES[r]?.[c] ?? '';
+        if (value === '') return emptySlot(p, x + 1, y);
+        return sortCell(p, x, value, r === 2 && c === 3 ? p.accent : p.ink, y);
+      }),
+    )}
+    <path d="M 115 61 V 69" stroke={p.accent} />
+    <path d={head(115, 71, 115, 66)} stroke={p.accent} />
+    <path d="M 97 81 H 104" stroke={p.accent} />
+    <path d={head(106, 81, 101, 81)} stroke={p.accent} />
+  </g>
+);
+
 /* Two pointers: left and right closing in from both ends of a sorted row. */
 const POINTER_VALUES = ['1', '3', '4', '6', '8', '11', '14'];
 const twoPointers: Drawing = (p) => (
@@ -825,5 +849,6 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'heap-sort': heapSort,
   'two-pointers': twoPointers,
   'sliding-window': slidingWindow,
+  'dynamic-programming': dynamicProgramming,
   recursion,
 };

@@ -1,6 +1,6 @@
 /**
- * Renderer id → component (docs/tech-stack.md §6.1). Some engine ids (table, forest, dp-table,
- * grid, buckets) have no renderer yet because no lesson uses them: a scene with one fails inside
+ * Renderer id → component (docs/tech-stack.md §6.1). Some engine ids (table, forest, grid,
+ * buckets) have no renderer yet because no lesson uses them: a scene with one fails inside
  * the canvas's error boundary, and both `lessons-have-renderers.test.ts` and the e2e lesson sweep
  * fail before such a lesson could ship.
  */
@@ -11,6 +11,7 @@ import type { RendererId } from '@/engine/core/renderer';
 import { AnalogyRenderer } from './analogy/renderer';
 import { ArrayRenderer } from './array/renderer';
 import { CallStackRenderer } from './call-stack/renderer';
+import { DpTableRenderer } from './dp-table/renderer';
 import { GraphRenderer } from './graph/renderer';
 import { GrowthChartRenderer } from './growth-chart/renderer';
 import { HashTableRenderer } from './hash-table/renderer';
@@ -31,4 +32,5 @@ export const RENDERERS: Partial<Record<RendererId, ComponentType<RendererProps>>
   tree: TreeRenderer,
   graph: GraphRenderer,
   'call-stack': CallStackRenderer,
+  'dp-table': DpTableRenderer,
 };

@@ -54,6 +54,19 @@ import {
   type SortAlgorithm,
 } from '../algorithms/sorting';
 import {
+  createKnapsack,
+  createLcs,
+  createStairs,
+  describeDp,
+  dpToScene,
+  traceKnapsack,
+  traceLcs,
+  traceStairs,
+  type KnapsackModel,
+  type LcsModel,
+  type StairsModel,
+} from '../algorithms/dynamic-programming';
+import {
   CURVE_IDS,
   createGrowth,
   describeGrowth,
@@ -431,6 +444,86 @@ const mergeSortStructure: StructureDefinition<MergeModel> = {
         throw new CompileError('"depth" must be at least 1', at);
       return traceMergeSort(array, depth === undefined ? {} : { depth });
     },
+  },
+};
+
+/** Dynamic programming: climbing stairs (n stairs), worked out three ways on one table. */
+const dpStairs: StructureDefinition<StairsModel> = {
+  /** { n: number } */
+  create: (input, at) => {
+    const n = wholeNumber(record(input, at), 'n', at);
+    return atSegment(at, () => createStairs(n));
+  },
+  toScene: (model) => dpToScene(model),
+  describe: describeDp,
+  operations: {
+    naive: (model) => traceStairs(model, { type: 'naive' }),
+    memo: (model) => traceStairs(model, { type: 'memo' }),
+    tabulate: (model) => traceStairs(model, { type: 'tabulate' }),
+    /** A fresh table for `{ n }` stairs (the sandbox's slider). */
+    setN: (model, input, at) => {
+      const n = wholeNumber(record(input, at), 'n', at);
+      atSegment(at, () => createStairs(n));
+      return traceStairs(model, { type: 'setN', n });
+    },
+  },
+};
+
+/** Dynamic programming: the 0/1 knapsack, items × capacity. */
+const dpKnapsack: StructureDefinition<KnapsackModel> = {
+  /** { items: { weight: number, value: number }[], capacity: number } */
+  create: (input, at) => {
+    const fields = record(input, at);
+    const { items } = fields;
+    const isItem = (item: unknown) =>
+      typeof item === 'object' &&
+      item !== null &&
+      typeof (item as { weight?: unknown }).weight === 'number' &&
+      typeof (item as { value?: unknown }).value === 'number';
+    if (!Array.isArray(items) || !items.every(isItem)) {
+      throw new CompileError('"items" must be a list of { weight, value }', at);
+    }
+    const capacity = wholeNumber(fields, 'capacity', at);
+    return atSegment(at, () =>
+      createKnapsack(items as { weight: number; value: number }[], capacity),
+    );
+  },
+  toScene: (model) => dpToScene(model),
+  describe: describeDp,
+  operations: {
+    solve: (model) => traceKnapsack(model, { type: 'solve' }),
+    pick: (model) => traceKnapsack(model, { type: 'pick' }),
+    /** The same items, empty, for `{ capacity }` (the sandbox's slider). */
+    setCapacity: (model, input, at) => {
+      const capacity = wholeNumber(record(input, at), 'capacity', at);
+      atSegment(at, () => createKnapsack(model.items, capacity));
+      return traceKnapsack(model, { type: 'setCapacity', capacity });
+    },
+  },
+};
+
+/** Dynamic programming: the longest common subsequence of two words. */
+const dpLcs: StructureDefinition<LcsModel> = {
+  /** { a: string, b: string } */
+  create: (input, at) => {
+    const fields = record(input, at);
+    const [a, b] = [text(fields, 'a', at), text(fields, 'b', at)];
+    return atSegment(at, () => createLcs(a, b));
+  },
+  toScene: (model) => dpToScene(model),
+  describe: describeDp,
+  operations: {
+    /** Fills the table for the current words, or for `{ a, b }` (the sandbox's typed words). */
+    solve: (model, input, at) => {
+      const fields = record(input, at);
+      if (fields.a === undefined && fields.b === undefined) {
+        return traceLcs(model, { type: 'solve' });
+      }
+      const [a, b] = [text(fields, 'a', at), text(fields, 'b', at)];
+      atSegment(at, () => createLcs(a, b));
+      return traceLcs(model, { type: 'solve', a, b });
+    },
+    read: (model) => traceLcs(model, { type: 'read' }),
   },
 };
 
@@ -1039,6 +1132,9 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   'sorted-array': sortedArray as StructureDefinition<unknown>,
   'merge-sort': mergeSortStructure as StructureDefinition<unknown>,
   'two-pointers': twoPointers as StructureDefinition<unknown>,
+  'dp-stairs': dpStairs as StructureDefinition<unknown>,
+  'dp-knapsack': dpKnapsack as StructureDefinition<unknown>,
+  'dp-lcs': dpLcs as StructureDefinition<unknown>,
   recursion: recursionStructure as StructureDefinition<unknown>,
   'sliding-window': slidingWindow as StructureDefinition<unknown>,
   ...Object.fromEntries(

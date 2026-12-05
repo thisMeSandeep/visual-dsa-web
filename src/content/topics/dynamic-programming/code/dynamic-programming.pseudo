@@ -1,0 +1,71 @@
+// Dynamic programming: work out each smaller problem once, write it in a table, build up from there.
+
+// Climbing stairs, 1 or 2 at a time. Plain recursion: the same calls again and again.
+function ways(n)
+  if n <= 1 then return 1 // @line naive-base
+  return ways(n - 1) + ways(n - 2) // @line naive-call
+end function
+
+// Top down: the same recursion, with a memo of answers already worked out.
+function waysMemo(n, memo)
+  if n in memo then return memo[n] // @line memo-hit
+  if n <= 1 then memo[n] = 1; return 1 // @line memo-base
+  x = waysMemo(n - 1, memo); y = waysMemo(n - 2, memo) // @line memo-call
+  memo[n] = x + y // @line memo-fill
+  return memo[n]
+end function
+
+// Bottom up: fill the table from the base cases.
+function waysTable(n)
+  table[0] = 1; table[1] = 1 // @line table-base
+  for i from 2 to n
+    table[i] = table[i - 1] + table[i - 2] // @line table-fill
+  end for
+  return table[n] // @line table-done
+end function
+
+// 0/1 knapsack: best[i][c] is the best value from the first i items with capacity c.
+function knapsack(items, W)
+  best[0][c] = 0 for every c from 0 to W // @line ks-start
+  for i from 1 to items.length
+    (w, v) = items[i - 1]
+    for c from 0 to W
+      if w > c then best[i][c] = best[i - 1][c] // @line ks-heavy
+      else best[i][c] = max(best[i - 1][c], v + best[i - 1][c - w]) // @line ks-best
+    end for
+  end for
+  return best[items.length][W] // @line ks-answer
+end function
+
+// Reads the chosen items back from a filled table, last item first.
+function pickItems(items, best, W)
+  c = W
+  for i from items.length down to 1
+    if best[i][c] != best[i - 1][c] // @line ks-took
+      take items[i - 1]; c = c - items[i - 1].weight // @line ks-took
+    else leave items[i - 1] // @line ks-not
+  end for
+  return the items taken // @line ks-picked
+end function
+
+// Longest common subsequence: len[i][j] is the answer for a's first i and b's first j letters.
+function lcs(a, b)
+  len[0][j] = 0 and len[i][0] = 0 // @line lcs-start
+  for i from 1 to a.length
+    for j from 1 to b.length
+      if a[i - 1] == b[j - 1] then len[i][j] = len[i - 1][j - 1] + 1 // @line lcs-match
+      else len[i][j] = max(len[i - 1][j], len[i][j - 1]) // @line lcs-differ
+    end for
+  end for
+  return len[a.length][b.length] // @line lcs-answer
+end function
+
+// Reads one longest common subsequence back from a filled table.
+function readLcs(a, b, len)
+  i = a.length; j = b.length; word = ""
+  while i > 0 and j > 0
+    if a[i - 1] == b[j - 1] then word = a[i - 1] + word; i--; j-- // @line lcs-back-match
+    else if len[i - 1][j] >= len[i][j - 1] then i-- else j-- // @line lcs-back-move
+  end while
+  return word // @line lcs-word
+end function

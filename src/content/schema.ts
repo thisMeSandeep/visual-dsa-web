@@ -164,7 +164,8 @@ export type LessonRecipe = z.infer<typeof LessonRecipeSchema>;
  * can fill in; 'values' is a list of numbers such as `5 3 8 1` (a sort's array), also filled in by
  * presets; 'slider' is one number set with a slider (Big O's n), described by `range`.
  * 'node' is a graph node to start from, such as A (BFS, DFS, neighbours), and 'node-node' a node
- * to start from and one to reach (a shortest path). A tool's operations use one kind of key:
+ * to start from and one to reach (a shortest path). 'words' is two words such as `STONE LONGEST`
+ * (the longest common subsequence), filled in by presets. A tool's operations use one kind of key:
  * index, target, key or node.
  */
 export const SANDBOX_INPUTS = [
@@ -179,6 +180,7 @@ export const SANDBOX_INPUTS = [
   'slider',
   'node',
   'node-node',
+  'words',
 ] as const;
 
 /** One sandbox tool: a structure to play with, e.g. the stack, or the bracket checker. */

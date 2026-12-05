@@ -896,6 +896,60 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'mst.done':
     'Every vertex is joined. These {count} edges weigh **{total}** in all, the least possible: the **minimum spanning tree**.',
 
+  // Dynamic programming (engine/algorithms/dynamic-programming/)
+  'dp.naive.first':
+    'Asked for **ways({i})**: that is ways({a}) + ways({b}), so work both of those out first.',
+  'dp.naive.again':
+    'Asked for **ways({i})** again, {times} now. Nothing was written down, so it is worked out from scratch.',
+  'dp.naive.base': '**ways({i}) = 1**, a base case. Worked out {times} so far.',
+  'dp.naive.done':
+    'ways({n}) = **{answer}**, after {calls} calls. ways({most}) alone was worked out {times}: the same **subproblems** again and again.',
+  'dp.memo.call':
+    'ways({i}) is not in the memo yet. Mark it **?** and ask for ways({a}) and ways({b}).',
+  'dp.memo.hit': 'ways({i}) is already in the memo: **{value}**. Read it back, no work needed.',
+  'dp.memo.base': '**ways({i}) = 1**, a base case. Write it in the memo.',
+  'dp.memo.fill':
+    'ways({i}) = {x} + {y} = **{value}**. Write it in the memo, so it is never worked out again.',
+  'dp.memo.done':
+    'ways({n}) = **{answer}** after {calls} calls, not {naive}: each answer was worked out **once**.',
+  'dp.table.base': 'Bottom up: start with the base cases, **ways(0) = 1** and **ways(1) = 1**.',
+  'dp.table.fill':
+    'ways({i}) = ways({a}) + ways({b}) = {x} + {y} = **{value}**. Both are already in the table.',
+  'dp.table.done':
+    'The last cell is the answer: **{answer}** ways up {n} stairs, in one pass from left to right.',
+  'dp.stairs.set': 'A fresh table for **{n}** stairs.',
+  'dp.not-filled': 'Fill the table first: the answer is read back from it.',
+  'dp.ks.start':
+    'With no items, nothing fits: the top row is **0** for every capacity from 0 to {capacity}.',
+  'dp.ks.heavy':
+    '{item} weighs {weight}, more than capacity {c}, so it can’t go in. Copy **{value}** from above.',
+  'dp.ks.take':
+    'Capacity {c}: leave {item} for {leave}, or take it for {worth} + {restValue} (best at {rest}) = {take}. Take it: **{value}**.',
+  'dp.ks.leave':
+    'Capacity {c}: leave {item} for {leave}, or take it for {worth} + {restValue} (best at {rest}) = {take}. Leave it: **{value}**.',
+  'dp.ks.answer':
+    'The bottom-right cell is the best value that fits in capacity {capacity}: **{value}**.',
+  'dp.ks.took':
+    '{value} is more than {above} above it, so **{item} was taken**. Its weight {weight} leaves capacity {rest}.',
+  'dp.ks.not': '{value} is the same as above it, so {item} was **left out**.',
+  'dp.ks.picked': 'Take **{list}**: weight {weight}, value **{value}**.',
+  'dp.ks.picked.none': 'Nothing fits, so the bag stays empty.',
+  'dp.ks.set': 'The same items in a fresh table, capacity **{capacity}**.',
+  'dp.lcs.start':
+    'With an empty word on either side nothing is shared, so row and column 0 are all **0**.',
+  'dp.lcs.match':
+    '{x} and {x} **match**: one more than the cell up and to the left. {diag} + 1 = **{value}**.',
+  'dp.lcs.differ':
+    '{x} and {y} differ, so one goes unused. Take the larger of above ({up}) and left ({left}): **{value}**.',
+  'dp.lcs.answer': 'The bottom-right cell: {a} and {b} share a subsequence of **{value}** letters.',
+  'dp.lcs.back.match': '{x} matches, so it is part of the answer. Step up and to the left.',
+  'dp.lcs.back.up':
+    '{x} and {y} differ. Above ({up}) is at least as large as left ({left}), so step **up**.',
+  'dp.lcs.back.left':
+    '{x} and {y} differ. Left ({left}) is larger than above ({up}), so step **left**.',
+  'dp.lcs.word': '**{word}** is a longest common subsequence of {a} and {b}.',
+  'dp.lcs.word.none': '{a} and {b} share no letters, so their longest common subsequence is empty.',
+
   // Circular linked list (engine/structures/linked-list/circular.ts)
   'circ.first':
     'The list was empty, so **{value}** is the only node. Its next pointer points back at **itself**.',

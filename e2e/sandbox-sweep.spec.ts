@@ -39,7 +39,9 @@ for (const topicId of TOPIC_IDS) {
       const main = page.getByRole('main');
       const controls = page.getByRole('form', { name: 'Sandbox controls' });
       const tools = TOPIC_SANDBOXES[topicId]!;
-      if (tools.length > 1) await controls.getByRole('radio', { name: tool.label }).click();
+      if (tools.length > 1) {
+        await controls.getByRole('radio', { name: tool.label, exact: true }).click();
+      }
       const drawn = async (what: string) => {
         await page.keyboard.press('End');
         await expect(main.locator('svg[role="img"] > g'), what).toBeAttached();

@@ -1,6 +1,7 @@
 import { app } from './app';
 import { bigO } from './big-o';
 import { code } from './code';
+import { dynamicProgramming } from './dynamic-programming';
 import { engine } from './engine';
 import { features } from './features';
 import { graph } from './graph';
@@ -25,6 +26,7 @@ export const config = Object.freeze({
   app,
   bigO,
   code,
+  dynamicProgramming,
   engine,
   features,
   graph,

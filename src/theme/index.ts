@@ -157,6 +157,9 @@ export const VIZ_SIZE_VARS = {
   charWidth: '--viz-char-width',
   charHeight: '--viz-char-height',
   charGap: '--viz-char-gap',
+  dpColGap: '--viz-dp-col-gap',
+  dpRowGap: '--viz-dp-row-gap',
+  dpArc: '--viz-dp-arc',
   sceneGap: '--viz-scene-gap',
 } as const;
 

@@ -83,9 +83,16 @@ const plainCaption = (text: string) =>
     .map((segment) => segment.text)
     .join('');
 
-/** What a preset puts in the field its primary action reads: an expression or a sort's numbers. */
+/**
+ * What a preset puts in the field its primary action reads: an expression, a sort's numbers or
+ * two words.
+ */
 function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
-  const input = preset.input as { expression?: unknown; values?: unknown } | undefined;
+  const input = preset.input as
+    { expression?: unknown; values?: unknown; a?: unknown; b?: unknown } | undefined;
+  if (primary?.input === 'words' && typeof input?.a === 'string' && typeof input.b === 'string') {
+    return { words: `${input.a} ${input.b}` };
+  }
   if (primary?.input === 'expression' && typeof input?.expression === 'string') {
     return { expression: input.expression };
   }

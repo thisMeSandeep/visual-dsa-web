@@ -152,6 +152,11 @@ import { meta as slidingWindow } from './topics/sliding-window/meta';
 import { reference as slidingWindowReference } from './topics/sliding-window/reference';
 import { quiz as slidingWindowQuiz } from './topics/sliding-window/quiz';
 import { sandbox as slidingWindowSandbox } from './topics/sliding-window/sandbox';
+import { lesson as dynamicProgrammingLesson } from './topics/dynamic-programming/lesson';
+import { meta as dynamicProgramming } from './topics/dynamic-programming/meta';
+import { reference as dynamicProgrammingReference } from './topics/dynamic-programming/reference';
+import { quiz as dynamicProgrammingQuiz } from './topics/dynamic-programming/quiz';
+import { sandbox as dynamicProgrammingSandbox } from './topics/dynamic-programming/sandbox';
 import { lesson as stackLesson } from './topics/stack/lesson';
 import { meta as stack } from './topics/stack/meta';
 import { reference as stackReference } from './topics/stack/reference';
@@ -188,6 +193,7 @@ export const TOPIC_IDS = [
   'heap-sort',
   'two-pointers',
   'sliding-window',
+  'dynamic-programming',
   'recursion',
 ] as const;
 
@@ -223,6 +229,7 @@ export const TOPIC_METAS: Record<TopicId, TopicMeta> = {
   'heap-sort': heapSort,
   'two-pointers': twoPointers,
   'sliding-window': slidingWindow,
+  'dynamic-programming': dynamicProgramming,
   recursion: recursion,
 };
 
@@ -259,6 +266,7 @@ export const TOPIC_LESSONS: Partial<Record<TopicId, LessonRecipe & LessonRecipeI
   'heap-sort': heapSortLesson,
   'two-pointers': twoPointersLesson,
   'sliding-window': slidingWindowLesson,
+  'dynamic-programming': dynamicProgrammingLesson,
   recursion: recursionLesson,
 };
 
@@ -292,6 +300,7 @@ export const TOPIC_SANDBOXES: Partial<Record<TopicId, readonly SandboxConfig[]>>
   'heap-sort': heapSortSandbox,
   'two-pointers': twoPointersSandbox,
   'sliding-window': slidingWindowSandbox,
+  'dynamic-programming': dynamicProgrammingSandbox,
   recursion: recursionSandbox,
 };
 
@@ -325,6 +334,7 @@ export const TOPIC_QUIZZES: Partial<Record<TopicId, Quiz>> = {
   'heap-sort': heapSortQuiz,
   'two-pointers': twoPointersQuiz,
   'sliding-window': slidingWindowQuiz,
+  'dynamic-programming': dynamicProgrammingQuiz,
   recursion: recursionQuiz,
 };
 
@@ -358,6 +368,7 @@ export const TOPIC_REFERENCES: Partial<Record<TopicId, Reference>> = {
   'heap-sort': heapSortReference,
   'two-pointers': twoPointersReference,
   'sliding-window': slidingWindowReference,
+  'dynamic-programming': dynamicProgrammingReference,
   recursion: recursionReference,
 };
 

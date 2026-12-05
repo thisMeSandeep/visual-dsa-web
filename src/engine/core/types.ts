@@ -55,7 +55,9 @@ export type Slot =
   /** lists, trees and graphs: laid out by the renderer */
   | { type: 'node' }
   /** characters of an input read left to right, e.g. the bracket checker's expression */
-  | { type: 'input'; index: number };
+  | { type: 'input'; index: number }
+  /** a cell of a dynamic programming table, by row and column from the top left */
+  | { type: 'grid'; row: number; col: number };
 
 /**
  * One thing on the canvas. `id` is stable across steps, so the viz layer can tell what moved,
