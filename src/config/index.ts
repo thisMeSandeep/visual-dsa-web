@@ -10,6 +10,7 @@ import { motion } from './motion';
 import { patterns } from './patterns';
 import { player } from './player';
 import { practice } from './practice';
+import { pwa } from './pwa';
 import { recursion } from './recursion';
 import { sandbox } from './sandbox';
 import { settings } from './settings';
@@ -35,6 +36,7 @@ export const config = Object.freeze({
   patterns,
   player,
   practice,
+  pwa,
   recursion,
   sandbox,
   settings,

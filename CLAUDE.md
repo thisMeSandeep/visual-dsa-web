@@ -2,7 +2,7 @@
 
 An independent web app that teaches data structures and algorithms through step-by-step animated visualisations. Each topic has **Learn** (guided lesson), **Play** (sandbox) and **Practice** (quizzes). It started from a one-time copy of the mobile app's platform-free code (`../visual-dsa`) and owns that code from then on. It has no backend, database or auth: everything a learner saves stays in their browser.
 
-**Status:** Phases 0–6, Step 7.1 and Step 8.1 are done; Phase 7B (three new topics) comes before the rest of Phase 8. Work proceeds one step at a time from `docs/Implementation-plan.md`. Find the current step by comparing `git log` with the plan's commit messages.
+**Status:** Phases 0–6, Step 7.1, Step 8.1 and Phase 7B (three new topics) are done, and Step 9.1 (offline and installable) was done early on request; the rest of Phase 8 is next. Work proceeds one step at a time from `docs/Implementation-plan.md`. Find the current step by comparing `git log` with the plan's commit messages.
 
 @AGENTS.md
 
@@ -48,7 +48,7 @@ Run these from the project root:
 ```bash
 bun install            # install dependencies
 bun run dev            # dev server at http://localhost:3000
-bun run build          # static export to out/
+bun run build          # static export to out/, then the service worker (out/sw.js)
 bun run start          # serve out/ locally (after a build)
 bun run lint           # ESLint, boundaries and no-hard-coding rules; warnings fail too
 bun run typecheck      # route types, then tsc on the app and on scripts/
