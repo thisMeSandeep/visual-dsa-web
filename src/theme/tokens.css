@@ -278,6 +278,11 @@
        light; deep in dark, so the cards' dark surfaces sit on a dim meadow) and the frost of glass laid on it. */
     --meadow-veil: transparent;
     --frost: color-mix(in oklab, var(--color-surface-raised) 70%, transparent);
+    /* Scrollbars (section 8): the gutter's width and the transparent inset around the thumb, so
+       the thumb shows as a thin pill floating in it. Colours come from edge and muted, which
+       already follow the theme. */
+    --scrollbar-size: 10px;
+    --scrollbar-inset: 2px;
   }
   :root[data-theme='dark'] {
     color-scheme: dark;
@@ -773,6 +778,34 @@
     background-color: var(--color-background);
     color: var(--color-ink);
     font-family: var(--font-sans);
+  }
+
+  /* Thin, quiet scrollbars: a rounded thumb on a clear track that darkens while held or hovered.
+     Chromium and Safari draw the WebKit pseudo-elements (Chromium ignores them once the standard
+     properties are set, so those go only to browsers without the pseudo-elements: Firefox). */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-edge) transparent;
+    }
+  }
+  ::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: var(--scrollbar-inset) solid transparent;
+    border-radius: var(--radius-full);
+    background-color: var(--color-edge);
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-muted);
   }
 
   /* A visible ring on every control reached by keyboard, never on a mouse click. */
