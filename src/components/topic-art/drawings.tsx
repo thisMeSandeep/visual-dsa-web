@@ -637,6 +637,29 @@ const accented = (keys: readonly (keyof typeof RING)[]) =>
     keys.includes(key as keyof typeof RING) ? { ...node, accent: true } : node,
   );
 
+/* Minimum spanning tree: the cheapest edges joining every vertex stand out; the rest fade. */
+const minimumSpanningTree: Drawing = (p) => (
+  <g>
+    <path
+      d={`${edge(RING.a, RING.b)} ${edge(RING.c, RING.d)} ${edge(RING.c, RING.e)} ${edge(RING.d, RING.f)}`}
+      stroke={p.muted}
+    />
+    <path
+      d={`${edge(RING.a, RING.c)} ${edge(RING.b, RING.c)} ${edge(RING.b, RING.d)} ${edge(RING.d, RING.e)} ${edge(RING.e, RING.f)}`}
+      stroke={p.accent}
+    />
+    {treeNodes(p, accented(['a', 'b', 'c', 'd', 'e', 'f']))}
+    {label(p, 32, 30, '4')}
+    {label(p, 32, 78, '2', p.accent)}
+    {label(p, 62, 53, '1', p.accent)}
+    {label(p, 80, 14, '5', p.accent)}
+    {label(p, 80, 94, '10')}
+    {label(p, 110, 53, '2', p.accent)}
+    {label(p, 130, 30, '6')}
+    {label(p, 130, 78, '3', p.accent)}
+  </g>
+);
+
 /* BFS: the start and its first level stand out, each vertex marked with its distance. */
 const breadthFirstSearch: Drawing = (p) => (
   <g>
@@ -792,6 +815,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'depth-first-search': depthFirstSearch,
   'topological-sort': topologicalSort,
   dijkstra,
+  'minimum-spanning-tree': minimumSpanningTree,
   'binary-search': binarySearch,
   'bubble-sort': bubbleSort,
   'selection-sort': selectionSort,

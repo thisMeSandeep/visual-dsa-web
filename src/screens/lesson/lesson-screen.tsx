@@ -227,14 +227,15 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
         <div className="flex min-h-0 flex-1 flex-col md:flex-row">
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             {/* Above the canvas, never over it: this operation's counters (F-902) on the left,
-                the states on screen (F-306) on the right. */}
-            <div className="flex min-h-8 items-center justify-between gap-4">
+                the states on screen (F-306) on the right. When both don't fit (a phone, a long
+                legend), the legend wraps onto its own line rather than covering the counters. */}
+            <div className="flex min-h-8 flex-wrap items-center justify-between gap-x-4 gap-y-2">
               {step ? (
                 <>
                   <OperationCounters
                     counters={step.counters}
                     previous={lesson.steps[index - 1]?.counters}
-                    className="min-w-0 flex-1"
+                    className="flex-1"
                   />
                   <InlineLegend
                     scene={step.scene}

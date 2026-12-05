@@ -906,7 +906,10 @@ const deque: StructureDefinition<QueueModel> = {
   },
 };
 
-/** A graph to edit (F-604), take apart (G1), search (G2, G3), sort (G4) or route (G5). */
+/**
+ * A graph to edit (F-604), take apart (G1), search (G2, G3), sort (G4), route (G5) or span with
+ * a minimum spanning tree (G6).
+ */
 const graph: StructureDefinition<GraphModel> = (() => {
   const unit = (fields: Record<string, unknown>, key: string, at: string): number => {
     const value = fields[key];
@@ -1020,6 +1023,9 @@ const graph: StructureDefinition<GraphModel> = (() => {
       cheapestPath: (model, input, at) =>
         traceGraph(model, { type: 'cheapestPath', ...ends(input, at) }),
       readPath: (model, input, at) => traceGraph(model, { type: 'readPath', ...ends(input, at) }),
+      // Minimum spanning trees (G6)
+      prim: (model, input, at) => traceGraph(model, { type: 'prim', from: start(input, at) }),
+      kruskal: (model) => traceGraph(model, { type: 'kruskal' }),
     },
   };
 })();

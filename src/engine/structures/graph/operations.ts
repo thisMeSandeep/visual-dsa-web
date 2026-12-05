@@ -5,7 +5,7 @@
  * Caption keys: the `graph.*` keys in content/captions.ts. Edits run no code, so they have no
  * code lines. traceGraph also runs the graph topics' operations: basics.ts (neighbours, degrees,
  * adjacency list and matrix, walks), search.ts (BFS, DFS, cycles, components), topo.ts
- * (topological sort) and dijkstra.ts (shortest weighted paths).
+ * (topological sort), dijkstra.ts (shortest weighted paths) and mst.ts (minimum spanning trees).
  */
 import { config } from '@/config';
 
@@ -14,6 +14,7 @@ import type { Caption, Trace } from '../../core/types';
 import { adjacencyList, adjacencyMatrix, degrees, parts, showNeighbours, walk } from './basics';
 import { describeGraph } from './describe';
 import { cheapestPath, dijkstra, distanceTable } from './dijkstra';
+import { kruskal, prim } from './mst';
 import {
   edgeBetween,
   edgeProblem,
@@ -265,7 +266,10 @@ export type GraphOperation =
   | { type: 'dijkstra'; from: string }
   | { type: 'cheapestPath'; from: string; to: string }
   /** The cheapest path read from a finished run: the search itself isn't shown. */
-  | { type: 'readPath'; from: string; to: string };
+  | { type: 'readPath'; from: string; to: string }
+  // Minimum spanning trees (mst.ts)
+  | { type: 'prim'; from: string }
+  | { type: 'kruskal' };
 
 /** What an operation returns: an added node's label, a path, a cycle, a component count. */
 export type GraphResult = string | readonly string[] | number | undefined;
@@ -355,6 +359,10 @@ export function traceGraph(
           return cheapestPath(t, operation.from, operation.to);
         case 'readPath':
           return cheapestPath(t, operation.from, operation.to, true);
+        case 'prim':
+          return prim(t, operation.from);
+        case 'kruskal':
+          return kruskal(t);
       }
     },
   );

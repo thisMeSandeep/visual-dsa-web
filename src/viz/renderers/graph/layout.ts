@@ -14,7 +14,8 @@
  *
  * A table (../rows.ts) holds the adjacency list or matrix under the board, or Dijkstra's
  * distances beside it (meta tableSide: 'right'). Stacked rows under the board (and under a table
- * there) hold a search's visit order and queue or stack. All start at the board's left edge or to
+ * there, or under a table beside it with meta rowsBelowTable) hold a search's visit order and
+ * queue or stack, or Kruskal's sorted edges. All start at the board's left edge or to
  * its right, so the board always sits at the drawing's origin and the editor's taps map to it the
  * same way whatever else is drawn.
  */
@@ -170,7 +171,13 @@ export function layoutGraph(scene: Scene, sizes: VizSizes): GraphLayout {
   const beside = table !== undefined && meta.tableSide === 'right';
   const tableLeft = beside ? w + sizes.sceneGap : 0;
   const tableTop = beside ? 0 : h + sizes.sceneGap;
-  const below = table && !beside ? tableTop + table.height : h;
+  const below = !table
+    ? h
+    : !beside
+      ? tableTop + table.height
+      : meta.rowsBelowTable === 'yes'
+        ? Math.max(h, tableTop + table.height)
+        : h;
   const rowsBlock = measureRows(scene, sizes, cells.length);
   const rowsTop = below + sizes.sceneGap;
   const rows = [

@@ -1,0 +1,40 @@
+// Minimum spanning trees of an undirected weighted graph.
+
+function prim(graph, start)
+  inTree = { start }
+  offer = priority queue of start's edges, cheapest first // @line prim-start
+  tree = [], total = 0
+  while offer is not empty and inTree has fewer than V vertices
+    (u, v, w) = offer.popCheapest()
+    if v is in inTree then continue // @line prim-skip
+    add v to inTree // @line prim-take
+    add (u, v) to tree, total = total + w
+    for each edge (v, x, wx) with x not in inTree
+      offer.push((v, x, wx)) // @line prim-offer
+    end for
+  end while
+  return tree, total // @line prim-done
+end function
+
+function kruskal(vertices, edges)
+  for each vertex v: group[v] = v, size[v] = 1
+  tree = [], total = 0
+  for each edge (u, v, w) in edges sorted by weight // @line kru-sort
+    if tree has V - 1 edges then stop
+    a = find(u), b = find(v)
+    if a = b then continue // @line kru-skip
+    if size[a] < size[b] then swap a and b
+    group[b] = a // @line kru-take
+    size[a] = size[a] + size[b]
+    add (u, v) to tree, total = total + w
+  end for
+  return tree, total // @line kru-done
+end function
+
+// A vertex's group: follow group[] until a vertex is its own group.
+function find(v)
+  while group[v] != v
+    v = group[v]
+  end while
+  return v
+end function

@@ -743,7 +743,30 @@ describe('graph captions', () => {
       { type: 'cheapestPath', from: 'A', to: 'F' },
       { type: 'cheapestPath', from: 'A', to: 'J' },
       { type: 'readPath', from: 'A', to: 'C' },
+      { type: 'prim', from: 'A' },
+      { type: 'prim', from: 'J' },
+      { type: 'kruskal' },
     ];
+    // Minimum spanning trees: connected, so both finish (with a skip each); a star, for the longest
+    // list on offer; and one vertex on its own.
+    const network = createGraph({
+      nodes: {
+        A: [0.06, 0.5],
+        B: [0.36, 0.08],
+        C: [0.36, 0.92],
+        D: [0.66, 0.08],
+        E: [0.66, 0.92],
+        F: [0.94, 0.5],
+      },
+      edges: ['A-B:4', 'A-C:2', 'B-C:1', 'B-D:5', 'C-D:8', 'C-E:10', 'D-E:2', 'D-F:6', 'E-F:3'],
+      weighted: true,
+    });
+    const star = createGraph({
+      nodes: places,
+      edges: [...'BCDEFGHIJ'].map((label) => `A-${label}:99`),
+      weighted: true,
+    });
+    const alone = createGraph({ nodes: { A: [0.5, 0.5] }, weighted: true });
     const keys = new Set<string>();
     for (const graph of [
       ring,
@@ -759,6 +782,9 @@ describe('graph captions', () => {
       chain,
       fan,
       pair,
+      network,
+      star,
+      alone,
       createGraph(),
     ]) {
       for (const operation of operations) {
@@ -779,7 +805,7 @@ describe('graph captions', () => {
         (/^graph\.(empty|parts|neighbours|degree|list|matrix|walk|bfs|path|levels|tree|dfs|iter|cycle|comp)/.test(
           key,
         ) ||
-          /^(topo|dij)\./.test(key)) &&
+          /^(topo|dij|mst)\./.test(key)) &&
         !keys.has(key),
     );
     expect(unused).toEqual([]);

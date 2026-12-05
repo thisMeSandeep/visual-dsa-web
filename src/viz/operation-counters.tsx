@@ -24,9 +24,9 @@ export function OperationCounters({
       {shown.map((name) => (
         <span
           key={name}
-          className={
+          className={`whitespace-nowrap ${
             previous && previous[name] !== counters[name] ? 'text-signal-ink' : 'text-ink-2'
-          }
+          }`}
         >
           {name} {counters[name]}
         </span>

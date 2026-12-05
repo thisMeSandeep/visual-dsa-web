@@ -77,6 +77,11 @@ import { meta as dijkstra } from './topics/dijkstra/meta';
 import { reference as dijkstraReference } from './topics/dijkstra/reference';
 import { quiz as dijkstraQuiz } from './topics/dijkstra/quiz';
 import { sandbox as dijkstraSandbox } from './topics/dijkstra/sandbox';
+import { lesson as minimumSpanningTreeLesson } from './topics/minimum-spanning-tree/lesson';
+import { meta as minimumSpanningTree } from './topics/minimum-spanning-tree/meta';
+import { reference as minimumSpanningTreeReference } from './topics/minimum-spanning-tree/reference';
+import { quiz as minimumSpanningTreeQuiz } from './topics/minimum-spanning-tree/quiz';
+import { sandbox as minimumSpanningTreeSandbox } from './topics/minimum-spanning-tree/sandbox';
 import { lesson as bigOLesson } from './topics/big-o/lesson';
 import { meta as bigO } from './topics/big-o/meta';
 import { reference as bigOReference } from './topics/big-o/reference';
@@ -173,6 +178,7 @@ export const TOPIC_IDS = [
   'depth-first-search',
   'topological-sort',
   'dijkstra',
+  'minimum-spanning-tree',
   'binary-search',
   'bubble-sort',
   'selection-sort',
@@ -207,6 +213,7 @@ export const TOPIC_METAS: Record<TopicId, TopicMeta> = {
   'depth-first-search': depthFirstSearch,
   'topological-sort': topologicalSort,
   dijkstra,
+  'minimum-spanning-tree': minimumSpanningTree,
   'binary-search': binarySearch,
   'bubble-sort': bubbleSort,
   'selection-sort': selectionSort,
@@ -241,6 +248,7 @@ export const TOPIC_LESSONS: Partial<Record<TopicId, LessonRecipe & LessonRecipeI
   'depth-first-search': depthFirstSearchLesson,
   'topological-sort': topologicalSortLesson,
   dijkstra: dijkstraLesson,
+  'minimum-spanning-tree': minimumSpanningTreeLesson,
   'big-o': bigOLesson,
   'binary-search': binarySearchLesson,
   'bubble-sort': bubbleSortLesson,
@@ -273,6 +281,7 @@ export const TOPIC_SANDBOXES: Partial<Record<TopicId, readonly SandboxConfig[]>>
   'depth-first-search': depthFirstSearchSandbox,
   'topological-sort': topologicalSortSandbox,
   dijkstra: dijkstraSandbox,
+  'minimum-spanning-tree': minimumSpanningTreeSandbox,
   'big-o': bigOSandbox,
   'binary-search': binarySearchSandbox,
   'bubble-sort': bubbleSortSandbox,
@@ -305,6 +314,7 @@ export const TOPIC_QUIZZES: Partial<Record<TopicId, Quiz>> = {
   'depth-first-search': depthFirstSearchQuiz,
   'topological-sort': topologicalSortQuiz,
   dijkstra: dijkstraQuiz,
+  'minimum-spanning-tree': minimumSpanningTreeQuiz,
   'big-o': bigOQuiz,
   'binary-search': binarySearchQuiz,
   'bubble-sort': bubbleSortQuiz,
@@ -337,6 +347,7 @@ export const TOPIC_REFERENCES: Partial<Record<TopicId, Reference>> = {
   'depth-first-search': depthFirstSearchReference,
   'topological-sort': topologicalSortReference,
   dijkstra: dijkstraReference,
+  'minimum-spanning-tree': minimumSpanningTreeReference,
   'big-o': bigOReference,
   'binary-search': binarySearchReference,
   'bubble-sort': bubbleSortReference,

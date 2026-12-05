@@ -163,6 +163,23 @@ describe('layoutGraph', () => {
     expect(byId<BoxDrawable>(drawables, 'node-0')).toMatchObject({ x: 0, y: 0 });
   });
 
+  it('puts rows under a tall table beside the board too, when asked', () => {
+    const rows = 'ABCDEFGH'.split('').map((label) => ({
+      label,
+      cells: [{ id: `group-${label}`, value: label }],
+    }));
+    const scene = graphToScene(GRAPH, {
+      table: { rows, columns: ['group'], beside: true, rowsBelow: true },
+      rows: [{ label: 'by weight', cells: [{ id: 'sorted-0', value: 'B–C', detail: '2' }] }],
+    });
+    const { drawables, height } = layoutGraph(scene, SIZES);
+    const lastGroup = byId<BoxDrawable>(drawables, 'group-H')!;
+    const entry = byId<BoxDrawable>(drawables, 'sorted-0')!;
+    expect(lastGroup.y + lastGroup.height).toBeGreaterThan(SIZES.graphHeight);
+    expect(entry.y).toBeGreaterThan(lastGroup.y + lastGroup.height);
+    expect(height).toBeGreaterThanOrEqual(entry.y + entry.height);
+  });
+
   it('writes a node’s detail line under its label', () => {
     const scene = graphToScene(GRAPH, { details: { 'node-0': '2' } });
     expect(byId<BoxDrawable>(layoutGraph(scene, SIZES).drawables, 'node-0')?.detail).toBe('2');

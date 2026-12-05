@@ -180,6 +180,14 @@ export const GLYPHS = {
     'M5.1 16.3L10.7 7.9M10.8 10.1L10.7 7.9L8.7 8.7 M13.1 7.7L18.7 16.1M16.7 15.3L18.7 16.1L18.8 13.9',
     'M6 18L17.7 18',
   ],
+  // Four vertices joined by three edges: every vertex reached, no cycle.
+  'minimum-spanning-tree': [
+    'M5 4a2 2 0 1 1 0 4a2 2 0 1 1 0 -4z',
+    'M19 4a2 2 0 1 1 0 4a2 2 0 1 1 0 -4z',
+    'M5 16a2 2 0 1 1 0 4a2 2 0 1 1 0 -4z',
+    'M19 16a2 2 0 1 1 0 4a2 2 0 1 1 0 -4z',
+    'M7 6h10M5 8v8M7 18h10',
+  ],
   // Three linked boxes, the last one's arrow looping back round to the first.
   'circular-linked-list': [
     'M2.5 6.5h3a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z',

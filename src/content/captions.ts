@@ -869,6 +869,33 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'dij.path.back': '**{label}** came via **{via}**, so step back to it.',
   'dij.path.done': 'The cheapest path is **{path}**, with a total of **{total}**.',
 
+  // Minimum spanning trees (engine/structures/graph/mst.ts). {edge} reads A–C.
+  'mst.directed':
+    'This graph has one-way edges. A spanning tree here needs **two-way** edges, so this cannot run.',
+  'mst.unweighted':
+    'This graph has no weights, so every spanning tree costs the same. Turn **weights** on to find the cheapest.',
+  'mst.prim.start':
+    'Start the tree at **{label}**. Its edges go **on offer**, cheapest first: {list}.',
+  'mst.prim.start.alone':
+    'Start the tree at **{label}**. It has no edges, so nothing goes on offer.',
+  'mst.prim.skip':
+    '**{edge}** ({weight}) is the cheapest on offer, but both ends are in the tree already. It would make a **cycle**, so throw it away.',
+  'mst.prim.take':
+    '**{edge}** ({weight}) is the cheapest on offer, and it reaches **{label}**, which is new. Add both to the tree. Total so far: {total}.',
+  'mst.prim.offer': '{label}’s edges to vertices outside the tree go on offer: {list}.',
+  'mst.prim.pieces':
+    'Nothing is left on offer, but {list} never joined the tree. The graph is in pieces, so it has **no spanning tree**.',
+  'mst.kruskal.start':
+    'Sort all {count} edges by weight, cheapest first. Each vertex starts in a **group** of its own.',
+  'mst.kruskal.skip':
+    'Next is **{edge}** ({weight}). {a} and {b} are both in group {groupA}, so they are joined already. It would make a **cycle**: skip it.',
+  'mst.kruskal.take':
+    'Next is **{edge}** ({weight}). {a} is in group {groupA}, {b} in group {groupB}: not joined yet, so take it. Group {join} joins group {keep}. Total: {total}.',
+  'mst.kruskal.pieces':
+    'Every edge has been tried, but {groups} groups are left. The graph is in pieces, so this is a **spanning forest**: one tree per piece, weighing {total}.',
+  'mst.done':
+    'Every vertex is joined. These {count} edges weigh **{total}** in all, the least possible: the **minimum spanning tree**.',
+
   // Circular linked list (engine/structures/linked-list/circular.ts)
   'circ.first':
     'The list was empty, so **{value}** is the only node. Its next pointer points back at **itself**.',

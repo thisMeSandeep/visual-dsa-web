@@ -20,6 +20,11 @@ export type GraphTable = Readonly<{
   rows: readonly GraphRow[];
   columns?: readonly string[];
   beside?: boolean;
+  /**
+   * With a table beside the board, stacked rows go under the table too, not just under the
+   * board: for rows wide enough to run under a tall table (Kruskal's sorted edges).
+   */
+  rowsBelow?: boolean;
 }>;
 
 /** Per-step highlights for a graph scene. */
@@ -105,6 +110,7 @@ export function graphToScene(model: GraphModel, annotations: GraphAnnotations = 
       ...(table ? { table: table.rows.map((row) => row.label).join('|') } : {}),
       ...(columns && columns.length > 0 ? { columns: columns.join('|') } : {}),
       ...(table?.beside ? { tableSide: 'right' } : {}),
+      ...(table?.beside && table.rowsBelow ? { rowsBelowTable: 'yes' } : {}),
     },
   };
 }

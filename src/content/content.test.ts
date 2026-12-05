@@ -38,6 +38,7 @@ describe('registered content', () => {
       'depth-first-search',
       'topological-sort',
       'dijkstra',
+      'minimum-spanning-tree',
       'binary-search',
       'bubble-sort',
       'selection-sort',
