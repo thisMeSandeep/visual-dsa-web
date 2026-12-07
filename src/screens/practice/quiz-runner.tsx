@@ -1,10 +1,12 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 
 import { BackLink } from '@/components/back-link';
 import { Button } from '@/components/button';
 import { FeedbackPanel } from '@/components/feedback-panel';
+import { Icon } from '@/components/icon';
 import { OptionTile, type OptionLayout, type OptionState } from '@/components/option-tile';
 import { SegmentedProgress } from '@/components/progress-bar';
 import { config } from '@/config';
@@ -91,8 +93,8 @@ export function QuizRunner({ title, items, closeHref, onAnswer, onFinish }: Quiz
     return (
       <Results
         title={title}
+        items={items}
         correct={session.correct}
-        total={questions.length}
         missed={session.missed}
         closeHref={closeHref}
         onAgain={() => setSession(startQuiz(questions))}
@@ -172,49 +174,104 @@ export function QuizRunner({ title, items, closeHref, onAnswer, onFinish }: Quiz
   );
 }
 
+/**
+ * The end of a run: the score as the serif headline, a strip with one mark per question (green
+ * right, red missed, in order), then the missed questions as rows that open the lesson at their
+ * chapter. The main action is Try again after a miss, Done after a perfect run. Back stays in the
+ * top bar, as during the quiz.
+ */
 function Results({
   title,
+  items,
   correct,
-  total,
   missed,
   closeHref,
   onAgain,
 }: {
   title: string;
+  items: readonly QuizItem[];
   correct: number;
-  total: number;
   missed: readonly Question[];
   closeHref: string;
   onAgain: () => void;
 }) {
+  const total = items.length;
+  const perfect = missed.length === 0;
+  const missedIds = new Set(missed.map((question) => question.id));
+  const missedItems = items.filter((item) => missedIds.has(item.question.id));
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-prose flex-col gap-8 bg-background px-6 py-12 text-ink">
-      <div className="flex flex-col gap-2">
-        <p className="text-label text-muted">{title}</p>
-        <h1 className="text-title">{correct === total ? 'All correct' : 'Quiz done'}</h1>
-        <p className="font-mono text-value-xl font-bold tabular-nums">
-          {correct} / {total}
-          <span className="sr-only"> correct</span>
-        </p>
-      </div>
-      {missed.length > 0 ? (
-        <section aria-labelledby="missed" className="flex flex-col gap-3">
-          <h2 id="missed" className="text-headline">
-            On your revise list
-          </h2>
-          <ul className="flex list-disc flex-col gap-2 pl-5 text-body text-ink-2">
-            {missed.map((question) => (
-              <li key={question.id}>{question.prompt}</li>
+    <div className="flex min-h-dvh flex-col bg-background text-ink">
+      <header className="flex h-top-bar shrink-0 items-center border-b-hairline border-line px-2">
+        <BackLink fallback={closeHref} />
+      </header>
+      <main className="mx-auto flex w-full max-w-prose flex-1 flex-col gap-10 px-6 pt-12 pb-safe-bottom md:pt-16">
+        <div className="flex flex-col gap-4">
+          <p className="text-body-sm font-medium text-mode-practice-ink">{title}</p>
+          <h1 className="font-serif text-masthead-sm text-balance">
+            {perfect ? `All ${total} right` : `${correct} of ${total} right`}
+          </h1>
+          <ol aria-hidden className="flex gap-1">
+            {items.map((item) => (
+              <li
+                key={item.question.id}
+                className={`h-1.5 flex-1 rounded-full ${missedIds.has(item.question.id) ? 'bg-danger' : 'bg-success'}`}
+              />
             ))}
-          </ul>
-        </section>
-      ) : (
-        <p className="text-body text-ink-2">Nothing to revise from this run.</p>
-      )}
-      <div className="flex flex-wrap gap-3">
-        <Button label="Done" href={closeHref} />
-        <Button label="Try again" variant="tinted" onClick={onAgain} />
-      </div>
-    </main>
+          </ol>
+          <p className="font-mono text-index text-muted tabular-nums">
+            {correct} / {total}
+            <span className="sr-only"> correct</span>
+          </p>
+        </div>
+        {perfect ? (
+          <p className="text-body text-pretty text-ink-2">
+            Nothing to revise from this run. Try another topic, or come back to this one later to
+            keep it fresh.
+          </p>
+        ) : (
+          <section aria-labelledby="missed" className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1">
+              <h2 id="missed" className="font-serif text-title">
+                On your revise list
+              </h2>
+              <p className="text-body-sm text-pretty text-ink-2">
+                They come back on Practice until you get them right. Open one to see it in the
+                lesson.
+              </p>
+            </div>
+            <ul className="flex flex-col border-t-hairline border-line">
+              {missedItems.map((item) => (
+                <li key={item.question.id} className="border-b-hairline border-line">
+                  <Link
+                    href={lessonHref(item)}
+                    className="tint group flex min-h-touch items-start gap-4 rounded-sm px-2 py-3.5"
+                  >
+                    <span className="flex-1 text-body text-pretty text-ink">
+                      {item.question.prompt}
+                    </span>
+                    <span className="mt-0.5 shrink-0 text-muted group-hover:text-ink">
+                      <Icon name="go" size="sm" label="See in lesson" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <div className="flex flex-wrap gap-3">
+          {perfect ? (
+            <>
+              <Button label="Done" size="lg" href={closeHref} />
+              <Button label="Try again" variant="secondary" size="lg" onClick={onAgain} />
+            </>
+          ) : (
+            <>
+              <Button label="Try again" size="lg" onClick={onAgain} />
+              <Button label="Done" variant="secondary" size="lg" href={closeHref} />
+            </>
+          )}
+        </div>
+      </main>
+    </div>
   );
 }

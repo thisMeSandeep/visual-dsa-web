@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 
+import { BackLink } from '@/components/back-link';
 import { Button } from '@/components/button';
 import { isTopicId, TOPIC_QUIZZES } from '@/content/registry';
 import { useMounted } from '@/hooks/use-mounted';
@@ -33,17 +34,20 @@ function Revise() {
   const [items] = useState(reviseItems);
   if (items.length === 0) {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-prose flex-col justify-center gap-6 px-6 text-ink">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-title">Nothing to revise</h1>
-          <p className="text-body text-ink-2">
-            Questions you miss in a quiz land here, ready to try again.
-          </p>
-        </div>
-        <div>
-          <Button label="Back to Practice" href="/practice" />
-        </div>
-      </main>
+      <div className="flex min-h-dvh flex-col bg-background text-ink">
+        <header className="flex h-top-bar shrink-0 items-center border-b-hairline border-line px-2">
+          <BackLink fallback="/practice" />
+        </header>
+        <main className="mx-auto flex w-full max-w-prose flex-1 flex-col items-start gap-8 px-6 pt-12 md:pt-16">
+          <div className="flex flex-col gap-4">
+            <h1 className="font-serif text-masthead-sm text-balance">Nothing to revise</h1>
+            <p className="text-body text-pretty text-ink-2 md:text-caption">
+              Questions you miss in a quiz land here, ready to try again.
+            </p>
+          </div>
+          <Button label="Back to Practice" size="lg" href="/practice" />
+        </main>
+      </div>
     );
   }
   const { recordAnswer } = useProgress.getState();
