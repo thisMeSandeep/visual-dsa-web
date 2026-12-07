@@ -29,7 +29,7 @@ export function TileRow({ items, toneAt, animate }: TileRowProps) {
             duration: config.home.preview.swapSeconds,
             ease: config.motion.canvas.moveEasing,
           }}
-          className={`flex aspect-square items-center justify-center rounded-xl border-control text-value-xl font-bold tabular-nums transition-colors duration-press ${toneAt(position)}`}
+          className={`flex aspect-square items-center justify-center rounded-xl border-control font-mono text-value-lg font-medium tabular-nums transition-colors duration-press sm:text-value-xl ${toneAt(position)}`}
         >
           {item.value}
         </motion.li>

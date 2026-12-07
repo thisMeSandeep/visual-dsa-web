@@ -18,16 +18,15 @@ export function HeroActions({ first }: { first: TopicMeta }) {
   const last = mounted && lastId ? getTopicMeta(lastId) : undefined;
   const topic = last ?? first;
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-wrap items-center justify-center gap-3">
       <Button
         label={last ? `Continue ${last.title}` : `Start with ${first.title}`}
         href={`/topic/${topic.id}/learn`}
-        variant="light"
         size="lg"
         icon="play"
         iconWeight="fill"
       />
-      <Button label="Try a quiz" href="/practice" variant="glass" size="lg" icon="practice" />
+      <Button label="Try a quiz" href="/practice" variant="secondary" size="lg" />
       <TourButton />
     </div>
   );

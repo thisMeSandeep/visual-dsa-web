@@ -39,9 +39,9 @@ export function StepProgress({ topics }: { topics: readonly TopicMeta[] }) {
   const begun = state !== undefined && (state.chaptersDone > 0 || state.started > 0);
   if (!begun) return <p className="shrink-0 text-label text-muted">{plural(topics.length)}</p>;
   return (
-    <div className="flex shrink-0 items-center gap-3">
-      <ProgressBar value={state.chaptersDone / state.chapters} className="w-32" />
-      <p className="text-label text-muted">
+    <div className="flex w-full items-center gap-3">
+      <ProgressBar value={state.chaptersDone / state.chapters} className="max-w-32 flex-1" />
+      <p className="shrink-0 text-label whitespace-nowrap text-muted">
         {state.done} of {plural(topics.length)} done
       </p>
     </div>

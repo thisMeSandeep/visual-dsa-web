@@ -19,8 +19,8 @@ const TourPlayer = dynamic(loadTourPlayer, {
 const preload = () => void loadTourPlayer();
 
 /**
- * Home hero's "Watch the tour": a quiet third action beside the two pills, a glass disc with a
- * play mark and the words, which opens the promo video in a dialog.
+ * Home hero's "Watch the tour": a quiet third action beside the two pills, an outlined disc with
+ * a play mark and the words, which opens the promo video in a dialog.
  */
 export function TourButton() {
   return (
@@ -32,9 +32,9 @@ export function TourButton() {
           type="button"
           onPointerEnter={preload}
           onFocus={preload}
-          className="pressable tint inline-flex h-12 items-center gap-3 rounded-full pr-4 text-body font-medium text-on-image focus-visible:outline-on-image"
+          className="pressable tint inline-flex h-12 items-center gap-3 rounded-full pr-4 pl-1 text-body font-medium text-ink"
         >
-          <span className="glass flex size-10 items-center justify-center rounded-full border-hairline border-glass-line">
+          <span className="flex size-10 items-center justify-center rounded-full border-hairline border-line-input/40">
             <Icon name="play" size="xs" weight="fill" />
           </span>
           Watch the tour

@@ -4,7 +4,6 @@ import Link from 'next/link';
 
 import { ProgressBar } from '@/components/progress-bar';
 import { TopicArt } from '@/components/topic-art';
-import { CATEGORY_SOFT_CLASS } from '@/components/topic-glyph';
 import { config } from '@/config';
 import { TOPICS } from '@/content/registry';
 import type { TopicMeta } from '@/content/schema';
@@ -57,7 +56,7 @@ export function ContinueRow() {
 
   return (
     <section aria-labelledby="continue" className="flex flex-col gap-5">
-      <h2 id="continue" className="text-headline">
+      <h2 id="continue" className="font-serif text-title">
         {started.length > 0 ? 'Pick up where you left off' : 'Up next'}
       </h2>
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -82,11 +81,9 @@ function ContinueCard({ item }: { item: Item }) {
           ? `Continue ${topic.title}, ${item.done} of ${item.total} chapters done`
           : `Up next: ${topic.title}`
       }
-      className="flex h-full items-center gap-4 rounded-xl border-hairline border-line bg-surface-raised p-3 transition duration-press hover:-translate-y-0.5 hover:border-line-strong"
+      className="pressable tint flex h-full items-center gap-4 rounded-xl border-hairline border-line bg-surface-raised p-3 hover:border-line-strong"
     >
-      <div
-        className={`aspect-8/5 w-28 shrink-0 rounded-lg p-1.5 ${CATEGORY_SOFT_CLASS[topic.category]}`}
-      >
+      <div className="aspect-8/5 w-28 shrink-0 rounded-lg bg-background p-1.5">
         <TopicArt topicId={topic.id} category={topic.category} glyph={topic.glyph} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -102,8 +99,9 @@ function ContinueCard({ item }: { item: Item }) {
             </span>
           </>
         ) : (
-          <span className="text-label text-primary">
-            Up next · {chapterCount(topic.chapters.length)}
+          <span className="flex gap-2 text-label">
+            <span className="font-medium text-primary">Up next</span>
+            <span className="text-muted">{chapterCount(topic.chapters.length)}</span>
           </span>
         )}
       </div>

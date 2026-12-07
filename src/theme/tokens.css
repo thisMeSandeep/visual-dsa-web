@@ -98,6 +98,21 @@
   --color-glass-line: rgba(255, 255, 255, 0.42);
   --color-hero-sky: #1f6fe5;
 
+  /* Home's hero (paper): a cool green-grey paper, two soft hazes drifting over it (hero-mist,
+     section 7), and the sheet the live preview sits on. */
+  --color-hero-paper: #f3f5f1;
+  --color-hero-haze: #e1e8f0;
+  --color-hero-haze-2: #e4ebe2;
+
+  /* The site footer: a charcoal band in both themes, so every page ends on a definite close.
+     Text, quieter text, the tiles' and rules' hairlines. */
+  --color-footer: #1a1c20;
+  --color-footer-ink: #f2f2f2;
+  --color-footer-ink-2: #c3c6cc;
+  --color-footer-muted: #9095a0;
+  --color-footer-line: rgba(242, 242, 242, 0.14);
+  --color-footer-line-strong: rgba(242, 242, 242, 0.28);
+
   /* Code syntax (code panel only). Plain code uses ink. */
   --color-code-keyword: #6a3fb0;
   --color-code-name: #1f5f9e;
@@ -220,6 +235,17 @@
     --color-glass-strong: rgba(255, 255, 255, 0.24);
     --color-glass-line: rgba(255, 255, 255, 0.36);
     --color-hero-sky: #174fa6;
+
+    --color-hero-paper: #151716;
+    --color-hero-haze: #1b2230;
+    --color-hero-haze-2: #18221c;
+
+    --color-footer: #101113; /* a step below the page, so it still reads as the end */
+    --color-footer-ink: #f2f2f2;
+    --color-footer-ink-2: #c3c6cc;
+    --color-footer-muted: #8d929c;
+    --color-footer-line: rgba(242, 242, 242, 0.12);
+    --color-footer-line-strong: rgba(242, 242, 242, 0.24);
 
     /* Code syntax */
     --color-code-keyword: #c3a6ff;
@@ -345,6 +371,9 @@
   ); /* bottom padding that clears a phone's home indicator */
   --spacing-share-card-w: 37.5rem; /* share images: 1200 × 630 captured at 2× (config.site.shareImage) */
   --spacing-share-card-h: 19.6875rem;
+  --container-masthead: 17ch; /* Home's headline: three lines at full size */
+  --container-sheet: 57.5rem; /* the sheet under Home's headline that holds the live preview */
+  --container-tile-row: 28rem; /* the preview's row of six tiles: about 64px each */
   --container-content: 72rem; /* widest reading column: Home's grid, Practice, Settings */
   --container-prose: 40rem; /* running text: summaries, reference sheets */
   --container-dialog: 32rem; /* centred dialogs */
@@ -356,6 +385,7 @@
 
   /* Breakpoints (Plan.md §4.1): narrow below md, medium md–lg, wide lg and up */
   --breakpoint-*: initial;
+  --breakpoint-xs: 22.5rem; /* 360px: below it the nav shows the mark without the wordmark */
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
@@ -367,12 +397,16 @@
   --radius-md: 8px; /* buttons, inputs, chapter rows, context blocks */
   --radius-lg: 10px; /* quiz tiles, panels inside a page */
   --radius-xl: 14px; /* cards and dialogs */
+  --radius-sheet: 22px; /* the sheet holding Home's live preview: softer than a card */
   --radius-full: 9999px; /* pills */
   --radius-track: 26px; /* a segmented control that may wrap: a pill while on one row (44px options + 4px inset) */
 
-  /* Font roles: Schibsted Grotesk and JetBrains Mono, loaded in src/theme/fonts.ts (font-sans, font-mono). */
+  /* Font roles: Schibsted Grotesk, Newsreader and JetBrains Mono, loaded in src/theme/fonts.ts
+     (font-sans, font-serif, font-mono). */
   --font-*: initial;
   --font-sans: var(--font-family-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Newsreader: Home's headline, the wordmark and the preview's margin notes. Nowhere else. */
+  --font-serif: var(--font-family-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-family-mono), ui-monospace, monospace;
 
   /* The sans is a variable font (400–900); these are the only weights the site uses. The mono
@@ -392,6 +426,23 @@
   --text-hero--line-height: 3.5rem;
   --text-hero--letter-spacing: -0.035em;
   --text-hero--font-weight: 500;
+
+  /* Home's headline in the serif: a display size that carries the page, set solid (line height
+     1) because Newsreader's ascenders and descenders are short. masthead-sm is a phone's. */
+  --text-masthead: 4.75rem; /* 76px, md and up */
+  --text-masthead--line-height: 4.75rem;
+  --text-masthead--letter-spacing: -0.025em;
+  --text-masthead--font-weight: 500;
+  --text-masthead-sm: 2.75rem; /* 44px */
+  --text-masthead-sm--line-height: 3rem;
+  --text-masthead-sm--letter-spacing: -0.02em;
+  --text-masthead-sm--font-weight: 500;
+
+  /* "Visual DSA" beside the mark, in the serif (nav and footer). */
+  --text-wordmark: 1.375rem; /* 22px */
+  --text-wordmark--line-height: 1.75rem;
+  --text-wordmark--letter-spacing: -0.01em;
+  --text-wordmark--font-weight: 500;
 
   /* Home's headline wraps to two lines or more, so it gets more room between them than the
      one-line titles that share its size (leading-headline: 1.2 × the size). */
@@ -634,9 +685,6 @@
     --duration-panel-out: 200ms;
     --duration-dock: 250ms; /* the code panel opening beside or under the canvas */
     --duration-slide: 380ms; /* the chosen-option pill of a segmented control or tab list */
-    --duration-reveal: 320ms; /* a nav link's name sliding out beside its icon */
-    --motion-reveal-offset: -0.5rem; /* the name starts this far back, behind the icon */
-    --motion-reveal-blur: 2px; /* and slightly out of focus */
     --motion-panel-offset: 100%; /* side panels and bottom sheets slide in from off screen */
     --motion-dialog-scale: 0.96; /* centred dialogs grow from this */
 
@@ -657,9 +705,6 @@
     --motion-dialog-scale: 1;
     --duration-dock: 0ms;
     --duration-slide: 0ms;
-    --duration-reveal: 0ms;
-    --motion-reveal-offset: 0rem;
-    --motion-reveal-blur: 0px;
   }
 }
 
@@ -754,44 +799,94 @@
   pointer-events: none;
 }
 
-/* The site nav's links are icons; a link's name slides out beside its icon on hover or keyboard
-   focus, and stays out on the current page. nav-reveal goes on the name's wrapper, a direct child
-   of the link: the wrapper's one column grows from 0fr to 1fr (an animatable "auto" width) while
-   the name fades in from behind the icon. The name is always in the DOM, so it stays the link's
-   accessible name. */
-@utility nav-reveal {
-  display: grid;
-  grid-template-columns: 0fr;
-  transition: grid-template-columns var(--duration-reveal) var(--ease-out-strong);
+/* Home's paper hero. hero-mist: the paper with two soft hazes over it, fading to the page's
+   background at its foot, so the topic list below starts on the plain page. */
+@utility hero-mist {
+  background-color: var(--color-hero-paper);
+  background-image:
+    linear-gradient(180deg, transparent 72%, var(--color-background)),
+    radial-gradient(60% 50% at 20% 12%, var(--color-hero-haze), transparent 70%),
+    radial-gradient(45% 45% at 86% 28%, var(--color-hero-haze-2), transparent 70%);
+}
+
+/* The hero's floating fragments: six of the site's own structures drawn in their category's
+   colour, out of focus at different depths, so the paper has a foreground and a distance. Wide
+   screens only (the component hides them below lg); placed by order. */
+@utility hero-fragments {
   & > * {
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateX(var(--motion-reveal-offset));
-    filter: blur(var(--motion-reveal-blur));
-    transition-property: opacity, transform, filter;
-    transition-duration: var(--duration-reveal);
-    transition-timing-function: var(--ease-out-strong);
+    position: absolute;
   }
-  :is(:focus-visible, [aria-current='page']) > & {
-    grid-template-columns: 1fr;
-    & > * {
-      opacity: 1;
-      transform: none;
-      filter: none;
-    }
+  & > :nth-child(1) {
+    left: 5%;
+    top: 7rem;
+    filter: blur(6px);
+    opacity: 0.45;
+    rotate: -8deg;
   }
-  @media (hover: hover) {
-    :hover > & {
-      grid-template-columns: 1fr;
-      & > * {
-        opacity: 1;
-        transform: none;
-        filter: none;
-      }
-    }
+  & > :nth-child(2) {
+    left: 11%;
+    top: 25rem;
+    filter: blur(2.5px);
+    opacity: 0.55;
+    rotate: 6deg;
   }
+  & > :nth-child(3) {
+    right: 7%;
+    top: 6rem;
+    filter: blur(3.5px);
+    opacity: 0.5;
+    rotate: 9deg;
+  }
+  & > :nth-child(4) {
+    right: 10%;
+    top: 24rem;
+    filter: blur(7px);
+    opacity: 0.4;
+    rotate: -5deg;
+  }
+  & > :nth-child(5) {
+    left: 1%;
+    top: 42rem;
+    filter: blur(10px);
+    opacity: 0.35;
+  }
+  & > :nth-child(6) {
+    right: 3%;
+    top: 41rem;
+    filter: blur(5px);
+    opacity: 0.4;
+    rotate: 12deg;
+  }
+}
+
+/* On Home the top bar lies see-through over the hero's paper and turns solid as the page scrolls
+   its first top-bar's height (a scroll-driven animation: no script). A browser without scroll
+   timelines keeps the bar solid. */
+@keyframes top-bar-solid {
+  from {
+    background-color: transparent;
+    border-color: transparent;
+  }
+}
+@utility over-hero {
+  @supports (animation-timeline: scroll()) {
+    animation: top-bar-solid linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 var(--spacing-top-bar);
+  }
+}
+
+/* The footer's signature: "VISUAL DSA" as a row of array tiles, like letterpress blocks. The row
+   is a size container, so tiles, letters and corners scale with its width on every screen. */
+@utility footer-tiles {
+  container-type: inline-size;
+}
+@utility footer-tile {
+  border-radius: 1.4cqi;
+  font-size: 6.4cqi;
+  line-height: 1;
+  /* The serif's capitals sit above the middle of their line box; this sets them optically centred. */
+  padding-top: 1.5cqi;
 }
 
 /* Home's tour video: Video.js's Neutral skin, branded through its public custom properties

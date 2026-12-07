@@ -22,10 +22,22 @@ export const pwa = {
   shortName: 'Visual DSA',
   /** Opens like an app, without the browser's address bar. */
   display: 'standalone',
-  /** Manifest icons (public/icons/), drawn from the tab icon; maskable ones fill their square. */
+  /**
+   * Manifest icons (public/icons/), drawn by `bun run app-icons`; maskable ones fill their square
+   * and keep the mark inside the safe zone.
+   */
   icons: [
     { src: '/icons/icon-192.png', size: 192, purpose: 'any' },
     { src: '/icons/icon-512.png', size: 512, purpose: 'any' },
     { src: '/icons/maskable-512.png', size: 512, purpose: 'maskable' },
   ],
+  /** The other icons `bun run app-icons` draws (src/app/, picked up by Next.js by file name). */
+  appIcons: {
+    /** The sizes packed into favicon.ico for browser tabs and bookmarks. */
+    favicon: [16, 32, 48],
+    /** icon.png: the large tab and search-result icon. */
+    icon: 1024,
+    /** apple-icon.png: iOS's home-screen icon, square (iOS rounds the corners itself). */
+    apple: 180,
+  },
 } as const;

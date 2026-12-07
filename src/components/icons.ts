@@ -25,6 +25,7 @@ import { CaretLeftIcon } from '@phosphor-icons/react/dist/ssr/CaretLeft';
 import { CaretRightIcon } from '@phosphor-icons/react/dist/ssr/CaretRight';
 import { ChartLineUpIcon } from '@phosphor-icons/react/dist/ssr/ChartLineUp';
 import { CheckIcon } from '@phosphor-icons/react/dist/ssr/Check';
+import { CheckCircleIcon } from '@phosphor-icons/react/dist/ssr/CheckCircle';
 import { CodeIcon } from '@phosphor-icons/react/dist/ssr/Code';
 import { CopyIcon } from '@phosphor-icons/react/dist/ssr/Copy';
 import { KeyboardIcon } from '@phosphor-icons/react/dist/ssr/Keyboard';
@@ -105,6 +106,8 @@ export const ICONS = {
   bookmark: BookmarkSimpleIcon,
   streak: FlameIcon,
   done: CheckIcon,
+  /** A promise kept, in a round seal (Home's "Free forever"). */
+  included: CheckCircleIcon,
   incorrect: XIcon,
   predict: LightbulbIcon,
 } as const;

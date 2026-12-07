@@ -1,9 +1,5 @@
-// TRIAL (pictures off): restore these with the commented blocks below.
-// import Image from 'next/image';
-
-// import heroMeadow from '@/assets/images/hero-meadow.webp';
-import { Sparkle, Squiggle } from '@/components/hand-drawn';
 import { Icon } from '@/components/icon';
+// TRIAL (pictures off): restore this with the commented blocks below.
 // import { OverMeadow } from '@/components/meadow-backdrop';
 import { CATEGORY_TEXT_CLASS } from '@/components/topic-glyph';
 import { CATEGORY_BLURBS, CATEGORY_LABELS } from '@/content/schema';
@@ -12,117 +8,115 @@ import { TOPICS, topicsByCategory } from '@/content/registry';
 import { ContinueRow } from './continue-row';
 import { HeroActions } from './hero-actions';
 import { HeroBubbleSort } from './hero-bubble-sort';
+import { HeroFragments } from './hero-fragments';
 import { HomeTopicCard } from './home-topic-card';
 import { StepProgress } from './path-progress';
 
 /**
- * Home (F-101): a full-screen hero over a pixel-art meadow, the nav laid on it, with a bubble
- * sort playing beside the headline; then every topic grouped by category. Prerendered; the sort,
- * the resume button and the cards' status lines come alive after load.
+ * Home (F-101): a paper hero under a see-through nav, the serif headline centred over a live
+ * bubble sort on a sheet with notes in its margin; then every topic grouped by category.
+ * Prerendered; the sort, the resume button and the cards' status lines come alive after load.
  */
 export function HomeScreen() {
   const groups = topicsByCategory();
   return (
     <>
-      {/* Pulled up under the sticky top bar, which is see-through while it's over the picture. */}
+      {/* Pulled up under the top bar, which is see-through over the paper until the page scrolls. */}
       <section
         id="home-hero"
         aria-labelledby="home-title"
-        className="flex min-h-hero flex-col p-2 text-on-image"
+        className="hero-mist relative isolate -mt-top-bar overflow-hidden px-4 pt-top-bar sm:px-6"
       >
-        {/* The hero is a blue panel with slightly rounded corners, inset from the window's edges. */}
-        <div className="relative isolate flex flex-1 flex-col overflow-hidden rounded-xl bg-hero-sky">
-          {/* TRIAL (pictures off): the hero's meadow and its scrim.
-        <Image
-          src={heroMeadow}
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          className="hero-image -z-20 object-cover object-right-bottom md:object-bottom"
-        />
-        <div aria-hidden className="hero-scrim absolute inset-0 -z-10" />
-        */}
-          <div className="mx-auto grid w-full max-w-content flex-1 content-center items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-12">
-            <div className="flex flex-col gap-5 lg:col-span-7">
-              {/* The price, said up front. The margin keeps the heading's sparkle clear of it. */}
-              <p className="glass flex min-h-touch items-center gap-2 self-start rounded-full border-hairline border-glass-line px-4 text-label font-medium text-on-image md:mb-4">
-                <Icon name="done" size="xs" tone="hero-highlight" />
-                Completely free, forever
-              </p>
-              <h1
-                id="home-title"
-                className="relative text-display leading-headline font-bold text-balance md:text-hero md:leading-headline"
-              >
-                <Sparkle className="absolute -top-7 -left-6 hidden size-8 text-hero-highlight md:block" />
-                Learn data structures and algorithms,{' '}
-                <span className="relative inline-block text-hero-highlight">
-                  step by step
-                  <Squiggle className="absolute inset-x-0 -bottom-1.5 h-3 w-full" />
-                </span>
-              </h1>
-              <p className="max-w-prose text-body text-pretty md:text-caption">
-                Each lesson shows how a data structure or algorithm works, one step at a time, with
-                a clear explanation of every move. There are {TOPICS.length} topics, from arrays to
-                Dynamic Programming.
-              </p>
-              <div className="pt-3">
-                <HeroActions first={TOPICS[0]!} />
-              </div>
-            </div>
-            <div className="lg:col-span-5">
-              <HeroBubbleSort />
-            </div>
-          </div>
-          <a
-            href="#topics"
-            className="glass mx-auto mb-28 flex min-h-touch items-center gap-2 rounded-full border-hairline border-glass-line px-4 text-label font-medium text-on-image focus-visible:outline-on-image"
+        <HeroFragments />
+        <div className="mx-auto flex max-w-content flex-col items-center pt-10 text-center md:pt-14">
+          {/* The price, said up front. */}
+          <p className="flex min-h-9 items-center gap-2 rounded-full border-hairline border-line-strong bg-surface-raised/60 py-1 pr-4 pl-2 text-body-sm text-ink-2">
+            <Icon name="included" size="sm" weight="fill" tone="success" />
+            Free forever, no account needed
+          </p>
+          <h1
+            id="home-title"
+            className="mt-6 max-w-masthead font-serif text-masthead-sm text-balance md:text-masthead"
           >
-            <Icon name="down" size="xs" />
-            See all {TOPICS.length} topics
-          </a>
+            Learn data structures and algorithms, step by step.
+          </h1>
+          <p className="mt-5 max-w-prose text-body text-pretty text-ink-2 md:text-caption">
+            Every lesson is an animation you can pause, rewind and replay, with a plain explanation
+            of each move. {TOPICS.length} topics, from arrays to dynamic programming.
+          </p>
+          <div className="mt-8">
+            <HeroActions first={TOPICS[0]!} />
+          </div>
         </div>
+        <div className="mx-auto mt-12 max-w-sheet md:mt-14">
+          <HeroBubbleSort />
+        </div>
+        <a
+          href="#topics"
+          className="mx-auto mt-8 mb-4 flex min-h-touch w-fit items-center gap-2 rounded-full px-4 text-body-sm font-medium text-ink-2 hover:text-ink"
+        >
+          <Icon name="down" size="xs" />
+          See all {TOPICS.length} topics
+        </a>
       </section>
       {/* The meadow carries on from the hero's path, and stays put while the list scrolls. */}
       {/* TRIAL (pictures off): the topic list without the pastel meadow behind it.
       <OverMeadow id="topics" className="hero-overlap scroll-mt-top-bar"> */}
       <div id="topics" className="scroll-mt-top-bar">
-        <div className="mx-auto flex w-full max-w-content flex-col gap-16 px-6 pt-14 pb-16 sm:px-10 md:pt-20 md:pb-24">
+        <div className="mx-auto flex w-full max-w-content flex-col gap-14 px-4 pt-14 pb-16 sm:px-6 md:pt-20 md:pb-24">
           <ContinueRow />
-          {/* The learning path: the categories in curriculum order. Each one's name, blurb and
-              progress sit above its topics, so the grid gets the full width. */}
-          <ol aria-label="Learning path" className="flex flex-col gap-16 md:gap-20">
-            {groups.map(({ category, topics }) => (
-              <li key={category}>
-                <section aria-labelledby={`category-${category}`} className="flex flex-col gap-6">
-                  <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
-                    <div className="flex flex-col gap-2">
-                      <h2
-                        id={`category-${category}`}
-                        className="flex scroll-mt-24 items-center gap-2.5 text-headline"
-                      >
+          <section aria-labelledby="path-title" className="flex flex-col gap-8 md:gap-10">
+            <header className="flex flex-col gap-3">
+              <h2 id="path-title" className="font-serif text-title md:text-display">
+                The learning path
+              </h2>
+              <p className="max-w-prose text-body text-pretty text-ink-2">
+                {TOPICS.length} topics in {groups.length} parts, from how an algorithm&rsquo;s cost
+                is measured to dynamic programming. Each part builds on the one before, and every
+                topic stands on its own.
+              </p>
+            </header>
+            {/* The categories in curriculum order. On wide screens each one's name, blurb and
+                progress stay pinned on the left while its topics scroll past on the right. */}
+            <ol aria-label="Learning path" className="flex flex-col">
+              {groups.map(({ category, topics }) => (
+                <li key={category} className="border-t-hairline border-line py-10 md:py-12">
+                  <section
+                    aria-labelledby={`category-${category}`}
+                    className="grid gap-6 lg:grid-cols-12 lg:gap-10"
+                  >
+                    <header className="flex flex-col gap-3 lg:sticky lg:top-24 lg:col-span-3 lg:self-start">
+                      {/* The icon beside the name, or above it in the pinned column. */}
+                      <div className="flex items-center gap-3 lg:flex-col lg:items-start">
                         <span className={CATEGORY_TEXT_CLASS[category]}>
                           <Icon name={`cat-${category}`} size="md" weight="duotone" />
                         </span>
-                        {CATEGORY_LABELS[category]}
-                      </h2>
+                        <h3
+                          id={`category-${category}`}
+                          className="scroll-mt-24 font-serif text-title"
+                        >
+                          {CATEGORY_LABELS[category]}
+                        </h3>
+                      </div>
                       <p className="max-w-prose text-body-sm text-pretty text-ink-2">
                         {CATEGORY_BLURBS[category]}
                       </p>
-                    </div>
-                    <StepProgress topics={topics} />
-                  </header>
-                  <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-                    {topics.map((topic) => (
-                      <li key={topic.id}>
-                        <HomeTopicCard topic={topic} />
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              </li>
-            ))}
-          </ol>
+                      <StepProgress topics={topics} />
+                    </header>
+                    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:col-span-9">
+                      {/* A part with one topic gets one wide card (drawing beside the text),
+                          rather than one narrow card beside two empty columns. */}
+                      {topics.map((topic) => (
+                        <li key={topic.id} className={topics.length === 1 ? 'md:col-span-2' : ''}>
+                          <HomeTopicCard topic={topic} wide={topics.length === 1} />
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                </li>
+              ))}
+            </ol>
+          </section>
         </div>
       </div>
       {/* </OverMeadow> */}

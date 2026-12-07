@@ -31,11 +31,11 @@ The mobile app's `docs/VISUAL-SPEC.md` (the look) and `docs/ALGORITHM-CATALOG.md
 8. **Static export.** `next.config.ts` builds with `output: 'export'`. No middleware, server actions or request-time rendering. `cacheComponents` and `partialPrefetching` stay off, because static export doesn't support them. Dynamic routes need `generateStaticParams`, and `useSearchParams` needs a `<Suspense>` boundary.
 9. **Don't trust memory for library APIs.** Read the docs bundled in `node_modules/next/dist/docs/` for Next.js, and the current docs for Tailwind, Motion and Radix, before using an API.
 10. **Use skills.** Load the matching project skill before working in an area (table in the plan): `next-best-practices`, `vercel-react-best-practices`, `frontend-design`, `web-design-guidelines`, `vitest`, `playwright-best-practices`. `review-animations` can only be started by the user (`/review-animations`), so at the end of a step that adds motion, ask them to run it.
-11. **Distinctive, not generic.** Cream and charcoal neutrals (no pure white or black), the accent for actions, orange for "look here now", green for correct, Phosphor icons without background tiles, Schibsted Grotesk and JetBrains Mono. No shadcn defaults, Inter, Geist, Lucide, shadows or emoji, and no gradients except Home's `hero-scrim` and `hero-mist`. Only Home has picture backgrounds (the hero's meadow, and a fixed pastel meadow behind the topic list), with their own `on-image`/`glass`/`meadow-*` tokens (`docs/tech-stack.md` §4.2.1).
+11. **Distinctive, not generic.** Cool grey and charcoal neutrals (no pure white or black), the accent for actions, orange for "look here now", green for correct, Phosphor icons without background tiles, Schibsted Grotesk for UI and JetBrains Mono for values. Newsreader (serif) is for Home's headings (the hero's headline, "Pick up where you left off", "The learning path" and the category names), the "Visual DSA" wordmark, the footer's closing line and tile signature, and the italic margin notes on Home's preview only, never for UI text. No shadcn defaults, Inter, Geist, Lucide, shadows or emoji, and the footer is a charcoal band (`footer-*` tokens) in both themes, and no gradients except Home's `hero-mist` (the hero's paper and haze) and `hero-scrim`. Home's hero is a paper hero with its own `hero-paper`/`hero-haze*` tokens; the meadow pictures and their `on-image`/`glass`/`meadow-*` tokens are switched off (`docs/tech-stack.md` §4.2.1).
 
 ## Stack at a glance
 
-Next.js 16 (App Router, static export) · React 19 · TypeScript strict · Tailwind CSS v4 · SVG canvas + Motion · Radix Primitives · Phosphor icons · Zustand · `localStorage` / IndexedDB · Zod · Shiki (build time) · Vitest + React Testing Library · Playwright + axe · Vercel.
+Next.js 16 (App Router, static export) · React 19 · TypeScript strict · Tailwind CSS v4 · SVG canvas + Motion · Radix Primitives · Phosphor icons · Schibsted Grotesk, Newsreader, JetBrains Mono · Zustand · `localStorage` / IndexedDB · Zod · Shiki (build time) · Vitest + React Testing Library · Playwright + axe · Vercel.
 
 ## Editor
 
@@ -56,6 +56,7 @@ bun run format         # Prettier (format:check in CI)
 bun run test           # Vitest, once (test:watch to keep it running). Never `bun test`.
 bun run highlight      # Shiki → src/content/generated/code-tokens.json (also runs on install, dev, build)
 bun run validate:content  # check every topic, lesson, quiz and reference sheet
+bun run app-icons      # redraw the favicon and app icons from the logo (commit the files)
 bun run e2e            # Playwright in Chromium, Firefox, WebKit (builds and serves out/ on :4173)
 bun add <pkg>          # add a dependency
 ```

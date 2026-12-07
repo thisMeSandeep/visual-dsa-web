@@ -3,9 +3,8 @@ import Link from 'next/link';
 import { config } from '@/config';
 import { CATEGORY_LABELS, TOPIC_CATEGORIES } from '@/content/schema';
 
-import { Icon } from './icon';
+import { Button } from './button';
 import { SiteMark } from './site-nav';
-import { CATEGORY_TEXT_CLASS } from './topic-glyph';
 
 /**
  * X's logo (formerly Twitter), in the text colour. A brand mark, so it isn't a Phosphor icon. The
@@ -29,74 +28,95 @@ const SITE_LINKS = [
   { href: '/settings', label: 'Settings' },
 ] as const;
 
+/** The signature's letters: the site's name as an array, the space between the words an empty slot. */
+const SIGNATURE = ['V', 'I', 'S', 'U', 'A', 'L', '', 'D', 'S', 'A'] as const;
+
 /** A footer link: a full touch target on a phone, a quieter row on larger screens. */
 const linkClass =
-  'inline-flex min-h-touch items-center gap-2.5 text-body-sm text-ink-2 hover:text-ink md:min-h-8';
+  'inline-flex min-h-touch items-center rounded-sm text-body-sm text-footer-ink-2 hover:text-footer-ink focus-visible:outline-footer-ink md:min-h-8';
 
 /**
- * The foot of every site page (not the focused players), on the surface grey so it reads as its
- * own band. Above a hairline: the site's mark and
- * what it is, then the topic groups (each in its own colour, linking to its place on Home) and the
- * site's sections. Below: where progress is kept, and the site's maker, linking to their X profile.
+ * The foot of every site page (not the focused players): a charcoal band in both themes, so each
+ * page ends on a definite close. A closing line in the serif with a way back to the topics, the
+ * topic groups and the site's sections, then the signature: "VISUAL DSA" as a row of array tiles
+ * with their indices, the site's name drawn as the thing it teaches. Below a hairline: where
+ * progress is kept, and the site's maker, linking to their X profile.
  */
 export function SiteFooter() {
-  const { name, author } = config.site;
+  const { author } = config.site;
   return (
-    <footer className="bg-surface text-ink-2">
-      <div className="mx-auto grid max-w-content grid-cols-2 gap-x-6 gap-y-10 px-4 pt-14 pb-10 sm:px-6 md:grid-cols-12">
-        <div className="col-span-2 flex flex-col gap-4 md:col-span-6">
-          <p className="flex items-center gap-2.5">
-            <SiteMark className="size-7 text-ink" />
-            <span className="text-headline font-bold tracking-tight text-ink">{name}</span>
-          </p>
-          <p className="max-w-xs text-body-sm text-pretty text-muted">
-            Learn data structures and algorithms, step by step. Completely free, forever.
-          </p>
+    <footer className="bg-footer text-footer-ink-2">
+      <div className="mx-auto max-w-content px-4 pt-16 sm:px-6 md:pt-24">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12">
+          <div className="col-span-2 flex flex-col items-start gap-5 md:col-span-6">
+            <SiteMark className="text-footer-ink" />
+            <p className="max-w-sm font-serif text-masthead-sm text-balance text-footer-ink">
+              Pick a topic and press play.
+            </p>
+            <p className="max-w-sm text-body text-pretty text-footer-ink-2">
+              Every lesson is free, from arrays to dynamic programming, with nothing to sign up for.
+            </p>
+            <Button label="See all topics" href="/#topics" variant="light" size="lg" />
+          </div>
+          <nav aria-labelledby="footer-topics" className="md:col-span-3 md:col-start-8">
+            <h2 id="footer-topics" className="pb-2 text-label font-medium text-footer-ink">
+              Topics
+            </h2>
+            <ul>
+              {TOPIC_CATEGORIES.map((category) => (
+                <li key={category}>
+                  <Link href={`/#category-${category}`} className={linkClass}>
+                    {CATEGORY_LABELS[category]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-labelledby="footer-site" className="md:col-span-2">
+            <h2 id="footer-site" className="pb-2 text-label font-medium text-footer-ink">
+              Site
+            </h2>
+            <ul>
+              {SITE_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-        <nav aria-labelledby="footer-topics" className="md:col-span-3">
-          <h2 id="footer-topics" className="pb-2 text-label font-medium text-ink">
-            Topics
-          </h2>
-          <ul>
-            {TOPIC_CATEGORIES.map((category) => (
-              <li key={category}>
-                <Link href={`/#category-${category}`} className={linkClass}>
-                  <span className={CATEGORY_TEXT_CLASS[category]}>
-                    <Icon name={`cat-${category}`} size="xs" weight="duotone" />
-                  </span>
-                  {CATEGORY_LABELS[category]}
-                </Link>
+
+        {/* The signature. Decoration: the site's name is in the top bar and the page title. */}
+        <div aria-hidden className="footer-tiles mt-16 md:mt-24">
+          <ol className="grid grid-cols-10 gap-1.5 sm:gap-3 md:gap-4">
+            {SIGNATURE.map((letter, index) => (
+              <li key={index} className="flex flex-col items-center gap-2 sm:gap-3">
+                <span
+                  className={`footer-tile flex aspect-square w-full items-center justify-center border-control font-serif font-medium text-footer-ink ${
+                    letter ? 'border-footer-line-strong' : 'border-dashed border-footer-line'
+                  }`}
+                >
+                  {letter}
+                </span>
+                <span className="font-mono text-index text-footer-muted">{index}</span>
               </li>
             ))}
-          </ul>
-        </nav>
-        <nav aria-labelledby="footer-site" className="md:col-span-3">
-          <h2 id="footer-site" className="pb-2 text-label font-medium text-ink">
-            Site
-          </h2>
-          <ul>
-            {SITE_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className={linkClass}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-      <div className="mx-auto max-w-content px-4 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t-hairline border-line-strong py-4">
-          <p className="text-label text-muted">
+          </ol>
+        </div>
+
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t-hairline border-footer-line py-4 md:mt-16">
+          <p className="text-label text-footer-muted">
             Your progress is saved in this browser. There are no accounts.
           </p>
-          <p className="flex items-center gap-1 text-label text-muted">
+          <p className="flex items-center gap-1 text-label text-footer-muted">
             Made by
             <a
               href={author.xUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="pressable tint inline-flex min-h-touch items-center gap-2 rounded-full px-3 font-medium text-ink-2 hover:text-ink"
+              className="pressable inline-flex min-h-touch items-center gap-2 rounded-full px-3 font-medium text-footer-ink-2 hover:text-footer-ink focus-visible:outline-footer-ink"
             >
               <XLogo className="size-3" />
               {author.xHandle}
