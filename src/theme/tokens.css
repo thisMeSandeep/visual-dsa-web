@@ -433,6 +433,10 @@
   --text-masthead--line-height: 4.75rem;
   --text-masthead--letter-spacing: -0.025em;
   --text-masthead--font-weight: 500;
+  --text-masthead-md: 3.75rem; /* 60px: the topic page's title, which can run long */
+  --text-masthead-md--line-height: 4rem;
+  --text-masthead-md--letter-spacing: -0.025em;
+  --text-masthead-md--font-weight: 500;
   --text-masthead-sm: 2.75rem; /* 44px */
   --text-masthead-sm--line-height: 3rem;
   --text-masthead-sm--letter-spacing: -0.02em;

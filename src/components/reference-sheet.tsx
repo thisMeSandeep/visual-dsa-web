@@ -8,10 +8,12 @@ type Block = Reference['tabs'][number]['blocks'][number];
 const isMono = (cell: string) => /^O\(.*\)$/.test(cell) || /^[\d.,]+$/.test(cell);
 
 /** Text with its key terms in **bold**. */
-function BlockView({ block }: { block: Block }) {
+function BlockView({ block, level }: { block: Block; level: 'h3' | 'h4' }) {
   switch (block.kind) {
-    case 'heading':
-      return <h4 className="pt-2 text-body font-bold text-ink">{block.text}</h4>;
+    case 'heading': {
+      const Heading = level;
+      return <Heading className="pt-2 text-body font-bold text-ink">{block.text}</Heading>;
+    }
     case 'text':
       return (
         <p>
@@ -63,6 +65,26 @@ function BlockView({ block }: { block: Block }) {
   }
 }
 
+/**
+ * One tab's blocks (text, bullets, tables, sub-headings at `level`), in the sheet's reading
+ * style. The topic page lays each tab out as a section of its own.
+ */
+export function ReferenceBlocks({
+  blocks,
+  level = 'h4',
+}: {
+  blocks: readonly Block[];
+  level?: 'h3' | 'h4';
+}) {
+  return (
+    <div className="flex flex-col gap-3 text-body text-ink-2">
+      {blocks.map((block, index) => (
+        <BlockView key={index} block={block} level={level} />
+      ))}
+    </div>
+  );
+}
+
 export type ReferenceSheetProps = {
   reference: Reference;
   /** The level of each tab's heading, so the sheet fits the page or dialog around it. */
@@ -81,14 +103,12 @@ export function ReferenceSheet({ reference, level = 'h3' }: ReferenceSheetProps)
         <section
           key={tab.id}
           aria-labelledby={`reference-${tab.id}`}
-          className="flex flex-col gap-3 text-body text-ink-2"
+          className="flex flex-col gap-3"
         >
           <Heading id={`reference-${tab.id}`} className="text-headline text-ink">
             {tab.title}
           </Heading>
-          {tab.blocks.map((block, index) => (
-            <BlockView key={index} block={block} />
-          ))}
+          <ReferenceBlocks blocks={tab.blocks} level={level === 'h2' ? 'h3' : 'h4'} />
         </section>
       ))}
     </div>

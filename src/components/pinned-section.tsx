@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 /**
  * A page section in the site's editorial layout (Home's learning path, Practice, Settings): a
  * hairline rule, then on wide screens a pinned column on the left (an icon above a serif name, and
- * whatever the page adds under it) that stays in view while the section's content scrolls past
+ * whatever the page adds under it; the topic page's reference sections have no icon) that stays in view while the section's content scrolls past
  * on the right. Below lg the header sits above the content, with the icon beside the name.
  */
 export function PinnedSection({
@@ -17,8 +17,8 @@ export function PinnedSection({
   /** The heading's id, which names the section and is a link target (`/#category-trees`). */
   id: string;
   title: string;
-  /** The section's icon, already coloured. */
-  icon: ReactNode;
+  /** The section's icon, already coloured; left out, the name stands alone. */
+  icon?: ReactNode;
   /** Under the name: a blurb, a count, progress. */
   aside?: ReactNode;
   /** The heading's level: h3 when the sections sit under a heading of their own. */
