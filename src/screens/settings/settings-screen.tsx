@@ -6,7 +6,9 @@ import { Button } from '@/components/button';
 import { Dialog } from '@/components/dialog';
 import { Icon } from '@/components/icon';
 import type { IconName } from '@/components/icons';
+import { PinnedSection } from '@/components/pinned-section';
 import { SegmentedControl, type SegmentOption } from '@/components/segmented-control';
+import { ProgressBar } from '@/components/progress-bar';
 import { Switch } from '@/components/switch';
 import { config, type CodeLanguage, type ReducedMotionChoice, type ThemeChoice } from '@/config';
 import { useMounted } from '@/hooks/use-mounted';
@@ -39,6 +41,17 @@ const MOTION_OPTIONS: readonly SegmentOption<ReducedMotionChoice>[] = [
   { value: 'off', label: 'Off' },
 ];
 
+/** The preview's row: two being compared, one settled, the rest waiting. */
+const PREVIEW_TILES = [
+  { value: '2', tone: 'border-ink bg-surface-raised text-ink' },
+  { value: '6', tone: 'border-signal bg-signal-soft text-signal-ink' },
+  { value: '3', tone: 'border-signal bg-signal-soft text-signal-ink' },
+  { value: '8', tone: 'border-success bg-success-soft text-success-ink' },
+] as const;
+/** How far along the preview's step bar is: matches its "4 / 10". */
+// eslint-disable-next-line no-restricted-syntax -- part of a picture, not a setting anyone tunes
+const PREVIEW_PROGRESS = 0.4;
+
 /** Why nothing is being saved, when that's the case. */
 const STORAGE_PROBLEMS: Record<Exclude<StorageStatus, 'saving'>, string> = {
   unavailable:
@@ -46,29 +59,37 @@ const STORAGE_PROBLEMS: Record<Exclude<StorageStatus, 'saving'>, string> = {
   full: 'This browser’s storage for the site is full, so your latest changes last only until you close this tab. Freeing space, for example by clearing other sites’ data, lets saving resume.',
 };
 
-/** A group of settings: its icon and name, then rows divided by rules. */
+/**
+ * A group of settings in the site's editorial layout: its icon (in the accent) and serif name
+ * pinned on the left with a line about what the group is for, its rows on the right, divided by
+ * rules.
+ */
 function Section({
+  id,
   title,
   icon,
+  about,
   children,
 }: {
+  id: string;
   title: string;
   icon: IconName;
+  about: string;
   children: ReactNode;
 }) {
-  const id = `settings-${icon}`;
   return (
-    <section aria-labelledby={id} className="flex flex-col">
-      <h2 id={id} className="flex items-center gap-3 py-4 text-headline">
+    <PinnedSection
+      id={`settings-${id}`}
+      title={title}
+      icon={
         <span className="text-primary">
           <Icon name={icon} size="md" weight="duotone" />
         </span>
-        {title}
-      </h2>
-      <div className="flex flex-col divide-y divide-line border-t-hairline border-line">
-        {children}
-      </div>
-    </section>
+      }
+      aside={<p className="max-w-prose text-body-sm text-pretty text-ink-2">{about}</p>}
+    >
+      <div className="flex flex-col divide-y divide-line">{children}</div>
+    </PinnedSection>
   );
 }
 
@@ -89,7 +110,7 @@ function Row({
 }) {
   return (
     <div
-      className={`flex flex-col gap-3 py-5 ${stacked ? '' : 'md:flex-row md:items-center md:justify-between md:gap-8'}`}
+      className={`flex flex-col gap-3 py-5 first:pt-0 ${stacked ? '' : 'md:flex-row md:items-center md:justify-between md:gap-8'}`}
     >
       <div className="flex flex-col gap-0.5">
         <p className="text-body text-ink">{label}</p>
@@ -104,11 +125,11 @@ function Row({
 export function SettingsScreen() {
   const mounted = useMounted();
   return (
-    <div className="mx-auto flex w-full max-w-form flex-col gap-8 px-6 py-10 sm:px-10 md:py-14">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-title">Settings</h1>
-        <p className="text-body text-ink-2">
-          Saved in this browser and used on every lesson. Nothing is sent anywhere.
+    <div className="mx-auto flex w-full max-w-content flex-col gap-10 px-4 pt-12 pb-16 sm:px-6 md:gap-14 md:pt-16 md:pb-24">
+      <header className="flex max-w-prose flex-col gap-3">
+        <h1 className="font-serif text-masthead-sm">Settings</h1>
+        <p className="text-body text-pretty text-ink-2 md:text-caption">
+          How lessons look and play. Your choices are saved in this browser and apply on every page.
         </p>
       </header>
       {/* Saved values exist only in the browser: render them after hydration. */}
@@ -125,8 +146,13 @@ function SettingsForm() {
   const [cleared, setCleared] = useState(false);
 
   return (
-    <>
-      <Section title="Appearance" icon="appearance">
+    <div className="flex flex-col">
+      <Section
+        id="appearance"
+        title="Appearance"
+        icon="appearance"
+        about="Light or dark, and the colour of buttons, links and progress."
+      >
         <Row label="Theme" detail="System follows your device’s light or dark mode.">
           <SegmentedControl
             label="Theme"
@@ -138,9 +164,17 @@ function SettingsForm() {
         <Row label="Accent" detail={ACCENT_LABELS[settings.accent]}>
           <AccentPicker value={settings.accent} onChange={settings.setAccent} />
         </Row>
+        <Row label="Preview" detail="A lesson’s colours with these choices." stacked>
+          <AppearancePreview />
+        </Row>
       </Section>
 
-      <Section title="Lessons" icon="learn">
+      <Section
+        id="lessons"
+        title="Lessons"
+        icon="learn"
+        about="How every lesson opens: its code, its speed and its step bar."
+      >
         <Row label="Code language" detail="The code panel opens in this language." stacked>
           <SegmentedControl
             label="Code language"
@@ -168,7 +202,12 @@ function SettingsForm() {
         />
       </Section>
 
-      <Section title="Motion" icon="motion">
+      <Section
+        id="motion"
+        title="Motion"
+        icon="motion"
+        about="How much the canvas moves between steps."
+      >
         <Row
           label="Reduce motion"
           detail="Steps fade instead of moving. System follows your device’s setting."
@@ -182,7 +221,12 @@ function SettingsForm() {
         </Row>
       </Section>
 
-      <div className="flex flex-col gap-4 border-t-hairline border-line py-5">
+      <Section
+        id="data"
+        title="Your data"
+        icon="progress"
+        about="Everything is kept in this browser. There are no accounts, and nothing is sent anywhere."
+      >
         {storage === 'saving' ? null : (
           <p
             role="alert"
@@ -192,7 +236,7 @@ function SettingsForm() {
             {STORAGE_PROBLEMS[storage]}
           </p>
         )}
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-8">
+        <div className="flex flex-col gap-3 py-5 first:pt-0 md:flex-row md:items-center md:justify-between md:gap-8">
           <div className="flex flex-col gap-0.5">
             <p className="text-body text-ink">Progress</p>
             <p role="status" className="text-label text-muted">
@@ -235,7 +279,39 @@ function SettingsForm() {
             />
           </div>
         </Dialog>
+      </Section>
+    </div>
+  );
+}
+
+/**
+ * A slice of a lesson in the chosen theme and accent: tiles in the canvas's paint (compared,
+ * settled), the play button and the step bar, which take the accent. Decoration: the controls
+ * above say what's chosen.
+ */
+function AppearancePreview() {
+  return (
+    <div
+      aria-hidden
+      className="flex flex-wrap items-center gap-x-8 gap-y-5 rounded-xl border-hairline border-line bg-background p-5"
+    >
+      <div className="flex gap-2">
+        {PREVIEW_TILES.map(({ value, tone }) => (
+          <span
+            key={value}
+            className={`flex size-10 items-center justify-center rounded-lg border-control font-mono text-value font-medium ${tone}`}
+          >
+            {value}
+          </span>
+        ))}
       </div>
-    </>
+      <div className="flex min-w-48 flex-1 items-center gap-4">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
+          <Icon name="play" size="xs" weight="fill" />
+        </span>
+        <ProgressBar value={PREVIEW_PROGRESS} className="flex-1" />
+        <span className="font-mono text-index text-muted">4 / 10</span>
+      </div>
+    </div>
   );
 }

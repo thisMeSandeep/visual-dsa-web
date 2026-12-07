@@ -5,12 +5,16 @@ const TRACKS = {
   tinted: 'bg-primary-track',
 } as const;
 
+/** The fill: the accent, or green for something finished perfectly (a full quiz score). */
+const FILLS = { primary: 'bg-primary', success: 'bg-success' } as const;
+
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 export type ProgressBarProps = {
   /** 0–1. */
   value: number;
   track?: keyof typeof TRACKS;
+  tone?: keyof typeof FILLS;
   /**
    * Names the bar for screen readers. Leave it out when the text beside it says the same (a card's
    * "3/6"): the bar is then hidden from screen readers as decoration.
@@ -20,7 +24,13 @@ export type ProgressBarProps = {
 };
 
 /** A thin bar filling with the accent. */
-export function ProgressBar({ value, track = 'default', label, className = '' }: ProgressBarProps) {
+export function ProgressBar({
+  value,
+  track = 'default',
+  tone = 'primary',
+  label,
+  className = '',
+}: ProgressBarProps) {
   const ratio = clamp(value);
   const a11y = label
     ? {
@@ -34,7 +44,7 @@ export function ProgressBar({ value, track = 'default', label, className = '' }:
   return (
     <div {...a11y} className={`h-1 overflow-hidden rounded-full ${TRACKS[track]} ${className}`}>
       <div
-        className="h-full origin-left rounded-full bg-primary transition-transform duration-panel-in ease-out-strong"
+        className={`h-full origin-left rounded-full ${FILLS[tone]} transition-transform duration-panel-in ease-out-strong`}
         style={{ transform: `scaleX(${ratio})` }}
       />
     </div>

@@ -1,4 +1,5 @@
 import { Icon } from '@/components/icon';
+import { PinnedSection } from '@/components/pinned-section';
 // TRIAL (pictures off): restore this with the commented blocks below.
 // import { OverMeadow } from '@/components/meadow-backdrop';
 import { CATEGORY_TEXT_CLASS } from '@/components/topic-glyph';
@@ -80,30 +81,26 @@ export function HomeScreen() {
                 progress stay pinned on the left while its topics scroll past on the right. */}
             <ol aria-label="Learning path" className="flex flex-col">
               {groups.map(({ category, topics }) => (
-                <li key={category} className="border-t-hairline border-line py-10 md:py-12">
-                  <section
-                    aria-labelledby={`category-${category}`}
-                    className="grid gap-6 lg:grid-cols-12 lg:gap-10"
+                <li key={category}>
+                  <PinnedSection
+                    id={`category-${category}`}
+                    title={CATEGORY_LABELS[category]}
+                    level="h3"
+                    icon={
+                      <span className={CATEGORY_TEXT_CLASS[category]}>
+                        <Icon name={`cat-${category}`} size="md" weight="duotone" />
+                      </span>
+                    }
+                    aside={
+                      <>
+                        <p className="max-w-prose text-body-sm text-pretty text-ink-2">
+                          {CATEGORY_BLURBS[category]}
+                        </p>
+                        <StepProgress topics={topics} />
+                      </>
+                    }
                   >
-                    <header className="flex flex-col gap-3 lg:sticky lg:top-24 lg:col-span-3 lg:self-start">
-                      {/* The icon beside the name, or above it in the pinned column. */}
-                      <div className="flex items-center gap-3 lg:flex-col lg:items-start">
-                        <span className={CATEGORY_TEXT_CLASS[category]}>
-                          <Icon name={`cat-${category}`} size="md" weight="duotone" />
-                        </span>
-                        <h3
-                          id={`category-${category}`}
-                          className="scroll-mt-24 font-serif text-title"
-                        >
-                          {CATEGORY_LABELS[category]}
-                        </h3>
-                      </div>
-                      <p className="max-w-prose text-body-sm text-pretty text-ink-2">
-                        {CATEGORY_BLURBS[category]}
-                      </p>
-                      <StepProgress topics={topics} />
-                    </header>
-                    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:col-span-9">
+                    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3">
                       {/* A part with one topic gets one wide card (drawing beside the text),
                           rather than one narrow card beside two empty columns. */}
                       {topics.map((topic) => (
@@ -112,7 +109,7 @@ export function HomeScreen() {
                         </li>
                       ))}
                     </ul>
-                  </section>
+                  </PinnedSection>
                 </li>
               ))}
             </ol>

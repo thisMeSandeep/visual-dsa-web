@@ -3,7 +3,7 @@
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { QuizCard } from '@/components/quiz-card';
-import { TopicGlyph } from '@/components/topic-glyph';
+import { TopicArt } from '@/components/topic-art';
 import { config } from '@/config';
 import { getTopicMeta } from '@/content/registry';
 import type { TopicMeta } from '@/content/schema';
@@ -34,7 +34,7 @@ export function PracticeQuizCard({ entry }: { entry: QuizEntry }) {
   );
 }
 
-/** "3 of 27 tried", after hydration. */
+/** "3 of 27 tried", after hydration: for every quiz, or one part's. */
 export function QuizzesTried({ quizzes }: { quizzes: readonly QuizEntry[] }) {
   const mounted = useMounted();
   const topics = useProgress((state) => state.topics);
@@ -46,7 +46,11 @@ export function QuizzesTried({ quizzes }: { quizzes: readonly QuizEntry[] }) {
   );
 }
 
-/** The one thing to practise next, with a button to start it. */
+/**
+ * The one thing to practise next, as the page's feature: what and why in the serif, a button to
+ * start it, and the topic's drawing beside it on wider screens (the first of several when it's
+ * revision across topics).
+ */
 export function NextUpCard({ quizzes }: { quizzes: readonly QuizEntry[] }) {
   const mounted = useMounted();
   const revise = useProgress((state) => state.revise);
@@ -60,34 +64,39 @@ export function NextUpCard({ quizzes }: { quizzes: readonly QuizEntry[] }) {
     })),
   );
   const { title, detail, action, glyphs } = describe(next);
+  const [pictured] = glyphs;
   return (
     <section
       aria-labelledby="next-up"
-      className="flex max-w-prose flex-col gap-4 rounded-xl border-hairline border-line-strong bg-surface-raised p-5"
+      className="flex items-center gap-8 rounded-sheet border-hairline border-line bg-surface-raised p-5 sm:p-7"
     >
-      <div className="flex items-start gap-4">
-        <div className="flex flex-1 flex-col gap-1">
-          <p className="text-label font-bold text-mode-practice-ink">Next up</p>
-          <h2 id="next-up" className="text-headline">
-            {title}
-          </h2>
-          <p className="text-body-sm text-ink-2">{detail}</p>
-        </div>
-        {glyphs.length > 0 ? (
-          <div className="flex gap-1.5 pt-1" aria-hidden>
-            {glyphs.map((topic) => (
-              <TopicGlyph key={topic.id} glyph={topic.glyph} category={topic.category} />
-            ))}
-          </div>
+      <div className="flex flex-1 flex-col items-start gap-2">
+        <p className="text-label font-medium text-mode-practice-ink">Next up</p>
+        <h2 id="next-up" className="font-serif text-title text-balance">
+          {title}
+        </h2>
+        <p className="max-w-prose text-body text-pretty text-ink-2">{detail}</p>
+        {action ? (
+          <Button
+            label={action.label}
+            icon="play"
+            iconWeight="fill"
+            size="lg"
+            href={action.href}
+            className="mt-3"
+          />
+        ) : null}
+      </div>
+      <div
+        aria-hidden
+        className="hidden aspect-8/5 w-72 shrink-0 items-center justify-center rounded-lg bg-background p-4 md:flex"
+      >
+        {pictured ? (
+          <TopicArt topicId={pictured.id} category={pictured.category} glyph={pictured.glyph} />
         ) : (
-          <Icon name="done" size="md" tone="success" />
+          <Icon name="included" size="lg" weight="fill" tone="success" />
         )}
       </div>
-      {action ? (
-        <div>
-          <Button label={action.label} icon="play" iconWeight="fill" href={action.href} />
-        </div>
-      ) : null}
     </section>
   );
 }
