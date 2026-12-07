@@ -56,7 +56,7 @@ export function SiteFooter() {
             <p className="max-w-sm text-body text-pretty text-footer-ink-2">
               Every lesson is free, from arrays to dynamic programming, with nothing to sign up for.
             </p>
-            <Button label="See all topics" href="/#topics" variant="light" size="lg" />
+            <Button label="See all topics" href="/#topics" variant="footer" size="lg" />
           </div>
           <nav aria-labelledby="footer-topics" className="md:col-span-3 md:col-start-8">
             <h2 id="footer-topics" className="pb-2 text-label font-medium text-footer-ink">

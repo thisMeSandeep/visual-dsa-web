@@ -1,7 +1,5 @@
 import { Icon } from '@/components/icon';
 import { PinnedSection } from '@/components/pinned-section';
-// TRIAL (pictures off): restore this with the commented blocks below.
-// import { OverMeadow } from '@/components/meadow-backdrop';
 import { CATEGORY_TEXT_CLASS } from '@/components/topic-glyph';
 import { CATEGORY_BLURBS, CATEGORY_LABELS } from '@/content/schema';
 import { TOPICS, topicsByCategory } from '@/content/registry';
@@ -60,9 +58,6 @@ export function HomeScreen() {
           See all {TOPICS.length} topics
         </a>
       </section>
-      {/* The meadow carries on from the hero's path, and stays put while the list scrolls. */}
-      {/* TRIAL (pictures off): the topic list without the pastel meadow behind it.
-      <OverMeadow id="topics" className="hero-overlap scroll-mt-top-bar"> */}
       <div id="topics" className="scroll-mt-top-bar">
         <div className="mx-auto flex w-full max-w-content flex-col gap-14 px-4 pt-14 pb-16 sm:px-6 md:pt-20 md:pb-24">
           <ContinueRow />
@@ -116,7 +111,6 @@ export function HomeScreen() {
           </section>
         </div>
       </div>
-      {/* </OverMeadow> */}
     </>
   );
 }

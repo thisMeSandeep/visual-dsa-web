@@ -15,9 +15,8 @@ const VARIANTS = {
   practice: 'bg-mode-practice-soft text-mode-practice-ink',
   /** Outlined: the second action beside a primary one. */
   secondary: 'border-hairline border-line-input/40 text-ink',
-  /** On the Home hero's picture: the main action, solid light, and a second one in glass. */
-  light: 'bg-on-image text-on-image-ink text-shadow-none focus-visible:outline-on-image',
-  glass: 'glass border-hairline border-glass-line text-on-image focus-visible:outline-on-image',
+  /** On the charcoal footer: solid in the footer's light ink. */
+  footer: 'bg-footer-ink text-footer focus-visible:outline-footer-ink',
   /** Opaque and quiet: a second action on a tinted panel, where a tint on a tint loses contrast. */
   neutral: 'border-hairline border-line-input/40 bg-surface-raised text-ink',
 } as const;

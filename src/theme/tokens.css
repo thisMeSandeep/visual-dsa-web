@@ -86,18 +86,6 @@
   --color-hover: rgba(23, 23, 23, 0.05);
   --color-pressed: rgba(23, 23, 23, 0.09);
 
-  /* On the Home hero's picture (the same in both themes: the picture is always a bright day):
-     text, the highlighted words, frosted glass for controls laid on it, and the sky shown while
-     the picture loads. */
-  --color-on-image: #fdfdfd;
-  --color-on-image-2: rgba(253, 253, 253, 0.88);
-  --color-on-image-ink: #171717; /* dark text on light controls laid on the picture */
-  --color-hero-highlight: #ffd23f;
-  --color-glass: rgba(255, 255, 255, 0.14);
-  --color-glass-strong: rgba(255, 255, 255, 0.28);
-  --color-glass-line: rgba(255, 255, 255, 0.42);
-  --color-hero-sky: #1f6fe5;
-
   /* Home's hero (paper): a cool green-grey paper, two soft hazes drifting over it (hero-mist,
      section 7), and the sheet the live preview sits on. */
   --color-hero-paper: #f3f5f1;
@@ -227,15 +215,6 @@
     --color-hover: rgba(242, 242, 242, 0.06);
     --color-pressed: rgba(242, 242, 242, 0.1);
 
-    --color-on-image: #fdfdfd;
-    --color-on-image-2: rgba(253, 253, 253, 0.88);
-    --color-on-image-ink: #171717; /* dark text on light controls laid on the picture */
-    --color-hero-highlight: #ffd23f;
-    --color-glass: rgba(255, 255, 255, 0.12);
-    --color-glass-strong: rgba(255, 255, 255, 0.24);
-    --color-glass-line: rgba(255, 255, 255, 0.36);
-    --color-hero-sky: #174fa6;
-
     --color-hero-paper: #151716;
     --color-hero-haze: #1b2230;
     --color-hero-haze-2: #18221c;
@@ -292,18 +271,6 @@
   /* Native controls, scrollbars and form fields follow the theme. */
   :root {
     color-scheme: light;
-    /* Home hero (section 7): the picture's filter, the scrim that keeps words legible on it, and
-       the blur behind glass. Dimmer in dark, so the hero doesn't glare at night. */
-    --hero-image-filter: none;
-    --hero-scrim: rgba(6, 28, 88, 0.5);
-    --hero-scrim-soft: rgba(6, 28, 88, 0.3);
-    --glass-blur: 12px;
-    /* How far the hero's foot fades over the top of the meadow below it. */
-    --hero-fade: 6rem;
-    /* Home's topic list over the pastel meadow (section 7): a veil over the picture (none in
-       light; deep in dark, so the cards' dark surfaces sit on a dim meadow) and the frost of glass laid on it. */
-    --meadow-veil: transparent;
-    --frost: color-mix(in oklab, var(--color-surface-raised) 70%, transparent);
     /* Scrollbars (section 8): the gutter's width and the transparent inset around the thumb, so
        the thumb shows as a thin pill floating in it. Colours come from edge and muted, which
        already follow the theme. */
@@ -312,11 +279,6 @@
   }
   :root[data-theme='dark'] {
     color-scheme: dark;
-    --hero-image-filter: brightness(0.78) saturate(0.95);
-    --hero-scrim: rgba(4, 16, 52, 0.6);
-    --hero-scrim-soft: rgba(4, 16, 52, 0.4);
-    --meadow-veil: rgba(22, 22, 22, 0.84);
-    --frost: color-mix(in oklab, var(--color-surface-raised) 78%, transparent);
   }
 
   /* -----------------------------------------------------------------------------------------------
@@ -361,9 +323,6 @@
   /* Named sizes: h-top-bar, min-h-touch, max-w-content… */
   --spacing-touch: 2.75rem; /* 44px: the smallest target for a finger */
   --spacing-top-bar: 3.5rem; /* the site's and the players' top bars */
-  --spacing-hero: calc(
-    100svh - var(--spacing-top-bar)
-  ); /* Home's hero: the screen below the top bar */
   --spacing-canvas-stacked: 20rem; /* least canvas height when the sandbox dock sits under it */
   --spacing-safe-bottom: max(
     1rem,
@@ -377,7 +336,6 @@
   --container-content: 72rem; /* widest reading column: Home's grid, Practice, Settings */
   --container-prose: 40rem; /* running text: summaries, reference sheets */
   --container-dialog: 32rem; /* centred dialogs */
-  --container-form: 44rem; /* a page of settings */
   --container-dialog-wide: 48rem; /* dialogs holding a document (the reference sheet) */
   --container-dialog-video: 64rem; /* the dialog playing Home's tour video */
   --container-panel: 24rem; /* side panels (the lesson's chapter list) */
@@ -422,11 +380,6 @@
   --text-*: initial;
 
   /* Headings are medium (500) and tightly tracked: size carries them, not weight. */
-  --text-hero: 3.25rem; /* 52px: Home's headline, md and up */
-  --text-hero--line-height: 3.5rem;
-  --text-hero--letter-spacing: -0.035em;
-  --text-hero--font-weight: 500;
-
   /* Home's headline in the serif: a display size that carries the page, set solid (line height
      1) because Newsreader's ascenders and descenders are short. masthead-sm is a phone's. */
   --text-masthead: 4.75rem; /* 76px, md and up */
@@ -498,11 +451,8 @@
   --text-index: 0.75rem; /* 12px: array indices, step counters */
   --text-index--line-height: 1rem;
 
-  /* Words laid straight on the Home picture: a soft deep-blue halo keeps white text legible over
-     clouds and leaves (text-shadow-on-image). Tailwind's default text shadows are removed. */
+  /* Tailwind's default text shadows are removed: nothing on the site casts one. */
   --text-shadow-*: initial;
-  --text-shadow-on-image:
-    0 1px 2px rgba(6, 28, 88, 0.7), 0 0 10px rgba(6, 28, 88, 0.55), 0 0 24px rgba(6, 28, 88, 0.35);
 
   /* Easing: strong ease-out for things arriving and for presses; ease-in-out for moves on screen. */
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
@@ -743,43 +693,6 @@
   transition-property: flex-basis, margin;
   transition-duration: var(--duration-dock);
   transition-timing-function: var(--ease-in-out-strong);
-}
-
-/* Home hero. hero-image: the picture, dimmed in dark. hero-scrim: shade under the words, so white
-   text stays legible over sky and trees: from the left on wide screens, over the whole picture on
-   narrow ones. glass: frosted panels and controls laid on the picture. */
-@utility hero-image {
-  filter: var(--hero-image-filter);
-}
-@utility hero-scrim {
-  /* Narrow: the words and the sort cover the whole picture, so the shade does too. */
-  background-image: linear-gradient(180deg, var(--hero-scrim), var(--hero-scrim-soft));
-  @media (width >= 64rem) {
-    background-image:
-      linear-gradient(90deg, var(--hero-scrim), transparent 60%),
-      linear-gradient(180deg, var(--hero-scrim), transparent 30%);
-  }
-}
-/* The hero's foot fades out over the top of the meadow (hero-fade on the hero, hero-overlap on
-   the list, pulled up under it), so the two pictures blend with no seam. */
-@utility hero-fade {
-  mask-image: linear-gradient(180deg, black calc(100% - var(--hero-fade)), transparent);
-}
-@utility hero-overlap {
-  margin-top: calc(-1 * var(--hero-fade));
-}
-/* Over the pastel meadow: meadow-veil dims the picture (in dark); frost is the glass of the cards
-   and controls laid on it. */
-@utility meadow-veil {
-  background-color: var(--meadow-veil);
-}
-@utility frost {
-  background-color: var(--frost);
-  backdrop-filter: blur(var(--glass-blur));
-}
-@utility glass {
-  background-color: var(--color-glass);
-  backdrop-filter: blur(var(--glass-blur));
 }
 
 /* Radix state variants (state-open:animate-…), since data-[state=open] is an arbitrary value. */
