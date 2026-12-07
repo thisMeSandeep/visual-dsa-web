@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 
+import { BackLink } from '@/components/back-link';
 import { Button } from '@/components/button';
 import { IconButton, IconLink } from '@/components/icon-button';
 import { HomeLink } from '@/components/site-nav';
@@ -138,7 +139,11 @@ function SandboxTopBar({
   const base = `/topic/${topic.id}`;
   return (
     <header className="flex h-top-bar shrink-0 items-center gap-1 border-b-hairline border-line px-2">
-      <HomeLink />
+      <BackLink fallback={base} />
+      {/* The mark too where there's room; on a phone Back is enough. */}
+      <div className="max-sm:hidden">
+        <HomeLink />
+      </div>
       <div className="min-w-0 flex-1 px-1">
         <h1 className="truncate text-body font-bold">{topic.title}</h1>
         <p className="truncate text-label text-mode-sandbox-ink">Sandbox</p>

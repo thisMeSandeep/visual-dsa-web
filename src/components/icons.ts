@@ -7,6 +7,7 @@
  * and so works in Server and Client Components alike. Only these icons reach the bundle.
  */
 import { ArrowDownIcon } from '@phosphor-icons/react/dist/ssr/ArrowDown';
+import { ArrowLeftIcon } from '@phosphor-icons/react/dist/ssr/ArrowLeft';
 import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 import { ArrowsDownUpIcon } from '@phosphor-icons/react/dist/ssr/ArrowsDownUp';
 import { GraphIcon } from '@phosphor-icons/react/dist/ssr/Graph';
@@ -52,6 +53,8 @@ export const ICONS = {
   // Navigation
   close: XIcon,
   back: CaretLeftIcon,
+  /** The players' Back link: to the page the learner came from. */
+  'go-back': ArrowLeftIcon,
   /** Home's hint that the topics are further down. */
   down: ArrowDownIcon,
   /** A link that goes on to somewhere (Open this lesson). */

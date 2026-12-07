@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 
+import { BackLink } from '@/components/back-link';
 import { Button } from '@/components/button';
 import { FeedbackPanel } from '@/components/feedback-panel';
-import { IconLink } from '@/components/icon-button';
 import { OptionTile, type OptionLayout, type OptionState } from '@/components/option-tile';
 import { SegmentedProgress } from '@/components/progress-bar';
 import { config } from '@/config';
@@ -108,7 +108,7 @@ export function QuizRunner({ title, items, closeHref, onAnswer, onFinish }: Quiz
   return (
     <div className="flex min-h-dvh flex-col bg-background text-ink">
       <header className="flex h-top-bar shrink-0 items-center gap-3 border-b-hairline border-line px-2">
-        <IconLink href={closeHref} icon="close" label="Close quiz" />
+        <BackLink fallback={closeHref} />
         <SegmentedProgress
           total={questions.length}
           done={session.index + (answered ? 1 : 0)}
