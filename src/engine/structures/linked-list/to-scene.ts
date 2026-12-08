@@ -1,5 +1,5 @@
 import type { ElementState, Scene, SceneElement } from '../../core/types';
-import { nodeById, order, type ListModel } from './model';
+import { loopTarget, nodeById, order, type ListModel } from './model';
 
 /** Per-step highlights for a list scene. */
 export type ListAnnotations = {
@@ -79,12 +79,15 @@ export function listToScene(model: ListModel, annotations: ListAnnotations = {})
   const valueOf = (id: string | null) => nodeById(model, id)?.value;
   const head = valueOf(model.head);
   const tail = model.hasTail ? valueOf(model.tail) : undefined;
+  const loop = loopTarget(model);
   return {
     renderer: 'linked-list',
     elements: [...cells, ...edges, ...pointers],
     meta: {
       kind: model.kind,
       ...(model.circular ? { circular: 'yes' } : {}),
+      // A cycle: the last node points back at an earlier one, drawn as a loop over the row.
+      ...(loop ? { loopTo: loop.value } : {}),
       // Nodes in the row: mid-reverse, fewer are reachable from head, but none are gone.
       size: model.nodes.filter((node) => !node.raised).length,
       values: ordered.map((id) => valueOf(id)).join(', '),

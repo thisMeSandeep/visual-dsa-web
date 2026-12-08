@@ -211,6 +211,8 @@ export const SANDBOX_INPUTS = [
   'signed-values-range',
   /** Signed numbers and a value, e.g. counting subarrays that sum to k. */
   'signed-values-value',
+  /** Numbers for a list, and an optional index its last node loops back to. */
+  'values-loop',
 ] as const;
 
 /** One sandbox tool: a structure to play with, e.g. the stack, or the bracket checker. */

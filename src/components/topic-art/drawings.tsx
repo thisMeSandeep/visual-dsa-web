@@ -592,6 +592,42 @@ const monotonicStack: Drawing = (p) => (
   </g>
 );
 
+/* Fast and slow pointers: a list whose end loops back over the top, with slow and fast chasing
+   round it. */
+const CHASE_X = [8, 38, 68, 98, 128];
+const fastSlowPointers: Drawing = (p) => (
+  <g>
+    {CHASE_X.map((x, i) => (
+      <g key={x}>
+        <rect
+          x={x}
+          y={50}
+          width={20}
+          height={18}
+          rx={3}
+          fill={p.cell}
+          stroke={i === 2 ? p.accent : p.ink}
+        />
+        {label(p, x + 10, 63, String(i + 1), i === 2 ? p.accent : p.ink)}
+        {i < CHASE_X.length - 1 && (
+          <>
+            <path d={`M ${x + 20} 59 H ${x + 28}`} stroke={p.ink} />
+            <path d={head(x + 30, 59, x + 24, 59)} stroke={p.ink} />
+          </>
+        )}
+      </g>
+    ))}
+    <path d="M 148 59 H 154 V 34 H 78 V 46" stroke={p.accent} />
+    <path d={head(78, 48, 78, 42)} stroke={p.accent} />
+    {label(p, 48, 88, 'slow', p.muted)}
+    <path d="M 48 80 V 74" stroke={p.muted} />
+    <path d={head(48, 72, 48, 78)} stroke={p.muted} />
+    {label(p, 108, 88, 'fast', p.accent)}
+    <path d="M 108 80 V 74" stroke={p.accent} />
+    <path d={head(108, 72, 108, 78)} stroke={p.accent} />
+  </g>
+);
+
 /* Recursion: frames piled on the call stack, and the call tree beside them. */
 const FRAMES = [
   { y: 66, text: 'fact(3)' },
@@ -978,6 +1014,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'hash-map-lookups': hashMapLookups,
   'prefix-sums': prefixSums,
   'monotonic-stack': monotonicStack,
+  'fast-slow-pointers': fastSlowPointers,
   'dynamic-programming': dynamicProgramming,
   recursion,
 };

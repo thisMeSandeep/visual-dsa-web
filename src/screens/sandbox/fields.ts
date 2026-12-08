@@ -7,7 +7,7 @@ import type { SANDBOX_INPUTS } from '@/content/schema';
 import type { Rng } from '@/engine/core/rng';
 
 import { parseExpression } from './expression-input';
-import { parseIndex } from './index-input';
+import { parseIndex, parseOptionalIndex } from './index-input';
 import { parseKey } from './key-input';
 import { parseNode } from './node-input';
 import { parseTarget, parseValue } from './value-input';
@@ -22,6 +22,7 @@ export type FieldId =
   | 'index'
   | 'left'
   | 'right'
+  | 'loop'
   | 'target'
   | 'key'
   | 'value'
@@ -117,6 +118,15 @@ export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
     wide: false,
     read: as(parseIndex, (parsed) => ({ right: parsed.index })),
   },
+  loop: {
+    label: 'Loop back to index',
+    placeholder: 'none',
+    inputMode: 'numeric',
+    wide: false,
+    read: as(parseOptionalIndex, (parsed) =>
+      parsed.index === undefined ? {} : { loop: parsed.index },
+    ),
+  },
   target: {
     label: 'Node',
     placeholder: 'Value in the list',
@@ -204,6 +214,8 @@ export function fieldsFor(input: SandboxInput | undefined): readonly FieldId[] {
       return ['signedValues', 'left', 'right'];
     case 'signed-values-value':
       return ['signedValues', 'value'];
+    case 'values-loop':
+      return ['values', 'loop'];
     default: {
       const unhandled: never = input;
       throw new Error(`No dock fields for "${String(unhandled)}"`);

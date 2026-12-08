@@ -18,6 +18,7 @@ const SAMPLE: Partial<Record<FieldId, string>> = {
   index: '0',
   left: '0',
   right: '1',
+  loop: '1',
   target: '7',
   key: 'Ann',
   value: '7',

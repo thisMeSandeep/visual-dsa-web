@@ -1162,6 +1162,66 @@ exports[`the dynamic-programming lesson > compiles to the expected steps 1`] = `
 }
 `;
 
+exports[`the fast-slow-pointers lesson > compiles to the expected steps 1`] = `
+{
+  "chapters": [
+    "0: Spotting a fast and slow problem",
+    "3: Two speeds",
+    "5: Middle of a list",
+    "17: Detect a cycle",
+    "29: Where the cycle starts",
+    "40: Template and pitfalls",
+  ],
+  "steps": [
+    "0 | Some linked list questions give you one pass and no extra memory: find the middle, spot a loop, or find where a loop begins. | - | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6, then back to 3, round and round.",
+    "1 | The easy way remembers every node in a hash set: **O(n)** extra space. Two pointers moving at different speeds need only **O(1)**. | - | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6, then back to 3, round and round.",
+    "2 | Listen for “middle of a linked list”, “does it loop”, “where does the cycle start”, or “find the duplicate” with O(1) space. | - | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6, then back to 3, round and round. | ⏸ chapter-end",
+    "3 | **slow** moves one node at a time; **fast** moves two. After any number of rounds, fast has gone twice as far as slow. | - | Singly linked list of 5 nodes. From the head: 1, 2, 3, 4, 5.",
+    "4 | So when fast reaches the end, slow is halfway. And if the list loops, fast never reaches an end: it laps round and catches slow. | - | Singly linked list of 5 nodes. From the head: 1, 2, 3, 4, 5. | ⏸ chapter-end",
+    "5 | Where is the middle of this list? You don’t know its length, and you get one pass. | - | Singly linked list of 5 nodes. From the head: 1, 2, 3, 4, 5.",
+    "6 | slow and fast both start at the head. Each round, slow moves one node and fast moves two. | mid-start | Singly linked list of 5 nodes. From the head: 1, 2, 3, 4, 5. slow at 1. fast at 1.",
+    "7 | slow moves one node, to **2**. fast jumps two, to **3**. | mid-move | Singly linked list of 5 nodes. From the head: 1, 2, 3, 4, 5. slow at 2. fast at 3.",
+    "8 | slow moves one node, to **3**. fast jumps two, to **5**. | mid-move | Singly linked list of 5 nodes. From the head: 1, 2, 3, 4, 5. slow at 3. fast at 5.",
+    "9 | fast is on the last node, so it can’t jump two. slow has gone half as far: **3** is the middle. | mid-done | Singly linked list of 5 nodes. From the head: 1, 2, 3, 4, 5. slow at 3. fast at 5. Found 3.",
+    "10 | With an even number of nodes, there are two middles. Which one does slow stop on? | - | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6.",
+    "11 | slow and fast both start at the head. Each round, slow moves one node and fast moves two. | mid-start | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6. slow at 1. fast at 1.",
+    "12 | slow moves one node, to **2**. fast jumps two, to **3**. | mid-move | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6. slow at 2. fast at 3.",
+    "13 | slow moves one node, to **3**. fast jumps two, to **5**. | mid-move | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6. slow at 3. fast at 5.",
+    "14 | slow moves one node, to **4**. fast jumps two, off the end to **null**. | mid-move | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6. slow at 4.",
+    "15 | fast ran off the end. slow has gone half as far: **4**, the second of the two middle nodes. | mid-done | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6. slow at 4. Found 4.",
+    "16 | fast runs off the end, and slow stops on the **second** middle. Check which one a problem wants. | - | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6. | ⏸ chapter-end",
+    "17 | This list’s last node points back to 3 instead of null. Following next from the head never ends. How can you tell, without remembering nodes? | - | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6, then back to 3, round and round.",
+    "18 | slow moves one node and fast moves two. If the list ends, fast reaches null first. If it loops, fast laps round and catches slow. | cycle-start | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6, then back to 3, round and round. slow at 1. fast at 1.",
+    "19 | slow moves one node, to **2**. fast jumps two, to **3**. | cycle-move | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6, then back to 3, round and round. slow at 2. fast at 3.",
+    "20 | slow moves one node, to **3**. fast jumps two, to **5**. | cycle-move | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6, then back to 3, round and round. slow at 3. fast at 5.",
+    "21 | slow moves one node, to **4**. fast jumps two, to **3**. | cycle-move | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6, then back to 3, round and round. slow at 4. fast at 3.",
+    "22 | slow and fast meet at **5**. fast could only catch up by going round a loop: there is a **cycle**. | cycle-meet | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6, then back to 3, round and round. slow at 5. fast at 5. Found 5.",
+    "23 | Inside the loop, fast gains one node on slow every round, so it can’t jump over it. They meet within one lap of slow: **O(n)** time, **O(1)** space. | - | Singly linked list of 6 nodes. From the head: 1, 2, 3, 4, 5, 6, then back to 3, round and round.",
+    "24 | Without a loop, fast simply reaches the end. | - | Singly linked list of 5 nodes. From the head: 1, 2, 3, 4, 5.",
+    "25 | slow moves one node and fast moves two. If the list ends, fast reaches null first. If it loops, fast laps round and catches slow. | cycle-start | Singly linked list of 5 nodes. From the head: 1, 2, 3, 4, 5. slow at 1. fast at 1.",
+    "26 | slow moves one node, to **2**. fast jumps two, to **3**. | cycle-move | Singly linked list of 5 nodes. From the head: 1, 2, 3, 4, 5. slow at 2. fast at 3.",
+    "27 | slow moves one node, to **3**. fast jumps two, to **5**. | cycle-move | Singly linked list of 5 nodes. From the head: 1, 2, 3, 4, 5. slow at 3. fast at 5.",
+    "28 | fast reached the end of the list, so there is **no cycle**. | cycle-none | Singly linked list of 5 nodes. From the head: 1, 2, 3, 4, 5. slow at 3. | ⏸ chapter-end",
+    "29 | Now find **where** the loop starts. Meeting tells you there’s a cycle; a second phase finds its first node. | - | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round.",
+    "30 | slow moves one node and fast moves two. If the list ends, fast reaches null first. If it loops, fast laps round and catches slow. | find-start | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round. slow at 1. fast at 1.",
+    "31 | slow moves one node, to **2**. fast jumps two, to **3**. | find-move | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round. slow at 2. fast at 3.",
+    "32 | slow moves one node, to **3**. fast jumps two, to **5**. | find-move | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round. slow at 3. fast at 5.",
+    "33 | slow moves one node, to **4**. fast jumps two, to **7**. | find-move | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round. slow at 4. fast at 7.",
+    "34 | slow moves one node, to **5**. fast jumps two, to **4**. | find-move | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round. slow at 5. fast at 4.",
+    "35 | slow and fast meet at **6**. fast could only catch up by going round a loop: there is a **cycle**. | find-meet | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round. slow at 6. fast at 6. Found 6.",
+    "36 | Move slow back to the head and leave fast at 6, where they met. Now both move one node at a time. | find-reset | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round. slow at 1. fast at 6.",
+    "37 | Both move one node: slow to **2**, fast to **7**. | find-step | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round. slow at 2. fast at 7.",
+    "38 | They meet again at **3**: that is where the cycle starts. | find-found | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round. slow at 3. fast at 3. Found 3.",
+    "39 | Why it works: the head and the meeting point are the same number of steps from the start of the loop, counting whole laps. So moving one at a time, they meet there. | - | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round. | ⏸ chapter-end",
+    "40 | The template: slow = fast = head. While fast and fast.next exist, move slow one node and fast two, then check what the problem needs. | - | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round.",
+    "41 | Pitfalls: check **fast and fast.next** before jumping two, or you step off the end. And compare **nodes**, not values: two nodes can hold the same value. | - | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round.",
+    "42 | For the first of two middles instead, start fast one node ahead, at head.next. | - | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round.",
+    "43 | The same idea finds a repeated number in an array of 1 to n: treat each value as a pointer to the next index, and look for the loop. | - | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round.",
+    "44 | Try your own lists and loops in the **Sandbox**. | - | Singly linked list of 7 nodes. From the head: 1, 2, 3, 4, 5, 6, 7, then back to 3, round and round. | ⏸ chapter-end",
+  ],
+}
+`;
+
 exports[`the graph-basics lesson > compiles to the expected steps 1`] = `
 {
   "chapters": [

@@ -10,6 +10,10 @@
  *
  * A **circular** list (ALGORITHM-CATALOG L4) is singly linked with no null at the end: the last
  * node's next points back at the head. It always keeps a tail pointer, so both ends are O(1).
+ *
+ * A list with a **cycle** (docs/patterns.md PT-6) is an ordinary singly linked list whose last
+ * node points back at an earlier node (`loopTo`, by index) instead of null: the shape fast and
+ * slow pointers detect.
  */
 import { config } from '@/config';
 
@@ -63,6 +67,16 @@ export const values = (list: ListModel): string[] =>
 
 export const size = (list: ListModel) => order(list).length;
 
+/**
+ * The node a non-circular list loops back to from its end, if its last node points at an earlier
+ * node instead of null.
+ */
+export function loopTarget(list: ListModel): ListNode | undefined {
+  if (list.circular) return undefined;
+  const last = nodeById(list, order(list).at(-1) ?? null);
+  return last?.next === null ? undefined : nodeById(list, last?.next ?? null);
+}
+
 /** The last node, found by following next from the head. */
 export const lastNode = (list: ListModel): ListNode | undefined =>
   nodeById(list, order(list).at(-1) ?? null);
@@ -75,7 +89,7 @@ export const findNode = (list: ListModel, value: string): ListNode | undefined =
 
 export function createList(
   items: readonly string[] = [],
-  options: { kind?: ListKind; hasTail?: boolean; circular?: boolean } = {},
+  options: { kind?: ListKind; hasTail?: boolean; circular?: boolean; loopTo?: number } = {},
 ): ListModel {
   const circular = options.circular ?? false;
   const kind = circular ? 'singly' : (options.kind ?? 'singly');
@@ -83,11 +97,16 @@ export function createList(
   if (items.length > maxItems) {
     throw new RangeError(`A list here holds at most ${maxItems} nodes, got ${items.length}`);
   }
+  const { loopTo } = options;
+  if (loopTo !== undefined && (loopTo < 0 || loopTo >= items.length)) {
+    throw new RangeError(`There is no node at index ${loopTo} to loop back to`);
+  }
   const ids = items.map((_, index) => nodeId(index));
+  const end = circular ? 0 : loopTo;
   const nodes = items.map((value, index): ListNode => ({
     id: ids[index]!,
     value,
-    next: ids[index + 1] ?? (circular ? (ids[0] ?? null) : null),
+    next: ids[index + 1] ?? (end === undefined ? null : (ids[end] ?? null)),
     prev: kind === 'doubly' ? (ids[index - 1] ?? null) : null,
     raised: false,
   }));

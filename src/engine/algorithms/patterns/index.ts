@@ -1,4 +1,5 @@
 export { describePattern } from './describe';
+export { createLoopList, traceFastSlow, type FastSlowOperation } from './fast-slow';
 export {
   createHashMapArray,
   hashMapToScene,

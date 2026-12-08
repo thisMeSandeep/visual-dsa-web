@@ -79,7 +79,14 @@ import {
   type QueueModel as DequeModel,
 } from '@/engine/structures/queue';
 
-import { createStackArray, traceMono, type MonoOperation } from '@/engine/algorithms/patterns';
+import {
+  createLoopList,
+  createStackArray,
+  traceFastSlow,
+  traceMono,
+  type FastSlowOperation,
+  type MonoOperation,
+} from '@/engine/algorithms/patterns';
 
 import { CAPTIONS, captionSegments, captionText } from './captions';
 import { chapterTitles } from './registry';
@@ -298,6 +305,31 @@ describe('monotonic stack captions', () => {
     for (const [values, operation] of runs) {
       const model = createStackArray(values.split(' ').filter(Boolean));
       for (const step of traceMono(model, operation).trace.steps) {
+        if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
+        const text = captionText(step.caption);
+        expect(text).not.toMatch(/\{\w+\}/);
+        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
+      }
+    }
+  });
+});
+
+describe('fast and slow pointers captions', () => {
+  it('fill every placeholder and fit the caption length', () => {
+    const runs: [string, FastSlowOperation, number?][] = [
+      ['1 2 3 4 5', { type: 'middle' }],
+      ['1 2 3 4 5 6', { type: 'middle' }],
+      ['1 2 3', { type: 'middle' }, 1],
+      ['', { type: 'middle' }],
+      ['1 2 3 4 5 6', { type: 'hasCycle' }, 2],
+      ['1 2 3 4 5', { type: 'hasCycle' }],
+      ['1 2 3 4 5 6 7', { type: 'cycleStart' }, 2],
+      ['1 2 3', { type: 'cycleStart' }],
+      ['1 2', { type: 'badLoop', loop: 5 }],
+    ];
+    for (const [values, operation, loop] of runs) {
+      const model = createLoopList(values.split(' ').filter(Boolean), loop);
+      for (const step of traceFastSlow(model, operation).trace.steps) {
         if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
         const text = captionText(step.caption);
         expect(text).not.toMatch(/\{\w+\}/);

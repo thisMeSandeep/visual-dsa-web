@@ -16,7 +16,7 @@ export function describeList(scene: Scene): string {
       ? `Empty ${kind.toLowerCase()} linked list: head is null.`
       : `${kind} linked list of ${count} ${count === 1 ? 'node' : 'nodes'}. From the head: ${meta.values}${
           circular ? `, then back to ${meta.head}` : ''
-        }.`,
+        }${meta.loopTo === undefined ? '' : `, then back to ${meta.loopTo}, round and round`}.`,
   ];
   const cells = scene.elements.filter((e): e is Cell => e.kind === 'cell');
   const loose = cells.filter((cell) => cell.slot.type === 'link' && cell.slot.raised);

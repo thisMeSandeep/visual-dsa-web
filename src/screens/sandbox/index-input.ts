@@ -28,3 +28,11 @@ export function parseIndex(text: string): ParsedIndex {
   }
   return { ok: true, index: parsed.data };
 }
+
+/**
+ * Checks an index that may be left empty, e.g. where a list loops back to (empty: it doesn't).
+ * Whether it's inside the list is the engine's job.
+ */
+export function parseOptionalIndex(text: string): ParsedIndex | { ok: true; index: undefined } {
+  return text.trim() === '' ? { ok: true, index: undefined } : parseIndex(text);
+}

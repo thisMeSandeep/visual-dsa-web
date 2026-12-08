@@ -249,6 +249,30 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'window.k': 'The window is now **{k}** items wide.',
   'window.k.limit': 'The window cannot be {k} items wide. It must be from 1 to {size} items wide.',
 
+  // Fast and slow pointers (docs/patterns.md PT-6)
+  'fast.empty': 'The list is empty: head is null.',
+  'fast.loop-bad':
+    'There is no node at index {loop} to loop back to. Pick an index from 0 to {last}, or leave it empty for no cycle.',
+  'fast.move': 'slow moves one node, to **{slow}**. fast jumps two, to **{fast}**.',
+  'fast.move-off': 'slow moves one node, to **{slow}**. fast jumps two, off the end to **null**.',
+  'fast.middle.start':
+    'slow and fast both start at the head. Each round, slow moves one node and fast moves two.',
+  'fast.middle.odd':
+    'fast is on the last node, so it can’t jump two. slow has gone half as far: **{value}** is the middle.',
+  'fast.middle.even':
+    'fast ran off the end. slow has gone half as far: **{value}**, the second of the two middle nodes.',
+  'fast.middle.cycle':
+    'This list has a cycle, so it never ends and has no middle. Use the cycle check instead.',
+  'fast.cycle.start':
+    'slow moves one node and fast moves two. If the list ends, fast reaches null first. If it loops, fast laps round and catches slow.',
+  'fast.cycle.none': 'fast reached the end of the list, so there is **no cycle**.',
+  'fast.cycle.meet':
+    'slow and fast meet at **{value}**. fast could only catch up by going round a loop: there is a **cycle**.',
+  'fast.start.reset':
+    'Move slow back to the head and leave fast at {value}, where they met. Now both move one node at a time.',
+  'fast.start.step': 'Both move one node: slow to **{slow}**, fast to **{fast}**.',
+  'fast.start.found': 'They meet again at **{value}**: that is where the cycle starts.',
+
   // Monotonic stack (docs/patterns.md PT-5)
   'mono.empty': 'There are no numbers to check.',
   'mono.next.start':

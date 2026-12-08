@@ -1,0 +1,32 @@
+// Two pointers at two speeds: slow moves one node, fast moves two.
+
+function middle(head)
+  slow = head, fast = head // @line mid-start
+  while fast != null and fast.next != null
+    slow = slow.next, fast = fast.next.next // @line mid-move
+  end while
+  return slow // @line mid-done
+end function
+
+function hasCycle(head)
+  slow = head, fast = head // @line cycle-start
+  while fast != null and fast.next != null
+    slow = slow.next, fast = fast.next.next // @line cycle-move
+    if slow is fast then return true // @line cycle-meet
+  end while
+  return false // @line cycle-none
+end function
+
+function cycleStart(head)
+  slow = head, fast = head // @line find-start
+  while fast != null and fast.next != null
+    slow = slow.next, fast = fast.next.next // @line find-move
+    if slow is fast then break // @line find-meet
+  end while
+  if fast == null or fast.next == null then return null // @line find-none
+  slow = head // @line find-reset
+  while slow is not fast
+    slow = slow.next, fast = fast.next // @line find-step
+  end while
+  return slow // @line find-found
+end function

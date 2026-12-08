@@ -53,6 +53,7 @@ describe('registered content', () => {
       'hash-map-lookups',
       'prefix-sums',
       'monotonic-stack',
+      'fast-slow-pointers',
     ]);
   });
 });

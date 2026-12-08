@@ -99,6 +99,7 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
         target?: unknown;
         left?: unknown;
         right?: unknown;
+        loop?: unknown;
       }
     | undefined;
   if (primary?.input === 'words' && typeof input?.a === 'string' && typeof input.b === 'string') {
@@ -128,6 +129,10 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
     }
     if (primary?.input === 'signed-values-value') {
       return { signedValues, ...number('value', input.target) };
+    }
+    // No loop in the preset clears the field: empty means no cycle.
+    if (primary?.input === 'values-loop') {
+      return { values: signedValues, loop: '', ...number('loop', input.loop) };
     }
   }
   return {};

@@ -34,6 +34,17 @@ describe('sandbox fields', () => {
     ).toEqual({ ok: true, input: { values: ['3', '-1', '4'], left: 0, right: 2 } });
   });
 
+  it('reads an empty loop index as no loop', () => {
+    expect(readFields('values-loop', { values: '1 2 3', loop: '' })).toEqual({
+      ok: true,
+      input: { values: ['1', '2', '3'] },
+    });
+    expect(readFields('values-loop', { values: '1 2 3', loop: '1' })).toEqual({
+      ok: true,
+      input: { values: ['1', '2', '3'], loop: 1 },
+    });
+  });
+
   it('reports every bad field at once', () => {
     const result = readFields('key-value', { key: '', value: 'abc' });
     expect(result.ok).toBe(false);

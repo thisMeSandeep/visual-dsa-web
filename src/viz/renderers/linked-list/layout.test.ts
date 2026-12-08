@@ -105,4 +105,42 @@ describe('layoutList', () => {
     const walk = traceCircular(list, { type: 'traverse' }).trace.steps[0]!.scene;
     expect(layoutList(walk, SIZES).height).toBe(height);
   });
+
+  it('loops a cycle from the last node over the top, down into any earlier node', () => {
+    const list = createList(['12', '7', '30', '4'], { loopTo: 1 });
+    const plain = layoutList(listToScene(createList(['12', '7', '30', '4'])), SIZES);
+    const { drawables, width, height } = layoutList(listToScene(list), SIZES);
+    expect(byId(drawables, NULL_ID)).toBeUndefined();
+    expect(byId(drawables, NULL_ARROW_ID)).toBeUndefined();
+    expect(byId(drawables, 'next-node-3')).toBeUndefined();
+    const loop = byId<PathDrawable>(drawables, 'next-node-3-loop')!;
+    const target = byId<BoxDrawable>(drawables, 'node-1')!;
+    const last = byId<BoxDrawable>(drawables, 'node-3')!;
+    // Out of the last node's right side, then over the row (above its top), into the target's top.
+    expect(loop.path.startsWith(`M ${last.x + last.width} ${last.y + last.height / 2}`)).toBe(true);
+    const top = Number(/V (\S+) H/.exec(loop.path)![1]);
+    expect(top).toBeLessThan(target.y);
+    expect(loop.path).toContain(`H ${target.x + target.width / 2} V ${target.y} `);
+    // The head stays where it was; room on the right for the loop, none for null.
+    expect(byId<BoxDrawable>(drawables, 'node-0')!.x).toBe(0);
+    expect(width).toBe(last.x + last.width + SIZES.linkGap / 2);
+    expect(height).toBe(plain.height);
+  });
+
+  it('can loop a node back to itself', () => {
+    const list = createList(['12', '7'], { loopTo: 1 });
+    const { drawables } = layoutList(listToScene(list), SIZES);
+    expect(byId<PathDrawable>(drawables, 'next-node-1-loop')).toBeDefined();
+  });
+
+  it('leaves a circular list’s loop as it was', () => {
+    const list = createList(['12', '7', '30'], { circular: true });
+    const loop = byId<PathDrawable>(
+      layoutList(listToScene(list), SIZES).drawables,
+      'next-node-2-loop',
+    )!;
+    // Into the head from the left, not from above.
+    const head = byId<BoxDrawable>(layoutList(listToScene(list), SIZES).drawables, 'node-0')!;
+    expect(loop.path).toContain(`H ${head.x} `);
+  });
 });

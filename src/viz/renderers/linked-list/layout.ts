@@ -18,6 +18,15 @@
  *    │   ↑                  ↑   │
  *    │  head               tail │
  *    └──────────────────────────┘
+ *
+ * A list with a cycle (meta loopTo) has no null either: its last node points back at an earlier
+ * one, any node, not only the head. That arrow loops over the top, through the empty raised
+ * lane, so it crosses no arrow or label: out of the last node's right side, up, left, and down
+ * into the node it points at.
+ *
+ *              ┌──────────────────┐
+ *              ↓                  │
+ *   [12] ──→ [ 7] ──→ [30] ──→ [ 4] ─┘
  */
 import type { ElementState, Scene, SceneElement } from '@/engine/core/types';
 import { NULL_ID } from '@/engine/structures/linked-list';
@@ -51,6 +60,7 @@ export function layoutList(scene: Scene, sizes: VizSizes): ListLayout {
   const offset = meta.kind === 'doubly' ? sizes.linkOffset : 0;
   const errorState = meta.container === 'error';
   const circular = meta.circular === 'yes';
+  const cycle = meta.loopTo !== undefined;
   // A circular list keeps room left of the head for its loop to come back in.
   const margin = circular ? sizes.linkGap / 2 : 0;
 
@@ -120,6 +130,25 @@ export function layoutList(scene: Scene, sizes: VizSizes): ListLayout {
         ];
       }
       const [start, end] = arrowBetween(centreOf(from), centreOf(to), w / 2, h / 2, offset);
+      // In a list with a cycle, the link from the last node back to an earlier one loops over.
+      if (cycle && placeOf(to).index <= placeOf(from).index) {
+        return [
+          {
+            kind: 'path',
+            id: `${edge.id}-loop`,
+            path: loopOverPath(
+              centreOf(from),
+              centreOf(to),
+              { halfWidth: w / 2, halfHeight: h / 2 },
+              sizes.linkGap / 2,
+              rowTop - sizes.linkGap / 2,
+              sizes.arrowSize,
+            ),
+            tone: EDGE_TONES[edge.state] ?? 'edge',
+            strokeWidth: 'normal',
+          },
+        ];
+      }
       return [
         {
           kind: 'line',
@@ -157,8 +186,8 @@ export function layoutList(scene: Scene, sizes: VizSizes): ListLayout {
     !scene.elements.some(
       (e) => e.kind === 'edge' && e.from === last.id && e.id.startsWith('next-'),
     );
-  // A circular list has no null, except as what head points to while it's empty.
-  const showNull = !circular || cells.length === 0;
+  // A circular list, or one with a cycle, has no null, except as what head points to while empty.
+  const showNull = !(circular || cycle) || cells.length === 0;
   const nullArrow: Drawable[] =
     lastPointsNowhere && !circular
       ? [
@@ -226,7 +255,9 @@ export function layoutList(scene: Scene, sizes: VizSizes): ListLayout {
     width:
       circular && cells.length > 0
         ? 2 * margin + (maxIndex + 1) * step - sizes.linkGap
-        : Math.max((maxIndex + 1) * step - sizes.linkGap, nullX + sizes.pointerLabelWidth),
+        : cycle && cells.length > 0
+          ? (maxIndex + 1) * step - sizes.linkGap / 2
+          : Math.max((maxIndex + 1) * step - sizes.linkGap, nullX + sizes.pointerLabelWidth),
     height: circular
       ? loopY + sizes.edgeWidth
       : tallestStack === 0
@@ -280,5 +311,26 @@ function loopPath(
   return (
     `M ${startX} ${from.y} H ${rightX} V ${bottom} H ${leftX} V ${to.y} H ${endX} ` +
     `M ${endX - head} ${to.y - head} L ${endX} ${to.y} L ${endX - head} ${to.y + head}`
+  );
+}
+
+/**
+ * The loop from the last node of a list with a cycle back to an earlier node: right out of
+ * `from`, up to `top` (above the row), left to over `to`, and down into its top.
+ */
+function loopOverPath(
+  from: Point,
+  to: Point,
+  box: { halfWidth: number; halfHeight: number },
+  reach: number,
+  top: number,
+  head: number,
+): string {
+  const startX = from.x + box.halfWidth;
+  const rightX = startX + reach;
+  const endY = to.y - box.halfHeight;
+  return (
+    `M ${startX} ${from.y} H ${rightX} V ${top} H ${to.x} V ${endY} ` +
+    `M ${to.x - head} ${endY - head} L ${to.x} ${endY} L ${to.x + head} ${endY - head}`
   );
 }

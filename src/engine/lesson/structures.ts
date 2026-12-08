@@ -28,6 +28,7 @@ import { config } from '@/config';
 
 import {
   createHashMapArray,
+  createLoopList,
   createPrefixArray,
   createStackArray,
   createPointerArray,
@@ -38,6 +39,7 @@ import {
   monoToScene,
   prefixToScene,
   traceHashMap,
+  traceFastSlow,
   traceMono,
   tracePrefix,
   type HashMapModel,
@@ -648,6 +650,51 @@ const hashMapLookups: StructureDefinition<HashMapModel> = (() => {
       /** With { word }, on that word instead. */
       firstUnique: (model, input, at) =>
         traceHashMap(using(model, input, at, ['word']), { type: 'firstUnique' }),
+    },
+  };
+})();
+
+/**
+ * Fast and slow pointers: a singly linked list whose last node may point back at an earlier one
+ * (`loop`, an index). Each operation also takes the sandbox's typed list and loop; a loop past
+ * the end becomes one step that says so, since the sandbox shows problems on the canvas.
+ */
+const fastSlowPointers: StructureDefinition<ListModel> = (() => {
+  const loopOf = (fields: Record<string, unknown>, at: string) => {
+    const loop = fields.loop;
+    if (loop === undefined || loop === null) return undefined;
+    if (typeof loop !== 'number' || !Number.isInteger(loop) || loop < 0) {
+      throw new CompileError('"loop" must be an index from 0', at);
+    }
+    return loop;
+  };
+  const create = (input: unknown, at: string) => {
+    const fields = record(input, at);
+    return atSegment(at, () =>
+      createLoopList(optionalTextList(fields, 'values', at), loopOf(fields, at)),
+    );
+  };
+  const run = (type: 'middle' | 'hasCycle' | 'cycleStart') =>
+    ((model, input, at) => {
+      const fields = record(input, at);
+      if (fields.values === undefined) return traceFastSlow(model, { type });
+      const values = optionalTextList(fields, 'values', at);
+      const loop = loopOf(fields, at);
+      if (loop !== undefined && loop >= values.length) {
+        return traceFastSlow(createLoopList(values), { type: 'badLoop', loop });
+      }
+      return traceFastSlow(create(input, at), { type });
+    }) satisfies StructureDefinition<ListModel>['operations'][string];
+  return {
+    /** { values?: string[], loop?: number } */
+    create,
+    toScene: (model) => listToScene(model),
+    describe: describeList,
+    operations: {
+      /** With { values, loop? }, on that list instead. */
+      middle: run('middle'),
+      hasCycle: run('hasCycle'),
+      cycleStart: run('cycleStart'),
     },
   };
 })();
@@ -1286,6 +1333,7 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   'hash-map-lookups': hashMapLookups as StructureDefinition<unknown>,
   'prefix-sums': prefixSums as StructureDefinition<unknown>,
   'monotonic-stack': monotonicStack as StructureDefinition<unknown>,
+  'fast-slow-pointers': fastSlowPointers as StructureDefinition<unknown>,
   ...Object.fromEntries(
     SORT_ALGORITHMS.map((algorithm) => [
       algorithm,
