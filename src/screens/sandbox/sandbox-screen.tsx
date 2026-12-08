@@ -76,6 +76,10 @@ const EDITOR_SHORTCUTS: readonly ShortcutId[] = [...SANDBOX_SHORTCUTS, 'remove',
 const UNDONE = 'Undone: back to before the last change.';
 
 type Operation = SandboxConfig['operations'][number];
+
+/** The fields an operation reads: its input's, or for a slider, the ones it also reads. */
+const fieldsInput = (operation: Operation) =>
+  operation.input === 'slider' ? operation.fields : operation.input;
 type Preset = SandboxConfig['presets'][number];
 type Texts = Partial<Record<FieldId, string>>;
 
@@ -124,6 +128,13 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
       typeof value === 'number' ? { [field]: String(value) } : {};
     const signedValues = input.values.join(' ');
     if (primary?.input === 'signed-values') return { signedValues };
+    if (primary?.input === 'values-range') {
+      return {
+        values: signedValues,
+        ...number('left', input.left),
+        ...number('right', input.right),
+      };
+    }
     if (primary?.input === 'signed-values-range') {
       return { signedValues, ...number('left', input.left), ...number('right', input.right) };
     }
@@ -233,7 +244,7 @@ function Playground({
   const slider = sandbox.operations.find((operation) => operation.input === 'slider');
   const buttons = sandbox.operations.filter((operation) => operation !== slider);
   const primary = buttons[0];
-  const fields = toolFields(sandbox.operations.map((operation) => operation.input));
+  const fields = toolFields(sandbox.operations.map(fieldsInput));
 
   const [preset, setPreset] = useState<Preset>(firstPreset);
   const [session, setSession] = useState<SandboxSession<unknown>>(() =>
@@ -273,7 +284,7 @@ function Playground({
 
   /** Runs an operation with what the fields hold, or with `given` input (the slider's). */
   const run = (operation: Operation, given?: Record<string, unknown>) => {
-    const read = readFields(operation.input, texts);
+    const read = readFields(fieldsInput(operation), texts);
     if (!read.ok) {
       setProblems((current) => ({ ...current, ...read.problems }));
       return;

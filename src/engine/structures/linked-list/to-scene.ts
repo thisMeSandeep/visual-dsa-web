@@ -13,6 +13,8 @@ export type ListAnnotations = {
   pointers?: Readonly<Record<string, string | null>>;
   /** The list itself: 'error' when there's nothing to delete. */
   container?: ElementState;
+  /** Extra scene meta, e.g. a pattern's group size k, which the sandbox's slider reads. */
+  meta?: Readonly<Record<string, string | number>>;
 };
 
 /** What head (and tail) point at in an empty list: the `null` drawn at the end of the row. */
@@ -94,6 +96,7 @@ export function listToScene(model: ListModel, annotations: ListAnnotations = {})
       container: annotations.container ?? 'default',
       ...(head === undefined ? {} : { head }),
       ...(tail === undefined ? {} : { tail }),
+      ...annotations.meta,
     },
   };
 }

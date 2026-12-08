@@ -1,4 +1,4 @@
-/** The interview patterns (docs/patterns.md): two pointers, sliding window, hash map lookups, prefix sums. */
+/** The interview patterns (docs/patterns.md): their defaults and the sandbox's limits. */
 export const patterns = {
   /** The fixed window's size when content gives none. Kept to 1…the number of items. */
   defaultWindow: 3,
@@ -19,5 +19,9 @@ export const patterns = {
     maxItems: 10,
     /** Random numbers: small, some negative, so totals repeat and subarrays sum to k. */
     randomRange: { min: -5, max: 9 },
+  },
+  listReversal: {
+    /** The sandbox's k slider for reversing in groups of k: 1 would change nothing. */
+    groupSize: { min: 2, max: 4 },
   },
 } as const;

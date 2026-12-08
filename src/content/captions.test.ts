@@ -81,11 +81,14 @@ import {
 
 import {
   createLoopList,
+  createReversalList,
   createStackArray,
   traceFastSlow,
   traceMono,
+  traceReversal,
   type FastSlowOperation,
   type MonoOperation,
+  type ReversalOperation,
 } from '@/engine/algorithms/patterns';
 
 import { CAPTIONS, captionSegments, captionText } from './captions';
@@ -305,6 +308,34 @@ describe('monotonic stack captions', () => {
     for (const [values, operation] of runs) {
       const model = createStackArray(values.split(' ').filter(Boolean));
       for (const step of traceMono(model, operation).trace.steps) {
+        if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
+        const text = captionText(step.caption);
+        expect(text).not.toMatch(/\{\w+\}/);
+        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
+      }
+    }
+  });
+});
+
+describe('list reversal captions', () => {
+  it('fill every placeholder and fit the caption length', () => {
+    const runs: [string, ReversalOperation][] = [
+      ['1 2 3 4 5', { type: 'reverseBetween', left: 1, right: 3 }],
+      ['1 2 3 4', { type: 'reverseBetween', left: 0, right: 3 }],
+      ['1 2 3', { type: 'reverseBetween', left: 1, right: 1 }],
+      ['1 2 3', { type: 'reverseBetween', left: 2, right: 9 }],
+      ['', { type: 'reverseBetween', left: 0, right: 1 }],
+      ['1 2 3 4 5 6 7 8', { type: 'reverseGroups', k: 3 }],
+      ['1 2 3 4', { type: 'reverseGroups', k: 2 }],
+      ['1 2', { type: 'reverseGroups', k: 1 }],
+      ['1 2 3 2 1', { type: 'palindrome' }],
+      ['1 2 2 1', { type: 'palindrome' }],
+      ['1 2 3 4 1', { type: 'palindrome' }],
+      ['1', { type: 'palindrome' }],
+    ];
+    for (const [values, operation] of runs) {
+      const model = createReversalList(values.split(' ').filter(Boolean));
+      for (const step of traceReversal(model, operation).trace.steps) {
         if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
         const text = captionText(step.caption);
         expect(text).not.toMatch(/\{\w+\}/);

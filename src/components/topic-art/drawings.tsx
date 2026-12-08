@@ -628,6 +628,42 @@ const fastSlowPointers: Drawing = (p) => (
   </g>
 );
 
+/* In-place list reversal: part of a list mid-reversal. 2 already points on past the part, to
+   5; 3 points back at 2; cur, on 4, is next to flip. */
+const REVERSAL_X = [8, 38, 68, 98, 128];
+const listReversal: Drawing = (p) => (
+  <g>
+    {REVERSAL_X.map((x, i) => (
+      <g key={x}>
+        <rect
+          x={x}
+          y={50}
+          width={20}
+          height={18}
+          rx={3}
+          fill={p.cell}
+          stroke={i === 1 || i === 2 ? p.accent : p.ink}
+        />
+        {label(p, x + 10, 63, String(i + 1), i === 1 || i === 2 ? p.accent : p.ink)}
+      </g>
+    ))}
+    <path d="M 28 59 H 36" stroke={p.ink} />
+    <path d={head(38, 59, 32, 59)} stroke={p.ink} />
+    <path d="M 68 59 H 60" stroke={p.accent} />
+    <path d={head(58, 59, 64, 59)} stroke={p.accent} />
+    <path d="M 118 59 H 126" stroke={p.ink} />
+    <path d={head(128, 59, 122, 59)} stroke={p.ink} />
+    <path d="M 53 50 V 36 H 133 V 46" stroke={p.accent} />
+    <path d={head(133, 48, 133, 42)} stroke={p.accent} />
+    {label(p, 78, 88, 'prev', p.muted)}
+    <path d="M 78 80 V 74" stroke={p.muted} />
+    <path d={head(78, 72, 78, 78)} stroke={p.muted} />
+    {label(p, 108, 88, 'cur', p.accent)}
+    <path d="M 108 80 V 74" stroke={p.accent} />
+    <path d={head(108, 72, 108, 78)} stroke={p.accent} />
+  </g>
+);
+
 /* Recursion: frames piled on the call stack, and the call tree beside them. */
 const FRAMES = [
   { y: 66, text: 'fact(3)' },
@@ -1015,6 +1051,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'prefix-sums': prefixSums,
   'monotonic-stack': monotonicStack,
   'fast-slow-pointers': fastSlowPointers,
+  'list-reversal': listReversal,
   'dynamic-programming': dynamicProgramming,
   recursion,
 };

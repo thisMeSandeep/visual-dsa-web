@@ -54,6 +54,7 @@ describe('registered content', () => {
       'prefix-sums',
       'monotonic-stack',
       'fast-slow-pointers',
+      'list-reversal',
     ]);
   });
 });

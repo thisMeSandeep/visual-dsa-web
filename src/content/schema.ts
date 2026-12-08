@@ -213,6 +213,8 @@ export const SANDBOX_INPUTS = [
   'signed-values-value',
   /** Numbers for a list, and an optional index its last node loops back to. */
   'values-loop',
+  /** Numbers and a range of indices, e.g. the part of a list to reverse. */
+  'values-range',
 ] as const;
 
 /** One sandbox tool: a structure to play with, e.g. the stack, or the bracket checker. */
@@ -232,6 +234,8 @@ export const SandboxSchema = z.strictObject({
           id: z.string().regex(/^[a-zA-Z]+$/, 'Use the operation name, e.g. "push"'),
           label: TextSchema,
           input: z.enum(SANDBOX_INPUTS).optional(),
+          /** Fields a slider also reads when it moves, e.g. the numbers to reverse in groups of k. */
+          fields: z.enum(SANDBOX_INPUTS).optional(),
           /** A slider's input field, its ends, and whether it moves linearly or on a log scale. */
           range: z
             .strictObject({
@@ -250,6 +254,10 @@ export const SandboxSchema = z.strictObject({
         .refine(
           (operation) => (operation.input === 'slider') === (operation.range !== undefined),
           'A slider needs a range, and only a slider has one',
+        )
+        .refine(
+          (operation) => operation.fields === undefined || operation.input === 'slider',
+          'Only a slider reads fields this way; give other operations an input',
         ),
     )
     .min(1)

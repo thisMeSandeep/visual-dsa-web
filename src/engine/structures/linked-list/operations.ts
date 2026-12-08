@@ -483,29 +483,56 @@ function walkAll(t: ListTracer, ids: readonly string[], line: string, doneKey: s
   });
 }
 
-/** Reverses the list in place by flipping each next pointer, walking prev, cur and next. */
-export function reverse(t: ListTracer): void {
-  const ids = order(t.model);
-  if (ids.length < 2) {
-    t.step({ line: 'reverse-head', caption: { key: 'list.reverse.short' } });
-    return;
-  }
-
-  const first = t.model.head;
-  let prev: string | null = null;
+/**
+ * Flips next on each node from `first` up to (not including) `stop`, walking prev, cur and next,
+ * and returns the new front: the last node flipped. prev starts at `prev`, what `first` points to
+ * once flipped. Reversing a whole list passes null for both; reversing part of one passes the
+ * node after the part for both, so the part's first node ends up pointing on past it.
+ * `pointers` are drawn too (e.g. before and after the part). `brief` shows only the flips, one
+ * step per node. `firstFlip` captions the first flip when prev isn't null. `meta` goes on every
+ * step (e.g. a pattern's k).
+ */
+export function flipLinks(
+  t: ListTracer,
+  {
+    first,
+    prev: start = null,
+    stop = null,
+    pointers = {},
+    brief = false,
+    firstFlip,
+    meta,
+  }: {
+    first: string;
+    prev?: string | null;
+    stop?: string | null;
+    pointers?: Readonly<Record<string, string | null>>;
+    brief?: boolean;
+    firstFlip?: string;
+    meta?: Readonly<Record<string, string | number>>;
+  },
+): string | null {
+  const extra = meta ? { meta } : {};
+  let prev: string | null = start;
   let cur: string | null = first;
-  while (cur !== null) {
-    const curId = cur;
-    const next = nodeById(t.model, curId)!.next;
+  while (cur !== null && cur !== stop) {
+    const curId: string = cur;
+    const next: string | null = nodeById(t.model, curId)!.next;
     t.count('reads');
-    t.step({
-      line: 'reverse-save',
-      caption: {
-        key: next === null ? 'list.reverse.save.last' : 'list.reverse.save',
-        params: { cur: valueOf(t, curId), next: valueOf(t, next) },
-      },
-      annotations: { highlight: { [curId]: 'active' }, pointers: { prev, cur: curId, next } },
-    });
+    if (!brief) {
+      t.step({
+        line: 'reverse-save',
+        caption: {
+          key: next === null ? 'list.reverse.save.last' : 'list.reverse.save',
+          params: { cur: valueOf(t, curId), next: valueOf(t, next) },
+        },
+        annotations: {
+          highlight: { [curId]: 'active' },
+          pointers: { ...pointers, prev, cur: curId, next },
+          ...extra,
+        },
+      });
+    }
 
     const before = prev;
     t.update((list) =>
@@ -515,28 +542,48 @@ export function reverse(t: ListTracer): void {
     t.step({
       line: 'reverse-flip',
       caption: {
-        key: before === null ? 'list.reverse.flip.first' : 'list.reverse.flip',
+        key:
+          before === null
+            ? 'list.reverse.flip.first'
+            : curId === first && firstFlip
+              ? firstFlip
+              : 'list.reverse.flip',
         params: { cur: valueOf(t, curId), prev: valueOf(t, before) },
       },
       annotations: {
         highlight: { [curId]: 'active' },
         edges: { [nextEdgeId(curId)]: 'active' },
-        pointers: { prev, cur: curId, next },
+        pointers: { ...pointers, prev, cur: curId, next },
+        ...extra,
       },
     });
 
     prev = curId;
     cur = next;
-    t.step({
-      line: 'reverse-advance',
-      caption: {
-        key: cur === null ? 'list.reverse.advance.end' : 'list.reverse.advance',
-        params: { prev: valueOf(t, prev), cur: valueOf(t, cur) },
-      },
-      annotations: { pointers: { prev, cur } },
-    });
+    if (!brief) {
+      t.step({
+        line: 'reverse-advance',
+        caption: {
+          key: cur === null ? 'list.reverse.advance.end' : 'list.reverse.advance',
+          params: { prev: valueOf(t, prev), cur: valueOf(t, cur) },
+        },
+        annotations: { pointers: { ...pointers, prev, cur }, ...extra },
+      });
+    }
+  }
+  return prev;
+}
+
+/** Reverses the list in place by flipping each next pointer, walking prev, cur and next. */
+export function reverse(t: ListTracer): void {
+  const ids = order(t.model);
+  if (ids.length < 2) {
+    t.step({ line: 'reverse-head', caption: { key: 'list.reverse.short' } });
+    return;
   }
 
+  const first = t.model.head!;
+  const prev = flipLinks(t, { first });
   const newHead = prev;
   t.update((list) => ({ ...list, head: newHead, tail: list.hasTail ? first : null }));
   t.count('writes');

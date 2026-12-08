@@ -1,0 +1,52 @@
+// In-place list reversal: re-aim next pointers with prev, cur and next.
+
+// Flips next on each node from cur up to stop; prev starts as what cur should point to.
+function reverse(cur, prev, stop)
+  while cur is not stop
+    next = cur.next // @line reverse-save
+    cur.next = prev // @line reverse-flip
+    prev = cur, cur = next // @line reverse-advance
+  end while
+  return prev // @line reverse-head
+end function
+
+function reverseBetween(head, left, right)
+  before = null, first = head // @line between-start
+  repeat left times
+    before = first, first = first.next // @line between-walk
+  end repeat
+  after = first
+  repeat right - left + 1 times: after = after.next // @line between-after
+  front = reverse(first, after, after)
+  if before != null then before.next = front // @line between-stitch
+  else head = front // @line between-head
+  return head
+end function
+
+function reverseGroups(head, k)
+  before = null, start = head
+  loop
+    after = start, count = 0
+    while after != null and count < k
+      after = after.next, count = count + 1 // @line groups-count
+    end while
+    if count < k then return head // @line groups-short
+    front = reverse(start, after, after)
+    if before != null then before.next = front // @line groups-stitch
+    else head = front // @line groups-head
+    before = start, start = after // @line groups-next
+  end loop
+end function
+
+function isPalindrome(head)
+  slow = head, fast = head // @line pal-start
+  while fast != null and fast.next != null
+    slow = slow.next, fast = fast.next.next // @line pal-move
+  end while
+  left = head, right = reverse(slow, null, null) // @line pal-reverse
+  while right != null
+    if left.value != right.value then return false // @line pal-false
+    left = left.next, right = right.next // @line pal-compare
+  end while
+  return true // @line pal-true
+end function

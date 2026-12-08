@@ -273,6 +273,49 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'fast.start.step': 'Both move one node: slow to **{slow}**, fast to **{fast}**.',
   'fast.start.found': 'They meet again at **{value}**: that is where the cycle starts.',
 
+  // In-place list reversal (docs/patterns.md PT-7)
+  'rev.empty': 'The list is empty: there is nothing to reverse.',
+  'rev.range-bad':
+    'Indices {left} to {right} aren’t a part of this list. Pick a From no bigger than To, both from 0 to {last}.',
+  'rev.between.one': 'From and To are both {left}: one node is already its own reverse.',
+  'rev.between.at-head':
+    'The part starts at the head, so no node comes before it: **first** = {first}, and head will move.',
+  'rev.between.walk':
+    'Walk towards the part: **before** = {before}, the node just before it, and **first** = {first}.',
+  'rev.between.after':
+    'Count {count} nodes from first. **after** = {after}, the node just past the part.',
+  'rev.between.after-end':
+    'Count {count} nodes from first. The part runs to the end, so **after** is null.',
+  'rev.flip.first':
+    'Start **prev** at after, not null. Flip {cur}’s next to {prev}: once reversed, {cur} is the part’s last node, so it leads on to {prev}.',
+  'rev.stitch':
+    'The part is reversed, and {front} is its new front. Point **before**, {before}, at it. One pass, O(1) extra space.',
+  'rev.stitch.head':
+    'The part is reversed, and {front} is its new front. Nothing comes before it, so **head** moves to {front}.',
+  'rev.between.done':
+    'Redrawn in list order: the {count} nodes are reversed, and the rest of the list is just as it was.',
+  'rev.groups.one': 'Groups of one are already reversed. Pick k = 2 or more.',
+  'rev.groups.count':
+    'Count {k} nodes from **start**, {start}. There are enough, so this group is reversed. **after** = {after}.',
+  'rev.groups.count-end':
+    'Count {k} nodes from **start**, {start}. There are enough, so this group is reversed. It runs to the end: **after** is null.',
+  'rev.groups.next':
+    '{before} was the group’s first node and is now its last, so it becomes **before**. The next group starts at {start}.',
+  'rev.groups.next-end': '{before} is now the group’s last node, and no nodes come after it.',
+  'rev.groups.done': 'Fewer than {k} nodes are left, so they stay as they are. Done.',
+  'rev.groups.done-none': 'No nodes are left: every group of {k} is reversed. Done.',
+  'rev.pal.short': 'A list of fewer than two nodes reads the same both ways.',
+  'rev.pal.start':
+    'Find the middle first: slow and fast start at the head, slow moving one node and fast two.',
+  'rev.pal.half':
+    'slow is on {slow}, the start of the second half. Reverse from there to the end, so the second half can be walked backwards.',
+  'rev.pal.same': '**left** and **right** both hold {value}. Move both on one node.',
+  'rev.pal.meet': 'Both reach the middle node, {value}.',
+  'rev.pal.differ':
+    '**left** holds {left} but **right** holds {right}: the list is **not** a palindrome.',
+  'rev.pal.true':
+    'right reached null and every pair matched: the list **is** a palindrome. O(n) time and O(1) extra space.',
+
   // Monotonic stack (docs/patterns.md PT-5)
   'mono.empty': 'There are no numbers to check.',
   'mono.next.start':

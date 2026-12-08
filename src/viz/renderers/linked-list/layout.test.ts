@@ -5,6 +5,7 @@ import {
   NULL_ID,
   traceCircular,
   traceList,
+  withNode,
 } from '@/engine/structures/linked-list';
 
 import type {
@@ -142,5 +143,33 @@ describe('layoutList', () => {
     // Into the head from the left, not from above.
     const head = byId<BoxDrawable>(layoutList(listToScene(list), SIZES).drawables, 'node-0')!;
     expect(loop.path).toContain(`H ${head.x} `);
+  });
+
+  it('arcs a link that skips nodes in the row over them, the leftmost lowest', () => {
+    // 12 → 30 and 7 → 4 both skip a node: in-place reversal's stitches.
+    let list = createList(['12', '7', '30', '4']);
+    list = withNode(list, 'node-0', { next: 'node-2' });
+    list = withNode(list, 'node-1', { next: 'node-3' });
+    const { drawables } = layoutList(listToScene(list), SIZES);
+    expect(byId(drawables, 'next-node-0')).toBeUndefined();
+    const low = byId<PathDrawable>(drawables, 'next-node-0-skip')!;
+    const high = byId<PathDrawable>(drawables, 'next-node-1-skip')!;
+    const topOf = (path: PathDrawable) => Number(/V (\S+) H/.exec(path.path)![1]);
+    const target = byId<BoxDrawable>(drawables, 'node-2')!;
+    expect(topOf(low)).toBeLessThan(target.y);
+    expect(topOf(high)).toBeLessThan(topOf(low));
+    // Down into the near half of the target's top.
+    expect(low.path).toContain(`H ${target.x + target.width / 4} V ${target.y} `);
+    // A link to the next node is still a straight arrow.
+    expect(byId<LineDrawable>(drawables, 'next-node-2')!.kind).toBe('line');
+  });
+
+  it('keeps a link straight when the node it skips is raised out of the row', () => {
+    let list = createList(['12', '7', '30']);
+    list = withNode(list, 'node-1', { raised: true });
+    list = withNode(list, 'node-0', { next: 'node-2' });
+    const { drawables } = layoutList(listToScene(list), SIZES);
+    expect(byId<LineDrawable>(drawables, 'next-node-0')!.kind).toBe('line');
+    expect(byId(drawables, 'next-node-0-skip')).toBeUndefined();
   });
 });

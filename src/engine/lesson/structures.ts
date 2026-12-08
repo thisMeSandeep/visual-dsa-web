@@ -29,6 +29,7 @@ import { config } from '@/config';
 import {
   createHashMapArray,
   createLoopList,
+  createReversalList,
   createPrefixArray,
   createStackArray,
   createPointerArray,
@@ -42,6 +43,7 @@ import {
   traceFastSlow,
   traceMono,
   tracePrefix,
+  traceReversal,
   type HashMapModel,
   pointerToScene,
   tracePointers,
@@ -650,6 +652,47 @@ const hashMapLookups: StructureDefinition<HashMapModel> = (() => {
       /** With { word }, on that word instead. */
       firstUnique: (model, input, at) =>
         traceHashMap(using(model, input, at, ['word']), { type: 'firstUnique' }),
+    },
+  };
+})();
+
+/**
+ * In-place list reversal: a singly linked list. Each operation also takes the sandbox's typed
+ * numbers (`values`), and runs on that list instead.
+ */
+const listReversal: StructureDefinition<ListModel> = (() => {
+  const create = (input: unknown, at: string) =>
+    atSegment(at, () => createReversalList(optionalTextList(record(input, at), 'values', at)));
+  const listFor = (model: ListModel, fields: Record<string, unknown>, at: string) =>
+    fields.values === undefined ? model : create(fields, at);
+  return {
+    /** { values?: string[] } */
+    create,
+    toScene: (model) => listToScene(model),
+    describe: describeList,
+    operations: {
+      /** { left: number, right: number, values? } */
+      reverseBetween: (model, input, at) => {
+        const fields = record(input, at);
+        return traceReversal(listFor(model, fields, at), {
+          type: 'reverseBetween',
+          left: wholeNumber(fields, 'left', at),
+          right: wholeNumber(fields, 'right', at),
+        });
+      },
+      /** { k: number, values? } */
+      reverseGroups: (model, input, at) => {
+        const fields = record(input, at);
+        return traceReversal(listFor(model, fields, at), {
+          type: 'reverseGroups',
+          k: wholeNumber(fields, 'k', at),
+        });
+      },
+      /** { values? } */
+      palindrome: (model, input, at) =>
+        traceReversal(listFor(model, input === undefined ? {} : record(input, at), at), {
+          type: 'palindrome',
+        }),
     },
   };
 })();
@@ -1334,6 +1377,7 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   'prefix-sums': prefixSums as StructureDefinition<unknown>,
   'monotonic-stack': monotonicStack as StructureDefinition<unknown>,
   'fast-slow-pointers': fastSlowPointers as StructureDefinition<unknown>,
+  'list-reversal': listReversal as StructureDefinition<unknown>,
   ...Object.fromEntries(
     SORT_ALGORITHMS.map((algorithm) => [
       algorithm,

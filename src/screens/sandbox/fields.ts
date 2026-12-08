@@ -216,6 +216,8 @@ export function fieldsFor(input: SandboxInput | undefined): readonly FieldId[] {
       return ['signedValues', 'value'];
     case 'values-loop':
       return ['values', 'loop'];
+    case 'values-range':
+      return ['values', 'left', 'right'];
     default: {
       const unhandled: never = input;
       throw new Error(`No dock fields for "${String(unhandled)}"`);
