@@ -16,6 +16,8 @@ const SAMPLE: Partial<Record<FieldId, string>> = {
   from: 'A',
   to: 'B',
   index: '0',
+  left: '0',
+  right: '1',
   target: '7',
   key: 'Ann',
   value: '7',
@@ -69,7 +71,7 @@ for (const topicId of TOPIC_IDS) {
           const sample = SAMPLE[id];
           if (sample !== undefined) await field.fill(sample);
           else if (FIELDS[id].random) {
-            const name = id === 'values' ? 'Random numbers' : 'Random value';
+            const name = FIELDS[id].random.label;
             await controls.getByRole('button', { name, exact: true }).click();
           }
         }

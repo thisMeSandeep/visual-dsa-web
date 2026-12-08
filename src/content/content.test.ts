@@ -51,6 +51,7 @@ describe('registered content', () => {
       'two-pointers',
       'sliding-window',
       'hash-map-lookups',
+      'prefix-sums',
     ]);
   });
 });

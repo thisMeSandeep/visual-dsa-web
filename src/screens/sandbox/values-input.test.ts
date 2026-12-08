@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { config } from '@/config';
 import { createRng } from '@/engine/core/rng';
 
-import { parseValues, randomValues } from './values-input';
+import { parseSignedValues, parseValues, randomSignedValues, randomValues } from './values-input';
 
 describe('parseValues', () => {
   it('accepts numbers separated by spaces or commas', () => {
@@ -28,7 +28,10 @@ describe('parseValues', () => {
       ok: false,
       problem: expect.stringMatching(/numbers only/),
     });
-    expect(parseValues('5 120')).toEqual({ ok: false, problem: '120 is outside the range 0–99.' });
+    expect(parseValues('5 120')).toEqual({
+      ok: false,
+      problem: '120 is outside the range 0 to 99.',
+    });
     expect(parseValues('5 2.5')).toMatchObject({
       ok: false,
       problem: expect.stringMatching(/whole number/),
@@ -41,5 +44,44 @@ describe('randomValues', () => {
     const text = randomValues(createRng(3));
     expect(parseValues(text)).toMatchObject({ ok: true });
     expect(text.split(' ')).toHaveLength(config.structures.sorting.randomCount);
+  });
+});
+
+describe('parseSignedValues', () => {
+  const { valueRange, maxItems, randomRange } = config.patterns.prefixSums;
+
+  it('accepts negative numbers and a single number', () => {
+    expect(parseSignedValues('3 -1, 4')).toEqual({ ok: true, values: ['3', '-1', '4'] });
+    expect(parseSignedValues('7')).toEqual({ ok: true, values: ['7'] });
+  });
+
+  it('keeps to the topic’s range and count, so every total fits a cell', () => {
+    expect(parseSignedValues(String(valueRange.min - 1))).toMatchObject({ ok: false });
+    expect(parseSignedValues(String(valueRange.max + 1))).toMatchObject({ ok: false });
+    expect(
+      parseSignedValues(
+        Array(maxItems + 1)
+          .fill('1')
+          .join(' '),
+      ),
+    ).toEqual({
+      ok: false,
+      problem: `That’s too many to draw: at most ${maxItems} numbers.`,
+    });
+    const widest = Math.max(maxItems * valueRange.max, -maxItems * valueRange.min);
+    expect(String(widest).length).toBeLessThanOrEqual(3);
+    expect(String(maxItems * valueRange.min).length).toBeLessThanOrEqual(3);
+  });
+
+  it('makes random numbers it accepts', () => {
+    const text = randomSignedValues(createRng(7));
+    const parsed = parseSignedValues(text);
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      for (const value of parsed.values) {
+        expect(Number(value)).toBeGreaterThanOrEqual(randomRange.min);
+        expect(Number(value)).toBeLessThanOrEqual(randomRange.max);
+      }
+    }
   });
 });

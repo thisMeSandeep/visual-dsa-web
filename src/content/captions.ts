@@ -249,6 +249,33 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'window.k': 'The window is now **{k}** items wide.',
   'window.k.limit': 'The window cannot be {k} items wide. It must be from 1 to {size} items wide.',
 
+  // Prefix sums (docs/patterns.md PT-4)
+  'prefix.empty': 'There are no numbers to add up.',
+  'prefix.build.start':
+    'Start the prefix row with **0**: the total of no numbers. Each cell will hold the total of everything before its index.',
+  'prefix.build.add': 'prefix[{next}] = prefix[{i}] + a[{i}] = {before} + {value} = **{total}**.',
+  'prefix.build.done':
+    'Built in one pass, **O(n)**. The row has {cells} cells, one more than the array, because it starts with 0.',
+  'prefix.range.bad':
+    'Indices {l} to {r} aren’t a range here. Pick a start and an end from 0 to {last}, with the start first.',
+  'prefix.range.start':
+    'The prefix row is built once, in O(n). Now add up indices {l} to {r} without walking through them.',
+  'prefix.range.look':
+    'prefix[{end}] = **{high}** is everything before index {end}. prefix[{l}] = **{low}** is everything before index {l}.',
+  'prefix.range.answer':
+    'Take away the part before {l}: {high} − {low} = **{sum}**, the sum of indices {l} to {r}. One subtraction: **O(1)**.',
+  'prefix.k.start':
+    'Count subarrays that sum to **{k}**. Seed the map with **0 → 1**, the empty total before index 0, or subarrays that start at index 0 are missed.',
+  'prefix.k.miss':
+    'Total so far: **{total}**. A subarray ending here sums to {k} only if an earlier total was {total} − {k} = {need}. The map has never seen {need}.',
+  'prefix.k.match-one':
+    'Total so far: **{total}**. An earlier total of {total} − {k} = **{need}** was seen once, so one subarray ends here. Count: **{count}**.',
+  'prefix.k.match-many':
+    'Total so far: **{total}**. An earlier total of {total} − {k} = **{need}** was seen {times} times, so {times} subarrays end here. Count: **{count}**.',
+  'prefix.k.store': 'Record this total in the map: **{total} → {times}**.',
+  'prefix.k.done':
+    'Subarrays that sum to {k}: **{count}**. One pass, with one lookup per number: **O(n)** time.',
+
   // Hash map lookups (docs/patterns.md PT-3)
   'map.pair.start':
     'Find two numbers that add up to **{target}**. For each number, ask the map: have I already seen the number that completes it?',
@@ -1066,7 +1093,7 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   // Engine (engine/core)
   'engine.step-limit': 'This run is too long to show step by step. Try a smaller input.',
   'engine.too-many-items': 'That is {count} items, but the most that fits is {limit}.',
-  'engine.value-out-of-range': '{value} is outside the range {min}–{max}.',
+  'engine.value-out-of-range': '{value} is outside the range {min} to {max}.',
   'engine.not-a-whole-number': '{value} is not a whole number.',
 };
 

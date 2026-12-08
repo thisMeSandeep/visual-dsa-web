@@ -1,0 +1,27 @@
+// Running totals once, then any range sum is one subtraction.
+
+function build(a)
+  prefix = [0] // @line build-start
+  for i from 0 to length(a) - 1
+    prefix[i + 1] = prefix[i] + a[i] // @line build-add
+  end for
+  return prefix // @line build-done
+end function
+
+// Indices l to r, both included. prefix comes from build(a).
+function rangeSum(prefix, l, r) // @line range-start
+  high = prefix[r + 1], low = prefix[l] // @line range-look
+  return high - low // @line range-answer
+end function
+
+// How many subarrays add up to k. Numbers may be negative.
+function countK(a, k)
+  seen = map with 0 → 1 // @line sumk-start
+  total = 0, count = 0
+  for each x in a
+    total = total + x
+    count = count + seen[total - k] // @line sumk-look
+    seen[total] = seen[total] + 1 // @line sumk-store
+  end for
+  return count // @line sumk-done
+end function

@@ -12,6 +12,8 @@ describe('sandbox fields', () => {
     expect(fieldsFor('words')).toEqual(['words']);
     expect(fieldsFor('values-value')).toEqual(['values', 'value']);
     expect(fieldsFor('word')).toEqual(['word']);
+    expect(fieldsFor('signed-values-range')).toEqual(['signedValues', 'left', 'right']);
+    expect(fieldsFor('signed-values-value')).toEqual(['signedValues', 'value']);
     expect(fieldsFor(undefined)).toEqual([]);
   });
 
@@ -24,6 +26,12 @@ describe('sandbox fields', () => {
       ok: true,
       input: { index: 2, value: '7' },
     });
+  });
+
+  it('reads signed numbers and a range of indices', () => {
+    expect(
+      readFields('signed-values-range', { signedValues: '3 -1 4', left: '0', right: '2' }),
+    ).toEqual({ ok: true, input: { values: ['3', '-1', '4'], left: 0, right: 2 } });
   });
 
   it('reports every bad field at once', () => {

@@ -86,7 +86,7 @@ const plainCaption = (text: string) =>
 
 /**
  * What a preset puts in the fields its primary action reads: an expression, a sort's numbers (and
- * a target), one word or two words.
+ * a target or a range of indices), one word or two words.
  */
 function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
   const input = preset.input as
@@ -97,6 +97,8 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
         b?: unknown;
         word?: unknown;
         target?: unknown;
+        left?: unknown;
+        right?: unknown;
       }
     | undefined;
   if (primary?.input === 'words' && typeof input?.a === 'string' && typeof input.b === 'string') {
@@ -114,6 +116,19 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
   }
   if (primary?.input === 'word' && typeof input?.word === 'string') {
     return { word: input.word };
+  }
+  if (Array.isArray(input?.values)) {
+    /** A preset's number as a field's text, if it gave one. */
+    const number = (field: FieldId, value: unknown): Texts =>
+      typeof value === 'number' ? { [field]: String(value) } : {};
+    const signedValues = input.values.join(' ');
+    if (primary?.input === 'signed-values') return { signedValues };
+    if (primary?.input === 'signed-values-range') {
+      return { signedValues, ...number('left', input.left), ...number('right', input.right) };
+    }
+    if (primary?.input === 'signed-values-value') {
+      return { signedValues, ...number('value', input.target) };
+    }
   }
   return {};
 }
@@ -519,9 +534,9 @@ function Playground({
                         random ? (
                           <IconButton
                             icon="random"
-                            label={id === 'values' ? 'Random numbers' : 'Random value'}
+                            label={random.label}
                             tooltip={false}
-                            onClick={() => setText(id, random(rng))}
+                            onClick={() => setText(id, random.fill(rng))}
                           />
                         ) : undefined
                       }

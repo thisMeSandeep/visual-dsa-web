@@ -153,6 +153,11 @@ import { meta as hashMapLookups } from './topics/hash-map-lookups/meta';
 import { quiz as hashMapLookupsQuiz } from './topics/hash-map-lookups/quiz';
 import { reference as hashMapLookupsReference } from './topics/hash-map-lookups/reference';
 import { sandbox as hashMapLookupsSandbox } from './topics/hash-map-lookups/sandbox';
+import { lesson as prefixSumsLesson } from './topics/prefix-sums/lesson';
+import { meta as prefixSums } from './topics/prefix-sums/meta';
+import { quiz as prefixSumsQuiz } from './topics/prefix-sums/quiz';
+import { reference as prefixSumsReference } from './topics/prefix-sums/reference';
+import { sandbox as prefixSumsSandbox } from './topics/prefix-sums/sandbox';
 import { lesson as slidingWindowLesson } from './topics/sliding-window/lesson';
 import { meta as slidingWindow } from './topics/sliding-window/meta';
 import { reference as slidingWindowReference } from './topics/sliding-window/reference';
@@ -202,6 +207,7 @@ export const TOPIC_IDS = [
   'two-pointers',
   'sliding-window',
   'hash-map-lookups',
+  'prefix-sums',
 ] as const;
 
 export type TopicId = (typeof TOPIC_IDS)[number];
@@ -237,6 +243,7 @@ export const TOPIC_METAS: Record<TopicId, TopicMeta> = {
   'two-pointers': twoPointers,
   'sliding-window': slidingWindow,
   'hash-map-lookups': hashMapLookups,
+  'prefix-sums': prefixSums,
   'dynamic-programming': dynamicProgramming,
   recursion: recursion,
 };
@@ -275,6 +282,7 @@ export const TOPIC_LESSONS: Partial<Record<TopicId, LessonRecipe & LessonRecipeI
   'two-pointers': twoPointersLesson,
   'sliding-window': slidingWindowLesson,
   'hash-map-lookups': hashMapLookupsLesson,
+  'prefix-sums': prefixSumsLesson,
   'dynamic-programming': dynamicProgrammingLesson,
   recursion: recursionLesson,
 };
@@ -310,6 +318,7 @@ export const TOPIC_SANDBOXES: Partial<Record<TopicId, readonly SandboxConfig[]>>
   'two-pointers': twoPointersSandbox,
   'sliding-window': slidingWindowSandbox,
   'hash-map-lookups': hashMapLookupsSandbox,
+  'prefix-sums': prefixSumsSandbox,
   'dynamic-programming': dynamicProgrammingSandbox,
   recursion: recursionSandbox,
 };
@@ -345,6 +354,7 @@ export const TOPIC_QUIZZES: Partial<Record<TopicId, Quiz>> = {
   'two-pointers': twoPointersQuiz,
   'sliding-window': slidingWindowQuiz,
   'hash-map-lookups': hashMapLookupsQuiz,
+  'prefix-sums': prefixSumsQuiz,
   'dynamic-programming': dynamicProgrammingQuiz,
   recursion: recursionQuiz,
 };
@@ -380,6 +390,7 @@ export const TOPIC_REFERENCES: Partial<Record<TopicId, Reference>> = {
   'two-pointers': twoPointersReference,
   'sliding-window': slidingWindowReference,
   'hash-map-lookups': hashMapLookupsReference,
+  'prefix-sums': prefixSumsReference,
   'dynamic-programming': dynamicProgrammingReference,
   recursion: recursionReference,
 };

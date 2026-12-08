@@ -264,4 +264,28 @@ describe('layoutArray: rows and a table under the array', () => {
     expect(width).toBeGreaterThan(plain.width);
     expect(height).toBe(plain.height);
   });
+
+  it('keeps a table beside the array clear of a row that is wider than the array', () => {
+    const wide = row('prefix', ['0', '1', '2', '3', '4', '5', '6']);
+    const { drawables } = layoutArray(
+      arrayToScene(model, {
+        rows: [wide],
+        rowRoom: 7,
+        table: { rows: [row('a', ['2'])], side: 'right' },
+      }),
+      SIZES,
+    );
+    const lastCell = byId<BoxDrawable>(drawables, 'prefix-6')!;
+    expect(byId<TextDrawable>(drawables, 'table-label-a')!.x).toBeGreaterThan(
+      lastCell.x + lastCell.width,
+    );
+  });
+
+  it('numbers an indexed row underneath', () => {
+    const { drawables } = layoutArray(
+      arrayToScene(model, { rows: [{ ...row('prefix', ['0', '1']), indexed: true }] }),
+      SIZES,
+    );
+    expect(byId<TextDrawable>(drawables, 'row-index-prefix-1')?.text).toBe('1');
+  });
 });

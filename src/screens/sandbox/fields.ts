@@ -11,13 +11,25 @@ import { parseIndex } from './index-input';
 import { parseKey } from './key-input';
 import { parseNode } from './node-input';
 import { parseTarget, parseValue } from './value-input';
-import { parseValues, randomValues } from './values-input';
+import { parseSignedValues, parseValues, randomSignedValues, randomValues } from './values-input';
 import { parseWord, parseWords } from './words-input';
 
 export type SandboxInput = (typeof SANDBOX_INPUTS)[number];
 
 export type FieldId =
-  'from' | 'to' | 'index' | 'target' | 'key' | 'value' | 'expression' | 'values' | 'words' | 'word';
+  | 'from'
+  | 'to'
+  | 'index'
+  | 'left'
+  | 'right'
+  | 'target'
+  | 'key'
+  | 'value'
+  | 'expression'
+  | 'values'
+  | 'signedValues'
+  | 'words'
+  | 'word';
 
 /** A field's text read as operation input, or what's wrong with it. */
 export type FieldRead =
@@ -31,13 +43,14 @@ export type FieldSpec = {
   /** Width in the dock: a short code or a whole row. */
   wide: boolean;
   read: (text: string) => FieldRead;
-  /** Fills the field with something valid. */
-  random?: (rng: Rng) => string;
+  /** Fills the field with something valid, from a button with this label. */
+  random?: { label: string; fill: (rng: Rng) => string };
   /** A value is used up by its operation; an index, a key or an expression stays to run again. */
   clearsAfterRun?: boolean;
 };
 
 const { min, max } = config.engine.valueRange;
+const signed = config.patterns.prefixSums.valueRange;
 
 const as =
   <Parsed extends { ok: boolean; problem?: string }>(
@@ -52,6 +65,23 @@ const as =
   };
 
 export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
+  // Numbers first: the fields after them (a target, a range of indices) refer to them.
+  values: {
+    label: 'Numbers',
+    placeholder: '5 3 8 1',
+    inputMode: 'text',
+    wide: true,
+    read: as(parseValues, (parsed) => ({ values: parsed.values })),
+    random: { label: 'Random numbers', fill: randomValues },
+  },
+  signedValues: {
+    label: `Numbers (${signed.min} to ${signed.max})`,
+    placeholder: '3 -1 4 1',
+    inputMode: 'text',
+    wide: true,
+    read: as(parseSignedValues, (parsed) => ({ values: parsed.values })),
+    random: { label: 'Random numbers', fill: randomSignedValues },
+  },
   from: {
     label: 'From',
     placeholder: 'A',
@@ -73,6 +103,20 @@ export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
     wide: false,
     read: as(parseIndex, (parsed) => ({ index: parsed.index })),
   },
+  left: {
+    label: 'From index',
+    placeholder: '1',
+    inputMode: 'numeric',
+    wide: false,
+    read: as(parseIndex, (parsed) => ({ left: parsed.index })),
+  },
+  right: {
+    label: 'To index',
+    placeholder: '3',
+    inputMode: 'numeric',
+    wide: false,
+    read: as(parseIndex, (parsed) => ({ right: parsed.index })),
+  },
   target: {
     label: 'Node',
     placeholder: 'Value in the list',
@@ -93,7 +137,7 @@ export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
     inputMode: 'numeric',
     wide: false,
     read: as(parseValue, (parsed) => ({ value: parsed.value })),
-    random: (rng) => String(rng.int(min, max)),
+    random: { label: 'Random value', fill: (rng) => String(rng.int(min, max)) },
     clearsAfterRun: true,
   },
   expression: {
@@ -102,14 +146,6 @@ export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
     inputMode: 'text',
     wide: true,
     read: as(parseExpression, (parsed) => ({ expression: parsed.expression })),
-  },
-  values: {
-    label: 'Numbers',
-    placeholder: '5 3 8 1',
-    inputMode: 'text',
-    wide: true,
-    read: as(parseValues, (parsed) => ({ values: parsed.values })),
-    random: randomValues,
   },
   words: {
     label: 'Two words',
@@ -162,6 +198,12 @@ export function fieldsFor(input: SandboxInput | undefined): readonly FieldId[] {
       return ['values', 'value'];
     case 'word':
       return ['word'];
+    case 'signed-values':
+      return ['signedValues'];
+    case 'signed-values-range':
+      return ['signedValues', 'left', 'right'];
+    case 'signed-values-value':
+      return ['signedValues', 'value'];
     default: {
       const unhandled: never = input;
       throw new Error(`No dock fields for "${String(unhandled)}"`);

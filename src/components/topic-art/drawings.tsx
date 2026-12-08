@@ -513,6 +513,53 @@ const hashMapLookups: Drawing = (p) => (
   </g>
 );
 
+/* Prefix sums: the numbers, the prefix row under them (one cell longer), and a range read as one
+   subtraction of two cells. */
+const PREFIX_X = [16, 38, 60, 82, 104, 126];
+const PREFIX_ITEMS = ['3', '1', '4', '2', '5'];
+const PREFIX_TOTALS = ['0', '3', '4', '8', '10', '15'];
+const prefixSums: Drawing = (p) => (
+  <g>
+    {PREFIX_ITEMS.map((value, i) => {
+      const x = PREFIX_X[i] ?? 0;
+      const inRange = i >= 1 && i <= 3;
+      return (
+        <g key={x}>
+          <rect
+            x={x}
+            y={18}
+            width={18}
+            height={18}
+            rx={3}
+            fill={p.cell}
+            stroke={inRange ? p.accent : p.ink}
+          />
+          {label(p, x + 9, 30, value, inRange ? p.accent : p.ink)}
+        </g>
+      );
+    })}
+    {PREFIX_TOTALS.map((value, j) => {
+      const x = PREFIX_X[j] ?? 0;
+      const read = j === 1 || j === 4;
+      return (
+        <g key={x}>
+          <rect
+            x={x}
+            y={52}
+            width={18}
+            height={18}
+            rx={3}
+            fill={p.cell}
+            stroke={read ? p.accent : p.ink}
+          />
+          {label(p, x + 9, 64, value, read ? p.accent : p.muted)}
+        </g>
+      );
+    })}
+    {label(p, 80, 88, '10 − 3 = 7', p.accent)}
+  </g>
+);
+
 /* Recursion: frames piled on the call stack, and the call tree beside them. */
 const FRAMES = [
   { y: 66, text: 'fact(3)' },
@@ -897,6 +944,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'two-pointers': twoPointers,
   'sliding-window': slidingWindow,
   'hash-map-lookups': hashMapLookups,
+  'prefix-sums': prefixSums,
   'dynamic-programming': dynamicProgramming,
   recursion,
 };

@@ -41,7 +41,12 @@ export type ArrayAnnotations = {
 /** One cell of a row or table. Ids must be unique in the scene and stable while it moves. */
 export type ArrayRowCell = { id: string; value: string; state?: ElementState; detail?: string };
 
-export type ArrayRow = { label: string; cells: readonly ArrayRowCell[] };
+export type ArrayRow = {
+  label: string;
+  cells: readonly ArrayRowCell[];
+  /** Number the cells underneath (0, 1, …), as a prefix row's indices. Stacked rows only. */
+  indexed?: boolean;
+};
 
 export type ArrayTable = {
   /** Column names over the cells, e.g. ['count']. */
@@ -156,6 +161,9 @@ export function arrayToScene(model: ArrayModel, annotations: ArrayAnnotations = 
       ...(annotations.laneBelow ? { laneBelow: 1 } : {}),
       ...(annotations.laneHeld || held ? { laneHeld: 1 } : {}),
       ...(rows && rows.length > 0 ? { rows: labels(rows) } : {}),
+      ...(rows?.some((row) => row.indexed)
+        ? { indexed: labels(rows.filter((row) => row.indexed)) }
+        : {}),
       ...(annotations.rowRoom === undefined ? {} : { rowRoom: annotations.rowRoom }),
       ...(table
         ? {

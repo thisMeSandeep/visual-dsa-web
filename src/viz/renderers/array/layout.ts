@@ -254,18 +254,16 @@ export function layoutArray(scene: Scene, sizes: VizSizes): ArrayLayout {
   );
   const rowsTop = bottom + sizes.sceneGap;
   const rowsBottom = rowsBlock ? rowsTop + rowsBlock.height : bottom;
-  const tableLeft = beside ? arrayWidth + sizes.sceneGap : originX;
+  const rowsRight = rowsBlock ? slotX(0) + rowsBlock.width : 0;
+  // Beside the array, the table also clears a row that sticks out past it (a prefix row's n + 1).
+  const tableLeft = beside ? Math.max(arrayWidth, rowsRight) + sizes.sceneGap : originX;
   const tableTop = beside ? sectionTop : rowsBottom + sizes.sceneGap;
   if (rowsBlock) drawables.push(...rowsBlock.draw(slotX(0), rowsTop));
   if (table) drawables.push(...table.draw(tableLeft, tableTop));
 
   return {
     drawables,
-    width: Math.max(
-      arrayWidth,
-      rowsBlock ? slotX(0) + rowsBlock.width : 0,
-      table ? tableLeft + table.width : 0,
-    ),
+    width: Math.max(arrayWidth, rowsRight, table ? tableLeft + table.width : 0),
     height: Math.max(rowsBottom, table ? tableTop + table.height : 0),
   };
 

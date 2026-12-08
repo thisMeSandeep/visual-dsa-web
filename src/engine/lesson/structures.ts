@@ -28,12 +28,15 @@ import { config } from '@/config';
 
 import {
   createHashMapArray,
+  createPrefixArray,
   createPointerArray,
   createWindowArray,
   describePattern,
   hashMapToScene,
   lettersOf,
+  prefixToScene,
   traceHashMap,
+  tracePrefix,
   type HashMapModel,
   pointerToScene,
   tracePointers,
@@ -647,6 +650,56 @@ const hashMapLookups: StructureDefinition<HashMapModel> = (() => {
 })();
 
 /**
+ * Prefix sums: numbers (negatives allowed) and their running totals. Each operation also takes
+ * the sandbox's typed numbers in place of the model's.
+ */
+const prefixSums: StructureDefinition<ArrayModel> = (() => {
+  const { maxItems } = config.patterns.prefixSums;
+  const create = (input: unknown, at: string) => {
+    const values = optionalTextList(record(input, at), 'values', at);
+    if (!values.every((value) => Number.isInteger(Number(value)))) {
+      throw new CompileError('"values" must be whole numbers', at);
+    }
+    if (values.length > maxItems) {
+      throw new CompileError(`"values" can hold at most ${maxItems} numbers`, at);
+    }
+    return createPrefixArray(values);
+  };
+  const using = (model: ArrayModel, input: unknown, at: string) =>
+    record(input, at).values === undefined ? model : create(input, at);
+  const whole = (fields: Record<string, unknown>, key: string, at: string) => {
+    const value = Number(fields[key]);
+    if (!Number.isInteger(value)) throw new CompileError(`"${key}" must be a whole number`, at);
+    return value;
+  };
+  return {
+    /** { values?: string[] } */
+    create,
+    toScene: (model) => prefixToScene(model),
+    describe: describePattern,
+    operations: {
+      /** With { values }, on those numbers instead. */
+      build: (model, input, at) => tracePrefix(using(model, input, at), { type: 'build' }),
+      /** { left, right }: the range of indices; with { values }, on those numbers instead. */
+      rangeSum: (model, input, at) => {
+        const fields = record(input, at);
+        return tracePrefix(using(model, input, at), {
+          type: 'rangeSum',
+          l: whole(fields, 'left', at),
+          r: whole(fields, 'right', at),
+        });
+      },
+      /** { value }: k; with { values }, on those numbers instead. */
+      countK: (model, input, at) =>
+        tracePrefix(using(model, input, at), {
+          type: 'countK',
+          k: whole(record(input, at), 'value', at),
+        }),
+    },
+  };
+})();
+
+/**
  * Recursion: a call stack (and, for Fibonacci, a call tree) for one recursive function at a
  * time. Each function runs on the model's n (the sandbox's presets), or `{ n }` when given.
  */
@@ -1199,6 +1252,7 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   recursion: recursionStructure as StructureDefinition<unknown>,
   'sliding-window': slidingWindow as StructureDefinition<unknown>,
   'hash-map-lookups': hashMapLookups as StructureDefinition<unknown>,
+  'prefix-sums': prefixSums as StructureDefinition<unknown>,
   ...Object.fromEntries(
     SORT_ALGORITHMS.map((algorithm) => [
       algorithm,

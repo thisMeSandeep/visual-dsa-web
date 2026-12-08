@@ -1811,6 +1811,59 @@ exports[`the minimum-spanning-tree lesson > compiles to the expected steps 1`] =
 }
 `;
 
+exports[`the prefix-sums lesson > compiles to the expected steps 1`] = `
+{
+  "chapters": [
+    "0: Spotting a prefix sums problem",
+    "4: Running totals",
+    "13: Any range sum in one step",
+    "19: Subarrays that sum to k",
+    "34: Template and pitfalls",
+  ],
+  "steps": [
+    "0 | Some questions ask for the **sum of a range** again and again, or for **subarrays** with a given sum. Those are the clues for **prefix sums**. | - | Array of 5 items, 5 slots: 3, 1, 4, 2, 5.",
+    "1 | Adding up a range by walking through it takes O(n) each time. Answer q questions that way and it costs **O(n·q)**. | - | Array of 5 items, 5 slots: 3, 1, 4, 2, 5.",
+    "2 | Prefix sums spend one pass on running totals, **O(n)**. After that, every range sum is a single subtraction: **O(1)**. | - | Array of 5 items, 5 slots: 3, 1, 4, 2, 5.",
+    "3 | Listen for “sum from i to j”, “many queries”, or “subarrays that sum to k”, especially with **negative** numbers, where a sliding window can’t work. | - | Array of 5 items, 5 slots: 3, 1, 4, 2, 5. | ⏸ chapter-end",
+    "4 | Each cell of the prefix row holds the total of everything **before** its index. So it starts with 0, and it has one more cell than the array. | - | Array of 5 items, 5 slots: 3, 1, 4, 2, 5.",
+    "5 | Start the prefix row with **0**: the total of no numbers. Each cell will hold the total of everything before its index. | build-start | Array of 5 items, 5 slots: 3, 1, 4, 2, 5. prefix: 0.",
+    "6 | prefix[1] = prefix[0] + a[0] = 0 + 3 = **3**. | build-add | Array of 5 items, 5 slots: 3, 1, 4, 2, 5. i at index 0. prefix: 0, 3.",
+    "7 | prefix[2] = prefix[1] + a[1] = 3 + 1 = **4**. | build-add | Array of 5 items, 5 slots: 3, 1, 4, 2, 5. i at index 1. prefix: 0, 3, 4.",
+    "8 | prefix[3] = prefix[2] + a[2] = 4 + 4 = **8**. | build-add | Array of 5 items, 5 slots: 3, 1, 4, 2, 5. i at index 2. prefix: 0, 3, 4, 8.",
+    "9 | prefix[4] = prefix[3] + a[3] = 8 + 2 = **10**. | build-add | Array of 5 items, 5 slots: 3, 1, 4, 2, 5. i at index 3. prefix: 0, 3, 4, 8, 10.",
+    "10 | prefix[5] = prefix[4] + a[4] = 10 + 5 = **15**. | build-add | Array of 5 items, 5 slots: 3, 1, 4, 2, 5. i at index 4. prefix: 0, 3, 4, 8, 10, 15.",
+    "11 | Built in one pass, **O(n)**. The row has 6 cells, one more than the array, because it starts with 0. | build-done | Array of 5 items, 5 slots: 3, 1, 4, 2, 5. prefix: 0, 3, 4, 8, 10, 15.",
+    "12 | Each cell is the one before it plus one number. One pass: **O(n)** time, and **O(n)** space for the row. | - | Array of 5 items, 5 slots: 3, 1, 4, 2, 5. | ⏸ chapter-end",
+    "13 | What do indices 1 to 3 add up to? Instead of walking through 1, 4 and 2, read two cells of the prefix row. | - | Array of 5 items, 5 slots: 3, 1, 4, 2, 5.",
+    "14 | The prefix row is built once, in O(n). Now add up indices 1 to 3 without walking through them. | range-start | Array of 5 items, 5 slots: 3, 1, 4, 2, 5. l at index 1. r at index 3. prefix: 0, 3, 4, 8, 10, 15.",
+    "15 | prefix[4] = **10** is everything before index 4. prefix[1] = **3** is everything before index 1. | range-look | Array of 5 items, 5 slots: 3, 1, 4, 2, 5. l at index 1. r at index 3. prefix: 0, 3, 4, 8, 10, 15.",
+    "16 | Take away the part before 1: 10 − 3 = **7**, the sum of indices 1 to 3. One subtraction: **O(1)**. | range-answer | Array of 5 items, 5 slots: 3, 1, 4, 2, 5. l at index 1. r at index 3. Found 1 at index 1. prefix: 0, 3, 4, 8, 10, 15. Sum 7.",
+    "17 | prefix[r + 1] holds everything up to and including r. Taking away prefix[l] removes everything before l. What’s left is l to r. | - | Array of 5 items, 5 slots: 3, 1, 4, 2, 5.",
+    "18 | Mind the **+ 1**: prefix[r] stops just before r, so it would leave out the last number. The leading 0 makes ranges from index 0 work too. | - | Array of 5 items, 5 slots: 3, 1, 4, 2, 5. | ⏸ chapter-end",
+    "19 | How many **subarrays** (runs of neighbours) add up to **3**? The −1 rules out a sliding window: adding a number can make the sum smaller. | - | Array of 5 items, 5 slots: 1, 2, -1, 2, 1.",
+    "20 | Count subarrays that sum to **3**. Seed the map with **0 → 1**, the empty total before index 0, or subarrays that start at index 0 are missed. | sumk-start | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. prefix: 0. 0: 1.",
+    "21 | Total so far: **1**. A subarray ending here sums to 3 only if an earlier total was 1 − 3 = -2. The map has never seen -2. | sumk-look | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. i at index 0. prefix: 0, 1. 0: 1.",
+    "22 | Record this total in the map: **1 → 1**. | sumk-store | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. i at index 0. prefix: 0, 1. 0: 1. 1: 1.",
+    "23 | Total so far: **3**. An earlier total of 3 − 3 = **0** was seen once, so one subarray ends here. Count: **1**. | sumk-look | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. i at index 1. Found 1 at index 0. prefix: 0, 1, 3. 0: 1. 1: 1.",
+    "24 | Record this total in the map: **3 → 1**. | sumk-store | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. i at index 1. prefix: 0, 1, 3. 0: 1. 1: 1. 3: 1.",
+    "25 | Total so far: **2**. A subarray ending here sums to 3 only if an earlier total was 2 − 3 = -1. The map has never seen -1. | sumk-look | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. i at index 2. prefix: 0, 1, 3, 2. 0: 1. 1: 1. 3: 1.",
+    "26 | Record this total in the map: **2 → 1**. | sumk-store | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. i at index 2. prefix: 0, 1, 3, 2. 0: 1. 1: 1. 3: 1. 2: 1.",
+    "27 | Total so far: **4**. An earlier total of 4 − 3 = **1** was seen once, so one subarray ends here. Count: **2**. | sumk-look | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. i at index 3. Found 2 at index 1. prefix: 0, 1, 3, 2, 4. 0: 1. 1: 1. 3: 1. 2: 1.",
+    "28 | Record this total in the map: **4 → 1**. | sumk-store | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. i at index 3. prefix: 0, 1, 3, 2, 4. 0: 1. 1: 1. 3: 1. 2: 1. 4: 1.",
+    "29 | Total so far: **5**. An earlier total of 5 − 3 = **2** was seen once, so one subarray ends here. Count: **3**. | sumk-look | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. i at index 4. Found 2 at index 3. prefix: 0, 1, 3, 2, 4, 5. 0: 1. 1: 1. 3: 1. 2: 1. 4: 1.",
+    "30 | Record this total in the map: **5 → 1**. | sumk-store | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. i at index 4. prefix: 0, 1, 3, 2, 4, 5. 0: 1. 1: 1. 3: 1. 2: 1. 4: 1. 5: 1.",
+    "31 | Subarrays that sum to 3: **3**. One pass, with one lookup per number: **O(n)** time. | sumk-done | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. prefix: 0, 1, 3, 2, 4, 5. 0: 1. 1: 1. 3: 1. 2: 1. 4: 1. 5: 1.",
+    "32 | A subarray from j to i sums to k when prefix[i + 1] − prefix[j] = k. So for each total, ask the map how often total − k came up before. | - | Array of 5 items, 5 slots: 1, 2, -1, 2, 1.",
+    "33 | One pass with one lookup per number: **O(n)** time and **O(n)** space, instead of checking all n² subarrays. | - | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. | ⏸ chapter-end",
+    "34 | The template: keep a running total. For range sums, store every total and subtract two. For counting, look up total − k in a map, then store the total. | - | Array of 5 items, 5 slots: 1, 2, -1, 2, 1.",
+    "35 | Three pitfalls. Without the **leading 0**, ranges from index 0 break. Using prefix[r] instead of **prefix[r + 1]** loses the last number. | - | Array of 5 items, 5 slots: 1, 2, -1, 2, 1.",
+    "36 | And seed the map with **0 → 1** before you start. Without it, a subarray that starts at index 0 is never counted. | - | Array of 5 items, 5 slots: 1, 2, -1, 2, 1.",
+    "37 | Prefix sums suit numbers that don’t change. If one changes, every total after it must be rebuilt. | - | Array of 5 items, 5 slots: 1, 2, -1, 2, 1.",
+    "38 | Try your own numbers, negatives too, in the **Sandbox**. | - | Array of 5 items, 5 slots: 1, 2, -1, 2, 1. | ⏸ chapter-end",
+  ],
+}
+`;
+
 exports[`the queue lesson > compiles to the expected steps 1`] = `
 {
   "chapters": [
