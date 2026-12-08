@@ -197,8 +197,27 @@ describe('sliding window: window maximum with a deque', () => {
     expect(lines(trace)).toContain('max-expire');
     const record = trace.steps.find((step) => step.codeLine === 'max-record')!;
     expect(pointers(record.scene)).toMatchObject({ max: 'item-1' });
-    expect(record.scene.meta?.deque).toBe('3 2');
-    expect(record.a11y).toContain('Deque: 3 2.');
+    const deque = record.scene.elements.filter(
+      (e) => e.kind === 'cell' && e.slot.type === 'row' && e.slot.row === 'deque',
+    );
+    expect(deque.map((cell) => cell.kind === 'cell' && cell.value)).toEqual(['3', '2']);
+    expect(deque[0]).toMatchObject({ state: 'found' });
+    expect(record.scene.meta).toMatchObject({ rows: 'deque', rowRoom: 3 });
+    expect(record.a11y).toContain('deque: 3, 2.');
+  });
+
+  it('keeps the deque row from the first step, and shows what leaves on the step it goes', () => {
+    const { trace } = window(['1', '3', '2', '5', '4', '2', '6', '1'], { type: 'windowMax' }, 3);
+    expect(trace.steps.every((step) => step.scene.meta?.rows === 'deque')).toBe(true);
+    const rowOf = (step: (typeof trace.steps)[number]) =>
+      step.scene.elements.flatMap((e) =>
+        e.kind === 'cell' && e.slot.type === 'row' ? [[e.value, e.state]] : [],
+      );
+    // 1 is popped by 3: it stays at the back, dimmed, for that one step.
+    const pop = trace.steps.find((step) => step.codeLine === 'max-pop')!;
+    expect(rowOf(pop)).toEqual([['1', 'dimmed']]);
+    const expire = trace.steps.find((step) => step.codeLine === 'max-expire')!;
+    expect(rowOf(expire)[0]).toEqual([expect.any(String), 'dimmed']);
   });
 
   it('pushes and pops each item at most once', () => {

@@ -15,6 +15,7 @@ import { HashIcon } from '@phosphor-icons/react/dist/ssr/Hash';
 import { CubeIcon } from '@phosphor-icons/react/dist/ssr/Cube';
 import { PaletteIcon } from '@phosphor-icons/react/dist/ssr/Palette';
 import { PlantIcon } from '@phosphor-icons/react/dist/ssr/Plant';
+import { PuzzlePieceIcon } from '@phosphor-icons/react/dist/ssr/PuzzlePiece';
 import { WaveSineIcon } from '@phosphor-icons/react/dist/ssr/WaveSine';
 import { StackIcon } from '@phosphor-icons/react/dist/ssr/Stack';
 import { TreeStructureIcon } from '@phosphor-icons/react/dist/ssr/TreeStructure';
@@ -66,6 +67,7 @@ export const ICONS = {
   'cat-trees': TreeStructureIcon,
   'cat-graphs': GraphIcon,
   'cat-algorithms': ArrowsDownUpIcon,
+  'cat-patterns': PuzzlePieceIcon,
   // Settings groups
   appearance: PaletteIcon,
   motion: WaveSineIcon,

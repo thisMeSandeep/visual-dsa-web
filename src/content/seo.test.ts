@@ -62,7 +62,12 @@ describe('sitemap and structured data', () => {
   it('lists Home, Practice and every topic page, and no dev pages', () => {
     const paths = sitemapPaths();
     expect(paths).toEqual(
-      expect.arrayContaining(['/', '/practice', ...TOPICS.map((topic) => `/topic/${topic.id}`)]),
+      expect.arrayContaining([
+        '/',
+        '/patterns',
+        '/practice',
+        ...TOPICS.map((topic) => `/topic/${topic.id}`),
+      ]),
     );
     expect(paths.some((path) => path.startsWith('/dev'))).toBe(false);
   });

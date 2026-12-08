@@ -6,13 +6,13 @@ import { ReferenceBlocks } from '@/components/reference-sheet';
 import { TopicArt } from '@/components/topic-art';
 import { CATEGORY_TEXT_CLASS } from '@/components/topic-glyph';
 import { TOPIC_REFERENCES } from '@/content/registry';
-import { CATEGORY_LABELS, type TopicMeta } from '@/content/schema';
+import { CATEGORY_HREFS, CATEGORY_LABELS, type TopicMeta } from '@/content/schema';
 
 import { ChapterCount, ChapterList, TopicActions } from './topic-progress';
 
 /**
  * The topic page (F-102), in the site's editorial look. The header says what the topic is and how
- * to begin (Start, Sandbox, Practice): its part as a link back to Home's list, the serif title
+ * to begin (Start, Sandbox, Practice): its part as a link back to where it's listed (Home's path, or /patterns), the serif title
  * and the summary, with the topic's drawing on a sheet beside it whose foot says how it scales, a row a measure.
  * Below, in pinned sections like Home's: the chapters, then each tab of the reference sheet.
  * Prerendered; only the actions and chapter marks depend on saved progress.
@@ -25,7 +25,7 @@ export function TopicScreen({ topic }: { topic: TopicMeta }) {
         <div className="flex flex-col items-start gap-6 lg:col-span-7">
           <div className="flex flex-col items-start gap-4">
             <Link
-              href={`/#category-${topic.category}`}
+              href={CATEGORY_HREFS[topic.category]}
               className={`flex min-h-touch items-center gap-2 rounded-sm text-body-sm font-medium underline-offset-4 hover:underline ${CATEGORY_TEXT_CLASS[topic.category]}`}
             >
               <Icon name={`cat-${topic.category}`} size="sm" weight="duotone" />

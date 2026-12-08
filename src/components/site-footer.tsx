@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import { config } from '@/config';
-import { CATEGORY_LABELS, TOPIC_CATEGORIES } from '@/content/schema';
+import { CATEGORY_HREFS, CATEGORY_LABELS, TOPIC_CATEGORIES } from '@/content/schema';
 
 import { Button } from './button';
 import { SiteMark } from './site-nav';
@@ -22,8 +22,10 @@ function XLogo({ className = '' }: { className?: string }) {
   );
 }
 
+/** The top bar's sections, in its order. */
 const SITE_LINKS = [
   { href: '/', label: 'Learn' },
+  { href: '/patterns', label: 'Patterns' },
   { href: '/practice', label: 'Practice' },
   { href: '/settings', label: 'Settings' },
 ] as const;
@@ -54,7 +56,7 @@ export function SiteFooter() {
               Pick a topic and press play.
             </p>
             <p className="max-w-sm text-body text-pretty text-footer-ink-2">
-              Every lesson is free, from arrays to dynamic programming, with nothing to sign up for.
+              Every lesson is free, from arrays to interview patterns, with nothing to sign up for.
             </p>
             <Button label="See all topics" href="/#topics" variant="footer" size="lg" />
           </div>
@@ -65,7 +67,7 @@ export function SiteFooter() {
             <ul>
               {TOPIC_CATEGORIES.map((category) => (
                 <li key={category}>
-                  <Link href={`/#category-${category}`} className={linkClass}>
+                  <Link href={CATEGORY_HREFS[category]} className={linkClass}>
                     {CATEGORY_LABELS[category]}
                   </Link>
                 </li>

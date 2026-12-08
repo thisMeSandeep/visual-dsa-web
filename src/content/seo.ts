@@ -100,6 +100,13 @@ export const practiceMetadata = pageMetadata({
   path: '/practice',
 });
 
+export const patternsMetadata = pageMetadata({
+  title: 'Interview patterns',
+  description:
+    'The shapes most coding interview problems take, and the clues in a question that point to each. Animated lessons, sandboxes and quizzes, free.',
+  path: '/patterns',
+});
+
 export const settingsMetadata = pageMetadata({
   title: 'Settings',
   description: 'Theme, motion, code language and your saved progress.',
@@ -181,6 +188,7 @@ export const jsonLdText = (data: object) => JSON.stringify(data).replaceAll('<',
 /** Every page a search engine should know about (the sitemap). */
 export const sitemapPaths = () => [
   '/',
+  '/patterns',
   '/practice',
   ...TOPICS.map((topic) => `/topic/${topic.id}`),
 ];

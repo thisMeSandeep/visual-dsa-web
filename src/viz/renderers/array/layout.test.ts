@@ -171,3 +171,97 @@ describe('layoutArray', () => {
     expect(byId<PathDrawable>(drawables, frameId(4))?.tone).toBe('danger');
   });
 });
+
+describe('layoutArray: rows and a table under the array', () => {
+  const model = createArray(['5', '3', '8', '1'], 4);
+  const plain = layoutArray(arrayToScene(model), SIZES);
+  const row = (label: string, values: string[]) => ({
+    label,
+    cells: values.map((value, index) => ({ id: `${label}-${index}`, value })),
+  });
+
+  it('leaves an array with no rows or table as it was', () => {
+    const empty = layoutArray(arrayToScene(model, { rows: [], rowRoom: 3 }), SIZES);
+    expect(empty).toEqual(plain);
+  });
+
+  it('draws a row under the array, each cell under the slot of the same index', () => {
+    const { drawables, height, width } = layoutArray(
+      arrayToScene(model, { rows: [row('stack', ['0', '2'])] }),
+      SIZES,
+    );
+    const label = byId<TextDrawable>(drawables, 'row-label-stack')!;
+    expect(label.text).toBe('stack');
+    expect(label.y).toBeGreaterThan(plain.height);
+    const cell = byId<BoxDrawable>(drawables, 'stack-1')!;
+    expect(cell.x).toBe(byId<BoxDrawable>(drawables, 'slot-1')!.x);
+    expect(cell.value).toBe('2');
+    expect(height).toBeGreaterThan(plain.height);
+    expect(width).toBe(plain.width);
+  });
+
+  it('keeps an empty row’s room, so the drawing is the same size empty and full', () => {
+    const empty = layoutArray(arrayToScene(model, { rows: [row('deque', [])], rowRoom: 3 }), SIZES);
+    const full = layoutArray(
+      arrayToScene(model, { rows: [row('deque', ['8', '1', '0'])], rowRoom: 3 }),
+      SIZES,
+    );
+    expect(byId(empty.drawables, 'row-label-deque')).toBeDefined();
+    expect([empty.width, empty.height]).toEqual([full.width, full.height]);
+  });
+
+  it('stacks several rows, top to bottom in order', () => {
+    const { drawables } = layoutArray(
+      arrayToScene(model, { rows: [row('prefix', ['0', '5']), row('answer', ['3'])] }),
+      SIZES,
+    );
+    const top = (id: string) => byId<TextDrawable>(drawables, id)!.y;
+    expect(top('row-label-prefix')).toBeLessThan(top('row-label-answer'));
+  });
+
+  it('widens the drawing for a row longer than the array (prefix sums have n + 1)', () => {
+    const { width } = layoutArray(
+      arrayToScene(model, { rows: [row('prefix', ['0', '5', '8', '16', '17'])] }),
+      SIZES,
+    );
+    expect(width).toBeGreaterThan(plain.width);
+  });
+
+  it('draws a key → value table under the rows, keys as labels', () => {
+    const { drawables } = layoutArray(
+      arrayToScene(model, {
+        rows: [row('prefix', ['0'])],
+        table: { columns: ['count'], rows: [row('a', ['2']), row('b', ['1'])] },
+      }),
+      SIZES,
+    );
+    expect(byId<TextDrawable>(drawables, 'table-column-count')).toBeDefined();
+    expect(byId<TextDrawable>(drawables, 'table-label-a')?.text).toBe('a');
+    expect(byId<BoxDrawable>(drawables, 'a-0')?.value).toBe('2');
+    const prefixCell = byId<BoxDrawable>(drawables, 'prefix-0')!;
+    expect(byId<BoxDrawable>(drawables, 'b-0')!.y).toBeGreaterThan(prefixCell.y);
+  });
+
+  it('keeps room for the table’s keys, so it doesn’t grow as keys arrive', () => {
+    const at = (keys: string[]) =>
+      layoutArray(
+        arrayToScene(model, {
+          table: { columns: ['count'], rows: keys.map((key) => row(key, ['1'])), room: 3 },
+        }),
+        SIZES,
+      );
+    expect(byId(at([]).drawables, 'table-column-count')).toBeDefined();
+    expect(at([]).height).toBe(at(['a', 'b', 'c']).height);
+    expect(at(['a', 'b', 'c', 'd']).height).toBeGreaterThan(at([]).height);
+  });
+
+  it('puts the table beside the array when asked', () => {
+    const { drawables, width, height } = layoutArray(
+      arrayToScene(model, { table: { rows: [row('a', ['2'])], side: 'right' } }),
+      SIZES,
+    );
+    expect(byId<TextDrawable>(drawables, 'table-label-a')!.x).toBeGreaterThan(plain.width);
+    expect(width).toBeGreaterThan(plain.width);
+    expect(height).toBe(plain.height);
+  });
+});

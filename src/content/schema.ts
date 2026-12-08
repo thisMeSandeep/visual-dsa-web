@@ -26,8 +26,25 @@ export const TOPIC_CATEGORIES = [
   'trees',
   'graphs',
   'algorithms',
+  'patterns',
 ] as const;
 export type TopicCategory = (typeof TOPIC_CATEGORIES)[number];
+
+/** The categories on Home's learning path. Interview patterns has a page of its own (/patterns). */
+export const PATH_CATEGORIES: readonly TopicCategory[] = TOPIC_CATEGORIES.filter(
+  (category) => category !== 'patterns',
+);
+
+/** Where each category's topics are listed: its part of Home's path, or its own page. */
+export const CATEGORY_HREFS: Record<TopicCategory, string> = {
+  foundations: '/#category-foundations',
+  linear: '/#category-linear',
+  hashing: '/#category-hashing',
+  trees: '/#category-trees',
+  graphs: '/#category-graphs',
+  algorithms: '/#category-algorithms',
+  patterns: '/patterns',
+};
 
 /** How each category is named on screen (Home section headers, Topic overline). */
 export const CATEGORY_LABELS: Record<TopicCategory, string> = {
@@ -37,6 +54,7 @@ export const CATEGORY_LABELS: Record<TopicCategory, string> = {
   trees: 'Trees',
   graphs: 'Graphs',
   algorithms: 'Algorithms',
+  patterns: 'Interview patterns',
 };
 
 /** One line under each category on Home's learning path: what the step covers. */
@@ -47,7 +65,9 @@ export const CATEGORY_BLURBS: Record<TopicCategory, string> = {
   hashing: 'Find anything in about one step, by turning each key into a position.',
   trees: 'Data that branches: traversals, search trees, heaps and staying balanced.',
   graphs: 'Points and links: walk them, put them in order, find the shortest route.',
-  algorithms: 'Searching and sorting, and two patterns for working through an array.',
+  algorithms: 'Searching and sorting, and building big answers from smaller ones.',
+  patterns:
+    'The shapes most interview problems take, and the clues in a problem that point to each.',
 };
 
 export const PRIORITIES = ['P0', 'P1', 'P2'] as const;

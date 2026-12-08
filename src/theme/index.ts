@@ -48,6 +48,8 @@ export const COLOR_TOKENS = [
   'cat-graphs-ink',
   'cat-algorithms',
   'cat-algorithms-ink',
+  'cat-patterns',
+  'cat-patterns-ink',
   // Modes
   'mode-sandbox',
   'mode-sandbox-ink',

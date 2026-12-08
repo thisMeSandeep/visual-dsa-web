@@ -1,60 +1,57 @@
 import type { Reference } from '../../schema';
 
-/** Sliding Window cheat sheet (F-801 – F-803). */
+/** Sliding Window cheat sheet (F-801 – F-803), with the pattern tabs (docs/patterns.md §2.2). */
 export const reference = {
   topicId: 'sliding-window',
   tabs: [
     {
-      id: 'overview',
-      title: 'Overview',
+      id: 'spot-it',
+      title: 'Spot it',
       blocks: [
         {
           kind: 'text',
           text: 'A sliding window is a run of neighbours, left…right, that moves along the array. Update it as items enter and leave instead of recomputing it.',
         },
-        { kind: 'heading', text: 'Two shapes' },
         {
-          kind: 'bullets',
-          items: [
-            '**Fixed** size k: add the item entering, take away the one leaving.',
-            '**Variable** size: grow on the right; shrink from the left when a rule breaks (a repeat, a sum too big).',
-            'A **monotonic deque** tracks the window’s maximum (or minimum) as it slides.',
+          kind: 'table',
+          columns: ['Clue in the question', 'Try'],
+          rows: [
+            ['Best sum or average of **k in a row**', 'Fixed window'],
+            [
+              '**Longest** or **shortest** subarray or substring that meets a rule',
+              'Variable window',
+            ],
+            ['Maximum or minimum of **every window**', 'Window + monotonic deque'],
           ],
         },
-        { kind: 'heading', text: 'Use it for' },
+        { kind: 'heading', text: 'What it replaces' },
         {
-          kind: 'bullets',
-          items: [
-            'Best sum or average of k in a row.',
-            'Longest or shortest run that meets a rule.',
-            'Moving maxima, such as the highest price over the last 7 days.',
-          ],
+          kind: 'text',
+          text: 'Working out every run from scratch: **O(n·k)** for a fixed size, **O(n²)** or worse when the size changes. The window is **O(n)**.',
+        },
+        {
+          kind: 'text',
+          text: 'Not a window: “any k items” that don’t have to be neighbours. Try sorting or a heap.',
         },
       ],
     },
     {
-      id: 'complexity',
-      title: 'Complexity',
+      id: 'template',
+      title: 'Template',
       blocks: [
         {
-          kind: 'table',
-          columns: ['Problem', 'Window', 'Brute force'],
-          rows: [
-            ['Best sum of k', 'O(n)', 'O(n·k)'],
-            ['Longest with no repeats', 'O(n)', 'O(n²)'],
-            ['Maximum of each window', 'O(n)', 'O(n·k)'],
+          kind: 'bullets',
+          items: [
+            '**Grow**: move right one step and add its item.',
+            '**Shrink**: while the window breaks the rule, remove the item at left and move left in.',
+            '**Record** the answer for the current window.',
           ],
         },
         {
           kind: 'text',
-          text: 'Space: **O(1)** for a sum, up to **O(k)** for the set or deque.',
+          text: 'Per problem, change only the rule and what you keep: a sum, a set of letters, counts, or a deque.',
         },
-      ],
-    },
-    {
-      id: 'pitfalls',
-      title: 'Pitfalls',
-      blocks: [
+        { kind: 'heading', text: 'Pitfalls' },
         {
           kind: 'bullets',
           items: [
@@ -63,6 +60,37 @@ export const reference = {
             'Shrink with a **while**, not an if: one step left may not be enough.',
             'Windows need **neighbours**. For any k items, not just neighbours, it’s a different problem.',
           ],
+        },
+      ],
+    },
+    {
+      id: 'problems',
+      title: 'Problems',
+      blocks: [
+        {
+          kind: 'table',
+          columns: ['Problem', 'Twist', 'Time', 'Space'],
+          rows: [
+            ['Best sum of k in a row', 'Add the new item, take away the old', 'O(n)', 'O(1)'],
+            ['Longest run with no repeats', 'A set; shrink past the repeat', 'O(n)', 'O(k)'],
+            ['Maximum of each window', 'A monotonic deque', 'O(n)', 'O(k)'],
+            [
+              'Shortest run with sum ≥ target',
+              'Shrink while the sum is big enough',
+              'O(n)',
+              'O(1)',
+            ],
+            [
+              'Smallest window holding every letter of a word',
+              'Counts; shrink while all are covered',
+              'O(n)',
+              'O(k)',
+            ],
+          ],
+        },
+        {
+          kind: 'text',
+          text: 'k is the window size, or the number of different letters the set can hold.',
         },
       ],
     },

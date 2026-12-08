@@ -1,13 +1,46 @@
 import type { LessonRecipe } from '../../schema';
 
 /**
- * The Sliding Window lesson (ALGORITHM-CATALOG A10). left and right point up at the window's
- * ends from below; the fixed window sums numbers, the variable one finds letters with no repeats.
+ * The Sliding Window lesson (ALGORITHM-CATALOG A10), in the pattern shape (docs/patterns.md
+ * §2.1). left and right point up at the window's ends from below; the fixed window sums numbers,
+ * the variable one finds letters with no repeats.
  */
 // Typed rather than `satisfies`, like the queue lesson, so the recipe literal isn't widened.
 export const lesson: LessonRecipe = {
   topicId: 'sliding-window',
   segments: [
+    { kind: 'chapter', chapterId: 'spot-it' },
+    {
+      kind: 'setup',
+      structure: 'sliding-window',
+      input: { values: ['4', '2', '7', '1', '3', '6'], k: 2 },
+    },
+    {
+      kind: 'say',
+      caption:
+        'Interview questions rarely name the pattern they need. The clues are in the wording, so learn to **spot** them first.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'Think **sliding window** when the question asks about a **subarray** or **substring**: items that sit **next to each other**. Words like “of size k”, “longest” or “shortest” are strong hints.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'The slow way works out every run from scratch. For runs of size k that is **O(n·k)** time, and when the size can change it is **O(n²)** or worse.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'A sliding window reuses the last run’s work. Each item enters the window once and leaves it once, so the whole pass is **O(n)**.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'If the items don’t have to be neighbours, such as “any k items”, it isn’t a window problem. Sorting or a heap usually fits instead.',
+    },
+
     { kind: 'chapter', chapterId: 'fixed-window' },
     {
       kind: 'setup',
@@ -97,7 +130,35 @@ export const lesson: LessonRecipe = {
     {
       kind: 'say',
       caption:
-        'This is called a **monotonic deque**. It finds the maximum of every window in O(n) time in total. You can try your own numbers in the **Sandbox**.',
+        'This is called a **monotonic deque**. It finds the maximum of every window in O(n) time in total.',
     },
+
+    { kind: 'chapter', chapterId: 'template' },
+    {
+      kind: 'say',
+      caption:
+        'Every window solution has the same shape: move **right** one step to add an item, **shrink** from the left while the window breaks the rule, then **record** the answer.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'Only the rule and what you keep change. A fixed window keeps a sum, and shrinks once it holds more than k items.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'A no-repeats window keeps a set of letters, and shrinks while the new letter is already in it.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'Shrink with a **while**, not an if, because one step may not be enough. And record a fixed window’s answer only once it holds k items.',
+    },
+    {
+      kind: 'say',
+      caption:
+        'Off by one is easy here: a window of k that ends at right starts at **right − k + 1**.',
+    },
+    { kind: 'say', caption: 'Try your own numbers and words in the **Sandbox**.' },
   ],
 };

@@ -17,6 +17,11 @@
  *     low           high                        ← `below` pointers (binary search's range)
  *    [··] [··] [··]    [··] [··] [··]           ← merge sort's split levels, one row per level,
  *    [··]   [··] [··]    …                         faint slots that items move down and up
+ *   deque                                       ← labelled rows (meta rows, ../rows.ts), each
+ *    [ 5] [ 4]                                     cell under the slot of the same index
+ *          count                                ← a key → value table (meta table), under the
+ *      a   [ 2]                                    rows, or beside the array (tableSide: right)
+ *      b   [ 1]
  *
  * Every slot is drawn, empty or not, so free capacity is visible and a shift shows its gap.
  * Swapping items move along an arc, so they pass each other instead of overlapping.
@@ -26,6 +31,7 @@ import type { VizSizes } from '@/theme';
 
 import type { Drawable } from '../../canvas/types';
 import { roundedRect } from '../paths';
+import { measureRows, measureTable } from '../rows';
 import { levelGeometry, parseLevels } from './levels';
 
 export type ArrayLayout = { drawables: Drawable[]; width: number; height: number };
@@ -236,10 +242,31 @@ export function layoutArray(scene: Scene, sizes: VizSizes): ArrayLayout {
     );
   }
 
+  // Rows and a table under the array (or the table beside it). Rows keep room for `rowRoom`
+  // cells (the capacity by default) and the table for `tableRoom` keys, so neither resizes the
+  // drawing as it fills. Row cells start under slot 0, so cell i sits under item i.
+  const rowsBlock = measureRows(scene, sizes, Number(meta.rowRoom ?? capacity));
+  const table = measureTable(scene, sizes, 0, Number(meta.tableRoom ?? 0));
+  const beside = table !== undefined && meta.tableSide === 'right';
+  const arrayWidth = Math.max(
+    frameRight(capacity) + originX,
+    growing ? frameRight(sourceCapacity) : 0,
+  );
+  const rowsTop = bottom + sizes.sceneGap;
+  const rowsBottom = rowsBlock ? rowsTop + rowsBlock.height : bottom;
+  const tableLeft = beside ? arrayWidth + sizes.sceneGap : originX;
+  const tableTop = beside ? sectionTop : rowsBottom + sizes.sceneGap;
+  if (rowsBlock) drawables.push(...rowsBlock.draw(slotX(0), rowsTop));
+  if (table) drawables.push(...table.draw(tableLeft, tableTop));
+
   return {
     drawables,
-    width: Math.max(frameRight(capacity) + originX, growing ? frameRight(sourceCapacity) : 0),
-    height: bottom,
+    width: Math.max(
+      arrayWidth,
+      rowsBlock ? slotX(0) + rowsBlock.width : 0,
+      table ? tableLeft + table.width : 0,
+    ),
+    height: Math.max(rowsBottom, table ? tableTop + table.height : 0),
   };
 
   function label(id: string, text: string, y: number): Drawable {

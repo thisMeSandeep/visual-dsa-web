@@ -13,6 +13,7 @@ export const CATEGORY_TONE: Record<TopicCategory, ColorToken> = {
   trees: 'cat-trees',
   graphs: 'cat-graphs',
   algorithms: 'cat-algorithms',
+  patterns: 'cat-patterns',
 };
 
 /** Text-safe category colours, for a category label beside its glyph. Full class names, so
@@ -24,6 +25,7 @@ export const CATEGORY_TEXT_CLASS: Record<TopicCategory, string> = {
   trees: 'text-cat-trees-ink',
   graphs: 'text-cat-graphs-ink',
   algorithms: 'text-cat-algorithms-ink',
+  patterns: 'text-cat-patterns-ink',
 };
 
 const isGlyphName = (name: string): name is GlyphName =>

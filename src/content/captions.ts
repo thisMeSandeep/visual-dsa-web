@@ -235,12 +235,13 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'window.unique.done':
     'The longest run with no repeats has **{best}** items, from index {start} to {end}. Each item went into and out of the window only once.',
   'window.max.start':
-    'Find the biggest item in each window of **{k}** items. The **deque** keeps only the items that could still be the biggest.',
+    'Find the biggest item in each window of **{k}** items. The **deque**, the row under the array, keeps only the items that could still be the biggest.',
   'window.max.expire':
     '**{value}** has slid out of the window, so remove it from the front of the deque.',
   'window.max.pop':
     '**{value}** is not bigger than **{incoming}**, and it will leave the window sooner. So it can never be the biggest again. Pop it.',
-  'window.max.push': 'Push **{value}** onto the back of the deque. The deque is now {deque}.',
+  'window.max.push':
+    'Push **{value}** onto the back of the deque. Its items still get smaller from front to back.',
   'window.max.max':
     'In the window from {start} to {end}, the biggest item is at the front of the deque. It is **{value}**.',
   'window.max.done':

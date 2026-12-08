@@ -12,6 +12,7 @@ import type {
   TopicCategory,
   TopicMeta,
 } from './schema';
+import { PATH_CATEGORIES } from './schema';
 import { lesson as arrayLesson } from './topics/array/lesson';
 import { meta as array } from './topics/array/meta';
 import { reference as arrayReference } from './topics/array/reference';
@@ -191,10 +192,10 @@ export const TOPIC_IDS = [
   'merge-sort',
   'quick-sort',
   'heap-sort',
-  'two-pointers',
-  'sliding-window',
   'dynamic-programming',
   'recursion',
+  'two-pointers',
+  'sliding-window',
 ] as const;
 
 export type TopicId = (typeof TOPIC_IDS)[number];
@@ -397,6 +398,19 @@ export function topicsByCategory(): { category: TopicCategory; topics: TopicMeta
   }
   return [...groups].map(([category, topics]) => ({ category, topics }));
 }
+
+/** The topics of Home's learning path, by category: every category but Interview patterns. */
+export function pathGroups(): { category: TopicCategory; topics: TopicMeta[] }[] {
+  return topicsByCategory().filter(({ category }) => PATH_CATEGORIES.includes(category));
+}
+
+/** The Interview patterns topics, listed on /patterns rather than on Home's path. */
+export const PATTERN_TOPICS: readonly TopicMeta[] = TOPICS.filter(
+  (topic) => topic.category === 'patterns',
+);
+
+/** Their ids, for the top bar's Patterns section (components/site-nav.tsx). */
+export const PATTERN_TOPIC_IDS: readonly string[] = PATTERN_TOPICS.map((topic) => topic.id);
 
 /** A topic's chapter titles by id, as the lesson compiler takes them. */
 export function chapterTitles(meta: TopicMeta): Record<string, string> {

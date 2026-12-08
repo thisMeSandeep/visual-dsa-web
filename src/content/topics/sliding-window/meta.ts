@@ -5,15 +5,17 @@ export const meta = {
   id: 'sliding-window',
   title: 'Sliding Window',
   summary: 'Move a run of neighbours along the array, updating it as items enter and leave.',
-  category: 'algorithms',
+  category: 'patterns',
   priority: 'P1',
   renderer: 'array',
   glyph: 'sliding-window',
   chapters: [
+    { id: 'spot-it', title: 'Spotting a window problem' },
     { id: 'fixed-window', title: 'Fixed-size window' },
     { id: 'variable-window', title: 'Variable window' },
     { id: 'expand-shrink', title: 'Expanding and shrinking' },
     { id: 'window-max', title: 'Window maximum with a deque' },
+    { id: 'template', title: 'Template and pitfalls' },
   ],
   complexity: [
     { label: 'Time', value: 'O(n)' },

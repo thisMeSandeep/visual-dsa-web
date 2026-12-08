@@ -64,6 +64,8 @@ const COLOR_GROUPS: { title: string; tokens: readonly ColorToken[] }[] = [
       'cat-graphs-ink',
       'cat-algorithms',
       'cat-algorithms-ink',
+      'cat-patterns',
+      'cat-patterns-ink',
     ],
   },
   {

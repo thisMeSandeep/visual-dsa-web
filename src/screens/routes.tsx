@@ -1,6 +1,7 @@
 import { Button } from '@/components/button';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteNav } from '@/components/site-nav';
+import { PATTERN_TOPIC_IDS } from '@/content/registry';
 
 /** The drawing's array: five values at indices 0–4, then the slot that was asked for. */
 const VALUES = ['3', '8', '1', '9', '4'] as const;
@@ -13,7 +14,7 @@ const VALUES = ['3', '8', '1', '9', '4'] as const;
 export function NotFoundScreen() {
   return (
     <div className="flex min-h-svh flex-col">
-      <SiteNav />
+      <SiteNav patternTopicIds={PATTERN_TOPIC_IDS} />
       <main className="mx-auto grid w-full max-w-content flex-1 content-center items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:gap-16">
         <div className="flex flex-col items-start gap-6 lg:col-span-6">
           <div className="flex flex-col gap-4">

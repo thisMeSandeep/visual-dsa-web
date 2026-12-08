@@ -2,7 +2,7 @@
  * Sliding window (ALGORITHM-CATALOG A10): a range left…right that moves along the array, updated
  * as items enter on the right and leave on the left instead of being recomputed. Three classics:
  * the biggest sum of k in a row (fixed window), the longest run with no repeats (variable
- * window) and each window's maximum (a monotonic deque, links to the Deque topic).
+ * window) and each window's maximum (a monotonic deque, drawn as a row under the array).
  *
  * Code line ids (sliding-window sample): sum-start, sum-slide, sum-done (maxSum);
  * unique-start, unique-grow, unique-shrink, unique-done (longestUnique); max-start,
@@ -19,6 +19,7 @@ import {
   type ArrayAnnotations,
   type ArrayModel,
   type ArrayPointer,
+  type ArrayRow,
 } from '../../structures/array';
 import { describePattern } from './describe';
 
@@ -268,7 +269,30 @@ export function windowMax(t: WindowTracer): number[] {
   const number = (index: number) => Number(valueAt(t, index));
   const deque: number[] = [];
   const maxima: number[] = [];
-  const shown = () => (deque.length === 0 ? '–' : deque.map((i) => valueAt(t, i)).join(' '));
+  /**
+   * The deque as a row under the array, front first, with room for k cells. Each cell keeps its
+   * item's id (prefixed), so it slides along as the front leaves. `leaving` is drawn dimmed, at
+   * the front (slid out) or the back (popped), on the step it goes.
+   */
+  const dequeRow = (
+    states: Readonly<Record<number, ElementState>> = {},
+    leaving?: { index: number; at: 'front' | 'back' },
+  ): Pick<ArrayAnnotations, 'rows' | 'rowRoom'> => {
+    const order = !leaving
+      ? deque
+      : leaving.at === 'front'
+        ? [leaving.index, ...deque]
+        : [...deque, leaving.index];
+    const row: ArrayRow = {
+      label: 'deque',
+      cells: order.map((i) => ({
+        id: `deque-${t.model.array.slots[i]!.id}`,
+        value: valueAt(t, i),
+        state: i === leaving?.index ? 'dimmed' : (states[i] ?? 'visited'),
+      })),
+    };
+    return { rows: [row], rowRoom: k };
+  };
   /** Deque members are kept (visited); the front, once a window is full, is its maximum. */
   const states = (
     left: number,
@@ -286,7 +310,7 @@ export function windowMax(t: WindowTracer): number[] {
     line: 'max-start',
     caption: { key: 'window.max.start', params: { k } },
     vars: { k },
-    annotations: { meta: { deque: shown() } },
+    annotations: { ...dequeRow() },
   });
 
   for (let right = 0; right < n; right++) {
@@ -300,7 +324,7 @@ export function windowMax(t: WindowTracer): number[] {
         annotations: {
           highlight: states(left, right, { [expired]: 'dimmed' }),
           pointers: [...front(), ...bounds(left, right)],
-          meta: { deque: shown() },
+          ...dequeRow({}, { index: expired, at: 'front' }),
         },
       });
     }
@@ -319,7 +343,7 @@ export function windowMax(t: WindowTracer): number[] {
         annotations: {
           highlight: states(left, right, { [popped]: 'dimmed', [right]: 'new' }),
           pointers: [...front(), ...bounds(left, right)],
-          meta: { deque: shown() },
+          ...dequeRow({}, { index: popped, at: 'back' }),
         },
       });
     }
@@ -327,12 +351,12 @@ export function windowMax(t: WindowTracer): number[] {
     deque.push(right);
     t.step({
       line: 'max-push',
-      caption: { key: 'window.max.push', params: { value: incoming, deque: shown() } },
+      caption: { key: 'window.max.push', params: { value: incoming } },
       vars: { left, right },
       annotations: {
         highlight: states(left, right, { [right]: 'new' }),
         pointers: [...front(), ...bounds(left, right)],
-        meta: { deque: shown() },
+        ...dequeRow({ [right]: 'new' }),
       },
     });
     if (right < k - 1) continue;
@@ -345,14 +369,15 @@ export function windowMax(t: WindowTracer): number[] {
       annotations: {
         highlight: states(left, right, { [deque[0]!]: 'found' }),
         pointers: [...front(), ...bounds(left, right)],
-        meta: { deque: shown(), best: max },
+        ...dequeRow({ [deque[0]!]: 'found' }),
+        meta: { best: max },
       },
     });
   }
 
   t.step({
     caption: { key: 'window.max.done', params: { maxima: maxima.join(' ') } },
-    annotations: { meta: { deque: shown() } },
+    annotations: { ...dequeRow() },
   });
   return maxima;
 }

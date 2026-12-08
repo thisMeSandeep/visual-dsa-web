@@ -32,11 +32,28 @@ export function describeArray(scene: Scene): string {
     const pointed = cells.find((cell) => cell.id === pointer.target);
     if (pointed) parts.push(`${pointer.label} at index ${indexOf(pointed)}.`);
   }
-  const found = cells.find((cell) => cell.state === 'found');
+  const found = cells.find((cell) => cell.state === 'found' && cell.slot.type === 'index');
   if (found) parts.push(`Found ${found.value} at index ${indexOf(found)}.`);
+  // Rows and the table under the array: "deque: 6, 4." or "deque empty.", "a: 2."
+  const inLabelledRow = (label: string) =>
+    cells
+      .filter((cell) => cell.slot.type === 'row' && cell.slot.row === label)
+      .sort((a, b) => rowIndex(a) - rowIndex(b))
+      .map((cell) => cell.value);
+  for (const label of split(meta.rows)) {
+    const values = inLabelledRow(label);
+    parts.push(values.length === 0 ? `${label} empty.` : `${label}: ${values.join(', ')}.`);
+  }
+  for (const key of split(meta.table)) parts.push(`${key}: ${inLabelledRow(key).join(', ')}.`);
   if (meta.container === 'error') parts.push('Error.');
   return parts.join(' ');
 }
+
+const rowIndex = (cell: Cell) => (cell.slot.type === 'row' ? cell.slot.index : 0);
+const split = (value: number | string | undefined) =>
+  String(value ?? '')
+    .split('|')
+    .filter((part) => part.length > 0);
 
 const indexOf = (cell: Cell) =>
   cell.slot.type === 'index' || cell.slot.type === 'source' ? cell.slot.index : 0;

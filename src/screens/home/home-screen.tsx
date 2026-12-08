@@ -1,8 +1,9 @@
+import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { PinnedSection } from '@/components/pinned-section';
 import { CATEGORY_TEXT_CLASS } from '@/components/topic-glyph';
 import { CATEGORY_BLURBS, CATEGORY_LABELS } from '@/content/schema';
-import { TOPICS, topicsByCategory } from '@/content/registry';
+import { PATTERN_TOPICS, TOPICS, pathGroups } from '@/content/registry';
 
 import { ContinueRow } from './continue-row';
 import { HeroActions } from './hero-actions';
@@ -13,11 +14,13 @@ import { StepProgress } from './path-progress';
 
 /**
  * Home (F-101): a paper hero under a see-through nav, the serif headline centred over a live
- * bubble sort on a sheet with notes in its margin; then every topic grouped by category.
+ * bubble sort on a sheet with notes in its margin; then the learning path, every topic grouped by
+ * category, ending on a pointer to Interview patterns, which has its own page (/patterns).
  * Prerendered; the sort, the resume button and the cards' status lines come alive after load.
  */
 export function HomeScreen() {
-  const groups = topicsByCategory();
+  const groups = pathGroups();
+  const pathTopics = groups.reduce((count, group) => count + group.topics.length, 0);
   return (
     <>
       {/* Pulled up under the top bar, which is see-through over the paper until the page scrolls. */}
@@ -41,7 +44,7 @@ export function HomeScreen() {
           </h1>
           <p className="mt-5 max-w-prose text-body text-pretty text-ink-2 md:text-caption">
             Every lesson is an animation you can pause, rewind and replay, with a plain explanation
-            of each move. {TOPICS.length} topics, from arrays to dynamic programming.
+            of each move. {TOPICS.length} topics, from arrays to interview patterns.
           </p>
           <div className="mt-8">
             <HeroActions first={TOPICS[0]!} />
@@ -55,7 +58,7 @@ export function HomeScreen() {
           className="mx-auto mt-8 mb-4 flex min-h-touch w-fit items-center gap-2 rounded-full px-4 text-body-sm font-medium text-ink-2 hover:text-ink"
         >
           <Icon name="down" size="xs" />
-          See all {TOPICS.length} topics
+          See the learning path
         </a>
       </section>
       <div id="topics" className="scroll-mt-top-bar">
@@ -67,9 +70,9 @@ export function HomeScreen() {
                 The learning path
               </h2>
               <p className="max-w-prose text-body text-pretty text-ink-2">
-                {TOPICS.length} topics in {groups.length} parts, from how an algorithm&rsquo;s cost
-                is measured to dynamic programming. Each part builds on the one before, and every
-                topic stands on its own.
+                {pathTopics} topics in {groups.length} parts, from how an algorithm&rsquo;s cost is
+                measured to dynamic programming. Each part builds on the one before, and every topic
+                stands on its own.
               </p>
             </header>
             {/* The categories in curriculum order. On wide screens each one's name, blurb and
@@ -108,6 +111,30 @@ export function HomeScreen() {
                 </li>
               ))}
             </ol>
+            {/* After the path: the interview patterns, on a page of their own. */}
+            <PinnedSection
+              id="next-patterns"
+              title={`Then: ${CATEGORY_LABELS.patterns.toLowerCase()}`}
+              level="h3"
+              icon={
+                <span className={CATEGORY_TEXT_CLASS.patterns}>
+                  <Icon name="cat-patterns" size="md" weight="duotone" />
+                </span>
+              }
+              aside={
+                <p className="shrink-0 text-label text-muted">
+                  {PATTERN_TOPICS.length} {PATTERN_TOPICS.length === 1 ? 'topic' : 'topics'}
+                </p>
+              }
+            >
+              <div className="flex flex-col items-start gap-5 rounded-sheet border-hairline border-line bg-surface-raised p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
+                <p className="max-w-prose text-body text-pretty text-ink-2">
+                  {CATEGORY_BLURBS.patterns} Each one starts with the clues to look for in a
+                  question.
+                </p>
+                <Button label="See the patterns" variant="secondary" href="/patterns" />
+              </div>
+            </PinnedSection>
           </section>
         </div>
       </div>

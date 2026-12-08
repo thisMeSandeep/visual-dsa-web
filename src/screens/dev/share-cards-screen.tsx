@@ -71,7 +71,7 @@ function SiteCard() {
           </div>
         </div>
         <p className="pb-1 text-body-sm whitespace-nowrap text-ink-2">
-          {TOPICS.length} topics, from arrays to graphs
+          {TOPICS.length} topics, from arrays to interview patterns
         </p>
       </div>
     </article>

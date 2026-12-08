@@ -5,6 +5,38 @@ export const quiz = {
   topicId: 'two-pointers',
   questions: [
     {
+      id: 'which-sorted-pair',
+      kind: 'multiple-choice',
+      prompt:
+        'A sorted list of prices: find two that add up exactly to a gift card’s value, using no extra memory. Which approach fits best?',
+      options: [
+        { id: 'two-ends', text: 'Two pointers from both ends' },
+        { id: 'window', text: 'A sliding window' },
+        { id: 'nested', text: 'Check every pair with nested loops' },
+        { id: 'tree', text: 'Build a binary search tree' },
+      ],
+      answer: 'two-ends',
+      explanation:
+        '“Sorted” and “a pair with a target” are the clues. Two pointers take O(n) time and O(1) space; nested loops take O(n²).',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'which-in-place',
+      kind: 'multiple-choice',
+      prompt:
+        'Move every 0 in an array to the end, keep the other items in order, and use no second array. Which approach fits best?',
+      options: [
+        { id: 'read-write', text: 'Two pointers: read and write' },
+        { id: 'sort', text: 'Sort the array' },
+        { id: 'stack', text: 'Push the other items onto a stack' },
+        { id: 'window', text: 'A sliding window of size 2' },
+      ],
+      answer: 'read-write',
+      explanation:
+        '“In place” and “keep the order” point to read and write: read visits every item, write packs the others at the front, then the rest is filled with 0s. O(n) time, O(1) space.',
+      chapterId: 'spot-it',
+    },
+    {
       id: 'reverse-swaps',
       kind: 'multiple-choice',
       prompt: 'How many swaps does reversing 8 items with two pointers take?',
@@ -113,7 +145,7 @@ export const quiz = {
       answer: 'palindrome',
       explanation:
         'Compare the first and last letters, then step both in: a classic from-both-ends job.',
-      chapterId: 'when-it-applies',
+      chapterId: 'spot-it',
     },
   ],
 } satisfies Quiz;

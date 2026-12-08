@@ -46,10 +46,10 @@ describe('registered content', () => {
       'merge-sort',
       'quick-sort',
       'heap-sort',
-      'two-pointers',
-      'sliding-window',
       'dynamic-programming',
       'recursion',
+      'two-pointers',
+      'sliding-window',
     ]);
   });
 });
@@ -73,6 +73,7 @@ describe('registry lookups', () => {
       'trees',
       'graphs',
       'algorithms',
+      'patterns',
     ]);
   });
 });

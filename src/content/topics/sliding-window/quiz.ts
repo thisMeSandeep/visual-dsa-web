@@ -5,6 +5,38 @@ export const quiz = {
   topicId: 'sliding-window',
   questions: [
     {
+      id: 'which-longest-run',
+      kind: 'multiple-choice',
+      prompt:
+        'Find the length of the longest part of a word that uses at most 2 different letters. Which approach fits best?',
+      options: [
+        { id: 'variable', text: 'A window that grows and shrinks' },
+        { id: 'two-ends', text: 'Two pointers from both ends' },
+        { id: 'sort', text: 'Sort the letters first' },
+        { id: 'every', text: 'Check every part of the word' },
+      ],
+      answer: 'variable',
+      explanation:
+        '“Longest” and “part of a word” (letters next to each other) are window clues. Grow on the right, shrink from the left while there are more than 2 letters: O(n).',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'which-not-window',
+      kind: 'multiple-choice',
+      prompt:
+        'Pick any 3 numbers from an unsorted list so that their sum is as big as possible. Which approach fits best?',
+      options: [
+        { id: 'largest', text: 'Keep the 3 largest, with a heap or by sorting' },
+        { id: 'window', text: 'A sliding window of size 3' },
+        { id: 'two-ends', text: 'Two pointers from both ends' },
+        { id: 'every', text: 'Check every group of 3' },
+      ],
+      answer: 'largest',
+      explanation:
+        'The 3 numbers don’t have to be neighbours, so a window, which only sees runs in a row, doesn’t fit. Taking the 3 largest does: O(n log n) by sorting, or less with a small heap.',
+      chapterId: 'spot-it',
+    },
+    {
       id: 'slide-update',
       kind: 'multiple-choice',
       prompt:

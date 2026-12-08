@@ -25,8 +25,32 @@ export type ArrayAnnotations = {
    * doesn't change size when they appear (binary search).
    */
   laneBelow?: boolean;
+  /**
+   * Labelled rows of cells under the array, top to bottom: a pattern's deque, stack, prefix
+   * sums or answers. A row is drawn (with its label) even while empty, so it doesn't appear late.
+   */
+  rows?: readonly ArrayRow[];
+  /** Room kept in each row, in cells, so a row doesn't widen the drawing as it fills. */
+  rowRoom?: number;
+  /** A key → value table under the array (or beside it, `side: 'right'`): one row per key. */
+  table?: ArrayTable;
   /** Extra facts for the stat strip and describe(), e.g. how much of a search range is left. */
   meta?: Readonly<Record<string, number | string>>;
+};
+
+/** One cell of a row or table. Ids must be unique in the scene and stable while it moves. */
+export type ArrayRowCell = { id: string; value: string; state?: ElementState; detail?: string };
+
+export type ArrayRow = { label: string; cells: readonly ArrayRowCell[] };
+
+export type ArrayTable = {
+  /** Column names over the cells, e.g. ['count']. */
+  columns?: readonly string[];
+  /** One row per key, its label the key. */
+  rows: readonly ArrayRow[];
+  /** Room kept for this many keys, so the table doesn't grow taller as keys arrive. */
+  room?: number;
+  side?: 'right';
 };
 
 export type ArrayPointer = { label: string; index: number; side?: 'below' };
@@ -98,9 +122,29 @@ export function arrayToScene(model: ArrayModel, annotations: ArrayAnnotations = 
     },
   );
 
+  const rowCells = (rows: readonly ArrayRow[]): SceneElement[] =>
+    rows.flatMap(({ label, cells: inRow }) =>
+      inRow.map((cell, index): SceneElement => ({
+        kind: 'cell',
+        id: cell.id,
+        value: cell.value,
+        ...(cell.detail === undefined ? {} : { detail: cell.detail }),
+        state: cell.state ?? 'default',
+        slot: { type: 'row', row: label, index },
+      })),
+    );
+  const { rows, table } = annotations;
+  const labels = (list: readonly ArrayRow[]) => list.map((row) => row.label).join('|');
+
   return {
     renderer: 'array',
-    elements: [...cells, ...source, ...pointers],
+    elements: [
+      ...cells,
+      ...source,
+      ...rowCells(rows ?? []),
+      ...rowCells(table?.rows ?? []),
+      ...pointers,
+    ],
     meta: {
       size: model.size,
       capacity: capacity(model),
@@ -111,6 +155,16 @@ export function arrayToScene(model: ArrayModel, annotations: ArrayAnnotations = 
         : {}),
       ...(annotations.laneBelow ? { laneBelow: 1 } : {}),
       ...(annotations.laneHeld || held ? { laneHeld: 1 } : {}),
+      ...(rows && rows.length > 0 ? { rows: labels(rows) } : {}),
+      ...(annotations.rowRoom === undefined ? {} : { rowRoom: annotations.rowRoom }),
+      ...(table
+        ? {
+            table: labels(table.rows),
+            ...(table.columns ? { columns: table.columns.join('|') } : {}),
+            ...(table.room === undefined ? {} : { tableRoom: table.room }),
+            ...(table.side ? { tableSide: table.side } : {}),
+          }
+        : {}),
       ...annotations.meta,
     },
   };

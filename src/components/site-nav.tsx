@@ -10,15 +10,34 @@ import { Tooltip } from './tooltip';
 type Section = {
   href: string;
   label: string;
-  matches: (path: string) => boolean;
+  /** Whether the page at `path` belongs to this section. `isPattern` tells a pattern topic. */
+  matches: (path: string, isPattern: (topicId: string) => boolean) => boolean;
 };
 
-/** The three sections. A topic's quiz counts as Practice; the rest of a topic as Learn. */
+/** A topic's own pages, but not its quiz: /topic/<id>, /learn and /play. Its id, or undefined. */
+const topicOf = (path: string) =>
+  path.endsWith('/practice') ? undefined : /^\/topic\/([^/]+)/.exec(path)?.[1];
+
+/**
+ * The four sections. A topic's quiz counts as Practice; the rest of a topic as Learn, or as
+ * Patterns for an interview pattern topic.
+ */
 const SECTIONS: readonly Section[] = [
   {
     href: '/',
     label: 'Learn',
-    matches: (path) => path === '/' || (path.startsWith('/topic/') && !path.endsWith('/practice')),
+    matches: (path, isPattern) => {
+      const topicId = topicOf(path);
+      return path === '/' || (topicId !== undefined && !isPattern(topicId));
+    },
+  },
+  {
+    href: '/patterns',
+    label: 'Patterns',
+    matches: (path, isPattern) => {
+      const topicId = topicOf(path);
+      return path === '/patterns' || (topicId !== undefined && isPattern(topicId));
+    },
   },
   {
     href: '/practice',
@@ -78,13 +97,17 @@ export function HomeLink() {
 }
 
 /**
- * The site's top bar, at every width: the mark and the serif wordmark on the left, the three
- * sections as words on the right. Solid on every page but Home, where it lies see-through over
+ * The site's top bar, at every width: the mark and the serif wordmark on the left (the mark
+ * alone below sm, so the four sections fit on a phone), the sections as words on the right. Solid on every page but Home, where it lies see-through over
  * the hero's paper until the page scrolls (over-hero).
+ *
+ * `patternTopicIds` come from the server (content/registry.ts PATTERN_TOPICS), so the nav knows
+ * which topics belong to Patterns without loading the topic registry in the browser.
  */
-export function SiteNav() {
+export function SiteNav({ patternTopicIds }: { patternTopicIds: readonly string[] }) {
   const pathname = usePathname();
-  const current = SECTIONS.find((section) => section.matches(pathname));
+  const isPattern = (topicId: string) => patternTopicIds.includes(topicId);
+  const current = SECTIONS.find((section) => section.matches(pathname, isPattern));
 
   return (
     <header
@@ -96,11 +119,11 @@ export function SiteNav() {
       >
         <Link href="/" className="flex min-h-touch shrink-0 items-center gap-2 rounded-sm">
           <SiteMark className="size-7" />
-          <span className="font-serif text-wordmark whitespace-nowrap max-sm:text-headline max-sm:font-medium max-xs:sr-only">
+          <span className="font-serif text-wordmark whitespace-nowrap max-sm:sr-only">
             {config.site.name}
           </span>
         </Link>
-        <ul className="flex items-center gap-3 sm:gap-6">
+        <ul className="flex items-center gap-2 sm:gap-6">
           {SECTIONS.map((section) => {
             const active = section === current;
             return (

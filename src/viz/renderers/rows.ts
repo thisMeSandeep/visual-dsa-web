@@ -1,5 +1,5 @@
 /**
- * Labelled rows of cells drawn with a tree or graph (VISUAL-SPEC §7). Pure, so it's unit-tested
+ * Labelled rows of cells drawn with a tree, graph or array (VISUAL-SPEC §7). Pure, so it's unit-tested
  * through the renderers that use it. Two kinds, which a scene can have both of:
  *
  *   stacked rows (meta rows)       a table (meta table, columns)
@@ -8,8 +8,9 @@
  *   queue                            B  [3]  [C]
  *   [D][E]
  *
- * Stacked rows hold a traversal's visit order, queue or stack, or a heap's array; a table holds a
- * graph's adjacency list or matrix, or Dijkstra's distances. Each comes from its meta key (labels
+ * Stacked rows hold a traversal's visit order, queue or stack, a heap's array, or a pattern's
+ * deque, stack or prefix sums under an array; a table holds a graph's adjacency list or matrix,
+ * Dijkstra's distances, or a hash map's keys and counts beside an array. Each comes from its meta key (labels
  * joined by |, top to bottom) and cells in `row` slots naming their row. Room is kept for
  * `reserved` cells per row, so the drawing doesn't resize as rows fill. Stacked rows named in
  * meta `indexed` number their cells underneath. Swapping cells pass each other on an arc. A cell's
@@ -129,15 +130,18 @@ export function measureRows(
 /**
  * Measures the scene's table (meta `table`), if it has one: each row's label in a column of its
  * own, left of its cells, the rows close together, and column names (meta `columns`) on top.
+ * `reservedRows` keeps room for that many rows (a hash map's keys as they arrive), so the table
+ * is drawn, its column names and all, even before its first row.
  */
 export function measureTable(
   scene: Scene,
   sizes: VizSizes,
   reserved: number,
+  reservedRows = 0,
 ): RowsBlock | undefined {
   const meta = scene.meta ?? {};
   const labels = split(meta.table);
-  if (labels.length === 0) return undefined;
+  if (labels.length === 0 && reservedRows === 0) return undefined;
   const columns = split(meta.columns);
   const { inRow, step, cellsWidth, box } = rowCells(
     scene,
@@ -150,7 +154,7 @@ export function measureTable(
   const header = columns.length > 0 ? sizes.fontLabel + sizes.labelGap : 0;
   return {
     width: labelWidth + cellsWidth,
-    height: header + labels.length * (h + sizes.gap) - sizes.gap,
+    height: header + Math.max(1, labels.length, reservedRows) * (h + sizes.gap) - sizes.gap,
     draw: (left, top) => {
       const cellX = (index: number) => left + labelWidth + index * step;
       return [

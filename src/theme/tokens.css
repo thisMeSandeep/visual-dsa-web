@@ -70,6 +70,8 @@
   --color-cat-graphs-ink: #7650d8;
   --color-cat-algorithms: #2386c8;
   --color-cat-algorithms-ink: #1b6fa8;
+  --color-cat-patterns: #6b8212;
+  --color-cat-patterns-ink: #566a0c;
 
   /* Modes (Learn uses primary) */
   --color-mode-sandbox: #0e9384;
@@ -199,6 +201,8 @@
     --color-cat-graphs-ink: #a48bff;
     --color-cat-algorithms: #5bb3f0;
     --color-cat-algorithms-ink: #5bb3f0;
+    --color-cat-patterns: #a8cc4a;
+    --color-cat-patterns-ink: #a8cc4a;
 
     /* Modes */
     --color-mode-sandbox: #3cc4b2;
@@ -343,7 +347,7 @@
 
   /* Breakpoints (Plan.md §4.1): narrow below md, medium md–lg, wide lg and up */
   --breakpoint-*: initial;
-  --breakpoint-xs: 22.5rem; /* 360px: below it the nav shows the mark without the wordmark */
+  --breakpoint-xs: 22.5rem; /* 360px: unused since the nav gained Patterns (it hides its wordmark below sm) */
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
