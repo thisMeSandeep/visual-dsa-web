@@ -560,6 +560,38 @@ const prefixSums: Drawing = (p) => (
   </g>
 );
 
+/* Monotonic stack: numbers waiting on the stack, getting smaller, and a bigger one arriving that
+   pops the two it answers. */
+const STACK_X = [20, 44, 68];
+const STACK_VALUES = ['9', '6', '4'];
+const monotonicStack: Drawing = (p) => (
+  <g>
+    {label(p, 54, 32, 'stack')}
+    {STACK_X.map((x, i) => {
+      const popped = i > 0;
+      return (
+        <g key={x}>
+          <rect
+            x={x}
+            y={40}
+            width={20}
+            height={20}
+            rx={3}
+            fill={p.cell}
+            stroke={popped ? p.accent : p.ink}
+          />
+          {label(p, x + 10, 54, STACK_VALUES[i] ?? '', popped ? p.accent : p.ink)}
+        </g>
+      );
+    })}
+    <path d="M 120 50 H 96" stroke={p.accent} />
+    <path d={head(94, 50, 100, 50)} stroke={p.accent} />
+    <rect x={124} y={40} width={20} height={20} rx={3} fill={p.cell} stroke={p.accent} />
+    {label(p, 134, 54, '7', p.accent)}
+    {label(p, 80, 84, '7 answers 6 and 4', p.accent)}
+  </g>
+);
+
 /* Recursion: frames piled on the call stack, and the call tree beside them. */
 const FRAMES = [
   { y: 66, text: 'fact(3)' },
@@ -945,6 +977,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'sliding-window': slidingWindow,
   'hash-map-lookups': hashMapLookups,
   'prefix-sums': prefixSums,
+  'monotonic-stack': monotonicStack,
   'dynamic-programming': dynamicProgramming,
   recursion,
 };

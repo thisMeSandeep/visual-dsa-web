@@ -153,6 +153,11 @@ import { meta as hashMapLookups } from './topics/hash-map-lookups/meta';
 import { quiz as hashMapLookupsQuiz } from './topics/hash-map-lookups/quiz';
 import { reference as hashMapLookupsReference } from './topics/hash-map-lookups/reference';
 import { sandbox as hashMapLookupsSandbox } from './topics/hash-map-lookups/sandbox';
+import { lesson as monotonicStackLesson } from './topics/monotonic-stack/lesson';
+import { meta as monotonicStack } from './topics/monotonic-stack/meta';
+import { quiz as monotonicStackQuiz } from './topics/monotonic-stack/quiz';
+import { reference as monotonicStackReference } from './topics/monotonic-stack/reference';
+import { sandbox as monotonicStackSandbox } from './topics/monotonic-stack/sandbox';
 import { lesson as prefixSumsLesson } from './topics/prefix-sums/lesson';
 import { meta as prefixSums } from './topics/prefix-sums/meta';
 import { quiz as prefixSumsQuiz } from './topics/prefix-sums/quiz';
@@ -208,6 +213,7 @@ export const TOPIC_IDS = [
   'sliding-window',
   'hash-map-lookups',
   'prefix-sums',
+  'monotonic-stack',
 ] as const;
 
 export type TopicId = (typeof TOPIC_IDS)[number];
@@ -244,6 +250,7 @@ export const TOPIC_METAS: Record<TopicId, TopicMeta> = {
   'sliding-window': slidingWindow,
   'hash-map-lookups': hashMapLookups,
   'prefix-sums': prefixSums,
+  'monotonic-stack': monotonicStack,
   'dynamic-programming': dynamicProgramming,
   recursion: recursion,
 };
@@ -283,6 +290,7 @@ export const TOPIC_LESSONS: Partial<Record<TopicId, LessonRecipe & LessonRecipeI
   'sliding-window': slidingWindowLesson,
   'hash-map-lookups': hashMapLookupsLesson,
   'prefix-sums': prefixSumsLesson,
+  'monotonic-stack': monotonicStackLesson,
   'dynamic-programming': dynamicProgrammingLesson,
   recursion: recursionLesson,
 };
@@ -319,6 +327,7 @@ export const TOPIC_SANDBOXES: Partial<Record<TopicId, readonly SandboxConfig[]>>
   'sliding-window': slidingWindowSandbox,
   'hash-map-lookups': hashMapLookupsSandbox,
   'prefix-sums': prefixSumsSandbox,
+  'monotonic-stack': monotonicStackSandbox,
   'dynamic-programming': dynamicProgrammingSandbox,
   recursion: recursionSandbox,
 };
@@ -355,6 +364,7 @@ export const TOPIC_QUIZZES: Partial<Record<TopicId, Quiz>> = {
   'sliding-window': slidingWindowQuiz,
   'hash-map-lookups': hashMapLookupsQuiz,
   'prefix-sums': prefixSumsQuiz,
+  'monotonic-stack': monotonicStackQuiz,
   'dynamic-programming': dynamicProgrammingQuiz,
   recursion: recursionQuiz,
 };
@@ -391,6 +401,7 @@ export const TOPIC_REFERENCES: Partial<Record<TopicId, Reference>> = {
   'sliding-window': slidingWindowReference,
   'hash-map-lookups': hashMapLookupsReference,
   'prefix-sums': prefixSumsReference,
+  'monotonic-stack': monotonicStackReference,
   'dynamic-programming': dynamicProgrammingReference,
   recursion: recursionReference,
 };

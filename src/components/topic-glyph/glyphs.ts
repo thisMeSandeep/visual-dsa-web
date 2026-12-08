@@ -105,6 +105,13 @@ export const GLYPHS = {
     'M17.5 3h3a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z',
     'M2.5 21h5v-3.5h7v-3.5h7v-2.5',
   ],
+  // Bars getting lower, waiting, and a tall one arriving that answers them all.
+  'monotonic-stack': [
+    'M3 7h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-12a1 1 0 0 1 1 -1z',
+    'M8.5 11h2a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1z',
+    'M14 15h2a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1z',
+    'M19.5 3h2a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1z',
+  ],
   recursion: [
     'M3.5 2.5h17a1 1 0 0 1 1 1v17a1 1 0 0 1 -1 1h-17a1 1 0 0 1 -1 -1v-17a1 1 0 0 1 1 -1z',
     'M7.5 6.5h9a1 1 0 0 1 1 1v9a1 1 0 0 1 -1 1h-9a1 1 0 0 1 -1 -1v-9a1 1 0 0 1 1 -1z',

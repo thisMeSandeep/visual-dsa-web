@@ -79,6 +79,8 @@ import {
   type QueueModel as DequeModel,
 } from '@/engine/structures/queue';
 
+import { createStackArray, traceMono, type MonoOperation } from '@/engine/algorithms/patterns';
+
 import { CAPTIONS, captionSegments, captionText } from './captions';
 import { chapterTitles } from './registry';
 import { lesson as stackRecipe } from './topics/stack/lesson';
@@ -277,6 +279,30 @@ describe('two pointers and sliding window captions', () => {
     ];
     for (const [values, k, operation] of windowCases) {
       check(traceWindow(createWindowArray(values, k), operation).trace.steps);
+    }
+  });
+});
+
+describe('monotonic stack captions', () => {
+  it('fill every placeholder and fit the caption length', () => {
+    const runs: [string, MonoOperation][] = [
+      ['2 7 3 5 4 6 8', { type: 'nextGreater' }],
+      ['5', { type: 'nextGreater' }],
+      ['', { type: 'nextGreater' }],
+      ['73 74 75 71 69 72 76 73', { type: 'warmer' }],
+      ['1 2', { type: 'warmer' }],
+      ['2 1 5 6 2 3', { type: 'largestRectangle' }],
+      ['0 0', { type: 'largestRectangle' }],
+      ['57 14 2 73 0 75 25 89', { type: 'largestRectangle' }],
+    ];
+    for (const [values, operation] of runs) {
+      const model = createStackArray(values.split(' ').filter(Boolean));
+      for (const step of traceMono(model, operation).trace.steps) {
+        if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
+        const text = captionText(step.caption);
+        expect(text).not.toMatch(/\{\w+\}/);
+        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
+      }
     }
   });
 });

@@ -29,13 +29,16 @@ import { config } from '@/config';
 import {
   createHashMapArray,
   createPrefixArray,
+  createStackArray,
   createPointerArray,
   createWindowArray,
   describePattern,
   hashMapToScene,
   lettersOf,
+  monoToScene,
   prefixToScene,
   traceHashMap,
+  traceMono,
   tracePrefix,
   type HashMapModel,
   pointerToScene,
@@ -650,6 +653,35 @@ const hashMapLookups: StructureDefinition<HashMapModel> = (() => {
 })();
 
 /**
+ * Monotonic stack: numbers (or temperatures, or bar heights). Each operation also takes the
+ * sandbox's typed numbers in place of the model's.
+ */
+const monotonicStack: StructureDefinition<ArrayModel> = (() => {
+  const create = (input: unknown, at: string) => {
+    const values = optionalTextList(record(input, at), 'values', at);
+    if (!values.every((value) => Number.isInteger(Number(value)))) {
+      throw new CompileError('"values" must be whole numbers', at);
+    }
+    return atSegment(at, () => createStackArray(values));
+  };
+  const using = (model: ArrayModel, input: unknown, at: string) =>
+    record(input, at).values === undefined ? model : create(input, at);
+  return {
+    /** { values?: string[] } */
+    create,
+    toScene: (model) => monoToScene(model),
+    describe: describePattern,
+    operations: {
+      nextGreater: (model, input, at) =>
+        traceMono(using(model, input, at), { type: 'nextGreater' }),
+      warmer: (model, input, at) => traceMono(using(model, input, at), { type: 'warmer' }),
+      largestRectangle: (model, input, at) =>
+        traceMono(using(model, input, at), { type: 'largestRectangle' }),
+    },
+  };
+})();
+
+/**
  * Prefix sums: numbers (negatives allowed) and their running totals. Each operation also takes
  * the sandbox's typed numbers in place of the model's.
  */
@@ -1253,6 +1285,7 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   'sliding-window': slidingWindow as StructureDefinition<unknown>,
   'hash-map-lookups': hashMapLookups as StructureDefinition<unknown>,
   'prefix-sums': prefixSums as StructureDefinition<unknown>,
+  'monotonic-stack': monotonicStack as StructureDefinition<unknown>,
   ...Object.fromEntries(
     SORT_ALGORITHMS.map((algorithm) => [
       algorithm,

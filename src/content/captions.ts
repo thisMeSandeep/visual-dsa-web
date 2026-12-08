@@ -249,6 +249,48 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'window.k': 'The window is now **{k}** items wide.',
   'window.k.limit': 'The window cannot be {k} items wide. It must be from 1 to {size} items wide.',
 
+  // Monotonic stack (docs/patterns.md PT-5)
+  'mono.empty': 'There are no numbers to check.',
+  'mono.next.start':
+    'For each number, find the first bigger one to its right. The stack holds numbers still waiting for an answer.',
+  'mono.next.pop':
+    '**{value}** is bigger than **{top}**, so {value} is the answer for index {j}. Pop {top}: it has its answer.',
+  'mono.next.push-empty':
+    'Nothing is waiting. Push **{value}** (index {i}): it needs an answer too.',
+  'mono.next.push':
+    'Push **{value}** (index {i}). {below} under it is at least as big, so the stack still gets smaller from bottom to top.',
+  'mono.next.done': 'Nothing bigger comes after {left}, so their answer is **–**.',
+  'mono.next.done-one': 'Nothing bigger comes after {left}, so its answer is **–**.',
+  'mono.warm.start':
+    'For each day, how many days until a warmer one? The stack holds days still waiting, coolest on top.',
+  'mono.warm.pop':
+    '**{value}°** on day {i} is warmer than **{top}°** on day {j}: day {j} waited {i} − {j} = **{days}** days. Pop it.',
+  'mono.warm.push-empty': 'No day is waiting. Push day {i}, **{value}°**.',
+  'mono.warm.push':
+    'Push day {i}, **{value}°**. It isn’t warmer than {below}° below it, so that day keeps waiting.',
+  'mono.warm.done': 'Nothing warmer comes after {left}, so those days get **0**.',
+  'mono.warm.done-one': 'Nothing warmer comes after {left}, so that day gets **0**.',
+  'mono.rect.start':
+    'Each number is a bar’s height. Find the biggest rectangle that fits under the bars. The stack holds bars of rising height.',
+  'mono.rect.push-empty': 'The stack is empty. Push the bar of height **{value}** (index {i}).',
+  'mono.rect.push':
+    'Push height **{value}** (index {i}). It isn’t lower than {below} below it, so the stack still rises.',
+  'mono.rect.pop':
+    'Bar **{top}** can’t reach any further right. Its widest rectangle spans indices {from} to {to}: {top} × {width} = {area}.',
+  'mono.rect.pop-best':
+    'Bar **{top}** can’t reach any further right. Its widest rectangle spans indices {from} to {to}: {top} × {width} = **{area}**, the best so far.',
+  'mono.rect.pop-one':
+    'Bar **{top}** can’t reach any further right, or left. Its rectangle is just itself: {top} × 1 = {area}.',
+  'mono.rect.pop-best-one':
+    'Bar **{top}** can’t reach any further right, or left. Its rectangle is just itself: {top} × 1 = **{area}**, the best so far.',
+  'mono.rect.end':
+    'Past the end, act as if a bar of height 0 arrives. Every bar taller than 0 still on the stack pops and is measured.',
+  'mono.rect.done':
+    'The largest rectangle has height {height} and width {width} (indices {from} to {to}): area **{best}**.',
+  'mono.rect.done-one':
+    'The largest rectangle is the single bar at index {from}: {height} × 1 = **{best}**.',
+  'mono.rect.done-zero': 'Every bar has height 0, so the largest rectangle has area **0**.',
+
   // Prefix sums (docs/patterns.md PT-4)
   'prefix.empty': 'There are no numbers to add up.',
   'prefix.build.start':

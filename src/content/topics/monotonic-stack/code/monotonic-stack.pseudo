@@ -1,0 +1,40 @@
+// Items wait on a stack kept in order until the item that answers them arrives.
+
+// -1 means nothing bigger comes after it.
+function nextGreater(a)
+  answer = n copies of -1, stack = empty // @line next-start
+  for i from 0 to n - 1
+    while stack not empty and a[top of stack] < a[i]
+      answer[pop stack] = a[i] // @line next-pop
+    end while
+    push i onto stack // @line next-push
+  end for
+  return answer // @line next-done
+end function
+
+// 0 means no warmer day comes.
+function daysUntilWarmer(t)
+  answer = n copies of 0, stack = empty // @line warm-start
+  for i from 0 to n - 1
+    while stack not empty and t[top of stack] < t[i]
+      j = pop stack
+      answer[j] = i - j // @line warm-pop
+    end while
+    push i onto stack // @line warm-push
+  end for
+  return answer // @line warm-done
+end function
+
+function largestRectangle(h)
+  best = 0, stack = empty // @line rect-start
+  for i from 0 to n
+    height = h[i] if i < n, else 0 // @line rect-end
+    while stack not empty and h[top of stack] > height
+      top = h[pop stack]
+      left = top of stack, or -1 if empty
+      best = max(best, top × (i - left - 1)) // @line rect-pop
+    end while
+    push i onto stack // @line rect-push
+  end for
+  return best // @line rect-done
+end function

@@ -7,6 +7,7 @@ export {
   type HashMapModel,
   type HashMapOperation,
 } from './hash-map';
+export { createStackArray, monoToScene, traceMono, type MonoOperation } from './monotonic-stack';
 export { createPrefixArray, prefixToScene, tracePrefix, type PrefixOperation } from './prefix-sums';
 export * from './sliding-window';
 export * from './two-pointers';

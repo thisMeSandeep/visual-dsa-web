@@ -281,6 +281,16 @@ describe('layoutArray: rows and a table under the array', () => {
     );
   });
 
+  it('puts a cell with a slot of its own under that slot, leaving gaps', () => {
+    const { drawables } = layoutArray(
+      arrayToScene(model, {
+        rows: [{ label: 'answer', cells: [{ id: 'a-2', value: '8', at: 2 }] }],
+      }),
+      SIZES,
+    );
+    expect(byId<BoxDrawable>(drawables, 'a-2')!.x).toBe(byId<BoxDrawable>(drawables, 'slot-2')!.x);
+  });
+
   it('numbers an indexed row underneath', () => {
     const { drawables } = layoutArray(
       arrayToScene(model, { rows: [{ ...row('prefix', ['0', '1']), indexed: true }] }),

@@ -52,6 +52,7 @@ describe('registered content', () => {
       'sliding-window',
       'hash-map-lookups',
       'prefix-sums',
+      'monotonic-stack',
     ]);
   });
 });

@@ -39,7 +39,14 @@ export type ArrayAnnotations = {
 };
 
 /** One cell of a row or table. Ids must be unique in the scene and stable while it moves. */
-export type ArrayRowCell = { id: string; value: string; state?: ElementState; detail?: string };
+export type ArrayRowCell = {
+  id: string;
+  value: string;
+  state?: ElementState;
+  detail?: string;
+  /** The slot this cell sits under, when the row has gaps (answers found out of order). */
+  at?: number;
+};
 
 export type ArrayRow = {
   label: string;
@@ -135,7 +142,7 @@ export function arrayToScene(model: ArrayModel, annotations: ArrayAnnotations = 
         value: cell.value,
         ...(cell.detail === undefined ? {} : { detail: cell.detail }),
         state: cell.state ?? 'default',
-        slot: { type: 'row', row: label, index },
+        slot: { type: 'row', row: label, index: cell.at ?? index },
       })),
     );
   const { rows, table } = annotations;
