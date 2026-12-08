@@ -155,6 +155,11 @@ import { reference as fastSlowPointersReference } from './topics/fast-slow-point
 import { sandbox as fastSlowPointersSandbox } from './topics/fast-slow-pointers/sandbox';
 import { lesson as hashMapLookupsLesson } from './topics/hash-map-lookups/lesson';
 import { lesson as listReversalLesson } from './topics/list-reversal/lesson';
+import { lesson as modifiedBinarySearchLesson } from './topics/modified-binary-search/lesson';
+import { meta as modifiedBinarySearch } from './topics/modified-binary-search/meta';
+import { quiz as modifiedBinarySearchQuiz } from './topics/modified-binary-search/quiz';
+import { reference as modifiedBinarySearchReference } from './topics/modified-binary-search/reference';
+import { sandbox as modifiedBinarySearchSandbox } from './topics/modified-binary-search/sandbox';
 import { meta as listReversal } from './topics/list-reversal/meta';
 import { quiz as listReversalQuiz } from './topics/list-reversal/quiz';
 import { reference as listReversalReference } from './topics/list-reversal/reference';
@@ -226,6 +231,7 @@ export const TOPIC_IDS = [
   'monotonic-stack',
   'fast-slow-pointers',
   'list-reversal',
+  'modified-binary-search',
 ] as const;
 
 export type TopicId = (typeof TOPIC_IDS)[number];
@@ -265,6 +271,7 @@ export const TOPIC_METAS: Record<TopicId, TopicMeta> = {
   'monotonic-stack': monotonicStack,
   'fast-slow-pointers': fastSlowPointers,
   'list-reversal': listReversal,
+  'modified-binary-search': modifiedBinarySearch,
   'dynamic-programming': dynamicProgramming,
   recursion: recursion,
 };
@@ -307,6 +314,7 @@ export const TOPIC_LESSONS: Partial<Record<TopicId, LessonRecipe & LessonRecipeI
   'monotonic-stack': monotonicStackLesson,
   'fast-slow-pointers': fastSlowPointersLesson,
   'list-reversal': listReversalLesson,
+  'modified-binary-search': modifiedBinarySearchLesson,
   'dynamic-programming': dynamicProgrammingLesson,
   recursion: recursionLesson,
 };
@@ -346,6 +354,7 @@ export const TOPIC_SANDBOXES: Partial<Record<TopicId, readonly SandboxConfig[]>>
   'monotonic-stack': monotonicStackSandbox,
   'fast-slow-pointers': fastSlowPointersSandbox,
   'list-reversal': listReversalSandbox,
+  'modified-binary-search': modifiedBinarySearchSandbox,
   'dynamic-programming': dynamicProgrammingSandbox,
   recursion: recursionSandbox,
 };
@@ -385,6 +394,7 @@ export const TOPIC_QUIZZES: Partial<Record<TopicId, Quiz>> = {
   'monotonic-stack': monotonicStackQuiz,
   'fast-slow-pointers': fastSlowPointersQuiz,
   'list-reversal': listReversalQuiz,
+  'modified-binary-search': modifiedBinarySearchQuiz,
   'dynamic-programming': dynamicProgrammingQuiz,
   recursion: recursionQuiz,
 };
@@ -424,6 +434,7 @@ export const TOPIC_REFERENCES: Partial<Record<TopicId, Reference>> = {
   'monotonic-stack': monotonicStackReference,
   'fast-slow-pointers': fastSlowPointersReference,
   'list-reversal': listReversalReference,
+  'modified-binary-search': modifiedBinarySearchReference,
   'dynamic-programming': dynamicProgrammingReference,
   recursion: recursionReference,
 };

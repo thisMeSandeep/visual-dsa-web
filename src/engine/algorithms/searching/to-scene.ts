@@ -1,5 +1,10 @@
 import type { ElementState, Scene } from '../../core/types';
-import { arrayToScene, type ArrayModel, type ArrayPointer } from '../../structures/array';
+import {
+  arrayToScene,
+  type ArrayAnnotations,
+  type ArrayModel,
+  type ArrayPointer,
+} from '../../structures/array';
 import { isSorted } from './model';
 
 /** Where a binary search is up to: the range still to check, and what it found. */
@@ -32,6 +37,25 @@ export function searchToScene(model: ArrayModel, state?: SearchState): Scene {
     return arrayToScene(model, { laneBelow: true, meta: { range: model.size, sorted } });
   }
 
+  return arrayToScene(model, {
+    ...searchAnnotations(model, state),
+    meta: {
+      range: Math.max(0, state.high - state.low + 1),
+      sorted,
+      low: state.low,
+      high: state.high,
+    },
+  });
+}
+
+/**
+ * The highlights and pointers of a search state, for searchToScene and the patterns built on
+ * binary search (docs/patterns.md PT-8), which add their own rows and meta.
+ */
+export function searchAnnotations(
+  model: ArrayModel,
+  state: SearchState,
+): Required<Pick<ArrayAnnotations, 'highlight' | 'pointers' | 'laneBelow'>> {
   const { low, high, mid, found, result } = state;
   const highlight: Record<string, ElementState> = {};
   model.slots.forEach((item, index) => {
@@ -46,11 +70,5 @@ export function searchToScene(model: ArrayModel, state?: SearchState): Scene {
     { label: LOW_LABEL, index: low, side: 'below' },
     { label: HIGH_LABEL, index: high, side: 'below' },
   ];
-
-  return arrayToScene(model, {
-    highlight,
-    pointers,
-    laneBelow: true,
-    meta: { range: Math.max(0, high - low + 1), sorted, low, high },
-  });
+  return { highlight, pointers, laneBelow: true };
 }

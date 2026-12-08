@@ -2,7 +2,14 @@ import { describe, it, expect } from 'vitest';
 import { config } from '@/config';
 import { createRng } from '@/engine/core/rng';
 
-import { parseSignedValues, parseValues, randomSignedValues, randomValues } from './values-input';
+import {
+  parseSignedValues,
+  parseValues,
+  parseWeights,
+  randomSignedValues,
+  randomValues,
+  randomWeights,
+} from './values-input';
 
 describe('parseValues', () => {
   it('accepts numbers separated by spaces or commas', () => {
@@ -82,6 +89,31 @@ describe('parseSignedValues', () => {
         expect(Number(value)).toBeGreaterThanOrEqual(randomRange.min);
         expect(Number(value)).toBeLessThanOrEqual(randomRange.max);
       }
+    }
+  });
+});
+
+describe('weights to ship', () => {
+  const { maxWeights, weightRange } = config.patterns.modifiedBinarySearch;
+
+  it('reads a few small whole numbers', () => {
+    expect(parseWeights('2 3 1')).toEqual({ ok: true, values: ['2', '3', '1'] });
+    expect(parseWeights(String(weightRange.max + 1))).toMatchObject({ ok: false });
+    expect(
+      parseWeights(
+        Array(maxWeights + 1)
+          .fill('1')
+          .join(' '),
+      ),
+    ).toMatchObject({ ok: false });
+  });
+
+  it('draws random weights whose candidate capacities all fit in an array', () => {
+    for (let seed = 1; seed <= 200; seed++) {
+      const weights = randomWeights(createRng(seed)).split(' ').map(Number);
+      const total = weights.reduce((sum, w) => sum + w, 0);
+      expect(total - Math.max(...weights) + 1).toBeLessThanOrEqual(config.engine.maxItems);
+      expect(Math.min(...weights)).toBeGreaterThanOrEqual(weightRange.min);
     }
   });
 });

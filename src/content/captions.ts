@@ -273,6 +273,49 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'fast.start.step': 'Both move one node: slow to **{slow}**, fast to **{fast}**.',
   'fast.start.found': 'They meet again at **{value}**: that is where the cycle starts.',
 
+  // Modified binary search (docs/patterns.md PT-8)
+  'mbs.empty': 'There is nothing to search.',
+  'mbs.rot.half-start':
+    'A sorted array, rotated: it rises, drops once, then rises again. Split it at mid, and see which half is in order.',
+  'mbs.rot.start':
+    'Search for **{target}**. The array was sorted, then rotated, so it isn’t sorted as a whole. But one half of any range always is.',
+  'mbs.rot.left-sorted':
+    '{low} ≤ {mid}, so the drop isn’t between low and mid: the **left half** is sorted.',
+  'mbs.rot.right-sorted':
+    '{low} > {mid}, so the drop is between low and mid. That makes the **right half** sorted.',
+  'mbs.rot.inside':
+    '{target} lies between {from} and {to}, inside the sorted half, so keep the **{side}** half.',
+  'mbs.rot.outside':
+    '{target} isn’t between {from} and {to}, so it can’t be in the sorted half. Keep the **{side}** half.',
+  'mbs.rot.not-found':
+    'low has passed high: **{target}** isn’t in the array. Checks made: {checks}, still O(log n).',
+  'mbs.peak.one': 'One item has no neighbours, so it is a peak.',
+  'mbs.peak.start':
+    'Find a **peak**: an item no smaller than its neighbours. The array isn’t sorted, but you can still halve it by walking uphill.',
+  'mbs.peak.mid':
+    'The middle of index {low} to {high} is **{mid}**. Compare its {item} with the {next} after it.',
+  'mbs.peak.right':
+    '{item} < {next}: uphill to the right, and the climb must top out somewhere on that side. **low** moves to {low}.',
+  'mbs.peak.left':
+    '{item} ≥ {next}: downhill to the right, so mid or something to its left is a peak. **high** moves to {high}.',
+  'mbs.peak.done':
+    'low and high meet at index {index}: **{item}** is a peak. Each check halved the range: O(log n).',
+  'mbs.cap.start':
+    'The array holds every possible capacity, from {from} (the heaviest weight) to {to} (all of it in one day). Find the smallest that ships in {days} days.',
+  'mbs.cap.works':
+    'Load the weights in order at capacity {capacity}: {needed} days. That’s within {days}, so {capacity} **works**.',
+  'mbs.cap.fails':
+    'Load the weights in order at capacity {capacity}: {needed} days. That’s more than {days}, so {capacity} **doesn’t work**.',
+  'mbs.cap.go-left':
+    'Anything bigger than {capacity} works too. Keep {capacity} and look left for something smaller: {low} to {high}.',
+  'mbs.cap.go-right': 'Anything smaller than {capacity} fails too. Look right: {low} to {high}.',
+  'mbs.cap.done':
+    'low and high meet: **{capacity}** is the smallest capacity that works, with {needed} days. Only {checks} capacities were checked.',
+  'mbs.cap.done-unchecked':
+    'low and high meet at {capacity}: everything smaller failed. At {capacity} everything ships in {needed} days, so **{capacity}** is the answer.',
+  'mbs.cap.too-many':
+    'Capacities {from} to {to} are too many to draw: at most {max}. Use fewer or lighter weights.',
+
   // In-place list reversal (docs/patterns.md PT-7)
   'rev.empty': 'The list is empty: there is nothing to reverse.',
   'rev.range-bad':

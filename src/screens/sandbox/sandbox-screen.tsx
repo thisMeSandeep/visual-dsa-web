@@ -104,6 +104,9 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
         left?: unknown;
         right?: unknown;
         loop?: unknown;
+        rotation?: unknown;
+        weights?: unknown;
+        days?: unknown;
       }
     | undefined;
   if (primary?.input === 'words' && typeof input?.a === 'string' && typeof input.b === 'string') {
@@ -122,12 +125,22 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
   if (primary?.input === 'word' && typeof input?.word === 'string') {
     return { word: input.word };
   }
+  /** A preset's number as a field's text, if it gave one. */
+  const number = (field: FieldId, value: unknown): Texts =>
+    typeof value === 'number' ? { [field]: String(value) } : {};
+  if (primary?.input === 'weights-days' && Array.isArray(input?.weights)) {
+    return { weights: input.weights.join(' '), ...number('days', input.days) };
+  }
   if (Array.isArray(input?.values)) {
-    /** A preset's number as a field's text, if it gave one. */
-    const number = (field: FieldId, value: unknown): Texts =>
-      typeof value === 'number' ? { [field]: String(value) } : {};
     const signedValues = input.values.join(' ');
     if (primary?.input === 'signed-values') return { signedValues };
+    if (primary?.input === 'values-rotation-value') {
+      return {
+        values: signedValues,
+        rotation: String(typeof input.rotation === 'number' ? input.rotation : 0),
+        ...number('value', input.target),
+      };
+    }
     if (primary?.input === 'values-range') {
       return {
         values: signedValues,

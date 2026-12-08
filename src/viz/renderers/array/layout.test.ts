@@ -242,6 +242,20 @@ describe('layoutArray: rows and a table under the array', () => {
     expect(byId<BoxDrawable>(drawables, 'b-0')!.y).toBeGreaterThan(prefixCell.y);
   });
 
+  it('widens the key column for a long key, so it clears the cells', () => {
+    const at = (key: string) => {
+      const { drawables } = layoutArray(
+        arrayToScene(model, { table: { rows: [row(key, ['2'])], side: 'right' } }),
+        SIZES,
+      );
+      const label = byId<TextDrawable>(drawables, `table-label-${key}`)!;
+      return byId<BoxDrawable>(drawables, `${key}-0`)!.x - label.x;
+    };
+    expect(at('a')).toBe(SIZES.pointerLabelWidth);
+    const long = 'day 1';
+    expect(at(long)).toBeGreaterThanOrEqual(long.length * SIZES.fontLabel * SIZES.monoAdvance);
+  });
+
   it('keeps room for the table’s keys, so it doesn’t grow as keys arrive', () => {
     const at = (keys: string[]) =>
       layoutArray(

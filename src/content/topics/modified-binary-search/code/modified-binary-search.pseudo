@@ -1,0 +1,49 @@
+// Modified binary search: each check still rules out half of what's left.
+
+function searchRotated(a, target)
+  low = 0, high = length(a) - 1 // @line rot-init
+  while low <= high
+    mid = floor((low + high) / 2) // @line rot-mid
+    if a[mid] == target then return mid // @line rot-found
+    if a[low] <= a[mid] then // @line rot-left-sorted
+      if a[low] <= target < a[mid] then high = mid - 1 // @line rot-left-in
+      else low = mid + 1 // @line rot-left-out
+    else // @line rot-right-sorted
+      if a[mid] < target <= a[high] then low = mid + 1 // @line rot-right-in
+      else high = mid - 1 // @line rot-right-out
+    end if
+  end while
+  return -1 // @line rot-not-found
+end function
+
+function findPeak(a)
+  low = 0, high = length(a) - 1 // @line peak-init
+  while low < high
+    mid = floor((low + high) / 2) // @line peak-mid
+    if a[mid] < a[mid + 1] then low = mid + 1 // @line peak-right
+    else high = mid // @line peak-left
+  end while
+  return low // @line peak-done
+end function
+
+function shipWithinDays(weights, days)
+  low = max(weights), high = sum(weights) // @line cap-init
+  while low < high
+    mid = floor((low + high) / 2) // @line cap-mid
+    if daysNeeded(weights, mid) <= days then // @line cap-check
+      high = mid // @line cap-works
+    else
+      low = mid + 1 // @line cap-fails
+    end if
+  end while
+  return low // @line cap-done
+end function
+
+function daysNeeded(weights, capacity)
+  days = 1, load = 0
+  for each w in weights
+    if load + w > capacity then days = days + 1, load = 0
+    load = load + w
+  end for
+  return days
+end function

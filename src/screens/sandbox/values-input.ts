@@ -8,6 +8,7 @@ import type { Rng } from '@/engine/core/rng';
 const { minItems, randomCount } = config.structures.sorting;
 const { maxItems, valueRange } = config.engine;
 const prefixSums = config.patterns.prefixSums;
+const ship = config.patterns.modifiedBinarySearch;
 
 type Range = { readonly min: number; readonly max: number };
 
@@ -74,3 +75,27 @@ export const randomValues = (rng: Rng): string => randomIn(rng, valueRange);
 
 /** Random small numbers, some negative, so running totals repeat and subarrays sum to k. */
 export const randomSignedValues = (rng: Rng): string => randomIn(rng, prefixSums.randomRange);
+
+/** Checks typed weights to ship (modified binary search): small whole numbers, a few of them. */
+export const parseWeights = valuesParser({
+  range: ship.weightRange,
+  minItems: 1,
+  maxItems: ship.maxWeights,
+  tooFew: 'Type some weights first, like 2 3 1 2 4.',
+});
+
+/**
+ * Random weights to ship whose candidate capacities (the heaviest to the total) all fit in an
+ * array: while there are too many, the first weight that isn't the heaviest gets lighter.
+ */
+export function randomWeights(rng: Rng): string {
+  const { count, range } = ship.randomWeights;
+  const weights = Array.from({ length: count }, () => rng.int(range.min, range.max));
+  const heaviest = weights.indexOf(Math.max(...weights));
+  const candidates = () => weights.reduce((sum, w) => sum + w, 0) - weights[heaviest]! + 1;
+  while (candidates() > maxItems) {
+    const lighter = weights.findIndex((w, index) => index !== heaviest && w > range.min);
+    weights[lighter]! -= 1;
+  }
+  return weights.join(' ');
+}

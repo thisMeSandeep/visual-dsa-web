@@ -6,12 +6,20 @@ import { config } from '@/config';
 import type { SANDBOX_INPUTS } from '@/content/schema';
 import type { Rng } from '@/engine/core/rng';
 
+import { parseDays, parseRotation } from './count-input';
 import { parseExpression } from './expression-input';
 import { parseIndex, parseOptionalIndex } from './index-input';
 import { parseKey } from './key-input';
 import { parseNode } from './node-input';
 import { parseTarget, parseValue } from './value-input';
-import { parseSignedValues, parseValues, randomSignedValues, randomValues } from './values-input';
+import {
+  parseSignedValues,
+  parseValues,
+  parseWeights,
+  randomSignedValues,
+  randomValues,
+  randomWeights,
+} from './values-input';
 import { parseWord, parseWords } from './words-input';
 
 export type SandboxInput = (typeof SANDBOX_INPUTS)[number];
@@ -23,6 +31,9 @@ export type FieldId =
   | 'left'
   | 'right'
   | 'loop'
+  | 'rotation'
+  | 'days'
+  | 'weights'
   | 'target'
   | 'key'
   | 'value'
@@ -52,6 +63,7 @@ export type FieldSpec = {
 
 const { min, max } = config.engine.valueRange;
 const signed = config.patterns.prefixSums.valueRange;
+const ship = config.patterns.modifiedBinarySearch;
 
 const as =
   <Parsed extends { ok: boolean; problem?: string }>(
@@ -82,6 +94,14 @@ export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
     wide: true,
     read: as(parseSignedValues, (parsed) => ({ values: parsed.values })),
     random: { label: 'Random numbers', fill: randomSignedValues },
+  },
+  weights: {
+    label: `Weights (${ship.weightRange.min} to ${ship.weightRange.max})`,
+    placeholder: '2 3 1 2 4',
+    inputMode: 'text',
+    wide: true,
+    read: as(parseWeights, (parsed) => ({ weights: parsed.values })),
+    random: { label: 'Random weights', fill: randomWeights },
   },
   from: {
     label: 'From',
@@ -117,6 +137,20 @@ export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
     inputMode: 'numeric',
     wide: false,
     read: as(parseIndex, (parsed) => ({ right: parsed.index })),
+  },
+  rotation: {
+    label: 'Rotate by',
+    placeholder: '3',
+    inputMode: 'numeric',
+    wide: false,
+    read: as(parseRotation, (parsed) => ({ rotation: parsed.count })),
+  },
+  days: {
+    label: 'Days',
+    placeholder: '3',
+    inputMode: 'numeric',
+    wide: false,
+    read: as(parseDays, (parsed) => ({ days: parsed.count })),
   },
   loop: {
     label: 'Loop back to index',
@@ -218,6 +252,10 @@ export function fieldsFor(input: SandboxInput | undefined): readonly FieldId[] {
       return ['values', 'loop'];
     case 'values-range':
       return ['values', 'left', 'right'];
+    case 'values-rotation-value':
+      return ['values', 'rotation', 'value'];
+    case 'weights-days':
+      return ['weights', 'days'];
     default: {
       const unhandled: never = input;
       throw new Error(`No dock fields for "${String(unhandled)}"`);

@@ -131,6 +131,12 @@ export const GLYPHS = {
     'M20 14.5V18.5H5',
     'M6.5 17l-1.5 1.5l1.5 1.5',
   ],
+  // Bars that rise, drop and rise again (a rotated sorted array), mid over the tallest.
+  'modified-binary-search': [
+    'M4 20.5v-7M8 20.5v-9M12 20.5v-11M16 20.5v-3M20 20.5v-5',
+    'M12 2.5v3.5',
+    'M10.5 4.5l1.5 1.5l1.5 -1.5',
+  ],
   recursion: [
     'M3.5 2.5h17a1 1 0 0 1 1 1v17a1 1 0 0 1 -1 1h-17a1 1 0 0 1 -1 -1v-17a1 1 0 0 1 1 -1z',
     'M7.5 6.5h9a1 1 0 0 1 1 1v9a1 1 0 0 1 -1 1h-9a1 1 0 0 1 -1 -1v-9a1 1 0 0 1 1 -1z',

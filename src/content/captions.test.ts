@@ -81,11 +81,17 @@ import {
 
 import {
   createLoopList,
+  createPeakArray,
   createReversalList,
+  createRotatedArray,
+  createShip,
   createStackArray,
   traceFastSlow,
   traceMono,
+  tracePeak,
   traceReversal,
+  traceRotated,
+  traceShip,
   type FastSlowOperation,
   type MonoOperation,
   type ReversalOperation,
@@ -308,6 +314,37 @@ describe('monotonic stack captions', () => {
     for (const [values, operation] of runs) {
       const model = createStackArray(values.split(' ').filter(Boolean));
       for (const step of traceMono(model, operation).trace.steps) {
+        if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
+        const text = captionText(step.caption);
+        expect(text).not.toMatch(/\{\w+\}/);
+        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
+      }
+    }
+  });
+});
+
+describe('modified binary search captions', () => {
+  it('fill every placeholder and fit the caption length', () => {
+    const traces = [
+      traceRotated(createRotatedArray(['0', '1', '2', '4', '5', '6', '7'], 3), {
+        type: 'search',
+        target: 0,
+      }),
+      traceRotated(createRotatedArray(['0', '1', '2', '4', '5', '6', '7'], 5), {
+        type: 'search',
+        target: 3,
+      }),
+      traceRotated(createRotatedArray(['1', '2', '3'], 1), { type: 'whichHalf' }),
+      traceRotated(createRotatedArray([]), { type: 'search', target: 1 }),
+      tracePeak(createPeakArray(['1', '3', '5', '4', '2', '6', '1'])),
+      tracePeak(createPeakArray(['4'])),
+      traceShip(createShip([2, 3, 1, 2, 4], 3)),
+      traceShip(createShip([5, 1, 1], 1)),
+      traceShip(createShip([9, 9, 9], 2)),
+      traceShip(createShip([], 2)),
+    ];
+    for (const { trace } of traces) {
+      for (const step of trace.steps) {
         if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
         const text = captionText(step.caption);
         expect(text).not.toMatch(/\{\w+\}/);

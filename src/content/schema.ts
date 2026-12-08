@@ -215,6 +215,10 @@ export const SANDBOX_INPUTS = [
   'values-loop',
   /** Numbers and a range of indices, e.g. the part of a list to reverse. */
   'values-range',
+  /** Numbers to sort and rotate, and a value to search for (a rotated sorted array). */
+  'values-rotation-value',
+  /** Weights to ship and the days allowed (binary search on the answer). */
+  'weights-days',
 ] as const;
 
 /** One sandbox tool: a structure to play with, e.g. the stack, or the bracket checker. */

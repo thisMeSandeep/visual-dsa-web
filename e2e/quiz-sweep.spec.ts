@@ -22,10 +22,18 @@ function keyFor(topicId: (typeof TOPIC_IDS)[number], index: number, right: boole
   return String(choicesOf(question).findIndex((choice) => (choice.id === answer) === right) + 1);
 }
 
+/**
+ * Answers with a number key; Continue (or See results) then takes focus, so Enter presses it.
+ * The question is in the prerendered HTML, so it shows before the page is interactive, and a key
+ * pressed before hydration is lost. Press again until the answer lands: once a question is
+ * answered, its number keys do nothing, so a second press can't change the answer.
+ */
 async function answer(page: Page, key: string) {
-  await page.keyboard.press(key);
-  // Continue (or See results) takes focus, so Enter presses it.
-  await expect(page.getByRole('button', { name: /^(Continue|See results)$/ })).toBeFocused();
+  const next = page.getByRole('button', { name: /^(Continue|See results)$/ });
+  await expect(async () => {
+    await page.keyboard.press(key);
+    await expect(next).toBeFocused({ timeout: 1000 });
+  }).toPass();
 }
 
 for (const topicId of TOPIC_IDS) {

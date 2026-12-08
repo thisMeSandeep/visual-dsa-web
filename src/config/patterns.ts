@@ -24,4 +24,16 @@ export const patterns = {
     /** The sandbox's k slider for reversing in groups of k: 1 would change nothing. */
     groupSize: { min: 2, max: 4 },
   },
+  modifiedBinarySearch: {
+    /**
+     * Ship within d days. The candidate capacities run from the heaviest weight to the total, one
+     * cell each, so weights stay small and few; a set with more candidates than an array draws
+     * (config.engine.maxItems) is refused on the canvas.
+     */
+    weightRange: { min: 1, max: 9 },
+    maxWeights: 6,
+    dayRange: { min: 1, max: 6 },
+    /** Random weights: this many, this light, redrawn until their candidates fit. */
+    randomWeights: { count: 5, range: { min: 1, max: 4 } },
+  },
 } as const;

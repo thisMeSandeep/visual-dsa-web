@@ -1950,6 +1950,71 @@ exports[`the minimum-spanning-tree lesson > compiles to the expected steps 1`] =
 }
 `;
 
+exports[`the modified-binary-search lesson > compiles to the expected steps 1`] = `
+{
+  "chapters": [
+    "0: Spotting a modified binary search",
+    "3: Which half is sorted?",
+    "8: Search a rotated array",
+    "19: Find a peak",
+    "29: Search on the answer",
+    "46: Template and pitfalls",
+  ],
+  "steps": [
+    "0 | Binary search needs a sorted array, but its real trick is smaller: one check that rules out half of what’s left. That works on more than sorted arrays. | - | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2.",
+    "1 | Listen for “sorted, then rotated”, “find a peak”, or “the smallest X that still works”, with O(log n) expected. Any yes/no question that flips once can be halved. | - | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2.",
+    "2 | Finding the first or last of several equal values is already in **Binary Search**: keep a match and look on. This topic is about the other twists. | - | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. | ⏸ chapter-end",
+    "3 | This array was sorted, then rotated three places: it rises to 7, drops to 0, and rises again. It isn’t sorted, but it is two sorted runs. | - | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2.",
+    "4 | A sorted array, rotated: it rises, drops once, then rises again. Split it at mid, and see which half is in order. | rot-init | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. low at index 0. high at index 6. Searching index 0 to 6.",
+    "5 | The middle of index 0 to 6 is (0 + 6) ÷ 2 = **3**, rounded down. It holds **7**. | rot-mid | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. mid at index 3. low at index 0. high at index 6. Searching index 0 to 6.",
+    "6 | 4 ≤ 7, so the drop isn’t between low and mid: the **left half** is sorted. | rot-left-sorted | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. mid at index 3. low at index 0. high at index 6. sorted half: 4, 5, 6, 7. Searching index 0 to 6.",
+    "7 | The drop is in one half or the other, never both. So comparing the ends of a half with mid always finds one half that’s fully sorted. | - | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. | ⏸ chapter-end",
+    "8 | In a sorted half, “is the target in here?” is just two comparisons with its ends. If yes, keep that half. If not, keep the other one. | - | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2.",
+    "9 | Search for **0**. The array was sorted, then rotated, so it isn’t sorted as a whole. But one half of any range always is. | rot-init | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. low at index 0. high at index 6. Searching index 0 to 6.",
+    "10 | The middle of index 0 to 6 is (0 + 6) ÷ 2 = **3**, rounded down. It holds **7**. | rot-mid | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. mid at index 3. low at index 0. high at index 6. Searching index 0 to 6.",
+    "11 | 4 ≤ 7, so the drop isn’t between low and mid: the **left half** is sorted. | rot-left-sorted | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. mid at index 3. low at index 0. high at index 6. sorted half: 4, 5, 6, 7. Searching index 0 to 6.",
+    "12 | 0 isn’t between 4 and 7, so it can’t be in the sorted half. Keep the **right** half. | rot-left-out | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. low at index 4. high at index 6. sorted half: 4, 5, 6, 7. Searching index 4 to 6.",
+    "13 | The middle of index 4 to 6 is (4 + 6) ÷ 2 = **5**, rounded down. It holds **1**. | rot-mid | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. mid at index 5. low at index 4. high at index 6. Searching index 4 to 6.",
+    "14 | 0 ≤ 1, so the drop isn’t between low and mid: the **left half** is sorted. | rot-left-sorted | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. mid at index 5. low at index 4. high at index 6. sorted half: 0, 1. Searching index 4 to 6.",
+    "15 | 0 lies between 0 and 1, inside the sorted half, so keep the **left** half. | rot-left-in | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. low at index 4. high at index 4. sorted half: 0, 1. Searching index 4 to 4.",
+    "16 | The middle of index 4 to 4 is (4 + 4) ÷ 2 = **4**, rounded down. It holds **0**. | rot-mid | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. mid at index 4. low at index 4. high at index 4. Searching index 4 to 4.",
+    "17 | **0** is at index 4. Found it! Checks made: 3. | rot-found | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. mid at index 4. low at index 4. high at index 4. Found 0 at index 4. Searching index 4 to 4.",
+    "18 | Each check still throws half away: **O(log n)**. It needs different values: with repeats, a[low] = a[mid] can’t tell which half is sorted. | - | Array of 7 items, 7 slots: 4, 5, 6, 7, 0, 1, 2. | ⏸ chapter-end",
+    "19 | A **peak** is an item no smaller than its neighbours. Past the ends counts as lower, so every array has one. This one isn’t sorted at all. | - | Array of 7 items, 7 slots: 1, 3, 5, 4, 2, 6, 1.",
+    "20 | Find a **peak**: an item no smaller than its neighbours. The array isn’t sorted, but you can still halve it by walking uphill. | peak-init | Array of 7 items, 7 slots: 1, 3, 5, 4, 2, 6, 1. low at index 0. high at index 6. Searching index 0 to 6.",
+    "21 | The middle of index 0 to 6 is **3**. Compare its 4 with the 2 after it. | peak-mid | Array of 7 items, 7 slots: 1, 3, 5, 4, 2, 6, 1. mid at index 3. low at index 0. high at index 6. mid+1 at index 4. Searching index 0 to 6.",
+    "22 | 4 ≥ 2: downhill to the right, so mid or something to its left is a peak. **high** moves to 3. | peak-left | Array of 7 items, 7 slots: 1, 3, 5, 4, 2, 6, 1. low at index 0. high at index 3. Searching index 0 to 3.",
+    "23 | The middle of index 0 to 3 is **1**. Compare its 3 with the 5 after it. | peak-mid | Array of 7 items, 7 slots: 1, 3, 5, 4, 2, 6, 1. mid at index 1. low at index 0. high at index 3. mid+1 at index 2. Searching index 0 to 3.",
+    "24 | 3 < 5: uphill to the right, and the climb must top out somewhere on that side. **low** moves to 2. | peak-right | Array of 7 items, 7 slots: 1, 3, 5, 4, 2, 6, 1. low at index 2. high at index 3. Searching index 2 to 3.",
+    "25 | The middle of index 2 to 3 is **2**. Compare its 5 with the 4 after it. | peak-mid | Array of 7 items, 7 slots: 1, 3, 5, 4, 2, 6, 1. mid at index 2. low at index 2. high at index 3. mid+1 at index 3. Searching index 2 to 3.",
+    "26 | 5 ≥ 4: downhill to the right, so mid or something to its left is a peak. **high** moves to 2. | peak-left | Array of 7 items, 7 slots: 1, 3, 5, 4, 2, 6, 1. low at index 2. high at index 2. Searching index 2 to 2.",
+    "27 | low and high meet at index 2: **5** is a peak. Each check halved the range: O(log n). | peak-done | Array of 7 items, 7 slots: 1, 3, 5, 4, 2, 6, 1. low at index 2. high at index 2. Found 5 at index 2. Searching index 2 to 2.",
+    "28 | Compare mid with the item after it, and walk uphill. A climb has to top out somewhere before the end, so a peak is always on the uphill side. | - | Array of 7 items, 7 slots: 1, 3, 5, 4, 2, 6, 1. | ⏸ chapter-end",
+    "29 | Ship these weights, in order, within 3 days. What’s the smallest daily capacity that does it? The weights aren’t what you search: the **answers** are. | - | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. days empty. Weights 2 3 1 2 4, within 3 days.",
+    "30 | If a capacity works, any bigger one works too. So the candidates split into “doesn’t work” then “works”, and binary search finds where it flips. | - | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. days empty. Weights 2 3 1 2 4, within 3 days.",
+    "31 | The array holds every possible capacity, from 4 (the heaviest weight) to 12 (all of it in one day). Find the smallest that ships in 3 days. | cap-init | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. low at index 0. high at index 8. days empty. Searching index 0 to 8. Weights 2 3 1 2 4, within 3 days.",
+    "32 | The middle of index 0 to 8 is (0 + 8) ÷ 2 = **4**, rounded down. It holds **8**. | cap-mid | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. mid at index 4. low at index 0. high at index 8. days empty. Searching index 0 to 8. Weights 2 3 1 2 4, within 3 days.",
+    "33 | Load the weights in order at capacity 8: 2 days. That’s within 3, so 8 **works**. | cap-check | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. mid at index 4. low at index 0. high at index 8. days: 2. day 1: 8. day 2: 4. Searching index 0 to 8. Weights 2 3 1 2 4, within 3 days.",
+    "34 | Anything bigger than 8 works too. Keep 8 and look left for something smaller: 4 to 8. | cap-works | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. low at index 0. high at index 4. days: 2. Searching index 0 to 4. Weights 2 3 1 2 4, within 3 days.",
+    "35 | The middle of index 0 to 4 is (0 + 4) ÷ 2 = **2**, rounded down. It holds **6**. | cap-mid | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. mid at index 2. low at index 0. high at index 4. days: 2. Searching index 0 to 4. Weights 2 3 1 2 4, within 3 days.",
+    "36 | Load the weights in order at capacity 6: 2 days. That’s within 3, so 6 **works**. | cap-check | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. mid at index 2. low at index 0. high at index 4. days: 2, 2. day 1: 6. day 2: 6. Searching index 0 to 4. Weights 2 3 1 2 4, within 3 days.",
+    "37 | Anything bigger than 6 works too. Keep 6 and look left for something smaller: 4 to 6. | cap-works | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. low at index 0. high at index 2. days: 2, 2. Searching index 0 to 2. Weights 2 3 1 2 4, within 3 days.",
+    "38 | The middle of index 0 to 2 is (0 + 2) ÷ 2 = **1**, rounded down. It holds **5**. | cap-mid | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. mid at index 1. low at index 0. high at index 2. days: 2, 2. Searching index 0 to 2. Weights 2 3 1 2 4, within 3 days.",
+    "39 | Load the weights in order at capacity 5: 3 days. That’s within 3, so 5 **works**. | cap-check | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. mid at index 1. low at index 0. high at index 2. days: 3, 2, 2. day 1: 5. day 2: 3. day 3: 4. Searching index 0 to 2. Weights 2 3 1 2 4, within 3 days.",
+    "40 | Anything bigger than 5 works too. Keep 5 and look left for something smaller: 4 to 5. | cap-works | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. low at index 0. high at index 1. days: 3, 2, 2. Searching index 0 to 1. Weights 2 3 1 2 4, within 3 days.",
+    "41 | The middle of index 0 to 1 is (0 + 1) ÷ 2 = **0**, rounded down. It holds **4**. | cap-mid | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. mid at index 0. low at index 0. high at index 1. days: 3, 2, 2. Searching index 0 to 1. Weights 2 3 1 2 4, within 3 days.",
+    "42 | Load the weights in order at capacity 4: 4 days. That’s more than 3, so 4 **doesn’t work**. | cap-check | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. mid at index 0. low at index 0. high at index 1. days: 4, 3, 2, 2. day 1: 2. day 2: 4. day 3: 2. day 4: 4. Searching index 0 to 1. Weights 2 3 1 2 4, within 3 days.",
+    "43 | Anything smaller than 4 fails too. Look right: 5 to 5. | cap-fails | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. low at index 1. high at index 1. days: 4, 3, 2, 2. Searching index 1 to 1. Weights 2 3 1 2 4, within 3 days.",
+    "44 | low and high meet: **5** is the smallest capacity that works, with 3 days. Only 4 capacities were checked. | cap-done | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. low at index 1. high at index 1. Found 5 at index 1. days: 4, 3, 2, 2. day 1: 5. day 2: 3. day 3: 4. Searching index 1 to 1. Weights 2 3 1 2 4, within 3 days.",
+    "45 | Each check loads every weight, O(n), and there are O(log range) checks. Trying every capacity in turn would take O(n × range). | - | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. days empty. Weights 2 3 1 2 4, within 3 days. | ⏸ chapter-end",
+    "46 | The template: find a range that holds the answer, and a check that says yes or no and flips only once. Halve the range by checking mid. | - | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. days empty. Weights 2 3 1 2 4, within 3 days.",
+    "47 | For “the smallest that works”, use **low < high**, keep mid when it works (high = mid), and skip it when it doesn’t (low = mid + 1). They meet on the answer. | - | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. days empty. Weights 2 3 1 2 4, within 3 days.",
+    "48 | Pitfalls: high = mid with low <= high loops for ever. And make sure the range holds the answer: here, from the heaviest weight up to the total. | - | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. days empty. Weights 2 3 1 2 4, within 3 days.",
+    "49 | Try your own arrays, rotations and weights in the **Sandbox**. | - | Array of 9 items, 9 slots: 4, 5, 6, 7, 8, 9, 10, 11, 12. days empty. Weights 2 3 1 2 4, within 3 days. | ⏸ chapter-end",
+  ],
+}
+`;
+
 exports[`the monotonic-stack lesson > compiles to the expected steps 1`] = `
 {
   "chapters": [

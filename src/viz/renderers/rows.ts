@@ -150,7 +150,12 @@ export function measureTable(
     Math.max(reserved, columns.length),
   );
   const h = sizes.nodeHeight;
-  const labelWidth = sizes.pointerLabelWidth;
+  // Room for the longest key, and never less than a pointer label's (short keys line up).
+  const longest = Math.max(0, ...labels.map((label) => label.length));
+  const labelWidth = Math.max(
+    sizes.pointerLabelWidth,
+    longest * sizes.fontLabel * sizes.monoAdvance + sizes.labelGap,
+  );
   const header = columns.length > 0 ? sizes.fontLabel + sizes.labelGap : 0;
   return {
     width: labelWidth + cellsWidth,

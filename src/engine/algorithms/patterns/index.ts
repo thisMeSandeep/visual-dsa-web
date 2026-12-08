@@ -9,6 +9,19 @@ export {
   type HashMapOperation,
 } from './hash-map';
 export { createReversalList, traceReversal, type ReversalOperation } from './list-reversal';
+export {
+  createPeakArray,
+  createRotatedArray,
+  createShip,
+  describeShip,
+  rotatedToScene,
+  shipToScene,
+  tracePeak,
+  traceRotated,
+  traceShip,
+  type RotatedOperation,
+  type ShipModel,
+} from './modified-binary-search';
 export { createStackArray, monoToScene, traceMono, type MonoOperation } from './monotonic-stack';
 export { createPrefixArray, prefixToScene, tracePrefix, type PrefixOperation } from './prefix-sums';
 export * from './sliding-window';

@@ -29,7 +29,13 @@ import { config } from '@/config';
 import {
   createHashMapArray,
   createLoopList,
+  createPeakArray,
   createReversalList,
+  createRotatedArray,
+  createShip,
+  describeShip,
+  rotatedToScene,
+  shipToScene,
   createPrefixArray,
   createStackArray,
   createPointerArray,
@@ -42,8 +48,12 @@ import {
   traceHashMap,
   traceFastSlow,
   traceMono,
+  tracePeak,
   tracePrefix,
   traceReversal,
+  traceRotated,
+  traceShip,
+  type ShipModel,
   type HashMapModel,
   pointerToScene,
   tracePointers,
@@ -652,6 +662,83 @@ const hashMapLookups: StructureDefinition<HashMapModel> = (() => {
       /** With { word }, on that word instead. */
       firstUnique: (model, input, at) =>
         traceHashMap(using(model, input, at, ['word']), { type: 'firstUnique' }),
+    },
+  };
+})();
+
+/**
+ * Modified binary search, rotated: numbers sorted (each once) then rotated left by `rotation`.
+ * Each operation also takes the sandbox's typed numbers and rotation, and runs on those.
+ */
+const rotatedSearch: StructureDefinition<ArrayModel> = (() => {
+  const create = (input: unknown, at: string) => {
+    const fields = record(input, at);
+    const values = optionalTextList(fields, 'values', at);
+    const rotation = optionalWholeNumber(fields, 'rotation', at) ?? 0;
+    return atSegment(at, () => createRotatedArray(values, rotation));
+  };
+  const arrayFor = (model: ArrayModel, fields: Record<string, unknown>, at: string) =>
+    fields.values === undefined ? model : create(fields, at);
+  return {
+    /** { values?: string[], rotation?: number } */
+    create,
+    toScene: rotatedToScene,
+    describe: describeSearch,
+    operations: {
+      /** { value: string, values?, rotation? } */
+      search: (model, input, at) => {
+        const fields = record(input, at);
+        const target = Number(text(fields, 'value', at));
+        if (!Number.isFinite(target)) throw new CompileError('"value" must be a number', at);
+        return traceRotated(arrayFor(model, fields, at), { type: 'search', target });
+      },
+      whichHalf: (model) => traceRotated(model, { type: 'whichHalf' }),
+    },
+  };
+})();
+
+/** Modified binary search, find a peak: numbers as given. */
+const findPeak: StructureDefinition<ArrayModel> = {
+  /** { values?: string[] } */
+  create: (input, at) =>
+    atSegment(at, () => createPeakArray(optionalTextList(record(input, at), 'values', at))),
+  toScene: rotatedToScene,
+  describe: describeSearch,
+  operations: {
+    /** { values? }: on those numbers instead. */
+    findPeak: (model, input, at) => {
+      const fields = input === undefined ? {} : record(input, at);
+      const values = optionalTextList(fields, 'values', at);
+      return tracePeak(
+        fields.values === undefined ? model : atSegment(at, () => createPeakArray(values)),
+      );
+    },
+  },
+};
+
+/** Modified binary search on the answer: ship weights, in order, within a number of days. */
+const shipCapacity: StructureDefinition<ShipModel> = (() => {
+  const create = (input: unknown, at: string) => {
+    const fields = record(input, at);
+    const weights = optionalTextList(fields, 'weights', at).map(Number);
+    if (!weights.every((weight) => Number.isInteger(weight) && weight > 0)) {
+      throw new CompileError('"weights" must be whole numbers above 0', at);
+    }
+    const days = optionalWholeNumber(fields, 'days', at) ?? 1;
+    if (days < 1) throw new CompileError('"days" must be at least 1', at);
+    return createShip(weights, days);
+  };
+  return {
+    /** { weights?: string[], days?: number } */
+    create,
+    toScene: (model) => shipToScene(model),
+    describe: describeShip,
+    operations: {
+      /** { weights?, days? }: on those instead. */
+      shipCapacity: (model, input, at) => {
+        const fields = input === undefined ? {} : record(input, at);
+        return traceShip(fields.weights === undefined ? model : create(fields, at));
+      },
     },
   };
 })();
@@ -1378,6 +1465,9 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   'monotonic-stack': monotonicStack as StructureDefinition<unknown>,
   'fast-slow-pointers': fastSlowPointers as StructureDefinition<unknown>,
   'list-reversal': listReversal as StructureDefinition<unknown>,
+  'rotated-search': rotatedSearch as StructureDefinition<unknown>,
+  'find-peak': findPeak as StructureDefinition<unknown>,
+  'ship-capacity': shipCapacity as StructureDefinition<unknown>,
   ...Object.fromEntries(
     SORT_ALGORITHMS.map((algorithm) => [
       algorithm,

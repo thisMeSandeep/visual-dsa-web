@@ -664,6 +664,39 @@ const listReversal: Drawing = (p) => (
   </g>
 );
 
+/* Modified binary search: a rotated sorted array, mid on its top, the sorted left half picked
+   out, and low and high under the ends. */
+const ROTATED = ['4', '5', '6', '7', '0', '1', '2'];
+const ROTATED_X = (i: number) => 9 + i * 21;
+const modifiedBinarySearch: Drawing = (p) => (
+  <g>
+    {ROTATED.map((value, i) => (
+      <g key={value}>
+        <rect
+          x={ROTATED_X(i)}
+          y={42}
+          width={18}
+          height={18}
+          rx={3}
+          fill={p.cell}
+          stroke={i <= 3 ? p.accent : p.ink}
+        />
+        {label(p, ROTATED_X(i) + 9, 55, value, i <= 3 ? p.accent : p.ink)}
+      </g>
+    ))}
+    <path d="M 9 66 H 90" stroke={p.accent} />
+    {label(p, 81, 26, 'mid', p.accent)}
+    <path d="M 81 30 V 36" stroke={p.accent} />
+    <path d={head(81, 38, 81, 32)} stroke={p.accent} />
+    {label(p, 18, 88, 'low', p.muted)}
+    <path d="M 18 80 V 74" stroke={p.muted} />
+    <path d={head(18, 72, 18, 78)} stroke={p.muted} />
+    {label(p, 144, 88, 'high', p.muted)}
+    <path d="M 144 80 V 74" stroke={p.muted} />
+    <path d={head(144, 72, 144, 78)} stroke={p.muted} />
+  </g>
+);
+
 /* Recursion: frames piled on the call stack, and the call tree beside them. */
 const FRAMES = [
   { y: 66, text: 'fact(3)' },
@@ -1052,6 +1085,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'monotonic-stack': monotonicStack,
   'fast-slow-pointers': fastSlowPointers,
   'list-reversal': listReversal,
+  'modified-binary-search': modifiedBinarySearch,
   'dynamic-programming': dynamicProgramming,
   recursion,
 };
