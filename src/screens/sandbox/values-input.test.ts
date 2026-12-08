@@ -6,6 +6,7 @@ import {
   parseSignedValues,
   parseValues,
   parseWeights,
+  randomRepeatedValues,
   randomSignedValues,
   randomValues,
   randomWeights,
@@ -114,6 +115,17 @@ describe('weights to ship', () => {
       const total = weights.reduce((sum, w) => sum + w, 0);
       expect(total - Math.max(...weights) + 1).toBeLessThanOrEqual(config.engine.maxItems);
       expect(Math.min(...weights)).toBeGreaterThanOrEqual(weightRange.min);
+    }
+  });
+});
+
+describe('randomRepeatedValues', () => {
+  it('makes numbers the numbers field accepts, with some repeated', () => {
+    const text = randomRepeatedValues(createRng(5));
+    const parsed = parseValues(text);
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      expect(new Set(parsed.values).size).toBeLessThan(parsed.values.length);
     }
   });
 });

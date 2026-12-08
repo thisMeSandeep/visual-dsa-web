@@ -36,4 +36,14 @@ export const patterns = {
     /** Random weights: this many, this light, redrawn until their candidates fit. */
     randomWeights: { count: 5, range: { min: 1, max: 4 } },
   },
+  topK: {
+    /** k when content gives none. */
+    defaultK: 3,
+    /** The sandbox's k slider. The heap of k is drawn as a tree, so k stays small. */
+    kRange: { min: 1, max: 5 },
+    /** Merge k sorted lists: each list is a row under the heap, so only a few of them. */
+    maxLists: 4,
+    /** Random numbers for k most frequent: few different ones, so they repeat. */
+    randomRepeats: { count: 10, range: { min: 1, max: 6 } },
+  },
 } as const;

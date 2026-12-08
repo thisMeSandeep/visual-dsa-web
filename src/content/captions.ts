@@ -316,6 +316,62 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'mbs.cap.too-many':
     'Capacities {from} to {to} are too many to draw: at most {max}. Use fewer or lighter weights.',
 
+  // Top K elements (docs/patterns.md PT-9; engine/structures/heap/top-k.ts)
+  'topk.empty': 'There are no numbers, so there is nothing to keep.',
+  'topk.largest.start':
+    'Keep a **min-heap** of at most {k}: the {k} largest so far. Its root is the smallest of them, so it’s the one each new number has to beat.',
+  'topk.kth.start':
+    'The {nth} largest is the smallest of the {k} largest. So keep the {k} largest in a **min-heap**: at the end, its root is the answer.',
+  'topk.push.first': 'The heap is empty, so **{value}** goes in as the root.',
+  'topk.push': 'The heap holds {size} of {k}, so **{value}** goes in at the end and sifts up.',
+  'topk.up': '**{value}** < its parent {other}, so they swap. The smallest stays on top.',
+  'topk.down': '**{value}** > its smaller child {other}, so they swap.',
+  'topk.up.count':
+    '**{value}** is seen fewer times than its parent {other} ({count} < {otherCount}), so they swap.',
+  'topk.down.count':
+    '**{value}** is seen more often than its child {other} ({count} > {otherCount}), so they swap.',
+  'topk.beats':
+    '**{value}** > the root, {root}. So {root} can’t be one of the {k} largest any more.',
+  'topk.replace': '{root} leaves, and **{value}** takes its place at the root, then sifts down.',
+  'topk.skip':
+    '**{value}** ≤ the root, {root}, the smallest of the best {k}. It can’t be in the top {k}, so skip it: no heap work at all.',
+  'topk.kth.none': 'There are only {n} numbers, so there is no {nth} largest.',
+  'topk.kth.done':
+    'The root, **{value}**, is the **{nth} largest**: the rest of the heap is larger, and every number left out is smaller. Reading it is O(1).',
+  'topk.largest.done':
+    'The heap holds the {k} largest: {values}. Each number cost at most O(log k), so **O(n log k)** in all, and O(k) space.',
+  'topk.largest.few':
+    'There are only {n} numbers, fewer than k = {k}, so every one of them is in the heap.',
+  'topk.freq.start':
+    'First count each number in a hash map: one pass, **O(n)**. Then keep the {k} highest counts in a min-heap.',
+  'topk.freq.new': '**{value}** is new: its count starts at 1.',
+  'topk.freq.again': '**{value}** again: its count goes up to {count}.',
+  'topk.freq.heap':
+    '{distinct} different numbers. Now a **min-heap** of at most {k}, by count: each node shows its count under it, and the root is the least frequent kept.',
+  'topk.freq.push': 'The heap holds {size} of {k}, so **{value}** (seen {count}×) goes in.',
+  'topk.freq.beats':
+    '**{value}** is seen {count}×, more than the root, {root} ({rootCount}×). So {root} drops out of the top {k}.',
+  'topk.freq.replace': '**{value}** takes {root}’s place at the root, then sifts down by count.',
+  'topk.freq.skip':
+    '**{value}** is seen {count}×, no more than the root, {root} ({rootCount}×). Skip it.',
+  'topk.freq.done':
+    'The {k} most frequent: {values}. Counting took O(n), and each of the d counts O(log k): **O(n + d log k)**.',
+  'topk.freq.few':
+    'Only {distinct} different numbers, no more than k = {k}, so all of them are the answer: {values}.',
+  'topk.merge.empty': 'Every list is empty, so there is nothing to merge.',
+  'topk.merge.start':
+    'Put the first item of each of the {k} lists in a **min-heap**. The smallest item left anywhere is always one of them.',
+  'topk.merge.no-first': '{list} is empty, so it adds nothing.',
+  'topk.merge.push': '**{value}**, the first item of {list}, goes in.',
+  'topk.merge.take':
+    'The root, **{value}** from {list}, is the smallest left in any list. It goes to the output.',
+  'topk.merge.next': '{list} has **{value}** next. It takes the root’s place, then sifts down.',
+  'topk.merge.used-up':
+    '{list} is used up. The heap’s last item, **{value}**, moves to the root and sifts down.',
+  'topk.merge.last': '{list} is used up too, and now the heap is empty.',
+  'topk.merge.done':
+    'All {n} items are merged, in order. Each went in and out of a heap of at most {k}: **O(n log k)**.',
+
   // In-place list reversal (docs/patterns.md PT-7)
   'rev.empty': 'The list is empty: there is nothing to reverse.',
   'rev.range-bad':

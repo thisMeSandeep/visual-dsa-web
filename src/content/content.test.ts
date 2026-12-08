@@ -56,6 +56,7 @@ describe('registered content', () => {
       'fast-slow-pointers',
       'list-reversal',
       'modified-binary-search',
+      'top-k-elements',
     ]);
   });
 });

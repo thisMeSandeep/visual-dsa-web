@@ -9,6 +9,7 @@ const { minItems, randomCount } = config.structures.sorting;
 const { maxItems, valueRange } = config.engine;
 const prefixSums = config.patterns.prefixSums;
 const ship = config.patterns.modifiedBinarySearch;
+const repeats = config.patterns.topK.randomRepeats;
 
 type Range = { readonly min: number; readonly max: number };
 
@@ -75,6 +76,12 @@ export const randomValues = (rng: Rng): string => randomIn(rng, valueRange);
 
 /** Random small numbers, some negative, so running totals repeat and subarrays sum to k. */
 export const randomSignedValues = (rng: Rng): string => randomIn(rng, prefixSums.randomRange);
+
+/** Random numbers from a few different ones, so they repeat (the k most frequent). */
+export const randomRepeatedValues = (rng: Rng): string =>
+  Array.from({ length: repeats.count }, () => rng.int(repeats.range.min, repeats.range.max)).join(
+    ' ',
+  );
 
 /** Checks typed weights to ship (modified binary search): small whole numbers, a few of them. */
 export const parseWeights = valuesParser({

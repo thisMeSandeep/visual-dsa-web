@@ -697,6 +697,41 @@ const modifiedBinarySearch: Drawing = (p) => (
   </g>
 );
 
+/* Top k elements: a min-heap of three over the numbers it was picked from, the three largest
+   picked out in the row and the root, the smallest of them, marked as the one to beat. */
+const TOP_K_ROW = ['5', '2', '8', '1', '9', '3'];
+const TOP_K_KEPT = new Set(['5', '8', '9']);
+const TOP_K_X = (i: number) => 17 + i * 22;
+const TOP_K_HEAP = {
+  root: { x: 80, y: 16, text: '5', accent: true },
+  left: { x: 58, y: 42, text: '9' },
+  right: { x: 102, y: 42, text: '8' },
+};
+const topKElements: Drawing = (p) => (
+  <g>
+    <path
+      d={`${edge(TOP_K_HEAP.root, TOP_K_HEAP.left)} ${edge(TOP_K_HEAP.root, TOP_K_HEAP.right)}`}
+      stroke={p.ink}
+    />
+    {treeNodes(p, Object.values(TOP_K_HEAP))}
+    {label(p, 124, 20, 'k = 3')}
+    {TOP_K_ROW.map((value, i) => (
+      <g key={value}>
+        <rect
+          x={TOP_K_X(i)}
+          y={66}
+          width={18}
+          height={18}
+          rx={3}
+          fill={p.cell}
+          stroke={TOP_K_KEPT.has(value) ? p.accent : p.ink}
+        />
+        {label(p, TOP_K_X(i) + 9, 79, value, TOP_K_KEPT.has(value) ? p.accent : p.ink)}
+      </g>
+    ))}
+  </g>
+);
+
 /* Recursion: frames piled on the call stack, and the call tree beside them. */
 const FRAMES = [
   { y: 66, text: 'fact(3)' },
@@ -1086,6 +1121,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'fast-slow-pointers': fastSlowPointers,
   'list-reversal': listReversal,
   'modified-binary-search': modifiedBinarySearch,
+  'top-k-elements': topKElements,
   'dynamic-programming': dynamicProgramming,
   recursion,
 };

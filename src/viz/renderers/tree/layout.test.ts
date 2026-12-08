@@ -1,5 +1,15 @@
 import { describe, it, expect } from 'vitest';
-import { arrayCellId, ARRAY_ROW, createHeap, traceHeap } from '@/engine/structures/heap';
+import {
+  arrayCellId,
+  ARRAY_ROW,
+  createHeap,
+  createMergeLists,
+  createTopK,
+  HEAP_ROW,
+  traceHeap,
+  traceMergeLists,
+  traceTopK,
+} from '@/engine/structures/heap';
 import { createBinaryTree, ROWS, traceTree } from '@/engine/structures/tree';
 
 import type { BoxDrawable, Drawable, LineDrawable, TextDrawable } from '../../canvas/types';
@@ -146,5 +156,53 @@ describe('layoutTree', () => {
     expect(layoutTree(walk, SIZES).drawables.some((d) => d.id.startsWith('row-index-'))).toBe(
       false,
     );
+  });
+
+  it('keeps room for a heap of k and its rows, so nothing moves as the heap fills', () => {
+    const { trace } = traceTopK(createTopK(['5', '2', '8', '1', '9', '3'], 3), 'largest');
+    const first = layoutTree(trace.steps[0]!.scene, SIZES);
+    const end = layoutTree(trace.steps.at(-1)!.scene, SIZES);
+    expect(end.height).toBe(first.height);
+    expect(end.width).toBe(first.width);
+    const label = (layout: typeof first) =>
+      byId<TextDrawable>(layout.drawables, `row-label-${HEAP_ROW}`)!;
+    expect(label(end).y).toBe(label(first).y);
+    // Six numbers make the rows wider than a three-node tree.
+    expect(end.width).toBe(6 * (SIZES.cellWidth + SIZES.gap) - SIZES.gap);
+  });
+
+  it('says what an empty tree is when the scene names it', () => {
+    const { trace } = traceTopK(createTopK(['5'], 1), 'largest');
+    const empty = layoutTree(trace.steps[0]!.scene, SIZES);
+    expect(byId<TextDrawable>(empty.drawables, EMPTY_TREE_ID)).toMatchObject({
+      text: 'empty heap',
+    });
+  });
+
+  it('keeps room in a row for cells still to come (a merge’s output)', () => {
+    const { trace } = traceMergeLists(
+      createMergeLists([
+        ['1', '4'],
+        ['2', '3', '5'],
+      ]),
+    );
+    const first = layoutTree(trace.steps[0]!.scene, SIZES);
+    const end = layoutTree(trace.steps.at(-1)!.scene, SIZES);
+    expect(end.width).toBe(first.width);
+    expect(end.height).toBe(first.height);
+  });
+
+  it('draws a table beside the tree and its rows, with room for every key', () => {
+    const { trace } = traceTopK(createTopK(['4', '1', '4', '2'], 2), 'frequent');
+    const first = layoutTree(trace.steps[0]!.scene, SIZES);
+    const end = layoutTree(trace.steps.at(-1)!.scene, SIZES);
+    expect(end.width).toBe(first.width);
+    expect(end.height).toBe(first.height);
+    const column = byId<TextDrawable>(end.drawables, 'table-column-count')!;
+    const key = byId<TextDrawable>(end.drawables, 'table-label-4')!;
+    const rowsWidth = 4 * (SIZES.cellWidth + SIZES.gap) - SIZES.gap;
+    expect(key.x).toBe(rowsWidth + SIZES.sceneGap);
+    expect(key.y).toBeLessThan(column.y + SIZES.nodeHeight + SIZES.gap);
+    expect(byId<BoxDrawable>(end.drawables, 'count-4')).toMatchObject({ value: '2' });
   });
 });

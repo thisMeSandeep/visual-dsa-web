@@ -137,6 +137,14 @@ export const GLYPHS = {
     'M12 2.5v3.5',
     'M10.5 4.5l1.5 1.5l1.5 -1.5',
   ],
+  // A heap of three over a row of bars of many heights: the best k, kept from many.
+  'top-k-elements': [
+    'M12 2.5a2 2 0 1 1 0 4a2 2 0 1 1 0 -4z',
+    'M7 8.5a2 2 0 1 1 0 4a2 2 0 1 1 0 -4z',
+    'M17 8.5a2 2 0 1 1 0 4a2 2 0 1 1 0 -4z',
+    'M10.6 6L8.4 8.9M13.4 6L15.6 8.9',
+    'M4 21.5v-3M8 21.5v-5M12 21.5v-2M16 21.5v-6M20 21.5v-4',
+  ],
   recursion: [
     'M3.5 2.5h17a1 1 0 0 1 1 1v17a1 1 0 0 1 -1 1h-17a1 1 0 0 1 -1 -1v-17a1 1 0 0 1 1 -1z',
     'M7.5 6.5h9a1 1 0 0 1 1 1v9a1 1 0 0 1 -1 1h-9a1 1 0 0 1 -1 -1v-9a1 1 0 0 1 1 -1z',

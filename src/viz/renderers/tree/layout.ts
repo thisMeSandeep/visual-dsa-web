@@ -11,14 +11,20 @@
  * ./tidy.ts), so an engine only says who is whose child. Nodes are circles, widening into pills
  * for longer values. Edges come from the scene's `edge` elements, parent to child, and stop at
  * the circles, so a dimmed node doesn't show a line through it. Labelled rows under the tree
- * (../rows.ts) hold a traversal's visit order, queue or stack. Every node keeps its id as the
- * tree changes shape, so an insert or a rotation animates as nodes moving to their new places.
+ * (../rows.ts) hold a traversal's visit order, queue or stack, or Top K's heap, numbers and
+ * lists; a key → value table (Top K's counts) sits beside the tree and rows (meta tableSide:
+ * 'right') or under them. Every node keeps its id as the tree changes shape, so an insert or a
+ * rotation animates as nodes moving to their new places.
+ *
+ * Room is kept so the drawing doesn't move as a scene fills: rows for `rowRoom` cells (the tree's
+ * size by default), the table for `tableRoom` keys, and the tree for the depth of a complete tree
+ * of `treeRoom` nodes (a heap that grows to k), so the rows under it don't move down.
  */
 import type { ElementState, Scene, SceneElement } from '@/engine/core/types';
 import type { ColorToken, VizSizes } from '@/theme';
 
 import type { Drawable } from '../../canvas/types';
-import { measureRows } from '../rows';
+import { measureRows, measureTable } from '../rows';
 import { tidyLayout, type TidyNode } from './tidy';
 
 export type TreeLayout = { drawables: Drawable[]; width: number; height: number };
@@ -66,8 +72,11 @@ export function layoutTree(scene: Scene, sizes: VizSizes): TreeLayout {
   const places = tidyLayout(tidyNodes, { binary: meta.kind === 'binary', gap: sizes.treeNodeGap });
 
   // Rows under the tree (a traversal's visit order, queue or stack) keep room for every node,
-  // so the drawing doesn't resize as they fill. The narrower of tree and rows is centred.
-  const rowsBlock = measureRows(scene, sizes, Number(meta.size ?? 0));
+  // or for `rowRoom` cells, so the drawing doesn't resize as they fill. The narrower of tree and
+  // rows is centred.
+  const rowsBlock = measureRows(scene, sizes, Number(meta.rowRoom ?? meta.size ?? 0));
+  const table = measureTable(scene, sizes, 0, Number(meta.tableRoom ?? 0));
+  const beside = table !== undefined && meta.tableSide === 'right';
   const rowsWidth = rowsBlock?.width ?? 0;
   const widths = new Map(tidyNodes.map((node) => [node.id, node.width]));
   const treeWidth =
@@ -171,7 +180,8 @@ export function layoutTree(scene: Scene, sizes: VizSizes): TreeLayout {
             id: EMPTY_TREE_ID,
             x: treeLeft + sizes.pointerLabelWidth / 2,
             y: h / 2,
-            text: 'null',
+            // A tree is null when empty; a scene can name it otherwise (Top K's "empty heap").
+            text: typeof meta.emptyText === 'string' ? meta.emptyText : 'null',
             font: 'label',
             tone: meta.container === 'error' ? 'danger' : 'muted',
             align: 'center',
@@ -180,18 +190,30 @@ export function layoutTree(scene: Scene, sizes: VizSizes): TreeLayout {
       : [];
 
   // Room is always kept under the deepest level for a pointer, so a pointer walking down to a
-  // leaf doesn't resize the drawing.
-  const depth = Math.max(0, ...[...places.values()].map((place) => place.depth));
+  // leaf doesn't resize the drawing. A complete tree of n nodes is ⌊log₂ n⌋ levels deep.
+  const treeRoom = Number(meta.treeRoom ?? 0);
+  const depth = Math.max(
+    treeRoom > 0 ? Math.floor(Math.log2(treeRoom)) : 0,
+    ...[...places.values()].map((place) => place.depth),
+  );
   const tallestStack = Math.max(1, ...[...stacks.values()].map((stack) => stack.length));
   const treeHeight =
-    boxes.size === 0
+    boxes.size === 0 && treeRoom === 0
       ? h
       : depth * levelStep + h + sizes.labelGap + sizes.pointerLength + tallestStack * labelLine;
 
   const rowsTop = treeHeight + sizes.sceneGap;
   const rows = rowsBlock?.draw(rowsLeft, rowsTop) ?? [];
-  const height = rowsBlock ? rowsTop + rowsBlock.height : treeHeight;
-  return { drawables: [...edges, ...empty, ...nodes, ...labels, ...rows], width, height };
+  const rowsBottom = rowsBlock ? rowsTop + rowsBlock.height : treeHeight;
+  // Beside the tree and rows, or under the rows, left-aligned with them.
+  const tableLeft = beside ? width + sizes.sceneGap : rowsBlock ? rowsLeft : 0;
+  const tableTop = beside ? 0 : rowsBottom + sizes.sceneGap;
+  const tableDrawables = table?.draw(tableLeft, tableTop) ?? [];
+  return {
+    drawables: [...edges, ...empty, ...nodes, ...labels, ...rows, ...tableDrawables],
+    width: table ? Math.max(width, tableLeft + table.width) : width,
+    height: table ? Math.max(rowsBottom, tableTop + table.height) : rowsBottom,
+  };
 }
 
 /**

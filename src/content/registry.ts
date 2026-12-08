@@ -160,6 +160,11 @@ import { meta as modifiedBinarySearch } from './topics/modified-binary-search/me
 import { quiz as modifiedBinarySearchQuiz } from './topics/modified-binary-search/quiz';
 import { reference as modifiedBinarySearchReference } from './topics/modified-binary-search/reference';
 import { sandbox as modifiedBinarySearchSandbox } from './topics/modified-binary-search/sandbox';
+import { lesson as topKElementsLesson } from './topics/top-k-elements/lesson';
+import { meta as topKElements } from './topics/top-k-elements/meta';
+import { quiz as topKElementsQuiz } from './topics/top-k-elements/quiz';
+import { reference as topKElementsReference } from './topics/top-k-elements/reference';
+import { sandbox as topKElementsSandbox } from './topics/top-k-elements/sandbox';
 import { meta as listReversal } from './topics/list-reversal/meta';
 import { quiz as listReversalQuiz } from './topics/list-reversal/quiz';
 import { reference as listReversalReference } from './topics/list-reversal/reference';
@@ -232,6 +237,7 @@ export const TOPIC_IDS = [
   'fast-slow-pointers',
   'list-reversal',
   'modified-binary-search',
+  'top-k-elements',
 ] as const;
 
 export type TopicId = (typeof TOPIC_IDS)[number];
@@ -272,6 +278,7 @@ export const TOPIC_METAS: Record<TopicId, TopicMeta> = {
   'fast-slow-pointers': fastSlowPointers,
   'list-reversal': listReversal,
   'modified-binary-search': modifiedBinarySearch,
+  'top-k-elements': topKElements,
   'dynamic-programming': dynamicProgramming,
   recursion: recursion,
 };
@@ -315,6 +322,7 @@ export const TOPIC_LESSONS: Partial<Record<TopicId, LessonRecipe & LessonRecipeI
   'fast-slow-pointers': fastSlowPointersLesson,
   'list-reversal': listReversalLesson,
   'modified-binary-search': modifiedBinarySearchLesson,
+  'top-k-elements': topKElementsLesson,
   'dynamic-programming': dynamicProgrammingLesson,
   recursion: recursionLesson,
 };
@@ -355,6 +363,7 @@ export const TOPIC_SANDBOXES: Partial<Record<TopicId, readonly SandboxConfig[]>>
   'fast-slow-pointers': fastSlowPointersSandbox,
   'list-reversal': listReversalSandbox,
   'modified-binary-search': modifiedBinarySearchSandbox,
+  'top-k-elements': topKElementsSandbox,
   'dynamic-programming': dynamicProgrammingSandbox,
   recursion: recursionSandbox,
 };
@@ -395,6 +404,7 @@ export const TOPIC_QUIZZES: Partial<Record<TopicId, Quiz>> = {
   'fast-slow-pointers': fastSlowPointersQuiz,
   'list-reversal': listReversalQuiz,
   'modified-binary-search': modifiedBinarySearchQuiz,
+  'top-k-elements': topKElementsQuiz,
   'dynamic-programming': dynamicProgrammingQuiz,
   recursion: recursionQuiz,
 };
@@ -435,6 +445,7 @@ export const TOPIC_REFERENCES: Partial<Record<TopicId, Reference>> = {
   'fast-slow-pointers': fastSlowPointersReference,
   'list-reversal': listReversalReference,
   'modified-binary-search': modifiedBinarySearchReference,
+  'top-k-elements': topKElementsReference,
   'dynamic-programming': dynamicProgrammingReference,
   recursion: recursionReference,
 };

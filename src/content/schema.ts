@@ -219,6 +219,8 @@ export const SANDBOX_INPUTS = [
   'values-rotation-value',
   /** Weights to ship and the days allowed (binary search on the answer). */
   'weights-days',
+  /** Numbers whose Random button makes repeats, e.g. the k most frequent. */
+  'repeated-values',
 ] as const;
 
 /** One sandbox tool: a structure to play with, e.g. the stack, or the bracket checker. */

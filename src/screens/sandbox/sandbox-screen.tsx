@@ -118,6 +118,9 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
   if (primary?.input === 'values' && Array.isArray(input?.values)) {
     return { values: input.values.join(' ') };
   }
+  if (primary?.input === 'repeated-values' && Array.isArray(input?.values)) {
+    return { repeatedValues: input.values.join(' ') };
+  }
   if (primary?.input === 'values-value' && Array.isArray(input?.values)) {
     const target = typeof input.target === 'number' ? { value: String(input.target) } : {};
     return { values: input.values.join(' '), ...target };

@@ -12,6 +12,13 @@ export type HeapItem = Readonly<{
   /** Stable across steps, so the canvas can follow an item as it swaps up or down. */
   id: string;
   value: string;
+  /**
+   * What the heap orders it by, when that isn't its value: a number's count, when the heap keeps
+   * the k most frequent (top-k.ts). Absent for a plain heap.
+   */
+  rank?: number;
+  /** A second line on its node and cell, e.g. "×3" (a count) or "L2" (the list it came from). */
+  detail?: string;
 }>;
 
 export type HeapModel = Readonly<{
@@ -42,8 +49,15 @@ export const rightIndex = (i: number) => 2 * i + 2;
 export const goesAbove = (kind: HeapKind, a: string, b: string) =>
   kind === 'min' ? Number(a) < Number(b) : Number(a) > Number(b);
 
+/** What an item is ordered by: its rank if it has one, else its value. */
+export const rankOf = (item: HeapItem) => item.rank ?? Number(item.value);
+
+/** Whether item `a` belongs above item `b`, by rank. */
+export const itemAbove = (kind: HeapKind, a: HeapItem, b: HeapItem) =>
+  kind === 'min' ? rankOf(a) < rankOf(b) : rankOf(a) > rankOf(b);
+
 /** The heap with the items at indices `i` and `j` traded. */
-export function swapped(heap: HeapModel, i: number, j: number): HeapModel {
+export function swapped<Heap extends HeapModel>(heap: Heap, i: number, j: number): Heap {
   const items = [...heap.items];
   [items[i], items[j]] = [items[j]!, items[i]!];
   return { ...heap, items };
@@ -53,9 +67,7 @@ export function swapped(heap: HeapModel, i: number, j: number): HeapModel {
 export function isHeap(heap: HeapModel): boolean {
   return heap.items
     .slice(0, heapSize(heap))
-    .every(
-      (item, i) => i === 0 || !goesAbove(heap.kind, item.value, heap.items[parentIndex(i)]!.value),
-    );
+    .every((item, i) => i === 0 || !itemAbove(heap.kind, item, heap.items[parentIndex(i)]!));
 }
 
 /**
@@ -87,10 +99,7 @@ function siftedDown(heap: HeapModel, i: number): HeapModel {
   let next = heap;
   for (let at = i; ;) {
     const child = betterChild(next, at);
-    if (
-      child === undefined ||
-      !goesAbove(next.kind, next.items[child]!.value, next.items[at]!.value)
-    ) {
+    if (child === undefined || !itemAbove(next.kind, next.items[child]!, next.items[at]!)) {
       return next;
     }
     next = swapped(next, at, child);
@@ -108,5 +117,5 @@ export function betterChild(heap: HeapModel, i: number): number | undefined {
   const size = heapSize(heap);
   if (left >= size) return undefined;
   if (right >= size) return left;
-  return goesAbove(heap.kind, heap.items[right]!.value, heap.items[left]!.value) ? right : left;
+  return itemAbove(heap.kind, heap.items[right]!, heap.items[left]!) ? right : left;
 }

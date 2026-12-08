@@ -28,7 +28,12 @@ export const arrayCellId = (itemId: string) => `${ARRAY_ROW}-${itemId}`;
  * Heap sort's sorted tail stays where it is in both views, in `sorted`, its edges dimmed, so the
  * tree keeps its shape while the heap inside it shrinks.
  */
-export function heapToScene(model: HeapModel, annotations: HeapAnnotations = {}): Scene {
+export function heapToScene(
+  model: HeapModel,
+  annotations: HeapAnnotations = {},
+  /** The array row's label, and whether its cells are numbered (Top K calls it "heap", unnumbered). */
+  { row = ARRAY_ROW, indexed = true }: { row?: string; indexed?: boolean } = {},
+): Scene {
   const size = heapSize(model);
   const sorted = model.sorted ?? 0;
   const stateOf = (i: number) =>
@@ -37,6 +42,7 @@ export function heapToScene(model: HeapModel, annotations: HeapAnnotations = {})
     kind: 'cell',
     id: item.id,
     value: item.value,
+    ...(item.detail === undefined ? {} : { detail: item.detail }),
     state: stateOf(i),
     slot: {
       type: 'tree-node',
@@ -58,10 +64,11 @@ export function heapToScene(model: HeapModel, annotations: HeapAnnotations = {})
   });
   const cells: SceneElement[] = model.items.map((item, i) => ({
     kind: 'cell',
-    id: arrayCellId(item.id),
+    id: row === ARRAY_ROW ? arrayCellId(item.id) : `${row}-${item.id}`,
     value: item.value,
+    ...(item.detail === undefined ? {} : { detail: item.detail }),
     state: stateOf(i),
-    slot: { type: 'row', row: ARRAY_ROW, index: i },
+    slot: { type: 'row', row, index: i },
   }));
 
   const top = size > 0 ? model.items[0]?.value : undefined;
@@ -73,8 +80,8 @@ export function heapToScene(model: HeapModel, annotations: HeapAnnotations = {})
       heap: model.kind,
       size: model.items.length,
       values: model.items.map((item) => item.value).join(', '),
-      rows: ARRAY_ROW,
-      indexed: ARRAY_ROW,
+      rows: row,
+      ...(indexed ? { indexed: row } : {}),
       container: annotations.container ?? 'default',
       ...(top === undefined ? {} : { top }),
       ...(model.sorted === undefined ? {} : { heapSize: size, sorted }),

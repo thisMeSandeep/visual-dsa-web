@@ -4,11 +4,16 @@ import { createGraph, traceGraph, type GraphOperation } from '@/engine/structure
 import {
   createHeap,
   createHeapSort,
+  createMergeLists,
+  createTopK,
   traceHeap,
   traceHeapSort,
+  traceMergeLists,
+  traceTopK,
   type HeapModel,
   type HeapOperation,
   type HeapSortOperation,
+  type TopKMode,
 } from '@/engine/structures/heap';
 import {
   createAvl,
@@ -342,6 +347,35 @@ describe('modified binary search captions', () => {
       traceShip(createShip([5, 1, 1], 1)),
       traceShip(createShip([9, 9, 9], 2)),
       traceShip(createShip([], 2)),
+    ];
+    for (const { trace } of traces) {
+      for (const step of trace.steps) {
+        if ('key' in step.caption) expect(CAPTIONS).toHaveProperty([step.caption.key]);
+        const text = captionText(step.caption);
+        expect(text).not.toMatch(/\{\w+\}/);
+        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
+      }
+    }
+  });
+});
+
+describe('top k captions', () => {
+  it('fill every placeholder and fit the caption length', () => {
+    const topK = (values: string, k: number, mode: TopKMode) =>
+      traceTopK(createTopK(values === '' ? [] : values.split(' '), k), mode);
+    const merge = (...lists: string[][]) => traceMergeLists(createMergeLists(lists));
+    const traces = [
+      topK('5 2 8 1 9 3', 3, 'largest'),
+      topK('4 1', 3, 'largest'),
+      topK('', 3, 'largest'),
+      topK('3 2 1 5 6 4', 2, 'kth'),
+      topK('4 1', 3, 'kth'),
+      topK('4 1 4 2 1 4 3 1 4', 2, 'frequent'),
+      topK('9 9 9 1 2 1 3', 2, 'frequent'),
+      topK('7 7 7', 2, 'frequent'),
+      merge(['1', '5', '9'], ['2', '3', '8'], ['4', '6']),
+      merge(['1'], [], ['2', '3']),
+      merge([], []),
     ];
     for (const { trace } of traces) {
       for (const step of trace.steps) {

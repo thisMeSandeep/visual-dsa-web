@@ -1,0 +1,52 @@
+// Top k: a min-heap that never holds more than k. Its root is the one to beat.
+
+function kLargest(nums, k)
+  heap = empty min-heap // @line k-init
+  for each x in nums
+    if size(heap) < k then
+      push x onto heap // @line k-push
+    else if x > top(heap) then // @line k-compare
+      replace top(heap) with x, sift down // @line k-replace
+    end if
+  end for
+  return heap // @line k-done
+end function
+
+function kthLargest(nums, k)
+  heap = kLargest(nums, k)
+  if size(heap) == k then return top(heap) else return none // @line k-kth
+end function
+
+function kMostFrequent(nums, k)
+  counts = empty map // @line f-init
+  for each x in nums
+    counts[x] = counts[x] + 1 // @line f-count
+  end for
+  heap = empty min-heap ordered by count // @line f-heap
+  for each (x, c) in counts
+    if size(heap) < k then
+      push (x, c) onto heap // @line f-push
+    else if c > count of top(heap) then // @line f-compare
+      replace top(heap) with (x, c), sift down // @line f-replace
+    end if
+  end for
+  return the numbers in heap // @line f-done
+end function
+
+function mergeKSorted(lists)
+  heap = empty min-heap of (value, list, index) // @line m-init
+  for each list i that isn't empty
+    push (lists[i][0], i, 0) onto heap // @line m-push
+  end for
+  out = empty list
+  while heap is not empty
+    (value, i, j) = top(heap)
+    append value to out // @line m-take
+    if j + 1 < length(lists[i]) then
+      replace top(heap) with (lists[i][j + 1], i, j + 1), sift down // @line m-next
+    else
+      pop top(heap) // @line m-pop
+    end if
+  end while
+  return out // @line m-done
+end function

@@ -16,6 +16,7 @@ import {
   parseSignedValues,
   parseValues,
   parseWeights,
+  randomRepeatedValues,
   randomSignedValues,
   randomValues,
   randomWeights,
@@ -39,6 +40,7 @@ export type FieldId =
   | 'value'
   | 'expression'
   | 'values'
+  | 'repeatedValues'
   | 'signedValues'
   | 'words'
   | 'word';
@@ -86,6 +88,14 @@ export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
     wide: true,
     read: as(parseValues, (parsed) => ({ values: parsed.values })),
     random: { label: 'Random numbers', fill: randomValues },
+  },
+  repeatedValues: {
+    label: 'Numbers',
+    placeholder: '4 1 4 2 1 4',
+    inputMode: 'text',
+    wide: true,
+    read: as(parseValues, (parsed) => ({ values: parsed.values })),
+    random: { label: 'Random numbers', fill: randomRepeatedValues },
   },
   signedValues: {
     label: `Numbers (${signed.min} to ${signed.max})`,
@@ -256,6 +266,8 @@ export function fieldsFor(input: SandboxInput | undefined): readonly FieldId[] {
       return ['values', 'rotation', 'value'];
     case 'weights-days':
       return ['weights', 'days'];
+    case 'repeated-values':
+      return ['repeatedValues'];
     default: {
       const unhandled: never = input;
       throw new Error(`No dock fields for "${String(unhandled)}"`);

@@ -142,12 +142,22 @@ import {
 import {
   createHeap,
   createHeapSort,
+  createMergeLists,
+  createTopK,
   describeHeap,
+  describeTopK,
   heapToScene,
+  mergeListsToScene,
+  topKToScene,
   traceHeap,
   traceHeapSort,
+  traceMergeLists,
+  traceTopK,
   type HeapKind,
   type HeapModel,
+  type MergeListsModel,
+  type TopKMode,
+  type TopKModel,
 } from '../structures/heap';
 import {
   createAvl,
@@ -742,6 +752,70 @@ const shipCapacity: StructureDefinition<ShipModel> = (() => {
     },
   };
 })();
+
+/**
+ * Top K elements: numbers and k, with an empty min-heap. Each operation also takes the sandbox's
+ * typed numbers (`values`) and `k`, and runs on those; `k` runs the last problem again with a new
+ * k (the sandbox's slider).
+ */
+const topK: StructureDefinition<TopKModel> = (() => {
+  const kOf = (fields: Record<string, unknown>, at: string) => {
+    const k = optionalWholeNumber(fields, 'k', at);
+    if (k !== undefined && k < 1) throw new CompileError('"k" must be at least 1', at);
+    return k;
+  };
+  const create = (input: unknown, at: string, mode?: TopKMode) => {
+    const fields = record(input, at);
+    const values = optionalTextList(fields, 'values', at);
+    return atSegment(at, () => createTopK(values, kOf(fields, at), mode));
+  };
+  /** The model's numbers and k, or the ones given, for `mode`. */
+  const run = (mode?: TopKMode) => (model: TopKModel, input: unknown, at: string) => {
+    const fields = input === undefined ? {} : record(input, at);
+    const values =
+      fields.values === undefined ? model.input : optionalTextList(fields, 'values', at);
+    const k = kOf(fields, at) ?? model.k;
+    const next = mode ?? model.mode;
+    return traceTopK(
+      atSegment(at, () => createTopK(values, k, next)),
+      next,
+    );
+  };
+  return {
+    /** { values?: string[], k?: number } */
+    create: (input, at) => create(input, at),
+    toScene: (model) => topKToScene(model),
+    describe: describeTopK,
+    operations: {
+      /** { values?, k? } */
+      kLargest: run('largest'),
+      kthLargest: run('kth'),
+      kFrequent: run('frequent'),
+      /** { k, values? }: the last problem again. */
+      k: run(),
+    },
+  };
+})();
+
+/** Merge k sorted lists: each list a row, merged through a min-heap of their next items. */
+const mergeKLists: StructureDefinition<MergeListsModel> = {
+  /** { lists: string[][] }, each sorted, smallest first */
+  create: (input, at) => {
+    const lists = record(input, at).lists ?? [];
+    if (
+      !Array.isArray(lists) ||
+      !lists.every((list) => Array.isArray(list) && list.every((item) => typeof item === 'string'))
+    ) {
+      throw new CompileError('"lists" must be a list of lists of strings', at);
+    }
+    return atSegment(at, () => createMergeLists(lists as string[][]));
+  },
+  toScene: (model) => mergeListsToScene(model),
+  describe: describeTopK,
+  operations: {
+    merge: (model) => traceMergeLists(model),
+  },
+};
 
 /**
  * In-place list reversal: a singly linked list. Each operation also takes the sandbox's typed
@@ -1468,6 +1542,8 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   'rotated-search': rotatedSearch as StructureDefinition<unknown>,
   'find-peak': findPeak as StructureDefinition<unknown>,
   'ship-capacity': shipCapacity as StructureDefinition<unknown>,
+  'top-k': topK as StructureDefinition<unknown>,
+  'merge-k-lists': mergeKLists as StructureDefinition<unknown>,
   ...Object.fromEntries(
     SORT_ALGORITHMS.map((algorithm) => [
       algorithm,
