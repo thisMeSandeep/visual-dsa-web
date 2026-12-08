@@ -24,10 +24,17 @@ import {
   type ArrayAddresses,
   type ArrayModel,
 } from '../structures/array';
+import { config } from '@/config';
+
 import {
+  createHashMapArray,
   createPointerArray,
   createWindowArray,
   describePattern,
+  hashMapToScene,
+  lettersOf,
+  traceHashMap,
+  type HashMapModel,
   pointerToScene,
   tracePointers,
   traceWindow,
@@ -586,6 +593,60 @@ const slidingWindow: StructureDefinition<WindowModel> = (() => {
 })();
 
 /**
+ * Hash map lookups: numbers for pair sum, one word for first unique character, or two words for
+ * the anagram check. Each operation also takes the sandbox's typed input in place of the model's.
+ */
+const hashMapLookups: StructureDefinition<HashMapModel> = (() => {
+  const { maxWordLength } = config.patterns.hashMap;
+  const word = (fields: Record<string, unknown>, key: string, at: string) => {
+    const value = text(fields, key, at);
+    if (!/^[A-Za-z]+$/.test(value) || value.length > maxWordLength) {
+      throw new CompileError(`"${key}" must be 1–${maxWordLength} letters`, at);
+    }
+    return lettersOf(value);
+  };
+  const create = (input: unknown, at: string) => {
+    const fields = record(input, at);
+    if (fields.a !== undefined || fields.b !== undefined) {
+      return createHashMapArray(word(fields, 'a', at), word(fields, 'b', at));
+    }
+    if (fields.word !== undefined) return createHashMapArray(word(fields, 'word', at));
+    return atSegment(at, () => createHashMapArray(optionalTextList(fields, 'values', at)));
+  };
+  /** The model, or a fresh one from typed input when the operation was given any. */
+  const using = (model: HashMapModel, input: unknown, at: string, typed: readonly string[]) => {
+    const fields = record(input, at);
+    return typed.some((key) => fields[key] !== undefined) ? create(input, at) : model;
+  };
+  return {
+    /** { values?: string[] } | { word: string } | { a: string, b: string } */
+    create,
+    toScene: (model) => hashMapToScene(model),
+    describe: describePattern,
+    operations: {
+      /** { value }: the target sum; with { values }, on those numbers instead. */
+      pairSum: (model, input, at) => {
+        const fields = record(input, at);
+        const target = Number(text(fields, 'value', at));
+        if (!Number.isInteger(target)) {
+          throw new CompileError('"value" must be a whole number', at);
+        }
+        return traceHashMap(using(model, { values: fields.values }, at, ['values']), {
+          type: 'pairSum',
+          target,
+        });
+      },
+      /** With { a, b }, on those two words instead. */
+      anagram: (model, input, at) =>
+        traceHashMap(using(model, input, at, ['a', 'b']), { type: 'anagram' }),
+      /** With { word }, on that word instead. */
+      firstUnique: (model, input, at) =>
+        traceHashMap(using(model, input, at, ['word']), { type: 'firstUnique' }),
+    },
+  };
+})();
+
+/**
  * Recursion: a call stack (and, for Fibonacci, a call tree) for one recursive function at a
  * time. Each function runs on the model's n (the sandbox's presets), or `{ n }` when given.
  */
@@ -1137,6 +1198,7 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   'dp-lcs': dpLcs as StructureDefinition<unknown>,
   recursion: recursionStructure as StructureDefinition<unknown>,
   'sliding-window': slidingWindow as StructureDefinition<unknown>,
+  'hash-map-lookups': hashMapLookups as StructureDefinition<unknown>,
   ...Object.fromEntries(
     SORT_ALGORITHMS.map((algorithm) => [
       algorithm,

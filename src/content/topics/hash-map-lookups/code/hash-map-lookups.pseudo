@@ -1,0 +1,39 @@
+// Remember what you've seen in a map, so each question is one lookup.
+
+// a is in any order.
+function pairSum(a, target)
+  seen = empty map // @line pair-start
+  for i from 0 to length(a) - 1
+    if seen has target - a[i] then return (seen[target - a[i]], i) // @line pair-found
+    seen[a[i]] = i // @line pair-store
+  end for
+  return none // @line pair-none
+end function
+
+function count(word)
+  counts = empty map // @line count-start
+  for each letter in word
+    counts[letter] = counts[letter] + 1 // @line count-add
+  end for
+  return counts
+end function
+
+function anagram(a, b)
+  if length(a) != length(b) then return false // @line anagram-lengths
+  counts = count(a)
+  for each letter in b
+    if counts[letter] == 0 then return false // @line anagram-missing
+    counts[letter] = counts[letter] - 1 // @line anagram-take
+  end for
+  return true // @line anagram-done
+end function
+
+function firstUnique(word)
+  counts = count(word)
+  for i from 0 to length(word) - 1
+    if counts[word[i]] == 1 then // @line unique-check
+      return i // @line unique-found
+    end if
+  end for
+  return -1 // @line unique-none
+end function

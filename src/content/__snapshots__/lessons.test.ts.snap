@@ -1224,6 +1224,66 @@ exports[`the graph-basics lesson > compiles to the expected steps 1`] = `
 }
 `;
 
+exports[`the hash-map-lookups lesson > compiles to the expected steps 1`] = `
+{
+  "chapters": [
+    "0: Spotting a hash map problem",
+    "5: Remember what you’ve seen",
+    "16: Pair with a target sum",
+    "24: Counting with a map",
+    "41: Template and pitfalls",
+  ],
+  "steps": [
+    "0 | Interview questions rarely name the pattern they need. The clues are in the wording, so learn to **spot** them first. | - | Array of 5 items, 5 slots: 8, 3, 11, 1, 6.",
+    "1 | Think **hash map** when the question asks “have I seen this before?”, “how many of each?”, or for a **pair** in data that **isn’t sorted**. | - | Array of 5 items, 5 slots: 8, 3, 11, 1, 6.",
+    "2 | The slow way searches the earlier items again for every item. That is about n² ÷ 2 checks, which is **O(n²)** time. | - | Array of 5 items, 5 slots: 8, 3, 11, 1, 6.",
+    "3 | A **hash map** finds a key in about one step. Store each item as you pass it, and every later question is a single lookup: **O(n)** in total. | - | Array of 5 items, 5 slots: 8, 3, 11, 1, 6.",
+    "4 | The price is memory. The map can hold every item, so it takes **O(n)** extra space. | - | Array of 5 items, 5 slots: 8, 3, 11, 1, 6. | ⏸ chapter-end",
+    "5 | Which letter of SWISS appears only once? Counting each letter by scanning the whole word again would take O(n²) time. | - | Array of 5 items, 5 slots: S, W, I, S, S.",
+    "6 | Walk the word once and count each letter in the map. | count-start | Array of 5 items, 5 slots: S, W, I, S, S.",
+    "7 | **S** is new, so add it to the map with a count of 1. | count-add | Array of 5 items, 5 slots: S, W, I, S, S. i at index 0. S: 1.",
+    "8 | **W** is new, so add it to the map with a count of 1. | count-add | Array of 5 items, 5 slots: S, W, I, S, S. i at index 1. S: 1. W: 1.",
+    "9 | **I** is new, so add it to the map with a count of 1. | count-add | Array of 5 items, 5 slots: S, W, I, S, S. i at index 2. S: 1. W: 1. I: 1.",
+    "10 | Seen **S** before: its count goes up to **2**. | count-add | Array of 5 items, 5 slots: S, W, I, S, S. i at index 3. S: 2. W: 1. I: 1.",
+    "11 | Seen **S** before: its count goes up to **3**. | count-add | Array of 5 items, 5 slots: S, W, I, S, S. i at index 4. S: 3. W: 1. I: 1.",
+    "12 | **S** appears 3 times, so it isn’t unique. Move on. | unique-check | Array of 5 items, 5 slots: S, W, I, S, S. i at index 0. S: 3. W: 1. I: 1.",
+    "13 | **W** appears only once. It’s the first unique letter, at index **1**. | unique-found | Array of 5 items, 5 slots: S, W, I, S, S. i at index 1. Found W at index 1. S: 3. W: 1. I: 1.",
+    "14 | Two passes over the word: one to count, one to find the first count of 1. Each step is a map lookup, so this is **O(n)** time. | - | Array of 5 items, 5 slots: S, W, I, S, S.",
+    "15 | The second pass walks the **word**, not the map, so the answer is the **first** unique letter in the word’s order. | - | Array of 5 items, 5 slots: S, W, I, S, S. | ⏸ chapter-end",
+    "16 | Two Pointers finds a pair with a target sum, but only in a **sorted** array. These numbers aren’t sorted. Which two add up to **9**? | - | Array of 5 items, 5 slots: 8, 3, 11, 1, 6.",
+    "17 | Find two numbers that add up to **9**. For each number, ask the map: have I already seen the number that completes it? | pair-start | Array of 5 items, 5 slots: 8, 3, 11, 1, 6.",
+    "18 | To make the target, **8** needs **1**. That isn’t in the map yet, so remember **8** at index 0. | pair-store | Array of 5 items, 5 slots: 8, 3, 11, 1, 6. i at index 0. 8: 0.",
+    "19 | To make the target, **3** needs **6**. That isn’t in the map yet, so remember **3** at index 1. | pair-store | Array of 5 items, 5 slots: 8, 3, 11, 1, 6. i at index 1. 8: 0. 3: 1.",
+    "20 | To make the target, **11** needs **-2**. That isn’t in the map yet, so remember **11** at index 2. | pair-store | Array of 5 items, 5 slots: 8, 3, 11, 1, 6. i at index 2. 8: 0. 3: 1. 11: 2.",
+    "21 | **1** needs **8**, and the map has seen it at index 0. Indices 0 and 3 add up to **9**. | pair-found | Array of 5 items, 5 slots: 8, 3, 11, 1, 6. i at index 3. Found 8 at index 0. 8: 0. 3: 1. 11: 2.",
+    "22 | For each number, the map answered one question: have I seen the number that completes it? Each answer took one step, so the search is **O(n)**. | - | Array of 5 items, 5 slots: 8, 3, 11, 1, 6.",
+    "23 | Look up **before** you store. Storing first would let a number pair with itself: 4 would “find” 4 for a target of 8. | - | Array of 5 items, 5 slots: 8, 3, 11, 1, 6. | ⏸ chapter-end",
+    "24 | Are LISTEN and SILENT **anagrams**, made of exactly the same letters? Sorting both words would work, in O(n log n) time. Counting is faster. | - | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T.",
+    "25 | Walk the word once and count each letter in the map. | count-start | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T.",
+    "26 | **L** is new, so add it to the map with a count of 1. | count-add | Array of 6 items, 6 slots: L, I, S, T, E, N. i at index 0. word 2: S, I, L, E, N, T. L: 1.",
+    "27 | **I** is new, so add it to the map with a count of 1. | count-add | Array of 6 items, 6 slots: L, I, S, T, E, N. i at index 1. word 2: S, I, L, E, N, T. L: 1. I: 1.",
+    "28 | **S** is new, so add it to the map with a count of 1. | count-add | Array of 6 items, 6 slots: L, I, S, T, E, N. i at index 2. word 2: S, I, L, E, N, T. L: 1. I: 1. S: 1.",
+    "29 | **T** is new, so add it to the map with a count of 1. | count-add | Array of 6 items, 6 slots: L, I, S, T, E, N. i at index 3. word 2: S, I, L, E, N, T. L: 1. I: 1. S: 1. T: 1.",
+    "30 | **E** is new, so add it to the map with a count of 1. | count-add | Array of 6 items, 6 slots: L, I, S, T, E, N. i at index 4. word 2: S, I, L, E, N, T. L: 1. I: 1. S: 1. T: 1. E: 1.",
+    "31 | **N** is new, so add it to the map with a count of 1. | count-add | Array of 6 items, 6 slots: L, I, S, T, E, N. i at index 5. word 2: S, I, L, E, N, T. L: 1. I: 1. S: 1. T: 1. E: 1. N: 1.",
+    "32 | Take one **S** away for the second word. **0** left. | anagram-take | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T. L: 1. I: 1. S: 0. T: 1. E: 1. N: 1.",
+    "33 | Take one **I** away for the second word. **0** left. | anagram-take | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T. L: 1. I: 0. S: 0. T: 1. E: 1. N: 1.",
+    "34 | Take one **L** away for the second word. **0** left. | anagram-take | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T. L: 0. I: 0. S: 0. T: 1. E: 1. N: 1.",
+    "35 | Take one **E** away for the second word. **0** left. | anagram-take | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T. L: 0. I: 0. S: 0. T: 1. E: 0. N: 1.",
+    "36 | Take one **N** away for the second word. **0** left. | anagram-take | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T. L: 0. I: 0. S: 0. T: 1. E: 0. N: 0.",
+    "37 | Take one **T** away for the second word. **0** left. | anagram-take | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T. L: 0. I: 0. S: 0. T: 0. E: 0. N: 0.",
+    "38 | Every count is back to 0, so LISTEN and SILENT use exactly the same letters. They are **anagrams**. | anagram-done | Array of 6 items, 6 slots: L, I, S, T, E, N. Found L at index 0. word 2: S, I, L, E, N, T. L: 0. I: 0. S: 0. T: 0. E: 0. N: 0.",
+    "39 | Count the first word’s letters up and the second word’s down. If every count ends at 0, the words match: **O(n)** time. | - | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T.",
+    "40 | A count that would go below 0 means the second word has a letter the first ran out of. You can stop there. | - | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T. | ⏸ chapter-end",
+    "41 | Every map solution has the same shape: walk the items once, **look up** what you need in the map, then **store** what later items will need. | - | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T.",
+    "42 | Only the key and the value change. For pair sum, a number maps to its index. For counting, a letter maps to how often it appears. | - | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T.",
+    "43 | Watch for two mistakes. Look up before you store, or an item can pair with itself. And check the lengths first when comparing two words. | - | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T.",
+    "44 | If the input is already **sorted**, two pointers may do the job in O(1) extra space. A map trades that space for speed on unsorted data. | - | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T.",
+    "45 | Try your own numbers and words in the **Sandbox**. | - | Array of 6 items, 6 slots: L, I, S, T, E, N. word 2: S, I, L, E, N, T. | ⏸ chapter-end",
+  ],
+}
+`;
+
 exports[`the hash-table lesson > compiles to the expected steps 1`] = `
 {
   "chapters": [

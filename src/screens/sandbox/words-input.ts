@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { config } from '@/config';
 
 const { maxLength } = config.dynamicProgramming.lcs;
+const { maxWordLength } = config.patterns.hashMap;
 
 const WordSchema = z
   .string()
@@ -26,4 +27,22 @@ export function parseWords(text: string): ParsedWords {
   }
   const [a, b] = words.map((word) => word.toUpperCase()) as [string, string];
   return { ok: true, a, b };
+}
+
+const OneWordSchema = z
+  .string()
+  .trim()
+  .min(1, 'Type a word first, like SWISS.')
+  .regex(/^[A-Za-z]+$/, 'A word is made of letters only, like SWISS.')
+  .max(maxWordLength, `At most ${maxWordLength} letters, so every letter fits.`);
+
+export type ParsedWord = { ok: true; word: string } | { ok: false; problem: string };
+
+/** Checks one typed word (first unique character): letters only, in capitals. */
+export function parseWord(text: string): ParsedWord {
+  const parsed = OneWordSchema.safeParse(text);
+  if (!parsed.success) {
+    return { ok: false, problem: parsed.error.issues[0]?.message ?? 'Use one word.' };
+  }
+  return { ok: true, word: parsed.data.toUpperCase() };
 }

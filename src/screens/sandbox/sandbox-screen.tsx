@@ -85,12 +85,20 @@ const plainCaption = (text: string) =>
     .join('');
 
 /**
- * What a preset puts in the field its primary action reads: an expression, a sort's numbers or
- * two words.
+ * What a preset puts in the fields its primary action reads: an expression, a sort's numbers (and
+ * a target), one word or two words.
  */
 function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
   const input = preset.input as
-    { expression?: unknown; values?: unknown; a?: unknown; b?: unknown } | undefined;
+    | {
+        expression?: unknown;
+        values?: unknown;
+        a?: unknown;
+        b?: unknown;
+        word?: unknown;
+        target?: unknown;
+      }
+    | undefined;
   if (primary?.input === 'words' && typeof input?.a === 'string' && typeof input.b === 'string') {
     return { words: `${input.a} ${input.b}` };
   }
@@ -99,6 +107,13 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
   }
   if (primary?.input === 'values' && Array.isArray(input?.values)) {
     return { values: input.values.join(' ') };
+  }
+  if (primary?.input === 'values-value' && Array.isArray(input?.values)) {
+    const target = typeof input.target === 'number' ? { value: String(input.target) } : {};
+    return { values: input.values.join(' '), ...target };
+  }
+  if (primary?.input === 'word' && typeof input?.word === 'string') {
+    return { word: input.word };
   }
   return {};
 }

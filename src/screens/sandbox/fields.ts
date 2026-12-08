@@ -12,12 +12,12 @@ import { parseKey } from './key-input';
 import { parseNode } from './node-input';
 import { parseTarget, parseValue } from './value-input';
 import { parseValues, randomValues } from './values-input';
-import { parseWords } from './words-input';
+import { parseWord, parseWords } from './words-input';
 
 export type SandboxInput = (typeof SANDBOX_INPUTS)[number];
 
 export type FieldId =
-  'from' | 'to' | 'index' | 'target' | 'key' | 'value' | 'expression' | 'values' | 'words';
+  'from' | 'to' | 'index' | 'target' | 'key' | 'value' | 'expression' | 'values' | 'words' | 'word';
 
 /** A field's text read as operation input, or what's wrong with it. */
 export type FieldRead =
@@ -118,6 +118,13 @@ export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
     wide: true,
     read: as(parseWords, (parsed) => ({ a: parsed.a, b: parsed.b })),
   },
+  word: {
+    label: 'Word',
+    placeholder: 'SWISS',
+    inputMode: 'text',
+    wide: true,
+    read: as(parseWord, (parsed) => ({ word: parsed.word })),
+  },
 };
 
 /**
@@ -151,6 +158,10 @@ export function fieldsFor(input: SandboxInput | undefined): readonly FieldId[] {
       return ['from', 'to'];
     case 'words':
       return ['words'];
+    case 'values-value':
+      return ['values', 'value'];
+    case 'word':
+      return ['word'];
     default: {
       const unhandled: never = input;
       throw new Error(`No dock fields for "${String(unhandled)}"`);

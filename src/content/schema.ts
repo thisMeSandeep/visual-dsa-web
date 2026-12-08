@@ -201,6 +201,10 @@ export const SANDBOX_INPUTS = [
   'node',
   'node-node',
   'words',
+  /** Numbers and a value, e.g. hash map pair sum's numbers and target. */
+  'values-value',
+  /** One word, e.g. first unique character. */
+  'word',
 ] as const;
 
 /** One sandbox tool: a structure to play with, e.g. the stack, or the bracket checker. */

@@ -148,6 +148,11 @@ import { meta as twoPointers } from './topics/two-pointers/meta';
 import { reference as twoPointersReference } from './topics/two-pointers/reference';
 import { quiz as twoPointersQuiz } from './topics/two-pointers/quiz';
 import { sandbox as twoPointersSandbox } from './topics/two-pointers/sandbox';
+import { lesson as hashMapLookupsLesson } from './topics/hash-map-lookups/lesson';
+import { meta as hashMapLookups } from './topics/hash-map-lookups/meta';
+import { quiz as hashMapLookupsQuiz } from './topics/hash-map-lookups/quiz';
+import { reference as hashMapLookupsReference } from './topics/hash-map-lookups/reference';
+import { sandbox as hashMapLookupsSandbox } from './topics/hash-map-lookups/sandbox';
 import { lesson as slidingWindowLesson } from './topics/sliding-window/lesson';
 import { meta as slidingWindow } from './topics/sliding-window/meta';
 import { reference as slidingWindowReference } from './topics/sliding-window/reference';
@@ -196,6 +201,7 @@ export const TOPIC_IDS = [
   'recursion',
   'two-pointers',
   'sliding-window',
+  'hash-map-lookups',
 ] as const;
 
 export type TopicId = (typeof TOPIC_IDS)[number];
@@ -230,6 +236,7 @@ export const TOPIC_METAS: Record<TopicId, TopicMeta> = {
   'heap-sort': heapSort,
   'two-pointers': twoPointers,
   'sliding-window': slidingWindow,
+  'hash-map-lookups': hashMapLookups,
   'dynamic-programming': dynamicProgramming,
   recursion: recursion,
 };
@@ -267,6 +274,7 @@ export const TOPIC_LESSONS: Partial<Record<TopicId, LessonRecipe & LessonRecipeI
   'heap-sort': heapSortLesson,
   'two-pointers': twoPointersLesson,
   'sliding-window': slidingWindowLesson,
+  'hash-map-lookups': hashMapLookupsLesson,
   'dynamic-programming': dynamicProgrammingLesson,
   recursion: recursionLesson,
 };
@@ -301,6 +309,7 @@ export const TOPIC_SANDBOXES: Partial<Record<TopicId, readonly SandboxConfig[]>>
   'heap-sort': heapSortSandbox,
   'two-pointers': twoPointersSandbox,
   'sliding-window': slidingWindowSandbox,
+  'hash-map-lookups': hashMapLookupsSandbox,
   'dynamic-programming': dynamicProgrammingSandbox,
   recursion: recursionSandbox,
 };
@@ -335,6 +344,7 @@ export const TOPIC_QUIZZES: Partial<Record<TopicId, Quiz>> = {
   'heap-sort': heapSortQuiz,
   'two-pointers': twoPointersQuiz,
   'sliding-window': slidingWindowQuiz,
+  'hash-map-lookups': hashMapLookupsQuiz,
   'dynamic-programming': dynamicProgrammingQuiz,
   recursion: recursionQuiz,
 };
@@ -369,6 +379,7 @@ export const TOPIC_REFERENCES: Partial<Record<TopicId, Reference>> = {
   'heap-sort': heapSortReference,
   'two-pointers': twoPointersReference,
   'sliding-window': slidingWindowReference,
+  'hash-map-lookups': hashMapLookupsReference,
   'dynamic-programming': dynamicProgrammingReference,
   recursion: recursionReference,
 };

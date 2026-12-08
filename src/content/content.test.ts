@@ -50,6 +50,7 @@ describe('registered content', () => {
       'recursion',
       'two-pointers',
       'sliding-window',
+      'hash-map-lookups',
     ]);
   });
 });

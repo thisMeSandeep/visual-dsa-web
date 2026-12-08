@@ -466,6 +466,53 @@ const slidingWindow: Drawing = (p) => (
   </g>
 );
 
+/* Hash map lookups: an unsorted row, and the map beside it answering "seen 3?" in one step. */
+const LOOKUP_X = [8, 28, 48, 68];
+const LOOKUP_VALUES = ['8', '3', '11', '6'];
+const MAP_ROWS = [
+  { y: 22, key: '8', value: '0' },
+  { y: 40, key: '3', value: '1' },
+  { y: 58, key: '11', value: '2' },
+];
+const hashMapLookups: Drawing = (p) => (
+  <g>
+    {LOOKUP_X.map((x, i) => (
+      <g key={x}>
+        <rect
+          x={x}
+          y={42}
+          width={16}
+          height={18}
+          rx={3}
+          fill={p.cell}
+          stroke={i === 3 ? p.accent : p.ink}
+        />
+        {label(p, x + 8, 54, LOOKUP_VALUES[i] ?? '', i === 3 ? p.accent : p.ink)}
+      </g>
+    ))}
+    {label(p, 76, 76, 'needs 3', p.accent)}
+    <path d="M 88 51 H 100" stroke={p.accent} />
+    <path d={head(102, 51, 96, 51)} stroke={p.accent} />
+    {MAP_ROWS.map((row) => (
+      <g key={row.y}>
+        <rect
+          x={105}
+          y={row.y}
+          width={40}
+          height={16}
+          rx={2.5}
+          fill={p.cell}
+          stroke={row.key === '3' ? p.accent : p.ink}
+        />
+        <path d={`M 125 ${row.y} V ${row.y + 16}`} stroke={row.key === '3' ? p.accent : p.ink} />
+        {label(p, 115, row.y + 11.5, row.key, row.key === '3' ? p.accent : p.ink)}
+        {label(p, 135, row.y + 11.5, row.value)}
+      </g>
+    ))}
+    {label(p, 118, 88, 'key → index')}
+  </g>
+);
+
 /* Recursion: frames piled on the call stack, and the call tree beside them. */
 const FRAMES = [
   { y: 66, text: 'fact(3)' },
@@ -849,6 +896,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'heap-sort': heapSort,
   'two-pointers': twoPointers,
   'sliding-window': slidingWindow,
+  'hash-map-lookups': hashMapLookups,
   'dynamic-programming': dynamicProgramming,
   recursion,
 };

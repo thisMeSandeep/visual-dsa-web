@@ -249,6 +249,33 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'window.k': 'The window is now **{k}** items wide.',
   'window.k.limit': 'The window cannot be {k} items wide. It must be from 1 to {size} items wide.',
 
+  // Hash map lookups (docs/patterns.md PT-3)
+  'map.pair.start':
+    'Find two numbers that add up to **{target}**. For each number, ask the map: have I already seen the number that completes it?',
+  'map.pair.store':
+    'To make the target, **{value}** needs **{need}**. That isn’t in the map yet, so remember **{value}** at index {index}.',
+  'map.pair.found':
+    '**{value}** needs **{need}**, and the map has seen it at index {first}. Indices {first} and {second} add up to **{target}**.',
+  'map.pair.none':
+    'No two numbers add up to **{target}**. Each number was looked up once, so this took **O(n)** time.',
+  'map.pair.too-short': 'With {size} numbers, there is no pair that can add up to **{target}**.',
+  'map.count.start': 'Walk the word once and count each letter in the map.',
+  'map.count.first': '**{letter}** is new, so add it to the map with a count of 1.',
+  'map.count.again': 'Seen **{letter}** before: its count goes up to **{count}**.',
+  'map.anagram.empty': 'Type two words to compare.',
+  'map.anagram.lengths':
+    '{a} has {na} letters and {b} has {nb}. Words of different lengths can’t be anagrams, so stop before counting.',
+  'map.anagram.take': 'Take one **{letter}** away for the second word. **{count}** left.',
+  'map.anagram.missing':
+    '{b} needs another **{letter}**, but {a} has none left. So they are **not** anagrams.',
+  'map.anagram.yes':
+    'Every count is back to 0, so {a} and {b} use exactly the same letters. They are **anagrams**.',
+  'map.unique.empty': 'There are no letters to check.',
+  'map.unique.repeat': '**{letter}** appears {count} times, so it isn’t unique. Move on.',
+  'map.unique.found':
+    '**{letter}** appears only once. It’s the first unique letter, at index **{index}**.',
+  'map.unique.none': 'Every letter appears more than once, so there is no unique letter.',
+
   // Linked lists (engine/structures/linked-list/operations.ts)
   'list.create': 'Make a new node for **{value}**. Nothing points to it yet.',
   'list.search.compare':

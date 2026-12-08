@@ -10,6 +10,8 @@ describe('sandbox fields', () => {
     expect(fieldsFor('key-value')).toEqual(['key', 'value']);
     expect(fieldsFor('node-node')).toEqual(['from', 'to']);
     expect(fieldsFor('words')).toEqual(['words']);
+    expect(fieldsFor('values-value')).toEqual(['values', 'value']);
+    expect(fieldsFor('word')).toEqual(['word']);
     expect(fieldsFor(undefined)).toEqual([]);
   });
 

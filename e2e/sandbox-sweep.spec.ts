@@ -19,6 +19,7 @@ const SAMPLE: Partial<Record<FieldId, string>> = {
   target: '7',
   key: 'Ann',
   value: '7',
+  word: 'Level',
 };
 
 const isFaviconMiss = (message: ConsoleMessage) => message.location().url.endsWith('/favicon.ico');
