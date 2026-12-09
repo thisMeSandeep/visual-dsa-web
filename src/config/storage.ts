@@ -11,6 +11,7 @@ export const storage = {
    */
   versions: {
     settings: 2,
-    progress: 1,
+    /** 2: a revise item's `topicId` became `quizId`: a topic's quiz, or a practice set. */
+    progress: 2,
   },
 } as const;

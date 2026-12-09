@@ -310,6 +310,11 @@ const questionBase = {
   prompt: TextSchema,
   /** Shown after answering: why the answer is right (F-705). */
   explanation: TextSchema,
+  /**
+   * The topic whose lesson "See in lesson" opens, when it isn't the quiz's own: every question in
+   * a practice set (Spot the pattern) names one. Validation checks the topic exists.
+   */
+  topicId: IdSchema.optional(),
   /** Chapter to revisit, linked from the feedback panel ("See in lesson"). */
   chapterId: IdSchema.optional(),
   /** A short mono block shown under the question, e.g. "bottom → top: 7 4 2". */
@@ -352,6 +357,55 @@ export const QuizSchema = z.strictObject({
 
 export type Question = z.infer<typeof QuestionSchema>;
 export type Quiz = z.infer<typeof QuizSchema>;
+
+/**
+ * A practice set (PT-10): a quiz that isn't one topic's, such as Spot the pattern, which mixes
+ * problems from every pattern. It has a route and a Practice card of its own. Each question names
+ * the topic and chapter "See in lesson" opens (checked by validatePracticeSets).
+ */
+export const PracticeSetSchema = z.strictObject({
+  /** Its URL (/practice/<id>), share image and saved score. Never a topic's id. */
+  id: IdSchema,
+  title: TextSchema,
+  /** One line on its card and in its metadata: what the set asks. */
+  summary: TextSchema,
+  questions: z.array(QuestionSchema).min(1).refine(hasUniqueIds, 'Question ids must be unique'),
+});
+
+export type PracticeSet = z.infer<typeof PracticeSetSchema>;
+
+/* ------------------------------------------------------------------------------------------------
+ * Patterns cheat sheet (PT-11)
+ * ---------------------------------------------------------------------------------------------- */
+
+/**
+ * The cheat sheet on /patterns: clue → pattern → typical cost, grouped by what the problem hands
+ * you. The pattern's name and link come from its topic, so a row can't name a topic that
+ * doesn't exist (validateCheatSheet).
+ */
+export const CheatSheetSchema = z
+  .array(
+    z.strictObject({
+      id: IdSchema,
+      /** What the input is, e.g. "Arrays and numbers". */
+      title: TextSchema,
+      rows: z
+        .array(
+          z.strictObject({
+            /** The words in a problem that point to the pattern. May mark terms in **bold**. */
+            clue: TextSchema,
+            topicId: IdSchema,
+            /** The usual time cost, e.g. "O(n)". */
+            cost: TextSchema,
+          }),
+        )
+        .min(1),
+    }),
+  )
+  .min(1)
+  .refine(hasUniqueIds, 'Group ids must be unique');
+
+export type CheatSheet = z.infer<typeof CheatSheetSchema>;
 
 /* ------------------------------------------------------------------------------------------------
  * Reference sheet (F-801 – F-803)

@@ -1,40 +1,18 @@
-import { expect, test, type ConsoleMessage, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
-import { answerOf, choicesOf } from '@/content/quiz';
 import { getTopicMeta, TOPIC_IDS, TOPIC_QUIZZES } from '@/content/registry';
+
+import { answer, isCutOffPrefetch, isFaviconMiss, keyFor as keyForQuestion } from './quiz-helpers';
 
 /**
  * Every topic's quiz, by keyboard (F-701, F-705, F-706): number keys answer, Enter continues.
  * The first question is missed on purpose, so the score persists below full and the question
  * lands on the revise list; Revise then answers it right and it leaves the list.
  */
-const isFaviconMiss = (message: ConsoleMessage) => message.location().url.endsWith('/favicon.ico');
-/**
- * WebKit raises a page error for a link prefetch that a navigation cuts off. The app makes no
- * cross-origin requests, so this message is only ever that.
- */
-const isCutOffPrefetch = (error: Error) => error.message.endsWith('due to access control checks.');
 
-/** The 1-based key of the right (or a wrong) answer to a question. */
-function keyFor(topicId: (typeof TOPIC_IDS)[number], index: number, right: boolean) {
-  const question = TOPIC_QUIZZES[topicId]!.questions[index]!;
-  const answer = answerOf(question);
-  return String(choicesOf(question).findIndex((choice) => (choice.id === answer) === right) + 1);
-}
-
-/**
- * Answers with a number key; Continue (or See results) then takes focus, so Enter presses it.
- * The question is in the prerendered HTML, so it shows before the page is interactive, and a key
- * pressed before hydration is lost. Press again until the answer lands: once a question is
- * answered, its number keys do nothing, so a second press can't change the answer.
- */
-async function answer(page: Page, key: string) {
-  const next = page.getByRole('button', { name: /^(Continue|See results)$/ });
-  await expect(async () => {
-    await page.keyboard.press(key);
-    await expect(next).toBeFocused({ timeout: 1000 });
-  }).toPass();
-}
+/** The 1-based key of the right (or a wrong) answer to a topic quiz's question. */
+const keyFor = (topicId: (typeof TOPIC_IDS)[number], index: number, right: boolean) =>
+  keyForQuestion(TOPIC_QUIZZES[topicId]!.questions[index]!, right);
 
 for (const topicId of TOPIC_IDS) {
   test(`${topicId}: the quiz runs, saves its score and feeds Revise`, async ({ page }) => {

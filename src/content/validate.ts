@@ -11,6 +11,8 @@ import type { CompiledLesson } from '@/engine/lesson/types';
 
 import { CODE_SAMPLES } from './code';
 import type { CodeSamples } from './code-types';
+import { cheatSheet } from './patterns/cheat-sheet';
+import { PRACTICE_SETS } from './practice-sets';
 import {
   chapterTitles,
   TOPIC_LESSONS,
@@ -20,7 +22,10 @@ import {
   TOPIC_SANDBOXES,
 } from './registry';
 import {
+  CheatSheetSchema,
   LessonRecipeSchema,
+  PracticeSetSchema,
+  type Question,
   QuizSchema,
   ReferenceSchema,
   SandboxToolsSchema,
@@ -174,8 +179,43 @@ export function validateSandboxes(sandboxes: Record<string, unknown>): ContentIs
 }
 
 /**
+ * Where each question's "See in lesson" goes must exist: its topic (the quiz's own, or the one
+ * it names) and, when it gives one, a chapter of that topic.
+ */
+function lessonLinkIssues(
+  key: string,
+  questions: readonly Question[],
+  metas: Readonly<Record<string, TopicMeta>>,
+  /** The quiz's own topic, if it is one topic's quiz. */
+  ownTopicId?: string,
+): ContentIssue[] {
+  return questions.flatMap((question, index): ContentIssue[] => {
+    const issue = (field: string, message: string) => ({
+      topicId: key,
+      path: `questions.${index}.${field}`,
+      message,
+    });
+    const topicId = question.topicId ?? ownTopicId;
+    if (topicId === undefined) return [issue('topicId', 'Name the topic "See in lesson" opens')];
+    const meta = metas[topicId];
+    if (!meta) return [issue('topicId', `No topic "${topicId}"`)];
+    if (question.chapterId === undefined) return [];
+    return meta.chapters.some((chapter) => chapter.id === question.chapterId)
+      ? []
+      : [
+          issue(
+            'chapterId',
+            question.topicId === undefined
+              ? `No chapter "${question.chapterId}" in this topic`
+              : `No chapter "${question.chapterId}" in "${topicId}"`,
+          ),
+        ];
+  });
+}
+
+/**
  * Checks each quiz against the schema, that it's registered under its topic, and that every
- * "See in lesson" chapter is one of the topic's chapters.
+ * "See in lesson" topic and chapter exists.
  */
 export function validateQuizzes(
   quizzes: Record<string, unknown>,
@@ -194,19 +234,56 @@ export function validateQuizzes(
         },
       ];
     }
-    const chapters = new Set(metas[key]?.chapters.map((chapter) => chapter.id));
-    return quiz.questions.flatMap((question, index) =>
-      question.chapterId === undefined || chapters.has(question.chapterId)
+    return lessonLinkIssues(key, quiz.questions, metas, key);
+  });
+}
+
+/**
+ * Checks each practice set against the schema, that it's registered under its own id and that
+ * no topic has that id (they share the revise list and share images), and that every question
+ * names a topic, and a chapter, that exist.
+ */
+export function validatePracticeSets(
+  sets: Record<string, unknown>,
+  metas: Readonly<Record<string, TopicMeta>>,
+): ContentIssue[] {
+  return Object.entries(sets).flatMap(([key, value]): ContentIssue[] => {
+    const result = PracticeSetSchema.safeParse(value);
+    if (!result.success) return toIssues(key, result.error);
+    const set = result.data;
+    if (set.id !== key) {
+      return [
+        { topicId: key, path: 'id', message: `Registered as "${key}" but its id is "${set.id}"` },
+      ];
+    }
+    if (metas[key]) {
+      return [{ topicId: key, path: 'id', message: 'A topic already has this id' }];
+    }
+    return lessonLinkIssues(key, set.questions, metas);
+  });
+}
+
+/** Checks the patterns cheat sheet against the schema, and that every row's topic exists. */
+export function validateCheatSheet(
+  sheet: unknown,
+  metas: Readonly<Record<string, TopicMeta>>,
+): ContentIssue[] {
+  const key = 'cheat-sheet';
+  const result = CheatSheetSchema.safeParse(sheet);
+  if (!result.success) return toIssues(key, result.error);
+  return result.data.flatMap((group, groupIndex) =>
+    group.rows.flatMap((row, rowIndex) =>
+      metas[row.topicId]
         ? []
         : [
             {
               topicId: key,
-              path: `questions.${index}.chapterId`,
-              message: `No chapter "${question.chapterId}" in this topic`,
+              path: `${groupIndex}.rows.${rowIndex}.topicId`,
+              message: `No topic "${row.topicId}"`,
             },
           ],
-    );
-  });
+    ),
+  );
 }
 
 /** Checks each reference sheet against the schema, and that it's registered under its topic. */
@@ -233,6 +310,8 @@ export function validateContent(): ContentIssue[] {
     ...validateLessons(TOPIC_LESSONS, TOPIC_METAS),
     ...validateSandboxes(TOPIC_SANDBOXES),
     ...validateQuizzes(TOPIC_QUIZZES, TOPIC_METAS),
+    ...validatePracticeSets(PRACTICE_SETS, TOPIC_METAS),
+    ...validateCheatSheet(cheatSheet, TOPIC_METAS),
     ...validateReferences(TOPIC_REFERENCES),
   ];
 }

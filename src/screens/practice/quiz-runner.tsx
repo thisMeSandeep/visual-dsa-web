@@ -22,11 +22,14 @@ import { useHotkeys } from '@/hooks/use-hotkeys';
 
 import { answerQuestion, currentQuestion, nextQuestion, startQuiz } from './quiz-session';
 
-/** A question and the topic it belongs to (a revise session mixes topics). */
-export type QuizItem = { topicId: string; question: Question };
+/**
+ * A question and the quiz it was asked in: a topic's id, or a practice set's. A revise session
+ * mixes quizzes.
+ */
+export type QuizItem = { quizId: string; question: Question };
 
 export type QuizRunnerProps = {
-  /** Names the run above each question: the topic, or "Revise". */
+  /** Names the run above each question: the topic, the practice set, or "Revise". */
   title: string;
   items: readonly QuizItem[];
   /** Where Close and Done go. */
@@ -37,9 +40,12 @@ export type QuizRunnerProps = {
   onFinish?: (correct: number, total: number) => void;
 };
 
-/** The lesson at a question's chapter (F-705). */
-export const lessonHref = ({ topicId, question }: QuizItem) =>
-  `/topic/${topicId}/learn${question.chapterId ? `?chapter=${question.chapterId}` : ''}`;
+/**
+ * The lesson at a question's chapter (F-705): in the topic the question names, else its quiz's
+ * topic. Every practice set question names one (validatePracticeSets).
+ */
+export const lessonHref = ({ quizId, question }: QuizItem) =>
+  `/topic/${question.topicId ?? quizId}/learn${question.chapterId ? `?chapter=${question.chapterId}` : ''}`;
 
 /** Short answers are big tiles two to a row; anything longer is a list (config.practice). */
 function layoutFor(question: Question, choices: readonly QuizChoice[]): OptionLayout {

@@ -14,7 +14,8 @@ export const site = {
   /** British spelling throughout the lessons (neighbour, memoisation). */
   locale: 'en_GB',
   /**
-   * Share images (Open Graph and X cards): one PNG per topic plus one for the site, drawn by
+   * Share images (Open Graph and X cards): one PNG per topic and practice set, plus one for the
+   * site and one for /patterns, drawn by
    * /dev/share and saved to public/<folder>/ by `bun run share-images`. The cards are laid out at
    * width ÷ scale CSS pixels (the share-card-* tokens) and captured at `scale`, so the site's
    * own type sizes come out large enough to read in a feed.
@@ -24,8 +25,10 @@ export const site = {
     height: 630,
     scale: 2,
     folder: 'og',
-    /** The site's own card, beside one per topic id. */
+    /** The site's own card, beside one per topic id and one per practice set id. */
     siteId: 'home',
+    /** The Interview patterns page's card (/patterns). */
+    patternsId: 'patterns',
     /** A port of its own, so capturing never collides with a running `bun run dev`. */
     capturePort: 3100,
   },

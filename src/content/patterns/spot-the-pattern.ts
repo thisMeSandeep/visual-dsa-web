@@ -1,0 +1,577 @@
+import type { PracticeSet } from '../schema';
+
+/**
+ * Spot the pattern (docs/patterns.md PT-10): a mixed set of short problems, each with four
+ * approaches. The explanation names the clue in the wording, and "See in lesson" opens the
+ * right topic: a pattern's Spot it chapter, or the algorithm chapter that teaches the idea.
+ * Topics alternate so no two problems in a row share an answer. Each new pattern topic adds its
+ * own problems here.
+ */
+export const spotThePattern = {
+  id: 'spot-the-pattern',
+  title: 'Spot the pattern',
+  summary: 'Short interview problems, each with four approaches. Pick the one that fits.',
+  questions: [
+    {
+      id: 'sorted-pair',
+      kind: 'multiple-choice',
+      prompt: 'Find two numbers in a sorted array that add up to a target, using no extra memory.',
+      options: [
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+        { id: 'hash-map', text: 'A hash map of the numbers seen' },
+        { id: 'window', text: 'A sliding window' },
+        { id: 'prefix', text: 'Prefix sums' },
+      ],
+      answer: 'two-pointers',
+      explanation:
+        '“Sorted” and “a pair” are the clues. Too small? Move the left pointer up. Too big? Move the right one down. O(n) time, O(1) space. A hash map works too, but needs O(n) space.',
+      topicId: 'two-pointers',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'longest-no-repeat',
+      kind: 'multiple-choice',
+      prompt: 'Find the length of the longest stretch of a string with no letter repeated.',
+      options: [
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+        { id: 'window', text: 'A sliding window' },
+        { id: 'mono-stack', text: 'A monotonic stack' },
+        { id: 'dp', text: 'Dynamic programming' },
+      ],
+      answer: 'window',
+      explanation:
+        '“Longest stretch” with a rule it must keep is a variable window: grow the right edge, and shrink the left while a letter repeats. O(n), against O(n²) for every stretch.',
+      topicId: 'sliding-window',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'unsorted-pair',
+      kind: 'multiple-choice',
+      prompt: 'Find two numbers in an unsorted array that add up to a target.',
+      options: [
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+        { id: 'binary-search', text: 'Binary search for each number' },
+        { id: 'hash-map', text: 'A hash map of the numbers seen' },
+        { id: 'window', text: 'A sliding window' },
+      ],
+      answer: 'hash-map',
+      explanation:
+        '“Unsorted” and “have I already seen the number that completes this pair?” point to a hash map: O(n). Two pointers would need the array sorted first, which costs O(n log n).',
+      topicId: 'hash-map-lookups',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'fewest-moves',
+      kind: 'multiple-choice',
+      prompt:
+        'On a board of open and blocked squares, find the fewest moves from the start to the exit, one square at a time.',
+      options: [
+        { id: 'dfs', text: 'Depth-first search' },
+        { id: 'dp', text: 'Dynamic programming' },
+        { id: 'dijkstra', text: 'Dijkstra’s shortest path' },
+        { id: 'bfs', text: 'Breadth-first search' },
+      ],
+      answer: 'bfs',
+      explanation:
+        '“Fewest moves”, where every move costs the same, is breadth-first search. It reaches squares in order of distance, so the first path to the exit is a shortest one. O(V + E). Dijkstra’s works, but adds a heap for nothing.',
+      topicId: 'breadth-first-search',
+      chapterId: 'shortest-path',
+    },
+    {
+      id: 'next-taller',
+      kind: 'multiple-choice',
+      prompt: 'For each bar in a row of heights, find the first taller bar to its right.',
+      options: [
+        { id: 'mono-stack', text: 'A monotonic stack' },
+        { id: 'window', text: 'A sliding window' },
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+        { id: 'top-k', text: 'A heap of size k' },
+      ],
+      answer: 'mono-stack',
+      explanation:
+        '“For each item, the next taller one” is the clue. Bars wait on a stack until a taller one pops them, so each is pushed and popped once: O(n), against O(n²) for a scan from each bar.',
+      topicId: 'monotonic-stack',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'list-loops',
+      kind: 'multiple-choice',
+      prompt: 'Tell whether a linked list loops back on itself, using O(1) extra memory.',
+      options: [
+        { id: 'set', text: 'A hash set of the nodes seen' },
+        { id: 'reverse', text: 'Reverse the list in place' },
+        { id: 'fast-slow', text: 'Fast and slow pointers' },
+        { id: 'bfs', text: 'Breadth-first search' },
+      ],
+      answer: 'fast-slow',
+      explanation:
+        '“Loops back” in a list, with “O(1) memory”, is the clue. A pointer moving two steps at a time catches one moving one step only if the list has a cycle. A set of seen nodes works too, but costs O(n) space.',
+      topicId: 'fast-slow-pointers',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'highest-ten',
+      kind: 'multiple-choice',
+      prompt: 'From a million scores, keep the 10 highest.',
+      options: [
+        { id: 'sort', text: 'Sort every score' },
+        { id: 'top-k', text: 'A min-heap of size 10' },
+        { id: 'mono-stack', text: 'A monotonic stack' },
+        { id: 'prefix', text: 'Prefix sums' },
+      ],
+      answer: 'top-k',
+      explanation:
+        '“The k highest”, with k far smaller than n, is a min-heap of size k. Its root is the weakest of the best so far: the one each new score must beat. O(n log k), against O(n log n) to sort them all.',
+      topicId: 'top-k-elements',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'course-order',
+      kind: 'multiple-choice',
+      prompt:
+        'Each course lists the courses that must be taken before it. Find an order to take them all, or say there isn’t one.',
+      options: [
+        { id: 'dijkstra', text: 'Dijkstra’s shortest path' },
+        { id: 'dp', text: 'Dynamic programming' },
+        { id: 'bfs', text: 'Breadth-first search from the first course' },
+        { id: 'topo', text: 'Topological sort' },
+      ],
+      answer: 'topo',
+      explanation:
+        '“Must come before” between tasks makes a dependency graph, and an order that respects every edge is a topological sort. If some courses never become free, there’s a cycle and no order. O(V + E).',
+      topicId: 'topological-sort',
+      chapterId: 'dependencies',
+    },
+    {
+      id: 'range-totals',
+      kind: 'multiple-choice',
+      prompt:
+        'Answer thousands of questions like “what is the total from index i to index j?” on one array that never changes.',
+      options: [
+        { id: 'window', text: 'A sliding window' },
+        { id: 'prefix', text: 'Prefix sums' },
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+        { id: 'hash-map', text: 'A hash map' },
+      ],
+      answer: 'prefix',
+      explanation:
+        '“The sum of a range”, asked many times, is the clue. Build running totals once in O(n), and each range is one subtraction: O(1) per question, against O(n) to add each range up.',
+      topicId: 'prefix-sums',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'rotated-search',
+      kind: 'multiple-choice',
+      prompt:
+        'A sorted array was rotated, so it starts part-way through: 4 5 6 7 1 2 3. Find a value in O(log n).',
+      options: [
+        { id: 'sort', text: 'Sort it again, then binary search' },
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+        { id: 'hash-map', text: 'A hash map of the values' },
+        { id: 'mod-bs', text: 'A modified binary search' },
+      ],
+      answer: 'mod-bs',
+      explanation:
+        '“Sorted, but rotated” and “O(log n)” are the clues. One half around mid is always in order, so check whether the target lies inside it, and throw the other half away. Sorting again costs O(n log n).',
+      topicId: 'modified-binary-search',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'reverse-middle',
+      kind: 'multiple-choice',
+      prompt:
+        'Reverse the nodes of a linked list from position 2 to position 5, in one pass, without copying the list.',
+      options: [
+        { id: 'copy', text: 'Copy it to an array, reverse, rebuild' },
+        { id: 'reverse', text: 'In-place list reversal' },
+        { id: 'fast-slow', text: 'Fast and slow pointers' },
+        { id: 'stack', text: 'Push the nodes onto a stack' },
+      ],
+      answer: 'reverse',
+      explanation:
+        '“Reverse part of a linked list” without extra memory is in-place reversal: three pointers (previous, current, next) re-aim each link as they pass. O(n) time, O(1) space.',
+      topicId: 'list-reversal',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'stair-ways',
+      kind: 'multiple-choice',
+      prompt: 'Count the ways to climb a staircase of n steps, taking 1 or 2 steps at a time.',
+      options: [
+        { id: 'greedy', text: 'Take 2 steps whenever you can' },
+        { id: 'window', text: 'A sliding window' },
+        { id: 'dp', text: 'Dynamic programming' },
+        { id: 'bfs', text: 'Breadth-first search' },
+      ],
+      answer: 'dp',
+      explanation:
+        '“Count the ways”, where each answer is built from smaller ones (ways to n = ways to n − 1 + ways to n − 2), is dynamic programming. Plain recursion solves the same steps again and again in exponential time; a table takes O(n).',
+      topicId: 'dynamic-programming',
+      chapterId: 'stairs',
+    },
+    {
+      id: 'best-five-days',
+      kind: 'multiple-choice',
+      prompt: 'Find the highest average of any 5 days in a row of daily temperatures.',
+      options: [
+        { id: 'mono-stack', text: 'A monotonic stack' },
+        { id: 'top-k', text: 'A heap of the 5 warmest days' },
+        { id: 'window', text: 'A sliding window' },
+        { id: 'binary-search', text: 'Binary search' },
+      ],
+      answer: 'window',
+      explanation:
+        'A fixed number of days “in a row” is a fixed-size window: add the day that enters, take away the one that leaves. O(n), against O(n·k) to add up every window.',
+      topicId: 'sliding-window',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'quickest-route',
+      kind: 'multiple-choice',
+      prompt:
+        'Roads between towns each take a different time to drive. Find the quickest route from one town to every other.',
+      options: [
+        { id: 'dijkstra', text: 'Dijkstra’s shortest path' },
+        { id: 'bfs', text: 'Breadth-first search' },
+        { id: 'dfs', text: 'Depth-first search' },
+        { id: 'topo', text: 'Topological sort' },
+      ],
+      answer: 'dijkstra',
+      explanation:
+        '“Quickest”, over roads with different, non-negative times, is Dijkstra’s: settle the closest town first. Breadth-first search finds the fewest roads, which isn’t the quickest when times differ. O((V + E) log V).',
+      topicId: 'dijkstra',
+      chapterId: 'weighted',
+    },
+    {
+      id: 'same-letters',
+      kind: 'multiple-choice',
+      prompt: 'Check whether two words use exactly the same letters, the same number of times.',
+      options: [
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+        { id: 'window', text: 'A sliding window' },
+        { id: 'prefix', text: 'Prefix sums' },
+        { id: 'hash-map', text: 'A hash map of letter counts' },
+      ],
+      answer: 'hash-map',
+      explanation:
+        '“The same number of times” is counting. Count one word’s letters in a map, take away the other’s, and every count should end at 0. O(n).',
+      topicId: 'hash-map-lookups',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'count-islands',
+      kind: 'multiple-choice',
+      prompt:
+        'A grid of land and water squares: count the islands, where an island is land squares joined side by side.',
+      options: [
+        { id: 'dijkstra', text: 'Dijkstra’s shortest path' },
+        { id: 'dfs', text: 'Depth-first search from each new square' },
+        { id: 'topo', text: 'Topological sort' },
+        { id: 'prefix', text: 'Prefix sums over the grid' },
+      ],
+      answer: 'dfs',
+      explanation:
+        '“Count the separate groups” is connected components. Start a depth-first search from each land square not yet visited and mark everything it reaches: each search is one island. O(V + E).',
+      topicId: 'depth-first-search',
+      chapterId: 'components',
+    },
+    {
+      id: 'ship-capacity',
+      kind: 'multiple-choice',
+      prompt:
+        'Packages must ship in order within d days. Find the smallest truck that can carry them in time.',
+      options: [
+        { id: 'top-k', text: 'A heap of the heaviest packages' },
+        { id: 'dp', text: 'Dynamic programming' },
+        { id: 'mod-bs', text: 'Binary search on the answer' },
+        { id: 'count-up', text: 'Try every size from 1 upward' },
+      ],
+      answer: 'mod-bs',
+      explanation:
+        '“The smallest value that works”, where every bigger value works too, is binary search on the answer. Test the middle size and keep the half that holds the boundary. O(n log range), against O(n · range) to try every size.',
+      topicId: 'modified-binary-search',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'list-middle',
+      kind: 'multiple-choice',
+      prompt: 'Find the middle node of a linked list in one pass.',
+      options: [
+        { id: 'fast-slow', text: 'Fast and slow pointers' },
+        { id: 'reverse', text: 'In-place list reversal' },
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+        { id: 'binary-search', text: 'Binary search' },
+      ],
+      answer: 'fast-slow',
+      explanation:
+        '“The middle” of a list in one pass: move one pointer two steps for every step of the other, and when the fast one reaches the end, the slow one is halfway. A list can’t be walked from its far end. O(n) time, O(1) space.',
+      topicId: 'fast-slow-pointers',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'common-words',
+      kind: 'multiple-choice',
+      prompt: 'Find the 3 words that appear most often in a long text.',
+      options: [
+        { id: 'window', text: 'A sliding window' },
+        { id: 'top-k', text: 'Count with a map, then a heap of size 3' },
+        { id: 'mono-stack', text: 'A monotonic stack' },
+        { id: 'prefix', text: 'Prefix sums' },
+      ],
+      answer: 'top-k',
+      explanation:
+        '“The k most frequent” is two patterns in turn: count each word in a hash map, then keep the k biggest counts in a min-heap. O(n log k).',
+      topicId: 'top-k-elements',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'drop-repeats',
+      kind: 'multiple-choice',
+      prompt:
+        'Remove the repeated values from a sorted array in place, and say how many different values are left.',
+      options: [
+        { id: 'set', text: 'A hash set of the values seen' },
+        { id: 'binary-search', text: 'Binary search for each value' },
+        { id: 'window', text: 'A sliding window' },
+        { id: 'two-pointers', text: 'Two pointers: one reads, one writes' },
+      ],
+      answer: 'two-pointers',
+      explanation:
+        '“In place” on a “sorted” array is the clue: repeats sit side by side. One pointer reads every value; the other marks where the next new one goes. O(n) time, O(1) space.',
+      topicId: 'two-pointers',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'first-position',
+      kind: 'multiple-choice',
+      prompt: 'In a sorted array with repeats, find the first position of a value.',
+      options: [
+        { id: 'binary-search', text: 'Binary search' },
+        { id: 'scan', text: 'Scan from the start' },
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+        { id: 'hash-map', text: 'A hash map of positions' },
+      ],
+      answer: 'binary-search',
+      explanation:
+        '“Sorted” and “find a position” point to binary search. When mid matches, don’t stop: keep searching the left half for an earlier one. O(log n), against O(n) for a scan.',
+      topicId: 'binary-search',
+      chapterId: 'variants',
+    },
+    {
+      id: 'largest-rectangle',
+      kind: 'multiple-choice',
+      prompt: 'Find the largest rectangle that fits under a bar chart.',
+      options: [
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+        { id: 'window', text: 'A sliding window' },
+        { id: 'mono-stack', text: 'A monotonic stack' },
+        { id: 'dp', text: 'Dynamic programming' },
+      ],
+      answer: 'mono-stack',
+      explanation:
+        'Each bar’s rectangle stretches until a shorter bar on either side: “the next smaller one”. A stack kept in rising order finds it for every bar in one pass. O(n), against O(n²) for spreading out from each bar.',
+      topicId: 'monotonic-stack',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'sum-to-k',
+      kind: 'multiple-choice',
+      prompt: 'Count the subarrays whose numbers add up to k. Some numbers are negative.',
+      options: [
+        { id: 'prefix', text: 'Prefix sums with a hash map' },
+        { id: 'window', text: 'A sliding window' },
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+        { id: 'top-k', text: 'A heap of size k' },
+      ],
+      answer: 'prefix',
+      explanation:
+        '“Subarrays that sum to k” with “negative” numbers rules out a window, which needs sums that only grow. Keep a running total and a map of totals seen: each earlier total of (total − k) starts one such subarray. O(n).',
+      topicId: 'prefix-sums',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'palindrome-list',
+      kind: 'multiple-choice',
+      prompt:
+        'Tell whether a linked list reads the same forwards and backwards, using O(1) extra memory.',
+      options: [
+        { id: 'copy', text: 'Copy it to an array and compare' },
+        { id: 'hash-map', text: 'A hash map of value counts' },
+        { id: 'bfs', text: 'Breadth-first search' },
+        { id: 'reverse', text: 'Find the middle, reverse the second half' },
+      ],
+      answer: 'reverse',
+      explanation:
+        '“Reads the same both ways” on a list, in “O(1) memory”: find the middle with fast and slow pointers, reverse the second half in place, then compare the halves node by node. O(n). Copying works, but costs O(n) space.',
+      topicId: 'list-reversal',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'tree-levels',
+      kind: 'multiple-choice',
+      prompt: 'List a tree’s values level by level: the root, then its children, then theirs.',
+      options: [
+        { id: 'dfs', text: 'Depth-first search' },
+        { id: 'bfs', text: 'Breadth-first search' },
+        { id: 'topo', text: 'Topological sort' },
+        { id: 'top-k', text: 'A heap' },
+      ],
+      answer: 'bfs',
+      explanation:
+        '“Level by level” is breadth-first search: its queue hands out nodes in order of depth. Depth-first search would finish one branch before starting the next. O(n).',
+      topicId: 'breadth-first-search',
+      chapterId: 'levels',
+    },
+    {
+      id: 'circular-steps',
+      kind: 'multiple-choice',
+      prompt:
+        'A build has steps that wait on other steps. Decide whether the build can ever finish, or some steps wait on each other in a circle.',
+      options: [
+        { id: 'dijkstra', text: 'Dijkstra’s shortest path' },
+        { id: 'top-k', text: 'A heap of the slowest steps' },
+        { id: 'topo', text: 'Topological sort' },
+        { id: 'window', text: 'A sliding window' },
+      ],
+      answer: 'topo',
+      explanation:
+        '“Waits on” between steps makes a directed graph, and “can it finish?” asks whether that graph has a cycle. A topological sort takes steps with nothing left to wait for; if some are never freed, they wait in a circle. O(V + E).',
+      topicId: 'topological-sort',
+      chapterId: 'cycle',
+    },
+    {
+      id: 'find-peak',
+      kind: 'multiple-choice',
+      prompt:
+        'Find any value bigger than both its neighbours, in fewer steps than checking every value.',
+      options: [
+        { id: 'mono-stack', text: 'A monotonic stack' },
+        { id: 'window', text: 'A sliding window of three' },
+        { id: 'top-k', text: 'A heap of size 1' },
+        { id: 'mod-bs', text: 'A modified binary search' },
+      ],
+      answer: 'mod-bs',
+      explanation:
+        '“Fewer steps than checking every value” on an unsorted array can still be binary search. If mid’s right neighbour is bigger, a peak lies to the right; if not, one lies at mid or to its left. O(log n).',
+      topicId: 'modified-binary-search',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'fill-the-bag',
+      kind: 'multiple-choice',
+      prompt:
+        'Items each have a weight and a value. Choose items to get the most value into a bag that holds at most W.',
+      options: [
+        { id: 'greedy', text: 'Take the best value for its weight first' },
+        { id: 'dp', text: 'Dynamic programming' },
+        { id: 'top-k', text: 'A heap of the most valuable items' },
+        { id: 'window', text: 'A sliding window' },
+      ],
+      answer: 'dp',
+      explanation:
+        '“The best total”, built from a yes or no for each item, under a limit, is 0/1 knapsack: a table of the best value for each item and capacity. Taking the best value for its weight first can miss the answer. O(n · W).',
+      topicId: 'dynamic-programming',
+      chapterId: 'knapsack',
+    },
+    {
+      id: 'merge-lists',
+      kind: 'multiple-choice',
+      prompt: 'Merge k sorted lists into one sorted list.',
+      options: [
+        { id: 'top-k', text: 'A min-heap of each list’s front item' },
+        { id: 'sort', text: 'Join them, then sort' },
+        { id: 'two-pointers', text: 'Two pointers' },
+        { id: 'prefix', text: 'Prefix sums' },
+      ],
+      answer: 'top-k',
+      explanation:
+        '“Merge k sorted” is the clue. Keep each list’s front item in a min-heap, take the root, then push the next item from its list. O(n log k), against O(n log n) to join and sort. Two pointers only merge two lists.',
+      topicId: 'top-k-elements',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'signal-spread',
+      kind: 'multiple-choice',
+      prompt:
+        'A signal starts at one computer and travels along cables that each take a different time. How long until every computer has it?',
+      options: [
+        { id: 'bfs', text: 'Breadth-first search' },
+        { id: 'topo', text: 'Topological sort' },
+        { id: 'dijkstra', text: 'Dijkstra’s, then the largest time' },
+        { id: 'dfs', text: 'Depth-first search' },
+      ],
+      answer: 'dijkstra',
+      explanation:
+        'Cables with “different times” need Dijkstra’s for the quickest time to each computer, and “until every computer has it” is the largest of those times. Breadth-first search counts cables, not time. O((V + E) log V).',
+      topicId: 'dijkstra',
+      chapterId: 'weighted',
+    },
+    {
+      id: 'shortest-run',
+      kind: 'multiple-choice',
+      prompt:
+        'All the numbers are positive. Find the shortest run of neighbours whose sum is at least a target.',
+      options: [
+        { id: 'binary-search', text: 'Binary search' },
+        { id: 'mono-stack', text: 'A monotonic stack' },
+        { id: 'top-k', text: 'A heap of the biggest numbers' },
+        { id: 'window', text: 'A sliding window' },
+      ],
+      answer: 'window',
+      explanation:
+        '“Shortest run” with “at least”, and only positive numbers, is a variable window: grow it until the sum reaches the target, then shrink it from the left while it still does. O(n).',
+      topicId: 'sliding-window',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'insert-position',
+      kind: 'multiple-choice',
+      prompt: 'Find where a new value should go in a sorted array so the array stays sorted.',
+      options: [
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+        { id: 'binary-search', text: 'Binary search' },
+        { id: 'hash-map', text: 'A hash map of the values' },
+        { id: 'window', text: 'A sliding window' },
+      ],
+      answer: 'binary-search',
+      explanation:
+        '“Sorted” and “where would it go?” point to binary search. When the value isn’t there, low ends on the first item bigger than it: that’s the place. O(log n).',
+      topicId: 'binary-search',
+      chapterId: 'not-found',
+    },
+    {
+      id: 'friend-chain',
+      kind: 'multiple-choice',
+      prompt:
+        'In a network of friendships, decide whether two people are linked through any chain of friends.',
+      options: [
+        { id: 'dfs', text: 'Depth-first search from one of them' },
+        { id: 'dijkstra', text: 'Dijkstra’s shortest path' },
+        { id: 'topo', text: 'Topological sort' },
+        { id: 'binary-search', text: 'Binary search' },
+      ],
+      answer: 'dfs',
+      explanation:
+        '“Linked through any chain” only asks whether a path exists, not how short it is. A depth-first search from one person either reaches the other or runs out of people. O(V + E).',
+      topicId: 'depth-first-search',
+      chapterId: 'components',
+    },
+    {
+      id: 'shared-letters',
+      kind: 'multiple-choice',
+      prompt:
+        'Find the longest set of letters that appears in both of two words in the same order, though not necessarily side by side.',
+      options: [
+        { id: 'window', text: 'A sliding window' },
+        { id: 'two-pointers', text: 'Two pointers' },
+        { id: 'hash-map', text: 'A hash map of letter counts' },
+        { id: 'dp', text: 'Dynamic programming' },
+      ],
+      answer: 'dp',
+      explanation:
+        '“Longest”, across two words, “in order but not side by side” is the longest common subsequence: a table where each cell builds on the cells beside it. O(n · m). A window only finds letters side by side.',
+      topicId: 'dynamic-programming',
+      chapterId: 'lcs',
+    },
+  ],
+} satisfies PracticeSet;

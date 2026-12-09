@@ -8,10 +8,18 @@ const quiz = (topicId: string, score?: { best: number; total: number }) => ({
 });
 
 describe('nextUp', () => {
-  it('suggests revising missed questions first, naming each topic once', () => {
+  it('suggests revising missed questions first, naming each quiz once', () => {
     expect(
-      nextUp([{ topicId: 'stack' }, { topicId: 'queue' }, { topicId: 'stack' }], [quiz('stack')]),
-    ).toEqual({ kind: 'revise', count: 3, topicIds: ['stack', 'queue'] });
+      nextUp(
+        [
+          { quizId: 'stack' },
+          { quizId: 'spot-the-pattern' },
+          { quizId: 'queue' },
+          { quizId: 'stack' },
+        ],
+        [quiz('stack')],
+      ),
+    ).toEqual({ kind: 'revise', count: 4, quizIds: ['stack', 'spot-the-pattern', 'queue'] });
   });
 
   it('then the first quiz not tried, in Home order', () => {

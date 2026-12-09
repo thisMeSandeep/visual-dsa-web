@@ -15,7 +15,7 @@ import { QuizRunner, type QuizItem } from './quiz-runner';
 export function TopicQuizScreen({ topic }: { topic: TopicMeta }) {
   const quiz = isTopicId(topic.id) ? TOPIC_QUIZZES[topic.id] : undefined;
   const [items] = useState<QuizItem[]>(
-    () => quiz?.questions.map((question) => ({ topicId: topic.id, question })) ?? [],
+    () => quiz?.questions.map((question) => ({ quizId: topic.id, question })) ?? [],
   );
   const { recordAnswer, recordQuizScore } = useProgress.getState();
   return (
@@ -23,7 +23,7 @@ export function TopicQuizScreen({ topic }: { topic: TopicMeta }) {
       title={topic.title}
       items={items}
       closeHref={`/topic/${topic.id}`}
-      onAnswer={(item, correct) => recordAnswer(item.topicId, item.question.id, correct)}
+      onAnswer={(item, correct) => recordAnswer(item.quizId, item.question.id, correct)}
       onFinish={(correct, total) => recordQuizScore(topic.id, correct, total)}
     />
   );

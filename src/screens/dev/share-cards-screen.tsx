@@ -2,11 +2,20 @@ import { Icon } from '@/components/icon';
 import { SiteMark } from '@/components/site-nav';
 import { TopicArt } from '@/components/topic-art';
 import { CATEGORY_TEXT_CLASS } from '@/components/topic-glyph';
+import { RichText } from '@/components/rich-text';
 import { config } from '@/config';
-import { TOPICS } from '@/content/registry';
-import { CATEGORY_LABELS, type TopicMeta } from '@/content/schema';
+import { cheatSheet } from '@/content/patterns/cheat-sheet';
+import { PRACTICE_SETS } from '@/content/practice-sets';
+import { answerOf, choicesOf } from '@/content/quiz';
+import { getTopicMeta, PATTERN_TOPICS, TOPICS } from '@/content/registry';
+import {
+  CATEGORY_BLURBS,
+  CATEGORY_LABELS,
+  type PracticeSet,
+  type TopicMeta,
+} from '@/content/schema';
 
-const { siteId } = config.site.shareImage;
+const { siteId, patternsId } = config.site.shareImage;
 
 /** A bubble sort in progress, as on Home's preview: 3 and 6 being compared, 8 settled at the end. */
 const TILES = [
@@ -26,6 +35,8 @@ const TILE_TONES = {
 
 /** How many of a topic's "How it scales" rows fit under its drawing. */
 const SCALE_ROWS = 2;
+/** How many cheat sheet rows fit on the /patterns card. */
+const SHEET_ROWS = 4;
 
 /** The mark and the serif wordmark, as in the top bar. */
 function Wordmark() {
@@ -121,6 +132,101 @@ function TopicCard({ topic }: { topic: TopicMeta }) {
   );
 }
 
+/** The patterns' label, as on a pattern topic's card. */
+function PatternsLabel() {
+  return (
+    <p
+      className={`flex items-center gap-1.5 text-label font-medium ${CATEGORY_TEXT_CLASS.patterns}`}
+    >
+      <Icon name="cat-patterns" size="xs" weight="duotone" />
+      {CATEGORY_LABELS.patterns}
+    </p>
+  );
+}
+
+/** /patterns' card: the page's title and blurb, and the first rows of its cheat sheet. */
+function PatternsCard() {
+  const rows = cheatSheet[0]!.rows.slice(0, SHEET_ROWS);
+  return (
+    <article
+      data-share-id={patternsId}
+      className="grid h-share-card-h w-share-card-w grid-cols-2 items-center gap-2 bg-hero-paper p-7 text-ink"
+    >
+      <div className="flex h-full flex-col justify-between pr-4">
+        <Wordmark />
+        <div className="flex flex-col gap-2.5">
+          <PatternsLabel />
+          <h1 className="font-serif text-title text-balance">
+            The clues that point to each pattern
+          </h1>
+          <p className="line-clamp-3 text-body-sm text-pretty text-ink-2">
+            {CATEGORY_BLURBS.patterns}
+          </p>
+        </div>
+        <p className="text-label text-muted">
+          {PATTERN_TOPICS.length} patterns, a quiz and a cheat sheet
+        </p>
+      </div>
+      <figure className="flex flex-col rounded-sheet border-hairline border-line bg-surface-raised p-2.5">
+        <dl className="flex flex-col divide-y divide-line px-2">
+          {rows.map((row) => (
+            <div key={row.clue} className="flex flex-col gap-0.5 py-2">
+              <dt className="text-label text-ink-2">
+                <RichText text={row.clue} />
+              </dt>
+              <dd className="flex items-baseline justify-between gap-3 text-label">
+                <span className="font-medium text-ink">{getTopicMeta(row.topicId)?.title}</span>
+                <span className="font-mono text-index text-muted">{row.cost}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </figure>
+    </article>
+  );
+}
+
+/** A practice set's card: its title and summary, and its first question, answered. */
+function PracticeSetCard({ set }: { set: PracticeSet }) {
+  const [question] = set.questions;
+  const answer = question ? answerOf(question) : undefined;
+  return (
+    <article
+      data-share-id={set.id}
+      className="grid h-share-card-h w-share-card-w grid-cols-2 items-center gap-2 bg-hero-paper p-7 text-ink"
+    >
+      <div className="flex h-full flex-col justify-between pr-4">
+        <Wordmark />
+        <div className="flex flex-col gap-2.5">
+          <PatternsLabel />
+          <h1 className="font-serif text-title text-balance">{set.title}</h1>
+          <p className="line-clamp-3 text-body-sm text-pretty text-ink-2">{set.summary}</p>
+        </div>
+        <p className="text-label text-muted">Free, {set.questions.length} questions</p>
+      </div>
+      {question ? (
+        <figure className="flex flex-col gap-2.5 rounded-sheet border-hairline border-line bg-surface-raised p-4">
+          <p className="text-body-sm font-medium text-pretty text-ink">{question.prompt}</p>
+          <ul className="flex flex-col gap-1.5">
+            {choicesOf(question).map((choice) => (
+              <li
+                key={choice.id}
+                className={`rounded-md border-hairline px-2.5 py-1.5 text-label ${
+                  choice.id === answer
+                    ? 'border-success bg-success-soft font-medium text-success-ink'
+                    : 'border-line text-ink-2'
+                }`}
+              >
+                {choice.text}
+              </li>
+            ))}
+          </ul>
+        </figure>
+      ) : null}
+    </article>
+  );
+}
+
 /**
  * Dev page: every share image, laid out at half size. `bun run share-images` captures each
  * card at 2× into public/og/ (config.site.shareImage), in the light theme.
@@ -129,6 +235,10 @@ export function ShareCardsScreen() {
   return (
     <main className="flex flex-col items-start gap-6 p-6">
       <SiteCard />
+      <PatternsCard />
+      {Object.values(PRACTICE_SETS).map((set) => (
+        <PracticeSetCard key={set.id} set={set} />
+      ))}
       {TOPICS.map((topic) => (
         <TopicCard key={topic.id} topic={topic} />
       ))}

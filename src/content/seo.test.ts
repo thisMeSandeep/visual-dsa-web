@@ -2,12 +2,15 @@ import { describe, expect, it } from 'vitest';
 
 import { config } from '@/config';
 
+import { PRACTICE_SETS } from './practice-sets';
 import { TOPICS } from './registry';
 import {
   homeMetadata,
   jsonLdText,
   lessonMetadata,
   pageMetadata,
+  patternsMetadata,
+  practiceSetMetadata,
   sitemapPaths,
   topicJsonLd,
   topicMetadata,
@@ -46,6 +49,19 @@ describe('page metadata', () => {
     ]);
   });
 
+  it('gives each practice set its own page and share image, and /patterns its own image', () => {
+    const set = PRACTICE_SETS['spot-the-pattern'];
+    const meta = practiceSetMetadata(set);
+    expect(meta.alternates?.canonical).toBe('/practice/spot-the-pattern');
+    expect(meta.description!.length).toBeLessThanOrEqual(DESCRIPTION_MAX);
+    expect(meta.openGraph?.images).toEqual([
+      expect.objectContaining({ url: '/og/spot-the-pattern.png' }),
+    ]);
+    expect(patternsMetadata.openGraph?.images).toEqual([
+      expect.objectContaining({ url: `/og/${config.site.shareImage.patternsId}.png` }),
+    ]);
+  });
+
   it('asks search engines to skip pages with nothing to find', () => {
     const hidden = pageMetadata({
       title: 'Settings',
@@ -59,13 +75,14 @@ describe('page metadata', () => {
 });
 
 describe('sitemap and structured data', () => {
-  it('lists Home, Practice and every topic page, and no dev pages', () => {
+  it('lists Home, Practice, the practice sets and every topic page, and no dev pages', () => {
     const paths = sitemapPaths();
     expect(paths).toEqual(
       expect.arrayContaining([
         '/',
         '/patterns',
         '/practice',
+        '/practice/spot-the-pattern',
         ...TOPICS.map((topic) => `/topic/${topic.id}`),
       ]),
     );

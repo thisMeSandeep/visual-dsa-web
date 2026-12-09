@@ -21,8 +21,11 @@ describe('progress store', () => {
     completeChapter('stack', 'push-pop-peek');
     await vi.waitFor(() => expect(persist).toHaveBeenCalledOnce());
     clearProgress();
-    const { topics, revise, lastTopicId } = useProgress.getState();
-    expect({ topics, revise, lastTopicId }).toEqual({ ...EMPTY_PROGRESS, lastTopicId: undefined });
+    const { topics, revise, sets, lastTopicId } = useProgress.getState();
+    expect({ topics, revise, sets, lastTopicId }).toEqual({
+      ...EMPTY_PROGRESS,
+      lastTopicId: undefined,
+    });
     expect(typeof useProgress.getState().completeChapter).toBe('function');
     vi.unstubAllGlobals();
   });
@@ -54,13 +57,44 @@ describe('progress store', () => {
         queue: { completedChapters: ['fifo'] },
       },
       revise: [],
+      sets: {},
     });
     expect(parseProgress({ topics: 'all' })).toEqual(EMPTY_PROGRESS);
+  });
+
+  it('loads a version 1 save, whose revise items name a topic rather than a quiz', async () => {
+    const topics = { stack: { completedChapters: ['lifo'], quiz: { last: 6, best: 7, total: 9 } } };
+    localStorage.setItem(
+      config.storage.keys.progress,
+      JSON.stringify({
+        state: {
+          topics,
+          lastTopicId: 'stack',
+          revise: [
+            { topicId: 'stack', questionId: 'pop-returns' },
+            { topicId: 'queue', questionId: 'fifo-order' },
+          ],
+        },
+        version: 1,
+      }),
+    );
+    vi.resetModules();
+    const fresh = await import('./progress');
+    const { revise, sets, lastTopicId } = fresh.useProgress.getState();
+    expect(fresh.useProgress.getState().topics).toEqual(topics);
+    expect({ revise, sets, lastTopicId }).toEqual({
+      revise: [
+        { quizId: 'stack', questionId: 'pop-returns' },
+        { quizId: 'queue', questionId: 'fifo-order' },
+      ],
+      sets: {},
+      lastTopicId: 'stack',
+    });
   });
 });
 
 describe('progress actions', () => {
-  beforeEach(() => useProgress.setState({ topics: {}, lastTopicId: undefined, revise: [] }));
+  beforeEach(() => useProgress.setState({ ...EMPTY_PROGRESS, lastTopicId: undefined }));
 
   it('saves the position and remembers the topic to continue', async () => {
     useProgress.getState().savePosition('stack', { chapterId: 'lifo', offset: 3 });
@@ -73,6 +107,7 @@ describe('progress actions', () => {
       lastTopicId: 'stack',
       topics: { stack: { completedChapters: [], last: { chapterId: 'lifo', offset: 3 } } },
       revise: [],
+      sets: {},
     });
   });
 
@@ -102,12 +137,16 @@ describe('progress actions', () => {
     recordAnswer('stack', 'pop-returns', false);
     recordAnswer('stack', 'pop-returns', false);
     recordAnswer('stack', 'push-cost', true);
+    recordAnswer('spot-the-pattern', 'pop-returns', false);
     expect(useProgress.getState().revise).toEqual([
-      { topicId: 'stack', questionId: 'pop-returns' },
+      { quizId: 'stack', questionId: 'pop-returns' },
+      { quizId: 'spot-the-pattern', questionId: 'pop-returns' },
     ]);
 
     recordAnswer('stack', 'pop-returns', true);
-    expect(useProgress.getState().revise).toEqual([]);
+    expect(useProgress.getState().revise).toEqual([
+      { quizId: 'spot-the-pattern', questionId: 'pop-returns' },
+    ]);
   });
 
   it('saves a quiz score, keeping the best', () => {
@@ -115,5 +154,16 @@ describe('progress actions', () => {
     recordQuizScore('stack', 7, 10);
     recordQuizScore('stack', 5, 10);
     expect(useProgress.getState().topics.stack?.quiz).toEqual({ last: 5, best: 7, total: 10 });
+  });
+
+  it('saves a practice set’s score apart from the topics, keeping the best', () => {
+    const { recordSetScore } = useProgress.getState();
+    recordSetScore('spot-the-pattern', 20, 32);
+    recordSetScore('spot-the-pattern', 25, 32);
+    recordSetScore('spot-the-pattern', 22, 32);
+    expect(useProgress.getState().sets).toEqual({
+      'spot-the-pattern': { last: 22, best: 25, total: 32 },
+    });
+    expect(useProgress.getState().topics).toEqual({});
   });
 });

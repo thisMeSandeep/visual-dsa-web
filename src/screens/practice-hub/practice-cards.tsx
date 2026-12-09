@@ -5,6 +5,7 @@ import { Icon } from '@/components/icon';
 import { QuizCard } from '@/components/quiz-card';
 import { TopicArt } from '@/components/topic-art';
 import { config } from '@/config';
+import { quizTitle } from '@/content/practice-sets';
 import { getTopicMeta } from '@/content/registry';
 import type { TopicMeta } from '@/content/schema';
 import { useMounted } from '@/hooks/use-mounted';
@@ -115,15 +116,19 @@ function describe(next: NextUp): {
     });
   switch (next.kind) {
     case 'revise': {
-      const named = metas(next.topicIds);
+      // Topics and practice sets, by name; only the topics have drawings.
+      const named = next.quizIds.flatMap((id) => {
+        const title = quizTitle(id);
+        return title ? [{ id, title }] : [];
+      });
       const shown = named.slice(0, config.practice.revisePreviewCount);
       const more = named.length - shown.length;
-      const names = shown.map((meta) => meta.title).join(', ');
+      const names = shown.map((quiz) => quiz.title).join(', ');
       return {
         title: `Revise ${plural(next.count, 'missed question', 'missed questions')}`,
         detail: `From ${names}${more > 0 ? ` and ${more} more` : ''}.`,
         action: { label: 'Start revising', href: '/revise' },
-        glyphs: shown,
+        glyphs: metas(shown.map((quiz) => quiz.id)),
       };
     }
     case 'try': {

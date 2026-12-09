@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 import { BackLink } from '@/components/back-link';
 import { Button } from '@/components/button';
-import { isTopicId, TOPIC_QUIZZES } from '@/content/registry';
+import { findQuestion } from '@/content/practice-sets';
 import { useMounted } from '@/hooks/use-mounted';
 import { useProgress } from '@/stores/progress';
 
@@ -12,16 +12,14 @@ import { QuizRunner, type QuizItem } from './quiz-runner';
 
 /** The revise-list questions that still exist in content, oldest first. */
 function reviseItems(): QuizItem[] {
-  return useProgress.getState().revise.flatMap(({ topicId, questionId }) => {
-    const question = isTopicId(topicId)
-      ? TOPIC_QUIZZES[topicId]?.questions.find((q) => q.id === questionId)
-      : undefined;
-    return question ? [{ topicId, question }] : [];
+  return useProgress.getState().revise.flatMap(({ quizId, questionId }) => {
+    const question = findQuestion(quizId, questionId);
+    return question ? [{ quizId, question }] : [];
   });
 }
 
 /**
- * Revise (F-706): the questions answered wrongly, across topics. A right answer takes one off
+ * Revise (F-706): the questions answered wrongly, across topics and practice sets. A right answer takes one off
  * the list. The set is fixed when the screen opens, so it doesn't shrink mid-run. The list lives
  * in this browser, so the screen renders after mount.
  */
@@ -56,7 +54,7 @@ function Revise() {
       title="Revise"
       items={items}
       closeHref="/practice"
-      onAnswer={(item, correct) => recordAnswer(item.topicId, item.question.id, correct)}
+      onAnswer={(item, correct) => recordAnswer(item.quizId, item.question.id, correct)}
     />
   );
 }

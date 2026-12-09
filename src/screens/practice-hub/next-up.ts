@@ -3,7 +3,8 @@
  * tried, else the weakest score to beat. Pure, so it's unit-tested.
  */
 export type NextUp =
-  | { kind: 'revise'; count: number; topicIds: string[] }
+  /** The quizzes the missed questions came from: topics, or practice sets. */
+  | { kind: 'revise'; count: number; quizIds: string[] }
   | { kind: 'try'; topicId: string; questions: number }
   | { kind: 'improve'; topicId: string; best: number; total: number }
   | { kind: 'all-perfect' };
@@ -11,13 +12,13 @@ export type NextUp =
 type Score = { best: number; total: number };
 
 export function nextUp(
-  revise: readonly { topicId: string }[],
+  revise: readonly { quizId: string }[],
   /** Every topic's quiz, in Home order, with its best score so far. */
   quizzes: readonly { topicId: string; questions: number; score?: Score | undefined }[],
 ): NextUp {
   if (revise.length > 0) {
-    const topicIds = [...new Set(revise.map((item) => item.topicId))];
-    return { kind: 'revise', count: revise.length, topicIds };
+    const quizIds = [...new Set(revise.map((item) => item.quizId))];
+    return { kind: 'revise', count: revise.length, quizIds };
   }
   const untried = quizzes.find((quiz) => !quiz.score);
   if (untried) return { kind: 'try', topicId: untried.topicId, questions: untried.questions };

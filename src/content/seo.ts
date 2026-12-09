@@ -7,15 +7,16 @@ import type { Metadata } from 'next';
 
 import { config } from '@/config';
 
+import { PRACTICE_SETS, practiceSetHref } from './practice-sets';
 import { TOPICS } from './registry';
-import type { TopicMeta } from './schema';
+import type { PracticeSet, TopicMeta } from './schema';
 
 const { site } = config;
 
 /** A path on the site as a full URL. */
 export const absoluteUrl = (path: string) => new URL(path, site.url).toString();
 
-/** The share image for a topic, or the site's own when no id is given. */
+/** The share image for a topic, a practice set or a page, or the site's own when no id is given. */
 export function shareImage(id: string = site.shareImage.siteId, alt: string = site.name) {
   return {
     url: `/${site.shareImage.folder}/${id}.png`,
@@ -96,16 +97,26 @@ export const homeMetadata = pageMetadata({
 export const practiceMetadata = pageMetadata({
   title: 'Practice',
   description:
-    'A short quiz for every topic, with feedback on each answer, and a revise list of the questions you missed.',
+    'A short quiz for every topic, a mixed quiz for spotting interview patterns, feedback on each answer, and a revise list of the questions you missed.',
   path: '/practice',
 });
 
 export const patternsMetadata = pageMetadata({
   title: 'Interview patterns',
   description:
-    'The shapes most coding interview problems take, and the clues in a question that point to each. Animated lessons, sandboxes and quizzes, free.',
+    'The shapes most coding interview problems take, and the clues in a question that point to each. Animated lessons, sandboxes, quizzes and a cheat sheet, free.',
   path: '/patterns',
+  image: shareImage(site.shareImage.patternsId, `Interview patterns on ${site.name}`),
 });
+
+/** A practice set's quiz, such as Spot the pattern. */
+export const practiceSetMetadata = (set: PracticeSet) =>
+  pageMetadata({
+    title: `${set.title} quiz`,
+    description: `${set.summary} ${set.questions.length} questions, with the clue explained after each answer. Free.`,
+    path: practiceSetHref(set.id),
+    image: shareImage(set.id, `${set.title} on ${site.name}`),
+  });
 
 export const settingsMetadata = pageMetadata({
   title: 'Settings',
@@ -190,5 +201,6 @@ export const sitemapPaths = () => [
   '/',
   '/patterns',
   '/practice',
+  ...Object.values(PRACTICE_SETS).map((set) => practiceSetHref(set.id)),
   ...TOPICS.map((topic) => `/topic/${topic.id}`),
 ];

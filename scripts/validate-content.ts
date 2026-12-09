@@ -1,7 +1,8 @@
 /**
  * bun run validate:content
  *
- * Checks every topic against the content schemas and compiles every lesson, plus what content
+ * Checks every topic, practice set and the patterns cheat sheet against the content schemas and
+ * compiles every lesson, plus what content
  * alone can't see: every folder under src/content/topics is registered, every glyph name exists,
  * every lesson scene exists with one caption per step, and every share image (public/og/) exists
  * at the right size.
@@ -19,6 +20,7 @@ import {
   TOPIC_QUIZZES,
   TOPIC_REFERENCES,
 } from '@/content/registry';
+import { PRACTICE_SET_IDS } from '@/content/practice-sets';
 import { validateContent, type ContentIssue } from '@/content/validate';
 import { SCENES } from '@/viz/scenes';
 
@@ -49,8 +51,12 @@ const unknownGlyphs: ContentIssue[] = Object.entries(TOPIC_METAS)
     message: `No glyph named "${meta.glyph}". Known glyphs: ${GLYPH_NAMES.join(', ')}`,
   }));
 
-/** One share image per topic and one for the site, each the size share cards expect. */
-const shareImageIssues: ContentIssue[] = [SHARE.siteId, ...TOPIC_IDS].flatMap((id) => {
+/**
+ * One share image per topic and practice set, one for the site and one for /patterns, each the
+ * size share cards expect.
+ */
+const SHARE_IDS = [SHARE.siteId, SHARE.patternsId, ...PRACTICE_SET_IDS, ...TOPIC_IDS];
+const shareImageIssues: ContentIssue[] = SHARE_IDS.flatMap((id) => {
   const file = join(SHARE_DIR, `${id}.png`);
   const fix = 'Run `bun run share-images`.';
   if (!existsSync(file)) {
@@ -93,6 +99,7 @@ if (issues.length > 0) {
 
 console.log(
   `✓ ${TOPIC_IDS.length} topics valid, ${Object.keys(TOPIC_LESSONS).length} lesson(s) compiled, ` +
-    `${Object.keys(TOPIC_QUIZZES).length} quiz(zes), ` +
-    `${Object.keys(TOPIC_REFERENCES).length} reference sheet(s) and ${TOPIC_IDS.length + 1} share images checked`,
+    `${Object.keys(TOPIC_QUIZZES).length} quiz(zes), ${PRACTICE_SET_IDS.length} practice set(s), ` +
+    `the cheat sheet, ${Object.keys(TOPIC_REFERENCES).length} reference sheet(s) and ` +
+    `${SHARE_IDS.length} share images checked`,
 );

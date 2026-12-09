@@ -1,0 +1,183 @@
+import type { CheatSheet } from '../schema';
+
+/**
+ * The patterns cheat sheet (docs/patterns.md PT-11), a section of /patterns: the clue in a
+ * problem's wording, the pattern it points to and its usual time cost, grouped by what the problem
+ * hands you. Each row's pattern name and link come from its topic. Each new pattern topic adds
+ * its own rows.
+ */
+export const cheatSheet = [
+  {
+    id: 'arrays',
+    title: 'Arrays',
+    rows: [
+      {
+        clue: '**Sorted**, find a **pair** with a given sum',
+        topicId: 'two-pointers',
+        cost: 'O(n)',
+      },
+      { clue: 'Remove or move items **in place**', topicId: 'two-pointers', cost: 'O(n)' },
+      {
+        clue: '**Longest** or **shortest** run that keeps a rule',
+        topicId: 'sliding-window',
+        cost: 'O(n)',
+      },
+      { clue: 'Best total of **k in a row**', topicId: 'sliding-window', cost: 'O(n)' },
+      {
+        clue: '**Unsorted** pair with a sum, or **seen it before?**',
+        topicId: 'hash-map-lookups',
+        cost: 'O(n)',
+      },
+      {
+        clue: '**Sum of a range**, asked many times',
+        topicId: 'prefix-sums',
+        cost: 'O(n), then O(1)',
+      },
+      {
+        clue: 'Subarrays that **sum to k**, some numbers **negative**',
+        topicId: 'prefix-sums',
+        cost: 'O(n)',
+      },
+      {
+        clue: 'For each item, the **next bigger** or smaller one',
+        topicId: 'monotonic-stack',
+        cost: 'O(n)',
+      },
+      {
+        clue: '**Sorted**, find a value or its **first position**',
+        topicId: 'binary-search',
+        cost: 'O(log n)',
+      },
+      {
+        clue: 'Sorted but **rotated**, or find a **peak**',
+        topicId: 'modified-binary-search',
+        cost: 'O(log n)',
+      },
+      {
+        clue: 'The **smallest value that works**, such as a capacity',
+        topicId: 'modified-binary-search',
+        cost: 'O(n log range)',
+      },
+      {
+        clue: 'The **k largest**, smallest or closest',
+        topicId: 'top-k-elements',
+        cost: 'O(n log k)',
+      },
+    ],
+  },
+  {
+    id: 'strings',
+    title: 'Strings',
+    rows: [
+      {
+        clue: '**Longest stretch** with no repeats, or at most k kinds',
+        topicId: 'sliding-window',
+        cost: 'O(n)',
+      },
+      {
+        clue: '**Same letters**, the same number of times',
+        topicId: 'hash-map-lookups',
+        cost: 'O(n)',
+      },
+      { clue: 'The **first letter** that appears once', topicId: 'hash-map-lookups', cost: 'O(n)' },
+      { clue: 'Reads the **same both ways**', topicId: 'two-pointers', cost: 'O(n)' },
+      { clue: 'The **k most frequent** words', topicId: 'top-k-elements', cost: 'O(n log k)' },
+      {
+        clue: 'Longest **shared letters in order**, across two words',
+        topicId: 'dynamic-programming',
+        cost: 'O(n · m)',
+      },
+    ],
+  },
+  {
+    id: 'lists',
+    title: 'Linked lists',
+    rows: [
+      { clue: 'The **middle**, in one pass', topicId: 'fast-slow-pointers', cost: 'O(n)' },
+      {
+        clue: 'Does it **loop**, and where does the loop start?',
+        topicId: 'fast-slow-pointers',
+        cost: 'O(n)',
+      },
+      {
+        clue: '**Reverse** all or part of it, **in place**',
+        topicId: 'list-reversal',
+        cost: 'O(n)',
+      },
+      {
+        clue: 'Reverse in **groups of k**, or check a **palindrome**',
+        topicId: 'list-reversal',
+        cost: 'O(n)',
+      },
+      { clue: '**Merge k sorted** lists', topicId: 'top-k-elements', cost: 'O(n log k)' },
+    ],
+  },
+  {
+    id: 'trees',
+    title: 'Trees',
+    rows: [
+      {
+        clue: '**Level by level**, or the node **nearest the root**',
+        topicId: 'breadth-first-search',
+        cost: 'O(n)',
+      },
+      {
+        clue: '**Every path** from the root, or an answer from each **subtree**',
+        topicId: 'depth-first-search',
+        cost: 'O(n)',
+      },
+      {
+        clue: 'Find, add or remove, keeping **sorted order**',
+        topicId: 'binary-search-tree',
+        cost: 'O(log n)',
+      },
+    ],
+  },
+  {
+    id: 'graphs',
+    title: 'Graphs',
+    rows: [
+      {
+        clue: '**Fewest steps**, when every step costs the same',
+        topicId: 'breadth-first-search',
+        cost: 'O(V + E)',
+      },
+      {
+        clue: '**Cheapest** or quickest route, costs never negative',
+        topicId: 'dijkstra',
+        cost: 'O((V + E) log V)',
+      },
+      {
+        clue: '**Is there a path?** How many **separate groups**?',
+        topicId: 'depth-first-search',
+        cost: 'O(V + E)',
+      },
+      {
+        clue: 'An order where some tasks **must come before** others',
+        topicId: 'topological-sort',
+        cost: 'O(V + E)',
+      },
+    ],
+  },
+  {
+    id: 'choices',
+    title: 'Weighing every choice',
+    rows: [
+      {
+        clue: '**Count the ways** to reach the end or a total',
+        topicId: 'dynamic-programming',
+        cost: 'O(n)',
+      },
+      {
+        clue: 'The **best total** from a yes or no on each item, under a limit',
+        topicId: 'dynamic-programming',
+        cost: 'O(n · W)',
+      },
+      {
+        clue: 'The same **smaller question** comes up again and again',
+        topicId: 'dynamic-programming',
+        cost: 'O(cells)',
+      },
+    ],
+  },
+] satisfies CheatSheet;
