@@ -46,4 +46,11 @@ export const patterns = {
     /** Random numbers for k most frequent: few different ones, so they repeat. */
     randomRepeats: { count: 10, range: { min: 1, max: 6 } },
   },
+  treeDfs: {
+    /**
+     * Target sums a learner can type for path sum. A path in the tallest tree the sandbox can
+     * grow (config.engine.maxItems nodes, filled level by level) is 4 nodes of up to 99.
+     */
+    targetRange: { min: 0, max: 400 },
+  },
 } as const;

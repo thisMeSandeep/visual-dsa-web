@@ -90,7 +90,7 @@ const plainCaption = (text: string) =>
 
 /**
  * What a preset puts in the fields its primary action reads: an expression, a sort's numbers (and
- * a target or a range of indices), one word or two words.
+ * a target or a range of indices), one word or two words, a tree's target sum or two nodes.
  */
 function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
   const input = preset.input as
@@ -107,6 +107,8 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
         rotation?: unknown;
         weights?: unknown;
         days?: unknown;
+        p?: unknown;
+        q?: unknown;
       }
     | undefined;
   if (primary?.input === 'words' && typeof input?.a === 'string' && typeof input.b === 'string') {
@@ -133,6 +135,14 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
     typeof value === 'number' ? { [field]: String(value) } : {};
   if (primary?.input === 'weights-days' && Array.isArray(input?.weights)) {
     return { weights: input.weights.join(' '), ...number('days', input.days) };
+  }
+  if (primary?.input === 'target-sum') return number('targetSum', input?.target);
+  if (
+    primary?.input === 'two-values' &&
+    typeof input?.p === 'string' &&
+    typeof input.q === 'string'
+  ) {
+    return { p: input.p, q: input.q };
   }
   if (Array.isArray(input?.values)) {
     const signedValues = input.values.join(' ');

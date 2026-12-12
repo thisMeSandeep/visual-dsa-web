@@ -45,6 +45,21 @@ describe('sandbox fields', () => {
     });
   });
 
+  it('reads a target sum, and two nodes by value', () => {
+    expect(fieldsFor('target-sum')).toEqual(['targetSum']);
+    expect(readFields('target-sum', { targetSum: '120' })).toEqual({
+      ok: true,
+      input: { target: 120 },
+    });
+    expect(fieldsFor('two-values')).toEqual(['p', 'q']);
+    expect(readFields('two-values', { p: '6', q: ' 9 ' })).toEqual({
+      ok: true,
+      input: { p: '6', q: '9' },
+    });
+    const empty = readFields('two-values', { p: '6' });
+    expect(empty).toEqual({ ok: false, problems: { q: 'Type the value of a node in the tree.' } });
+  });
+
   it('reports every bad field at once', () => {
     const result = readFields('key-value', { key: '', value: 'abc' });
     expect(result.ok).toBe(false);

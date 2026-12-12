@@ -811,6 +811,33 @@ const binaryTree: Drawing = (p) => (
   </g>
 );
 
+/* Tree DFS patterns: the height each call returned beside its edge, the longest path (it bends at
+   B, below the root) picked out, and the sum that finds it. */
+const DFS_ART = {
+  a: { x: 100, y: 14, text: 'A' },
+  b: { x: 80, y: 38, text: 'B', accent: true },
+  c: { x: 54, y: 62, text: 'C', accent: true },
+  d: { x: 106, y: 62, text: 'D', accent: true },
+  e: { x: 38, y: 86, text: 'E', accent: true },
+  f: { x: 122, y: 86, text: 'F', accent: true },
+};
+const treeDfsPatterns: Drawing = (p) => (
+  <g>
+    <path d={edge(DFS_ART.a, DFS_ART.b)} stroke={p.ink} />
+    <path
+      d={`${edge(DFS_ART.b, DFS_ART.c)} ${edge(DFS_ART.b, DFS_ART.d)} ${edge(DFS_ART.c, DFS_ART.e)} ${edge(DFS_ART.d, DFS_ART.f)}`}
+      stroke={p.accent}
+    />
+    {treeNodes(p, Object.values(DFS_ART))}
+    {label(p, 80, 23, '3')}
+    {label(p, 57, 47, '2', p.accent)}
+    {label(p, 103, 47, '2', p.accent)}
+    {label(p, 36, 73, '1')}
+    {label(p, 124, 73, '1')}
+    {label(p, 80, 90, '2 + 2 = 4', p.accent)}
+  </g>
+);
+
 /* Binary search tree: searching for 7 goes down one path, left when smaller, right when larger. */
 const BST_ART = {
   root: { x: 80, y: 14, text: '8', accent: true },
@@ -1122,6 +1149,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'list-reversal': listReversal,
   'modified-binary-search': modifiedBinarySearch,
   'top-k-elements': topKElements,
+  'tree-dfs-patterns': treeDfsPatterns,
   'dynamic-programming': dynamicProgramming,
   recursion,
 };

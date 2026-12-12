@@ -165,6 +165,11 @@ import { meta as topKElements } from './topics/top-k-elements/meta';
 import { quiz as topKElementsQuiz } from './topics/top-k-elements/quiz';
 import { reference as topKElementsReference } from './topics/top-k-elements/reference';
 import { sandbox as topKElementsSandbox } from './topics/top-k-elements/sandbox';
+import { lesson as treeDfsPatternsLesson } from './topics/tree-dfs-patterns/lesson';
+import { meta as treeDfsPatterns } from './topics/tree-dfs-patterns/meta';
+import { quiz as treeDfsPatternsQuiz } from './topics/tree-dfs-patterns/quiz';
+import { reference as treeDfsPatternsReference } from './topics/tree-dfs-patterns/reference';
+import { sandbox as treeDfsPatternsSandbox } from './topics/tree-dfs-patterns/sandbox';
 import { meta as listReversal } from './topics/list-reversal/meta';
 import { quiz as listReversalQuiz } from './topics/list-reversal/quiz';
 import { reference as listReversalReference } from './topics/list-reversal/reference';
@@ -238,6 +243,7 @@ export const TOPIC_IDS = [
   'list-reversal',
   'modified-binary-search',
   'top-k-elements',
+  'tree-dfs-patterns',
 ] as const;
 
 export type TopicId = (typeof TOPIC_IDS)[number];
@@ -279,6 +285,7 @@ export const TOPIC_METAS: Record<TopicId, TopicMeta> = {
   'list-reversal': listReversal,
   'modified-binary-search': modifiedBinarySearch,
   'top-k-elements': topKElements,
+  'tree-dfs-patterns': treeDfsPatterns,
   'dynamic-programming': dynamicProgramming,
   recursion: recursion,
 };
@@ -323,6 +330,7 @@ export const TOPIC_LESSONS: Partial<Record<TopicId, LessonRecipe & LessonRecipeI
   'list-reversal': listReversalLesson,
   'modified-binary-search': modifiedBinarySearchLesson,
   'top-k-elements': topKElementsLesson,
+  'tree-dfs-patterns': treeDfsPatternsLesson,
   'dynamic-programming': dynamicProgrammingLesson,
   recursion: recursionLesson,
 };
@@ -364,6 +372,7 @@ export const TOPIC_SANDBOXES: Partial<Record<TopicId, readonly SandboxConfig[]>>
   'list-reversal': listReversalSandbox,
   'modified-binary-search': modifiedBinarySearchSandbox,
   'top-k-elements': topKElementsSandbox,
+  'tree-dfs-patterns': treeDfsPatternsSandbox,
   'dynamic-programming': dynamicProgrammingSandbox,
   recursion: recursionSandbox,
 };
@@ -405,6 +414,7 @@ export const TOPIC_QUIZZES: Partial<Record<TopicId, Quiz>> = {
   'list-reversal': listReversalQuiz,
   'modified-binary-search': modifiedBinarySearchQuiz,
   'top-k-elements': topKElementsQuiz,
+  'tree-dfs-patterns': treeDfsPatternsQuiz,
   'dynamic-programming': dynamicProgrammingQuiz,
   recursion: recursionQuiz,
 };
@@ -446,6 +456,7 @@ export const TOPIC_REFERENCES: Partial<Record<TopicId, Reference>> = {
   'list-reversal': listReversalReference,
   'modified-binary-search': modifiedBinarySearchReference,
   'top-k-elements': topKElementsReference,
+  'tree-dfs-patterns': treeDfsPatternsReference,
   'dynamic-programming': dynamicProgrammingReference,
   recursion: recursionReference,
 };

@@ -22,6 +22,9 @@ const SAMPLE: Partial<Record<FieldId, string>> = {
   target: '7',
   key: 'Ann',
   value: '7',
+  targetSum: '12',
+  p: '6',
+  q: '9',
   word: 'Level',
 };
 

@@ -122,8 +122,18 @@ export const cheatSheet = [
         cost: 'O(n)',
       },
       {
-        clue: '**Every path** from the root, or an answer from each **subtree**',
-        topicId: 'depth-first-search',
+        clue: 'A path from the **root to a leaf** that meets a rule',
+        topicId: 'tree-dfs-patterns',
+        cost: 'O(n)',
+      },
+      {
+        clue: '**Height**, **balance** or the **longest path**, from each subtree’s answer',
+        topicId: 'tree-dfs-patterns',
+        cost: 'O(n)',
+      },
+      {
+        clue: 'The **lowest ancestor** two nodes share',
+        topicId: 'tree-dfs-patterns',
         cost: 'O(n)',
       },
       {

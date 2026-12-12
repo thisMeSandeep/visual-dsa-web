@@ -165,6 +165,8 @@ import {
   createBst,
   describeTree,
   traceTree,
+  traceTreeDfs,
+  treeDfsToScene,
   treeToScene,
   type TreeModel,
 } from '../structures/tree';
@@ -1227,6 +1229,35 @@ const binaryTree: StructureDefinition<TreeModel> = {
   },
 };
 
+/** Tree DFS patterns: the same plain tree, with one recursive walk per problem. */
+const treeDfs: StructureDefinition<TreeModel> = {
+  ...binaryTree,
+  toScene: (model) => treeDfsToScene(model),
+  operations: {
+    /** { target: number }, on a tree of numbers */
+    pathSum: (model, input, at) => {
+      const target = wholeNumber(record(input, at), 'target', at);
+      if (!model.nodes.every((node) => Number.isFinite(Number(node.value)))) {
+        throw new CompileError('Path sum needs a tree of numbers', at);
+      }
+      return traceTreeDfs(model, { type: 'pathSum', target });
+    },
+    height: (model) => traceTreeDfs(model, { type: 'height' }),
+    diameter: (model) => traceTreeDfs(model, { type: 'diameter' }),
+    /** { p: string, q: string }: the values of the two nodes */
+    lca: (model, input, at) => {
+      const fields = record(input, at);
+      return traceTreeDfs(model, {
+        type: 'lca',
+        p: text(fields, 'p', at),
+        q: text(fields, 'q', at),
+      });
+    },
+    /** { value: string }: fills the first free spot, level by level */
+    add: binaryTree.operations.add!,
+  },
+};
+
 /** A binary search tree of numbers, built by inserting `values` in order. */
 const bst: StructureDefinition<TreeModel> = {
   /** { values?: string[] } inserted in order */
@@ -1554,6 +1585,7 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   'hash-table': hashTable as StructureDefinition<unknown>,
   'big-o': growth as StructureDefinition<unknown>,
   'binary-tree': binaryTree as StructureDefinition<unknown>,
+  'tree-dfs': treeDfs as StructureDefinition<unknown>,
   bst: bst as StructureDefinition<unknown>,
   heap: heap as StructureDefinition<unknown>,
   'heap-sort': heapSort as StructureDefinition<unknown>,

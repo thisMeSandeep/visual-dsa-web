@@ -17,6 +17,7 @@ export const ROWS = {
   visited: 'visit order',
   queue: 'queue',
   stack: 'stack',
+  calls: 'call stack',
 } as const;
 
 export type RowName = keyof typeof ROWS;
@@ -45,10 +46,26 @@ export type TreeAnnotations = {
   ghost?: { parent: string | null; side: Side; value: string; state: ElementState };
   /** The tree itself: 'error' when an operation can't run. */
   container?: ElementState;
+  /** What each call was given, as a second line in its node (path sum's amount still needed). */
+  given?: { label: string; values: Readonly<Record<string, string>> };
+  /**
+   * What each finished call returned, as a marker by its node, by node id. `fresh` is the call
+   * that has just returned, and `found` the ones that carried the answer. `room` is the longest
+   * text any call can return, so the drawing doesn't resize as markers appear.
+   */
+  returned?: {
+    values: Readonly<Record<string, string>>;
+    fresh?: string;
+    found?: readonly string[];
+    room: number;
+  };
+  /** Extra facts for the scene's meta: the stats beside the canvas, such as the best so far. */
+  facts?: Readonly<Record<string, number | string>>;
 };
 
 export const edgeId = (childId: string) => `edge-${childId}`;
 export const pointerId = (label: string) => `pointer-${label}`;
+export const returnId = (nodeId: string) => `return-${nodeId}`;
 export const rowCellId = (row: RowName, nodeId: string) => `${row}-${nodeId}`;
 export const GHOST_ID = 'ghost';
 
@@ -62,6 +79,8 @@ export function treeToScene(model: TreeModel, annotations: TreeAnnotations = {})
   const reachable = new Set(levelOrderIds(model));
   const nodes = model.nodes.filter((node) => reachable.has(node.id));
 
+  const { given, returned } = annotations;
+
   const cells: SceneElement[] = nodes.map((node) => {
     const link = parentOf(model, node.id);
     return {
@@ -70,6 +89,7 @@ export function treeToScene(model: TreeModel, annotations: TreeAnnotations = {})
       value: node.value,
       // An AVL tree shows each node's balance factor under its value.
       ...(model.balanced ? { detail: balanceText(balanceOf(model, node.id)) } : {}),
+      ...(given?.values[node.id] === undefined ? {} : { detail: given.values[node.id]! }),
       state: annotations.highlight?.[node.id] ?? annotations.allNodes ?? 'default',
       slot: {
         type: 'tree-node',
@@ -146,11 +166,29 @@ export function treeToScene(model: TreeModel, annotations: TreeAnnotations = {})
       target === null ? [] : [{ kind: 'pointer', id: pointerId(label), label, target }],
   );
 
+  const markers: SceneElement[] = nodes.flatMap((node): SceneElement[] => {
+    const text = returned?.values[node.id];
+    if (text === undefined) return [];
+    return [
+      {
+        kind: 'marker',
+        id: returnId(node.id),
+        target: node.id,
+        text,
+        state: returned?.found?.includes(node.id)
+          ? 'found'
+          : returned?.fresh === node.id
+            ? 'new'
+            : 'default',
+      },
+    ];
+  });
+
   const count = size(model);
   const root = nodeById(model, model.root)?.value;
   return {
     renderer: 'tree',
-    elements: [...cells, ...ghostElements, ...edges, ...rowCells, ...pointers],
+    elements: [...cells, ...ghostElements, ...edges, ...rowCells, ...pointers, ...markers],
     meta: {
       kind: 'binary',
       tree: model.balanced ? 'avl' : model.ordered ? 'bst' : 'binary',
@@ -162,6 +200,11 @@ export function treeToScene(model: TreeModel, annotations: TreeAnnotations = {})
       rows: rowNames.map((row) => ROWS[row]).join('|'),
       container: annotations.container ?? 'default',
       ...(root === undefined ? {} : { root }),
+      // The call stack is never longer than the tree is tall, so its row needs no more room.
+      ...(annotations.rows?.calls ? { rowRoom: height(model) + 1 } : {}),
+      ...(given ? { given: given.label } : {}),
+      ...(returned ? { markerRoom: returned.room } : {}),
+      ...annotations.facts,
     },
   };
 }

@@ -57,6 +57,7 @@ describe('registered content', () => {
       'list-reversal',
       'modified-binary-search',
       'top-k-elements',
+      'tree-dfs-patterns',
     ]);
   });
 });

@@ -276,6 +276,23 @@ export const spotThePattern = {
       chapterId: 'components',
     },
     {
+      id: 'tree-balanced',
+      kind: 'multiple-choice',
+      prompt:
+        'Decide whether a binary tree is balanced: at every node, the two sides differ in height by at most 1.',
+      options: [
+        { id: 'bfs', text: 'Breadth-first search, level by level' },
+        { id: 'height-each', text: 'A separate height check at every node' },
+        { id: 'tree-dfs', text: 'One depth-first walk that returns heights' },
+        { id: 'dp', text: 'Dynamic programming' },
+      ],
+      answer: 'tree-dfs',
+      explanation:
+        '“At every node”, about the subtrees below it, is the clue. Each call returns its height, and its parent compares the two sides. One walk, O(n), against up to O(n²) for measuring every subtree afresh.',
+      topicId: 'tree-dfs-patterns',
+      chapterId: 'spot-it',
+    },
+    {
       id: 'ship-capacity',
       kind: 'multiple-choice',
       prompt:
@@ -474,6 +491,23 @@ export const spotThePattern = {
       chapterId: 'knapsack',
     },
     {
+      id: 'root-to-leaf-sum',
+      kind: 'multiple-choice',
+      prompt:
+        'In a tree of numbers, decide whether any path from the root down to a leaf adds up to a target.',
+      options: [
+        { id: 'tree-dfs', text: 'Depth-first search, passing down what’s left' },
+        { id: 'prefix', text: 'Prefix sums' },
+        { id: 'bfs', text: 'Breadth-first search, adding up each level' },
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+      ],
+      answer: 'tree-dfs',
+      explanation:
+        '“From the root down to a leaf” is the clue: follow one branch to its end before the next. Each call is given what its path still needs, and a leaf checks for an exact match. O(n).',
+      topicId: 'tree-dfs-patterns',
+      chapterId: 'spot-it',
+    },
+    {
       id: 'merge-lists',
       kind: 'multiple-choice',
       prompt: 'Merge k sorted lists into one sorted list.',
@@ -521,6 +555,23 @@ export const spotThePattern = {
       explanation:
         '“Shortest run” with “at least”, and only positive numbers, is a variable window: grow it until the sum reaches the target, then shrink it from the left while it still does. O(n).',
       topicId: 'sliding-window',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'shared-manager',
+      kind: 'multiple-choice',
+      prompt:
+        'A company chart is a tree, with the head at the top. Find the lowest manager who is above both of two people.',
+      options: [
+        { id: 'dijkstra', text: 'Dijkstra’s shortest path' },
+        { id: 'topo', text: 'Topological sort' },
+        { id: 'top-k', text: 'A heap of the managers' },
+        { id: 'tree-dfs', text: 'Depth-first search, returning who was found below' },
+      ],
+      answer: 'tree-dfs',
+      explanation:
+        '“The lowest one above both” is the lowest common ancestor. Each call returns the person it found below it, or nothing. The first node to hear back from two sides is the answer. O(n).',
+      topicId: 'tree-dfs-patterns',
       chapterId: 'spot-it',
     },
     {

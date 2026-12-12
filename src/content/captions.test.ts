@@ -20,6 +20,8 @@ import {
   createBinaryTree,
   createBst,
   traceTree,
+  traceTreeDfs,
+  type TreeDfsOperation,
   type TreeModel,
   type TreeOperation,
 } from '@/engine/structures/tree';
@@ -385,6 +387,45 @@ describe('top k captions', () => {
         expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
       }
     }
+  });
+});
+
+describe('tree DFS pattern captions', () => {
+  it('fill every placeholder and fit the caption length', () => {
+    const LEVELS = ['8', '3', '5', '6', '1', null, '9'];
+    const runs: [(string | null)[], TreeDfsOperation][] = [
+      [LEVELS, { type: 'pathSum', target: 12 }],
+      [LEVELS, { type: 'pathSum', target: 22 }],
+      [LEVELS, { type: 'pathSum', target: 13 }],
+      [['5', '4'], { type: 'pathSum', target: 9 }],
+      [[], { type: 'pathSum', target: 0 }],
+      [LEVELS, { type: 'height' }],
+      [[], { type: 'height' }],
+      [['99', '98', null, '97', '96', '95', null, null, '94'], { type: 'diameter' }],
+      [['1'], { type: 'diameter' }],
+      [[], { type: 'diameter' }],
+      [LEVELS, { type: 'lca', p: '6', q: '1' }],
+      [LEVELS, { type: 'lca', p: '3', q: '1' }],
+      [LEVELS, { type: 'lca', p: '1', q: '3' }],
+      [LEVELS, { type: 'lca', p: '9', q: '9' }],
+      [LEVELS, { type: 'lca', p: '6', q: '99' }],
+      [[], { type: 'lca', p: '6', q: '9' }],
+    ];
+    const seen = new Set<string>();
+    for (const [values, operation] of runs) {
+      for (const step of traceTreeDfs(createBinaryTree(values), operation).trace.steps) {
+        if ('key' in step.caption) {
+          expect(CAPTIONS).toHaveProperty([step.caption.key]);
+          seen.add(step.caption.key);
+        }
+        const text = captionText(step.caption);
+        expect(text).not.toMatch(/\{\w+\}/);
+        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
+      }
+    }
+    // These runs reach every caption the topic has, so none is left unused.
+    const keys = Object.keys(CAPTIONS).filter((key) => key.startsWith('tdfs.'));
+    expect([...seen].sort()).toEqual(keys.sort());
   });
 });
 

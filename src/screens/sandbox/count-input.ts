@@ -29,6 +29,14 @@ export const parseDays = countParser({
   empty: `Type how many days, like ${dayRange.min + 1}.`,
 });
 
+const { targetRange } = config.patterns.treeDfs;
+
+/** The sum a path from the root to a leaf should add up to (path sum). */
+export const parseTargetSum = countParser({
+  ...targetRange,
+  empty: 'Type a target sum first, like 12.',
+});
+
 /** How many places to rotate a sorted array left: 0 up to one less than the longest array. */
 export const parseRotation = countParser({
   min: 0,

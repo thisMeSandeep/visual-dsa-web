@@ -26,6 +26,12 @@ export function parseValue(text: string): ParsedValue {
   return { ok: true, value: String(value) };
 }
 
+/** Checks one of the two nodes to find the lowest common ancestor of, named by its value. */
+export function parseTreeNode(text: string): ParsedValue {
+  if (text.trim() === '') return { ok: false, problem: 'Type the value of a node in the tree.' };
+  return parseValue(text);
+}
+
 /**
  * Checks the node a list operation inserts next to (F-606): typed like a value, with its own
  * prompt when the field is empty.

@@ -16,16 +16,21 @@
  * 'right') or under them. Every node keeps its id as the tree changes shape, so an insert or a
  * rotation animates as nodes moving to their new places.
  *
+ * A marker is what a recursive call on its node returned (Tree DFS Patterns). It sits beside the
+ * edge up to the parent, on the outer side, because that's where the value goes; the root's sits
+ * beside the root. Edges lean in towards the parent, so the outer side is always clear.
+ *
  * Room is kept so the drawing doesn't move as a scene fills: rows for `rowRoom` cells (the tree's
  * size by default), the table for `tableRoom` keys, and the tree for the depth of a complete tree
- * of `treeRoom` nodes (a heap that grows to k), so the rows under it don't move down.
+ * of `treeRoom` nodes (a heap that grows to k), so the rows under it don't move down, and beside
+ * every node for a marker of `markerRoom` characters.
  */
 import type { ElementState, Scene, SceneElement } from '@/engine/core/types';
 import type { ColorToken, VizSizes } from '@/theme';
 
 import type { Drawable } from '../../canvas/types';
 import { measureRows, measureTable } from '../rows';
-import { tidyLayout, type TidyNode } from './tidy';
+import { tidyLayout, type TidyNode, type TidyPlace } from './tidy';
 
 export type TreeLayout = { drawables: Drawable[]; width: number; height: number };
 
@@ -40,9 +45,16 @@ const EDGE_TONES: Partial<Record<ElementState, ColorToken>> = {
   dimmed: 'line',
 };
 
+/** A returned value is quiet once its caller has it: orange as it arrives, green for the answer. */
+const MARKER_TONES: Partial<Record<ElementState, ColorToken>> = {
+  new: 'signal-ink',
+  found: 'success-ink',
+};
+
 type Cell = Extract<SceneElement, { kind: 'cell' }>;
 type Edge = Extract<SceneElement, { kind: 'edge' }>;
 type Pointer = Extract<SceneElement, { kind: 'pointer' }>;
+type Marker = Extract<SceneElement, { kind: 'marker' }>;
 type Box = { x: number; y: number; width: number; height: number };
 
 /** A node is a circle unless its value (or detail line) needs more room. */
@@ -69,7 +81,11 @@ export function layoutTree(scene: Scene, sizes: VizSizes): TreeLayout {
       ...('parent' in slot && slot.parent !== undefined ? { parent: slot.parent } : {}),
     };
   });
-  const places = tidyLayout(tidyNodes, { binary: meta.kind === 'binary', gap: sizes.treeNodeGap });
+  const markerWidth = Number(meta.markerRoom ?? 0) * sizes.fontLabel * sizes.monoAdvance;
+  const places = tidyLayout(tidyNodes, {
+    binary: meta.kind === 'binary',
+    gap: nodeGap(markerWidth, sizes),
+  });
 
   // Rows under the tree (a traversal's visit order, queue or stack) keep room for every node,
   // or for `rowRoom` cells, so the drawing doesn't resize as they fill. The narrower of tree and
@@ -79,10 +95,21 @@ export function layoutTree(scene: Scene, sizes: VizSizes): TreeLayout {
   const beside = table !== undefined && meta.tableSide === 'right';
   const rowsWidth = rowsBlock?.width ?? 0;
   const widths = new Map(tidyNodes.map((node) => [node.id, node.width]));
+  // Room for a marker by every node, from the first step. `markersLeft` is how far the leftmost
+  // one reaches past the tree's own left edge.
+  const spots = markerWidth > 0 ? markerSpots(tidyNodes, places, sizes) : new Map<string, Spot>();
+  const markersLeft = Math.max(
+    0,
+    ...[...spots.values()].map(({ x, align }) => (align === 'right' ? markerWidth - x : 0)),
+  );
   const treeWidth =
     places.size === 0
       ? sizes.pointerLabelWidth
-      : Math.max(...[...places].map(([id, place]) => place.x + (widths.get(id) ?? 0) / 2));
+      : markersLeft +
+        Math.max(
+          ...[...places].map(([id, place]) => place.x + (widths.get(id) ?? 0) / 2),
+          ...[...spots.values()].map(({ x, align }) => (align === 'left' ? x + markerWidth : 0)),
+        );
   const width = Math.max(treeWidth, rowsWidth);
   const treeLeft = (width - treeWidth) / 2;
   const rowsLeft = (width - rowsWidth) / 2;
@@ -94,7 +121,7 @@ export function layoutTree(scene: Scene, sizes: VizSizes): TreeLayout {
     const cell = cells[i];
     if (!place || !cell) return;
     const box = {
-      x: treeLeft + place.x - node.width / 2,
+      x: treeLeft + markersLeft + place.x - node.width / 2,
       y: place.depth * levelStep,
       width: node.width,
       height: h,
@@ -172,6 +199,25 @@ export function layoutTree(scene: Scene, sizes: VizSizes): TreeLayout {
     ]);
   });
 
+  const markers: Drawable[] = scene.elements
+    .filter((e): e is Marker => e.kind === 'marker')
+    .flatMap((marker): Drawable[] => {
+      const spot = spots.get(marker.target);
+      if (!spot) return [];
+      return [
+        {
+          kind: 'text',
+          id: marker.id,
+          x: treeLeft + markersLeft + spot.x,
+          y: spot.y,
+          text: marker.text,
+          font: 'label',
+          tone: MARKER_TONES[marker.state ?? 'default'] ?? 'ink-2',
+          align: spot.align,
+        },
+      ];
+    });
+
   const empty: Drawable[] =
     boxes.size === 0
       ? [
@@ -210,10 +256,63 @@ export function layoutTree(scene: Scene, sizes: VizSizes): TreeLayout {
   const tableTop = beside ? 0 : rowsBottom + sizes.sceneGap;
   const tableDrawables = table?.draw(tableLeft, tableTop) ?? [];
   return {
-    drawables: [...edges, ...empty, ...nodes, ...labels, ...rows, ...tableDrawables],
+    drawables: [...edges, ...empty, ...nodes, ...labels, ...markers, ...rows, ...tableDrawables],
     width: table ? Math.max(width, tableLeft + table.width) : width,
     height: table ? Math.max(rowsBottom, tableTop + table.height) : rowsBottom,
   };
+}
+
+/** How far a marker stays from an edge that leans `run` sideways over one level. */
+const edgeClearance = (run: number, sizes: VizSizes) =>
+  (Math.abs(run) / (sizes.nodeHeight + sizes.treeLevelGap)) * (sizes.fontLabel / 2) +
+  sizes.labelGap;
+
+/**
+ * The space between neighbours on a level. Two cousins' markers face each other across it, so
+ * long ones ("false") spread the nodes out until both fit; short ones change nothing.
+ */
+function nodeGap(markerWidth: number, sizes: VizSizes): number {
+  // A lone child or a pair of leaves has the steepest edge, so its marker reaches furthest out.
+  const run = (sizes.nodeHeight + sizes.treeNodeGap) / 2;
+  const reach = markerWidth + edgeClearance(run, sizes) - run / 2;
+  const overhang = markerWidth > 0 ? reach - sizes.nodeHeight / 2 : 0;
+  return Math.max(sizes.treeNodeGap, 2 * (overhang + sizes.labelGap));
+}
+
+type Spot = { x: number; y: number; align: 'left' | 'right' };
+
+/**
+ * Where each node's marker goes, in the tidy layout's coordinates: halfway up the edge to its
+ * parent, on the outer side, or beside the root. The flatter the edge, the closer it comes to the
+ * text's corner, so the space between them grows with it.
+ */
+function markerSpots(
+  nodes: readonly TidyNode[],
+  places: ReadonlyMap<string, TidyPlace>,
+  sizes: VizSizes,
+): Map<string, Spot> {
+  const levelStep = sizes.nodeHeight + sizes.treeLevelGap;
+  const centreY = (place: TidyPlace) => place.depth * levelStep + sizes.nodeHeight / 2;
+  const spots = new Map<string, Spot>();
+  for (const node of nodes) {
+    const place = places.get(node.id);
+    if (!place) continue;
+    const parent = node.parent === undefined ? undefined : places.get(node.parent);
+    if (!parent) {
+      const x = place.x + node.width / 2 + sizes.labelGap;
+      spots.set(node.id, { x, y: centreY(place), align: 'left' });
+      continue;
+    }
+    const run = parent.x - place.x;
+    const clear = edgeClearance(run, sizes);
+    const onLeft = run > 0;
+    spots.set(node.id, {
+      x: (place.x + parent.x) / 2 + (onLeft ? -clear : clear),
+      y: (centreY(place) + centreY(parent)) / 2,
+      align: onLeft ? 'right' : 'left',
+    });
+  }
+  return spots;
 }
 
 /**

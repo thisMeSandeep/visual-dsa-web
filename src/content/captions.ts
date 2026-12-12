@@ -372,6 +372,73 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'topk.merge.done':
     'All {n} items are merged, in order. Each went in and out of a heap of at most {k}: **O(n log k)**.',
 
+  // Tree DFS patterns (docs/patterns.md PT-12; engine/structures/tree/dfs-patterns.ts)
+  'tdfs.path.empty': 'The tree is empty, so it has no path at all. Return **false**.',
+  'tdfs.path.start':
+    'Does any path from the root down to a leaf add up to **{target}**? Each call is told how much its path still **needs**.',
+  'tdfs.path.down':
+    '**{value}** is given {need}. Take away its own {value}, and pass the rest, **{rest}**, down.',
+  'tdfs.path.leaf.true':
+    'Leaf **{value}**, and the path still needs {need}. That’s an exact match: return **true**.',
+  'tdfs.path.leaf.false':
+    'Leaf **{value}**, but the path still needs {need}. The path ends here, so return **false**.',
+  'tdfs.path.up.true': '{child} returned true, so **{value}** returns **true** too.',
+  'tdfs.path.up.skip':
+    '{child} returned true, so **{value}** returns **true** straight away. There’s no need to try {other}.',
+  'tdfs.path.up.false': 'Both sides of **{value}** returned false, so it returns **false**.',
+  'tdfs.path.up.false.one':
+    '{child}, the only child of **{value}**, returned false. So {value} returns **false**.',
+  'tdfs.path.done.true':
+    'The path **{path}** adds up to {target}. No node is visited twice: **O(n)** time, with at most O(h) calls waiting.',
+  'tdfs.path.done.false':
+    'No path from the root to a leaf adds up to {target}. Every node was visited once: **O(n)** time.',
+
+  'tdfs.height.empty': 'The tree is empty, so its height is **0**.',
+  'tdfs.height.down':
+    '**{value}** can’t answer yet. It asks its children for their heights first, and waits.',
+  'tdfs.height.leaf': 'Leaf **{value}** has nothing on either side: 0 and 0. It returns **1**.',
+  'tdfs.height.up':
+    'Back at **{value}**: left gave {left}, right gave {right}. It adds itself to the taller side, and returns 1 + max({left}, {right}) = **{result}**.',
+  'tdfs.height.done':
+    'The root’s answer is the height of the whole tree: **{result}**. Every node answered once: **O(n)** time, O(h) calls waiting at most.',
+
+  'tdfs.diameter.empty': 'The tree is empty, so there is no path to measure.',
+  'tdfs.diameter.start':
+    'Find the longest path between any two nodes. Start the **best** at 0, and work out heights as before.',
+  'tdfs.diameter.down': '**{value}** waits for the heights of its two sides.',
+  'tdfs.diameter.leaf':
+    'Leaf **{value}**: no path bends here, so the best doesn’t change. Its height is **1**.',
+  'tdfs.diameter.better':
+    'The longest path that bends at **{value}** goes {left} down the left and {right} down the right: {left} + {right} = **{through}**. That’s the best so far.',
+  'tdfs.diameter.not-better':
+    'The longest path that bends at **{value}** goes {left} down the left and {right} down the right: {left} + {right} = **{through}**. That doesn’t beat {best}.',
+  'tdfs.diameter.up':
+    'A path coming from above can only go down one side. So **{value}** returns its height, 1 + max({left}, {right}) = **{result}**.',
+  'tdfs.diameter.up.root':
+    'The root returns its height too, {result}, but nothing is above it to use that. The answer is the best path on record: **{best}**.',
+  'tdfs.diameter.done':
+    'The **diameter** is **{best}**, counted in edges: {path}. Each height was worked out once, so it’s **O(n)** time.',
+
+  'tdfs.lca.empty': 'The tree is empty, so there is no ancestor to find.',
+  'tdfs.lca.missing': '**{value}** isn’t in the tree. Pick two values that are.',
+  'tdfs.lca.start':
+    'Find the lowest node with both **{p}** and **{q}** in its subtree. Each call returns whichever of them it finds below, or null.',
+  'tdfs.lca.down': '**{value}** is neither {p} nor {q}. It asks its left side, then its right.',
+  'tdfs.lca.hit':
+    '**{value}** is one we want, so it returns **itself** straight away. Nothing below it can change the answer.',
+  'tdfs.lca.hit.leaf': '**{value}** is one we want, so it returns **itself**.',
+  'tdfs.lca.leaf': 'Leaf **{value}** isn’t one we want, so it returns **null**.',
+  'tdfs.lca.none': 'Both sides of **{value}** came back empty, so it returns **null**.',
+  'tdfs.lca.one':
+    'Only one side of **{value}** found anything. So it passes that answer, **{result}**, up.',
+  'tdfs.lca.both':
+    '{left} came back from the left and {right} from the right. So they split at **{value}**: it returns **itself**.',
+  'tdfs.lca.done':
+    'The root returned **{result}**: the lowest common ancestor of {p} and {q}. Each node is asked at most once: **O(n)** time.',
+  'tdfs.lca.done.itself':
+    'The root returned **{result}**. So {other} must be below {result}, and a node counts as its own ancestor: {result} is the answer. **O(n)** time.',
+  'tdfs.lca.done.same': 'Both are **{result}**, and a node counts as its own ancestor.',
+
   // In-place list reversal (docs/patterns.md PT-7)
   'rev.empty': 'The list is empty: there is nothing to reverse.',
   'rev.range-bad':

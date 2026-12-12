@@ -6,12 +6,12 @@ import { config } from '@/config';
 import type { SANDBOX_INPUTS } from '@/content/schema';
 import type { Rng } from '@/engine/core/rng';
 
-import { parseDays, parseRotation } from './count-input';
+import { parseDays, parseRotation, parseTargetSum } from './count-input';
 import { parseExpression } from './expression-input';
 import { parseIndex, parseOptionalIndex } from './index-input';
 import { parseKey } from './key-input';
 import { parseNode } from './node-input';
-import { parseTarget, parseValue } from './value-input';
+import { parseTarget, parseTreeNode, parseValue } from './value-input';
 import {
   parseSignedValues,
   parseValues,
@@ -36,6 +36,9 @@ export type FieldId =
   | 'days'
   | 'weights'
   | 'target'
+  | 'targetSum'
+  | 'p'
+  | 'q'
   | 'key'
   | 'value'
   | 'expression'
@@ -178,6 +181,27 @@ export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
     wide: false,
     read: as(parseTarget, (parsed) => ({ target: parsed.value })),
   },
+  targetSum: {
+    label: 'Target sum',
+    placeholder: '12',
+    inputMode: 'numeric',
+    wide: false,
+    read: as(parseTargetSum, (parsed) => ({ target: parsed.count })),
+  },
+  p: {
+    label: 'Node p',
+    placeholder: '6',
+    inputMode: 'numeric',
+    wide: false,
+    read: as(parseTreeNode, (parsed) => ({ p: parsed.value })),
+  },
+  q: {
+    label: 'Node q',
+    placeholder: '9',
+    inputMode: 'numeric',
+    wide: false,
+    read: as(parseTreeNode, (parsed) => ({ q: parsed.value })),
+  },
   key: {
     label: 'Key',
     placeholder: 'Ann',
@@ -268,6 +292,10 @@ export function fieldsFor(input: SandboxInput | undefined): readonly FieldId[] {
       return ['weights', 'days'];
     case 'repeated-values':
       return ['repeatedValues'];
+    case 'target-sum':
+      return ['targetSum'];
+    case 'two-values':
+      return ['p', 'q'];
     default: {
       const unhandled: never = input;
       throw new Error(`No dock fields for "${String(unhandled)}"`);

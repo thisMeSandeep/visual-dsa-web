@@ -89,8 +89,8 @@ export type SceneElement =
   | { kind: 'pointer'; id: string; label: string; target: string; side?: 'below' }
   /** A short note such as h("Sid") = 2, optionally next to an element. */
   | { kind: 'callout'; id: string; text: string; anchor?: string }
-  /** Small text attached to an element: indices, tombstones. */
-  | { kind: 'marker'; id: string; target: string; text: string };
+  /** Small text attached to an element, e.g. the value a call on a tree node returned. */
+  | { kind: 'marker'; id: string; target: string; text: string; state?: ElementState };
 
 export type Scene = {
   renderer: RendererId;

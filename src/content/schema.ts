@@ -221,6 +221,10 @@ export const SANDBOX_INPUTS = [
   'weights-days',
   /** Numbers whose Random button makes repeats, e.g. the k most frequent. */
   'repeated-values',
+  /** A sum to look for, which may be bigger than any one value (path sum's target). */
+  'target-sum',
+  /** The values of two nodes in a tree (lowest common ancestor's p and q). */
+  'two-values',
 ] as const;
 
 /** One sandbox tool: a structure to play with, e.g. the stack, or the bracket checker. */
