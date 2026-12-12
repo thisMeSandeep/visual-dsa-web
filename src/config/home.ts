@@ -17,7 +17,7 @@ export const home = {
   },
   /**
    * The hero's "Watch the tour": the promo video, played in a dialog. The files are in
-   * public/tour/: a 720p H.264 copy of the promo (about 2.8 MB, `+faststart` so it plays while it
+   * public/tour/: a 720p H.264 copy of the promo (about 3.2 MB, `+faststart` so it plays while it
    * downloads) and a still from it as the poster. Neither is precached for offline use.
    */
   tour: {
