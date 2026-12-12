@@ -38,9 +38,11 @@ export function HomeScreen() {
           </p>
           <h1
             id="home-title"
-            className="mt-6 max-w-masthead font-serif text-masthead-sm text-balance md:text-masthead"
+            className="mt-6 flex flex-col gap-2 font-serif text-masthead-sm lg:gap-3 lg:text-masthead-md"
           >
-            Learn data structures and algorithms, step by step.
+            {/* Two lines, the subject then the way: the first wraps only on a narrow screen. */}
+            <span className="text-balance">Learn data structures and algorithms,</span>{' '}
+            <span>step by step.</span>
           </h1>
           <p className="mt-5 max-w-prose text-body text-pretty text-ink-2 md:text-caption">
             Every lesson is an animation you can pause, rewind and replay, with a plain explanation

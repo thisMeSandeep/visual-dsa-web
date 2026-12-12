@@ -334,7 +334,6 @@
   ); /* bottom padding that clears a phone's home indicator */
   --spacing-share-card-w: 37.5rem; /* share images: 1200 × 630 captured at 2× (config.site.shareImage) */
   --spacing-share-card-h: 19.6875rem;
-  --container-masthead: 17ch; /* Home's headline: three lines at full size */
   --container-sheet: 57.5rem; /* the sheet under Home's headline that holds the live preview */
   --container-tile-row: 28rem; /* the preview's row of six tiles: about 64px each */
   --container-content: 72rem; /* widest reading column: Home's grid, Practice, Settings */
@@ -384,13 +383,10 @@
   --text-*: initial;
 
   /* Headings are medium (500) and tightly tracked: size carries them, not weight. */
-  /* Home's headline in the serif: a display size that carries the page, set solid (line height
-     1) because Newsreader's ascenders and descenders are short. masthead-sm is a phone's. */
-  --text-masthead: 4.75rem; /* 76px, md and up */
-  --text-masthead--line-height: 4.75rem;
-  --text-masthead--letter-spacing: -0.025em;
-  --text-masthead--font-weight: 500;
-  --text-masthead-md: 3.75rem; /* 60px: the topic page's title, which can run long */
+  /* Page titles in the serif: display sizes that carry the page, set nearly solid because
+     Newsreader's ascenders and descenders are short. masthead-sm is for narrower screens. */
+  --text-masthead-md: 3.75rem; /* 60px: the topic page's title; Home's headline, whose first line
+                                  just fits across a 1024px screen at this size */
   --text-masthead-md--line-height: 4rem;
   --text-masthead-md--letter-spacing: -0.025em;
   --text-masthead-md--font-weight: 500;
