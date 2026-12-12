@@ -1,7 +1,12 @@
 import Link from 'next/link';
 
 import { config } from '@/config';
-import { CATEGORY_HREFS, CATEGORY_LABELS, TOPIC_CATEGORIES } from '@/content/schema';
+import {
+  CATEGORY_HREFS,
+  CATEGORY_LABELS,
+  CHEAT_SHEET_HREF,
+  TOPIC_CATEGORIES,
+} from '@/content/schema';
 
 import { Button } from './button';
 import { SiteMark } from './site-nav';
@@ -26,6 +31,7 @@ function XLogo({ className = '' }: { className?: string }) {
 const SITE_LINKS = [
   { href: '/', label: 'Learn' },
   { href: '/patterns', label: 'Patterns' },
+  { href: CHEAT_SHEET_HREF, label: 'Cheat sheet' },
   { href: '/practice', label: 'Practice' },
   { href: '/settings', label: 'Settings' },
 ] as const;

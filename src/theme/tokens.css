@@ -346,7 +346,7 @@
 
   /* Breakpoints (Plan.md §4.1): narrow below md, medium md–lg, wide lg and up */
   --breakpoint-*: initial;
-  --breakpoint-xs: 22.5rem; /* 360px: unused since the nav gained Patterns (it hides its wordmark below sm) */
+  --breakpoint-xs: 22.5rem; /* 360px: unused since the nav's links went behind a menu button below sm */
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;

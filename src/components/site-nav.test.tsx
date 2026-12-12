@@ -19,12 +19,12 @@ function currentSection(path: string) {
 }
 
 describe('SiteNav', () => {
-  it('lists the four sections in order', () => {
+  it('lists the sections in order', () => {
     pathname = '/';
     render(<SiteNav patternTopicIds={[]} />);
     const nav = screen.getByRole('navigation', { name: 'Main' });
     const labels = [...nav.querySelectorAll('ul a')].map((link) => link.textContent);
-    expect(labels).toEqual(['Learn', 'Patterns', 'Practice', 'Settings']);
+    expect(labels).toEqual(['Learn', 'Patterns', 'Cheat sheet', 'Practice', 'Settings']);
   });
 
   it.each([
@@ -32,6 +32,7 @@ describe('SiteNav', () => {
     ['/topic/stack', 'Learn'],
     ['/topic/stack/learn', 'Learn'],
     ['/patterns', 'Patterns'],
+    ['/patterns/cheat-sheet', 'Cheat sheet'],
     ['/topic/two-pointers', 'Patterns'],
     ['/topic/two-pointers/play', 'Patterns'],
     ['/topic/two-pointers/practice', 'Practice'],

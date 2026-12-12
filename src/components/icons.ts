@@ -39,6 +39,7 @@ import { FlameIcon } from '@phosphor-icons/react/dist/ssr/Flame';
 import { GearIcon } from '@phosphor-icons/react/dist/ssr/Gear';
 import { GraduationCapIcon } from '@phosphor-icons/react/dist/ssr/GraduationCap';
 import { LightbulbIcon } from '@phosphor-icons/react/dist/ssr/Lightbulb';
+import { ListIcon } from '@phosphor-icons/react/dist/ssr/List';
 import { ListNumbersIcon } from '@phosphor-icons/react/dist/ssr/ListNumbers';
 import { MonitorIcon } from '@phosphor-icons/react/dist/ssr/Monitor';
 import { MoonIcon } from '@phosphor-icons/react/dist/ssr/Moon';
@@ -53,6 +54,8 @@ import { XIcon } from '@phosphor-icons/react/dist/ssr/X';
 export const ICONS = {
   // Navigation
   close: XIcon,
+  /** The site's sections on a phone, where the top bar has no room for them. */
+  menu: ListIcon,
   back: CaretLeftIcon,
   /** The players' Back link: to the page the learner came from. */
   'go-back': ArrowLeftIcon,

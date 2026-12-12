@@ -29,11 +29,11 @@ test.describe('offline', () => {
     await expect(page.getByText('0/1 knapsack').first()).toBeVisible();
     await expect(page.getByRole('main').locator('svg[role="img"] > g')).toBeAttached();
 
-    // The Spot the pattern quiz and the patterns page, with its cheat sheet.
+    // The Spot the pattern quiz and the patterns cheat sheet.
     await page.goto('/practice/spot-the-pattern');
     await expect(page.getByText(/^Spot the pattern, /)).toBeVisible();
-    await page.goto('/patterns');
-    await expect(page.getByRole('heading', { name: 'Cheat sheet' })).toBeVisible();
+    await page.goto('/patterns/cheat-sheet');
+    await expect(page.getByRole('heading', { name: 'Cheat sheet', level: 1 })).toBeVisible();
 
     // Client-side navigation, which fetches the page's RSC payload.
     await page.goto('/');

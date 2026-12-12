@@ -1,7 +1,7 @@
 import type { CheatSheet } from '../schema';
 
 /**
- * The patterns cheat sheet (docs/patterns.md PT-11), a section of /patterns: the clue in a
+ * The patterns cheat sheet (docs/patterns.md PT-11), on its own page: the clue in a
  * problem's wording, the pattern it points to and its usual time cost, grouped by what the problem
  * hands you. Each row's pattern name and link come from its topic. Each new pattern topic adds
  * its own rows.

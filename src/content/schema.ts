@@ -46,6 +46,9 @@ export const CATEGORY_HREFS: Record<TopicCategory, string> = {
   patterns: '/patterns',
 };
 
+/** The patterns cheat sheet's page, under the patterns' own. */
+export const CHEAT_SHEET_HREF = '/patterns/cheat-sheet';
+
 /** How each category is named on screen (Home section headers, Topic overline). */
 export const CATEGORY_LABELS: Record<TopicCategory, string> = {
   foundations: 'Foundations',
@@ -383,7 +386,7 @@ export type PracticeSet = z.infer<typeof PracticeSetSchema>;
  * ---------------------------------------------------------------------------------------------- */
 
 /**
- * The cheat sheet on /patterns: clue → pattern → typical cost, grouped by what the problem hands
+ * The cheat sheet (/patterns/cheat-sheet): clue → pattern → typical cost, grouped by what the problem hands
  * you. The pattern's name and link come from its topic, so a row can't name a topic that
  * doesn't exist (validateCheatSheet).
  */

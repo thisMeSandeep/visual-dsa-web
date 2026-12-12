@@ -5,6 +5,7 @@ import { config } from '@/config';
 import { PRACTICE_SETS } from './practice-sets';
 import { TOPICS } from './registry';
 import {
+  cheatSheetMetadata,
   homeMetadata,
   jsonLdText,
   lessonMetadata,
@@ -62,6 +63,11 @@ describe('page metadata', () => {
     ]);
   });
 
+  it('gives the cheat sheet its own page', () => {
+    expect(cheatSheetMetadata.alternates?.canonical).toBe('/patterns/cheat-sheet');
+    expect(cheatSheetMetadata.description!.length).toBeLessThanOrEqual(DESCRIPTION_MAX);
+  });
+
   it('asks search engines to skip pages with nothing to find', () => {
     const hidden = pageMetadata({
       title: 'Settings',
@@ -81,6 +87,7 @@ describe('sitemap and structured data', () => {
       expect.arrayContaining([
         '/',
         '/patterns',
+        '/patterns/cheat-sheet',
         '/practice',
         '/practice/spot-the-pattern',
         ...TOPICS.map((topic) => `/topic/${topic.id}`),

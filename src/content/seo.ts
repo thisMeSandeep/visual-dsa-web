@@ -9,7 +9,7 @@ import { config } from '@/config';
 
 import { PRACTICE_SETS, practiceSetHref } from './practice-sets';
 import { TOPICS } from './registry';
-import type { PracticeSet, TopicMeta } from './schema';
+import { CHEAT_SHEET_HREF, type PracticeSet, type TopicMeta } from './schema';
 
 const { site } = config;
 
@@ -104,8 +104,17 @@ export const practiceMetadata = pageMetadata({
 export const patternsMetadata = pageMetadata({
   title: 'Interview patterns',
   description:
-    'The shapes most coding interview problems take, and the clues in a question that point to each. Animated lessons, sandboxes, quizzes and a cheat sheet, free.',
+    'The shapes most coding interview problems take, and the clues in a question that point to each. Animated lessons, sandboxes and quizzes, free.',
   path: '/patterns',
+  image: shareImage(site.shareImage.patternsId, `Interview patterns on ${site.name}`),
+});
+
+/** The patterns' share card already shows the sheet's first rows, so this page uses it too. */
+export const cheatSheetMetadata = pageMetadata({
+  title: 'Interview patterns cheat sheet',
+  description:
+    'One table of the clues in a coding interview problem, the pattern each points to, and its usual time cost, for arrays, strings, linked lists, trees and graphs. Free.',
+  path: CHEAT_SHEET_HREF,
   image: shareImage(site.shareImage.patternsId, `Interview patterns on ${site.name}`),
 });
 
@@ -200,6 +209,7 @@ export const jsonLdText = (data: object) => JSON.stringify(data).replaceAll('<',
 export const sitemapPaths = () => [
   '/',
   '/patterns',
+  CHEAT_SHEET_HREF,
   '/practice',
   ...Object.values(PRACTICE_SETS).map((set) => practiceSetHref(set.id)),
   ...TOPICS.map((topic) => `/topic/${topic.id}`),

@@ -66,7 +66,7 @@ test('Spot the pattern runs, saves its score and feeds Revise', async ({ page })
 test.describe('with JavaScript off', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('/patterns is prerendered: the topics, the quiz card and the whole cheat sheet', async ({
+  test('/patterns is prerendered, with the quiz card and a link to the cheat sheet', async ({
     page,
   }) => {
     await page.goto('/patterns');
@@ -75,6 +75,15 @@ test.describe('with JavaScript off', () => {
       'href',
       '/practice/spot-the-pattern',
     );
+    await expect(page.getByRole('link', { name: 'Open the cheat sheet' })).toHaveAttribute(
+      'href',
+      '/patterns/cheat-sheet',
+    );
+  });
+
+  test('the cheat sheet page is prerendered with every row', async ({ page }) => {
+    await page.goto('/patterns/cheat-sheet');
+    await expect(page.getByRole('heading', { name: 'Cheat sheet', level: 1 })).toBeVisible();
 
     const sheet = page.getByRole('table', { name: /Clues in a problem/ });
     for (const group of cheatSheet) {
