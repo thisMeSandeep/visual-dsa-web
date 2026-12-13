@@ -326,6 +326,23 @@ export const spotThePattern = {
       chapterId: 'spot-it',
     },
     {
+      id: 'busy-stretches',
+      kind: 'multiple-choice',
+      prompt:
+        'A lifeguard rota lists shifts, each with a start and an end time. List the stretches of the day when at least one lifeguard is on duty.',
+      options: [
+        { id: 'window', text: 'A sliding window over the shifts' },
+        { id: 'intervals', text: 'Sort by start, then merge overlaps' },
+        { id: 'top-k', text: 'A heap of the longest shifts' },
+        { id: 'prefix', text: 'Prefix sums' },
+      ],
+      answer: 'intervals',
+      explanation:
+        '“A start and an end” on every item is the clue. Sorted by start, shifts that overlap sit side by side, so one pass joins them into stretches. O(n log n).',
+      topicId: 'merge-intervals',
+      chapterId: 'spot-it',
+    },
+    {
       id: 'common-words',
       kind: 'multiple-choice',
       prompt: 'Find the 3 words that appear most often in a long text.',
@@ -457,6 +474,23 @@ export const spotThePattern = {
       chapterId: 'cycle',
     },
     {
+      id: 'charging-points',
+      kind: 'multiple-choice',
+      prompt:
+        'Electric cars have booked times to arrive and leave. Find the fewest charging points, so that every car can plug in as it arrives.',
+      options: [
+        { id: 'two-pointers', text: 'Two pointers from both ends' },
+        { id: 'dp', text: 'Dynamic programming' },
+        { id: 'sweep', text: 'Sweep the starts and ends, counting' },
+        { id: 'stack', text: 'A monotonic stack' },
+      ],
+      answer: 'sweep',
+      explanation:
+        '“The fewest so nobody waits” means the most in use at once. Add one at each arrival, take one away at each departure, and keep the highest count. O(n log n).',
+      topicId: 'merge-intervals',
+      chapterId: 'spot-it',
+    },
+    {
       id: 'find-peak',
       kind: 'multiple-choice',
       prompt:
@@ -572,6 +606,23 @@ export const spotThePattern = {
       explanation:
         '“The lowest one above both” is the lowest common ancestor. Each call returns the person it found below it, or nothing. The first node to hear back from two sides is the answer. O(n).',
       topicId: 'tree-dfs-patterns',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'most-films',
+      kind: 'multiple-choice',
+      prompt:
+        'A festival shows films at set times, and many of them clash. Find the most films you could watch from beginning to end.',
+      options: [
+        { id: 'by-end', text: 'Sort by end time, keep each film that fits' },
+        { id: 'by-length', text: 'Sort by length, shortest first' },
+        { id: 'window', text: 'A sliding window over the start times' },
+        { id: 'topo', text: 'Topological sort' },
+      ],
+      answer: 'by-end',
+      explanation:
+        '“The most that don’t clash” is the clue. The film that ends first leaves the most time for the rest, so keep it and repeat. Going by length can pick a short film that blocks two others.',
+      topicId: 'merge-intervals',
       chapterId: 'spot-it',
     },
     {

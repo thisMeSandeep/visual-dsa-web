@@ -59,6 +59,7 @@ import {
   withSelection,
 } from './graph-editor';
 import { IDLE, onPress, type EditorState } from './graph-editor-state';
+import { intervalsText, type Pair } from './intervals-input';
 import { SliderRow } from './slider-row';
 
 const keys = config.shortcuts;
@@ -90,7 +91,8 @@ const plainCaption = (text: string) =>
 
 /**
  * What a preset puts in the fields its primary action reads: an expression, a sort's numbers (and
- * a target or a range of indices), one word or two words, a tree's target sum or two nodes.
+ * a target or a range of indices), one word or two words, a tree's target sum or two nodes, or
+ * intervals (and one to insert).
  */
 function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
   const input = preset.input as
@@ -109,6 +111,8 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
         days?: unknown;
         p?: unknown;
         q?: unknown;
+        intervals?: unknown;
+        added?: unknown;
       }
     | undefined;
   if (primary?.input === 'words' && typeof input?.a === 'string' && typeof input.b === 'string') {
@@ -143,6 +147,13 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
     typeof input.q === 'string'
   ) {
     return { p: input.p, q: input.q };
+  }
+  // No intervals in the preset clears the field: an empty list. validate:content checked each pair.
+  if (primary?.input === 'intervals' || primary?.input === 'intervals-interval') {
+    return {
+      intervals: intervalsText((input?.intervals ?? []) as Pair[]),
+      ...(input?.added === undefined ? {} : { newInterval: intervalsText([input.added as Pair]) }),
+    };
   }
   if (Array.isArray(input?.values)) {
     const signedValues = input.values.join(' ');

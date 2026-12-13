@@ -25,6 +25,7 @@ const SAMPLE: Partial<Record<FieldId, string>> = {
   targetSum: '12',
   p: '6',
   q: '9',
+  newInterval: '6-9',
   word: 'Level',
 };
 

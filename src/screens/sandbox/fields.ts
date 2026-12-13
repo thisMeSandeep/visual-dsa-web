@@ -9,6 +9,7 @@ import type { Rng } from '@/engine/core/rng';
 import { parseDays, parseRotation, parseTargetSum } from './count-input';
 import { parseExpression } from './expression-input';
 import { parseIndex, parseOptionalIndex } from './index-input';
+import { parseInterval, parseIntervals, randomIntervals } from './intervals-input';
 import { parseKey } from './key-input';
 import { parseNode } from './node-input';
 import { parseTarget, parseTreeNode, parseValue } from './value-input';
@@ -45,6 +46,8 @@ export type FieldId =
   | 'values'
   | 'repeatedValues'
   | 'signedValues'
+  | 'intervals'
+  | 'newInterval'
   | 'words'
   | 'word';
 
@@ -115,6 +118,21 @@ export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
     wide: true,
     read: as(parseWeights, (parsed) => ({ weights: parsed.values })),
     random: { label: 'Random weights', fill: randomWeights },
+  },
+  intervals: {
+    label: 'Intervals',
+    placeholder: '3-5, 1-4, 8-10',
+    inputMode: 'text',
+    wide: true,
+    read: as(parseIntervals, (parsed) => ({ intervals: parsed.intervals })),
+    random: { label: 'Random intervals', fill: randomIntervals },
+  },
+  newInterval: {
+    label: 'New interval',
+    placeholder: '6-9',
+    inputMode: 'text',
+    wide: false,
+    read: as(parseInterval, (parsed) => ({ added: parsed.interval })),
   },
   from: {
     label: 'From',
@@ -296,6 +314,10 @@ export function fieldsFor(input: SandboxInput | undefined): readonly FieldId[] {
       return ['targetSum'];
     case 'two-values':
       return ['p', 'q'];
+    case 'intervals':
+      return ['intervals'];
+    case 'intervals-interval':
+      return ['intervals', 'newInterval'];
     default: {
       const unhandled: never = input;
       throw new Error(`No dock fields for "${String(unhandled)}"`);

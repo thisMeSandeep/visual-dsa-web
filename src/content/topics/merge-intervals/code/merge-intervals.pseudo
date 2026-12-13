@@ -1,0 +1,62 @@
+// Sort, then one pass, comparing each interval with what matters so far.
+// An interval has a start and an end.
+
+// Sort by start. What matters: the last merged interval's end.
+function merge(intervals)
+  sort intervals by start // @line merge-sort
+  merged = empty list
+  for each next in intervals
+    last = the last interval in merged
+    if last exists and next.start <= last.end then // @line merge-check
+      last.end = max(last.end, next.end) // @line merge-grow
+    else
+      add next to merged // @line merge-add
+    end if
+  end for
+  return merged // @line merge-done
+end function
+
+// Already sorted, no overlaps. What matters: the new interval.
+function insert(intervals, new)
+  result = empty list // @line ins-start
+  for each interval that ends before new.start
+    add it to result // @line ins-before
+  end for
+  for each interval after those that starts at or before new.end
+    new.start = min(new.start, its start) // @line ins-absorb
+    new.end = max(new.end, its end) // @line ins-absorb
+  end for
+  add new to result // @line ins-place
+  add every interval that is left to result // @line ins-after
+  return result // @line ins-done
+end function
+
+// Starts and ends sorted apart. What matters: rooms in use now.
+function minRooms(intervals)
+  starts = every start, sorted // @line rooms-sort
+  ends = every end, sorted // @line rooms-sort
+  rooms = 0, best = 0, ended = 0
+  for each start in starts
+    while ends[ended] <= start
+      rooms = rooms - 1 // @line rooms-free
+      ended = ended + 1
+    end while
+    rooms = rooms + 1 // @line rooms-start
+    best = max(best, rooms) // @line rooms-start
+  end for
+  return best // @line rooms-done
+end function
+
+// Sort by end. What matters: when the last one kept ends.
+function maxNonOverlapping(intervals)
+  sort intervals by end // @line keep-sort
+  kept = 0, lastEnd = minus infinity
+  for each next in intervals
+    if next.start < lastEnd then skip it // @line keep-skip
+    else
+      kept = kept + 1 // @line keep-take
+      lastEnd = next.end // @line keep-take
+    end if
+  end for
+  return kept // @line keep-done
+end function

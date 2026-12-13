@@ -57,5 +57,9 @@ export const SIZES: VizSizes = {
   dpColGap: 20,
   dpRowGap: 28,
   dpArc: 16,
+  timelineWidth: 300,
+  timelineLaneHeight: 26,
+  timelineLaneGap: 6,
+  timelineNameWidth: 58,
   sceneGap: 32,
 };

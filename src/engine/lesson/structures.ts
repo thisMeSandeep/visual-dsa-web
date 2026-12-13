@@ -28,6 +28,7 @@ import { config } from '@/config';
 
 import {
   createHashMapArray,
+  createIntervals,
   createLoopList,
   createPeakArray,
   createReversalList,
@@ -40,20 +41,26 @@ import {
   createStackArray,
   createPointerArray,
   createWindowArray,
+  describeIntervals,
   describePattern,
   hashMapToScene,
+  intervalsToScene,
   lettersOf,
   monoToScene,
   prefixToScene,
   traceHashMap,
   traceFastSlow,
+  traceIntervals,
   traceMono,
   tracePeak,
   tracePrefix,
   traceReversal,
   traceRotated,
   traceShip,
+  type IntervalProblem,
+  type IntervalsModel,
   type ShipModel,
+  type Span,
   type HashMapModel,
   pointerToScene,
   tracePointers,
@@ -754,6 +761,48 @@ const shipCapacity: StructureDefinition<ShipModel> = (() => {
     },
   };
 })();
+
+/** A start and an end from recipe input: [3, 5]. The engine checks they make an interval. */
+function spanFrom(value: unknown, key: string, at: string): Span {
+  const [start, end, ...rest] = Array.isArray(value) ? (value as unknown[]) : [];
+  if (typeof start !== 'number' || typeof end !== 'number' || rest.length > 0) {
+    throw new CompileError(`"${key}" takes a start and an end, like [3, 5]`, at);
+  }
+  return { start, end };
+}
+
+/**
+ * Merge intervals: one structure per problem, each with its own result lanes. `run` is the
+ * problem's operation, which also takes the sandbox's typed `intervals` (and the `added` one to
+ * insert) and runs on those.
+ */
+function intervalStructure(
+  problem: IntervalProblem,
+  run: string,
+): StructureDefinition<IntervalsModel> {
+  const create = (input: unknown, at: string) => {
+    const fields = record(input, at);
+    const list = fields.intervals ?? [];
+    if (!Array.isArray(list)) throw new CompileError('"intervals" must be a list', at);
+    const spans = list.map((span) => spanFrom(span, 'intervals', at));
+    const added = fields.added === undefined ? undefined : spanFrom(fields.added, 'added', at);
+    return atSegment(at, () => createIntervals(problem, spans, added));
+  };
+  return {
+    /** { intervals?: [start, end][], added?: [start, end] } */
+    create,
+    toScene: (model) => intervalsToScene(model),
+    describe: describeIntervals,
+    operations: {
+      [run]: (model, input, at) =>
+        traceIntervals(record(input, at).intervals === undefined ? model : create(input, at)),
+      // Merge can also stop after its first half.
+      ...(problem === 'merge'
+        ? { sort: (model: IntervalsModel) => traceIntervals(model, 'sort') }
+        : {}),
+    },
+  };
+}
 
 /**
  * Top K elements: numbers and k, with an empty min-heap. Each operation also takes the sandbox's
@@ -1573,6 +1622,10 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   'rotated-search': rotatedSearch as StructureDefinition<unknown>,
   'find-peak': findPeak as StructureDefinition<unknown>,
   'ship-capacity': shipCapacity as StructureDefinition<unknown>,
+  'merge-intervals': intervalStructure('merge', 'merge') as StructureDefinition<unknown>,
+  'insert-interval': intervalStructure('insert', 'insert') as StructureDefinition<unknown>,
+  'meeting-rooms': intervalStructure('rooms', 'rooms') as StructureDefinition<unknown>,
+  'most-intervals': intervalStructure('keep', 'keep') as StructureDefinition<unknown>,
   'top-k': topK as StructureDefinition<unknown>,
   'merge-k-lists': mergeKLists as StructureDefinition<unknown>,
   ...Object.fromEntries(

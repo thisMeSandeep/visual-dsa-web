@@ -60,6 +60,28 @@ describe('sandbox fields', () => {
     expect(empty).toEqual({ ok: false, problems: { q: 'Type the value of a node in the tree.' } });
   });
 
+  it('reads intervals, and one more to insert', () => {
+    expect(fieldsFor('intervals')).toEqual(['intervals']);
+    expect(readFields('intervals', { intervals: '3-5, 1-4' })).toEqual({
+      ok: true,
+      input: {
+        intervals: [
+          [3, 5],
+          [1, 4],
+        ],
+      },
+    });
+    expect(fieldsFor('intervals-interval')).toEqual(['intervals', 'newInterval']);
+    expect(readFields('intervals-interval', { intervals: '1-3', newInterval: '2-6' })).toEqual({
+      ok: true,
+      input: { intervals: [[1, 3]], added: [2, 6] },
+    });
+    expect(readFields('intervals-interval', { intervals: '1-3' })).toMatchObject({
+      ok: false,
+      problems: { newInterval: expect.stringMatching(/one interval/) },
+    });
+  });
+
   it('reports every bad field at once', () => {
     const result = readFields('key-value', { key: '', value: 'abc' });
     expect(result.ok).toBe(false);

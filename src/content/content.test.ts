@@ -58,6 +58,7 @@ describe('registered content', () => {
       'modified-binary-search',
       'top-k-elements',
       'tree-dfs-patterns',
+      'merge-intervals',
     ]);
   });
 });

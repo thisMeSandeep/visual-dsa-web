@@ -838,6 +838,45 @@ const treeDfsPatterns: Drawing = (p) => (
   </g>
 );
 
+/* Merge intervals: three bars over a number line, the two that overlap joined below it. */
+const INTERVAL_X = (time: number) => 16 + time * 16;
+const intervalBar = (p: ArtPalette, start: number, end: number, y: number, color = p.ink) => (
+  <g key={`${start}-${y}`}>
+    <rect
+      x={INTERVAL_X(start)}
+      y={y}
+      width={INTERVAL_X(end) - INTERVAL_X(start)}
+      height={13}
+      rx={4}
+      fill={p.cell}
+      stroke={color}
+    />
+    {label(p, (INTERVAL_X(start) + INTERVAL_X(end)) / 2, y + 9.5, `${start}–${end}`, color)}
+  </g>
+);
+const mergeIntervals: Drawing = (p) => (
+  <g>
+    <path
+      d={`M ${INTERVAL_X(2)} 41 V 60 M ${INTERVAL_X(3)} 41 V 60`}
+      stroke={p.accent}
+      strokeDasharray="2 3"
+    />
+    {intervalBar(p, 0, 3, 8)}
+    {intervalBar(p, 2, 5, 25)}
+    {intervalBar(p, 6, 8, 42)}
+    {intervalBar(p, 0, 5, 63, p.accent)}
+    {intervalBar(p, 6, 8, 63)}
+    <path d="M 16 82 H 144" stroke={p.ink} />
+    <path
+      d={Array.from({ length: 9 }, (_, i) => `M ${INTERVAL_X(i)} 82 V 85`).join(' ')}
+      stroke={p.ink}
+    />
+    {label(p, 16, 95, '0')}
+    {label(p, 80, 95, '4')}
+    {label(p, 144, 95, '8')}
+  </g>
+);
+
 /* Binary search tree: searching for 7 goes down one path, left when smaller, right when larger. */
 const BST_ART = {
   root: { x: 80, y: 14, text: '8', accent: true },
@@ -1150,6 +1189,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'modified-binary-search': modifiedBinarySearch,
   'top-k-elements': topKElements,
   'tree-dfs-patterns': treeDfsPatterns,
+  'merge-intervals': mergeIntervals,
   'dynamic-programming': dynamicProgramming,
   recursion,
 };

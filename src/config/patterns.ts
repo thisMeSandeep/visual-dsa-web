@@ -53,4 +53,15 @@ export const patterns = {
      */
     targetRange: { min: 0, max: 400 },
   },
+  intervals: {
+    /**
+     * Where an interval can start and end. The number line fits a phone, so one step along it must
+     * stay wide enough to see.
+     */
+    range: { min: 0, max: 20 },
+    /** Most intervals: each has a lane of its own, above one more lane per room. */
+    maxIntervals: 6,
+    /** Random intervals: this many, each this long, so some overlap and some don't. */
+    random: { count: 5, length: { min: 1, max: 5 } },
+  },
 } as const;

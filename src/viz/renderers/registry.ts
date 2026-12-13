@@ -18,6 +18,7 @@ import { HashTableRenderer } from './hash-table/renderer';
 import { LinkedListRenderer } from './linked-list/renderer';
 import { QueueRenderer } from './queue/renderer';
 import { StackRenderer } from './stack/renderer';
+import { TimelineRenderer } from './timeline/renderer';
 import { TreeRenderer } from './tree/renderer';
 import type { RendererProps } from './types';
 
@@ -33,4 +34,5 @@ export const RENDERERS: Partial<Record<RendererId, ComponentType<RendererProps>>
   graph: GraphRenderer,
   'call-stack': CallStackRenderer,
   'dp-table': DpTableRenderer,
+  timeline: TimelineRenderer,
 };

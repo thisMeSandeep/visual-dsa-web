@@ -40,7 +40,8 @@ export function PinnedSection({
         </div>
         {aside}
       </header>
-      <div className="lg:col-span-9">{children}</div>
+      {/* min-w-0: a wide table scrolls inside its box instead of stretching the page. */}
+      <div className="min-w-0 lg:col-span-9">{children}</div>
     </section>
   );
 }

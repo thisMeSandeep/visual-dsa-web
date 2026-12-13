@@ -66,6 +66,28 @@ export const cheatSheet = [
     ],
   },
   {
+    id: 'intervals',
+    title: 'Starts and ends',
+    rows: [
+      {
+        clue: '**Merge** or join the ones that **overlap**',
+        topicId: 'merge-intervals',
+        cost: 'O(n log n)',
+      },
+      { clue: '**Insert** one into a sorted list', topicId: 'merge-intervals', cost: 'O(n)' },
+      {
+        clue: 'How many **rooms**, or how many **at once**',
+        topicId: 'merge-intervals',
+        cost: 'O(n log n)',
+      },
+      {
+        clue: 'Keep the **most**, or remove the fewest, so **none overlap**',
+        topicId: 'merge-intervals',
+        cost: 'O(n log n)',
+      },
+    ],
+  },
+  {
     id: 'strings',
     title: 'Strings',
     rows: [

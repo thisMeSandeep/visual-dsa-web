@@ -26,3 +26,14 @@ export { createStackArray, monoToScene, traceMono, type MonoOperation } from './
 export { createPrefixArray, prefixToScene, tracePrefix, type PrefixOperation } from './prefix-sums';
 export * from './sliding-window';
 export * from './two-pointers';
+export {
+  createIntervals,
+  describeIntervals,
+  intervalsToScene,
+  mergeSpans,
+  spanProblem,
+  type IntervalProblem,
+  type IntervalsModel,
+  type Span,
+} from './interval-model';
+export { traceIntervals } from './merge-intervals';

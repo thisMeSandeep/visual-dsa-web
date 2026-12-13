@@ -163,6 +163,10 @@ export const VIZ_SIZE_VARS = {
   dpColGap: '--viz-dp-col-gap',
   dpRowGap: '--viz-dp-row-gap',
   dpArc: '--viz-dp-arc',
+  timelineWidth: '--viz-timeline-width',
+  timelineLaneHeight: '--viz-timeline-lane-height',
+  timelineLaneGap: '--viz-timeline-lane-gap',
+  timelineNameWidth: '--viz-timeline-name-width',
   sceneGap: '--viz-scene-gap',
 } as const;
 

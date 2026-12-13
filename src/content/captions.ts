@@ -439,6 +439,72 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
     'The root returned **{result}**. So {other} must be below {result}, and a node counts as its own ancestor: {result} is the answer. **O(n)** time.',
   'tdfs.lca.done.same': 'Both are **{result}**, and a node counts as its own ancestor.',
 
+  // Merge intervals (docs/patterns.md PT-13; engine/algorithms/patterns/merge-intervals.ts)
+  'iv.empty': 'There are no intervals, so there is nothing to do.',
+  'iv.sort.before':
+    'In this order, any two of them might overlap. To be sure, you’d have to compare every pair: **O(n²)**.',
+  'iv.sort.after':
+    'Sort by **start**. Now the ones that overlap are next to each other, so one pass from left to right is enough.',
+  'iv.sort.already': 'They are already sorted by **start**, so nothing moves.',
+
+  'iv.merge.sorted': 'Sort by **start**, then go through them from left to right.',
+  'iv.merge.sorted.already':
+    'They are already sorted by **start**. Go through them from left to right.',
+  'iv.merge.first': '**{next}** starts first, so it’s the first one in the merged list.',
+  'iv.merge.check':
+    '**{next}** starts at {start}. The last merged one, {last}, ends at {lastEnd}. Is {start} at or before {lastEnd}?',
+  'iv.merge.grow':
+    'Yes, so they overlap. The merged one grows to the later end: max({lastEnd}, {nextEnd}) = **{end}**.',
+  'iv.merge.inside':
+    'Yes, so they overlap. It keeps the later end: max({lastEnd}, {nextEnd}) = **{end}**. {next} adds nothing new.',
+  'iv.merge.add':
+    'No, there’s a gap. Everything later starts later still, so {last} is finished. **{next}** starts a new one.',
+  'iv.merge.done':
+    '{n} intervals became **{count}**. The pass is O(n), so the sort sets the cost: **O(n log n)**.',
+  'iv.merge.done.same':
+    'Nothing overlapped, so the merged list is the same as the sorted one. The sort sets the cost: **O(n log n)**.',
+
+  'iv.ins.start':
+    'The list is sorted, with no overlaps. Fit **{added}** in with one pass from left to right.',
+  'iv.ins.tidied':
+    'An insert needs a sorted list with no overlaps, so yours was merged first. Now fit in **{added}**.',
+  'iv.ins.empty': 'The list is empty, so **{added}** goes in on its own.',
+  'iv.ins.before':
+    '**{item}** ends at {end}, before {added} starts at {start}. They can’t overlap, so copy it across.',
+  'iv.ins.absorb':
+    '**{item}** starts at {start}, and {added} doesn’t end until {end}. They overlap, so the new one grows to **{grown}**.',
+  'iv.ins.inside':
+    '**{item}** starts at {start}, and {added} doesn’t end until {end}. It’s already inside, so {added} stays as it is.',
+  'iv.ins.place':
+    '{item} starts after {added} ends, so nothing else can overlap. Copy **{added}** across.',
+  'iv.ins.place.last': 'Nothing is left that could overlap {added}. Copy **{added}** across.',
+  'iv.ins.after': '**{item}** comes after the new one, so copy it across as it is.',
+  'iv.ins.done':
+    'The result is still sorted, with no overlaps. Nothing had to be sorted, so this is **O(n)**.',
+
+  'iv.rooms.sorted':
+    'Sort the starts and the ends, then **sweep** through time. A start takes a room, and an end gives one back.',
+  'iv.rooms.first': 'At {time}, **{item}** starts. It gets room **{room}**: {used} in use.',
+  'iv.rooms.open':
+    'At {time}, **{item}** starts and every room is busy. Open room **{room}**: {used} in use, the most so far.',
+  'iv.rooms.reuse':
+    'At {time}, **{item}** starts. Room **{room}** is free, so use that: {used} in use.',
+  'iv.rooms.free': 'At {time}, **{item}** ends and gives room {room} back: {used} in use.',
+  'iv.rooms.done':
+    'The busiest moment was at {time}, with **{rooms}** in use. That’s the fewest that will do. Sorting makes it **O(n log n)**.',
+
+  'iv.keep.sorted':
+    'Sort by **end** this time. The one that ends first leaves the most room for the rest.',
+  'iv.keep.first': '**{item}** ends first, at {end}. Keep it.',
+  'iv.keep.take':
+    '**{item}** starts at {start}, and the last one kept has ended by {last}. No overlap, so keep it.',
+  'iv.keep.skip':
+    '**{item}** starts at {start}, but the last one kept runs until {last}. They overlap, so skip it.',
+  'iv.keep.done':
+    'Kept **{kept}** of {n}, and no other choice keeps more. The pass is O(n), so the sort sets the cost: **O(n log n)**.',
+  'iv.keep.done.all':
+    'None of them overlap, so all **{kept}** stay. The sort sets the cost: **O(n log n)**.',
+
   // In-place list reversal (docs/patterns.md PT-7)
   'rev.empty': 'The list is empty: there is nothing to reverse.',
   'rev.range-bad':

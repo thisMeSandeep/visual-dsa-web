@@ -22,6 +22,8 @@ export const RENDERER_IDS = [
   'dp-table',
   'grid',
   'buckets',
+  /** Intervals as bars over a number line. */
+  'timeline',
 ] as const;
 
 export type RendererId = (typeof RENDERER_IDS)[number];

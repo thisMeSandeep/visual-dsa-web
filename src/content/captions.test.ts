@@ -32,10 +32,13 @@ import {
   type RecursiveFunction,
 } from '@/engine/foundations/recursion';
 import {
+  createIntervals,
   createPointerArray,
   createWindowArray,
+  traceIntervals,
   tracePointers,
   traceWindow,
+  type IntervalProblem,
   type PointerOperation,
   type WindowOperation,
 } from '@/engine/algorithms/patterns';
@@ -425,6 +428,61 @@ describe('tree DFS pattern captions', () => {
     }
     // These runs reach every caption the topic has, so none is left unused.
     const keys = Object.keys(CAPTIONS).filter((key) => key.startsWith('tdfs.'));
+    expect([...seen].sort()).toEqual(keys.sort());
+  });
+});
+
+describe('merge intervals captions', () => {
+  it('fill every placeholder and fit the caption length', () => {
+    const wide: [number, number][] = [
+      [10, 14],
+      [12, 16],
+      [13, 15],
+      [17, 20],
+    ];
+    const runs: [IntervalProblem, [number, number][], [number, number]?][] = [
+      ['merge', wide],
+      ['merge', [[17, 20], ...wide]],
+      ['merge', [[10, 12]]],
+      ['merge', []],
+      ['rooms', wide],
+      ['rooms', [...wide, [18, 19]]],
+      ['keep', wide],
+      ['keep', [[10, 12]]],
+      ['insert', wide, [18, 19]],
+      [
+        'insert',
+        [
+          [10, 12],
+          [13, 15],
+          [16, 17],
+          [19, 20],
+        ],
+        [14, 16],
+      ],
+      ['insert', [], [10, 12]],
+      ['insert', [[10, 16]], [12, 14]],
+      ['insert', [[12, 14]], [10, 16]],
+    ];
+    const seen = new Set<string>();
+    const span = ([start, end]: [number, number]) => ({ start, end });
+    const steps = runs.flatMap(([problem, pairs, added]) => {
+      const model = createIntervals(problem, pairs.map(span), added && span(added));
+      return [
+        ...traceIntervals(model).trace.steps,
+        ...(problem === 'merge' ? traceIntervals(model, 'sort').trace.steps : []),
+      ];
+    });
+    for (const step of steps) {
+      if ('key' in step.caption) {
+        expect(CAPTIONS).toHaveProperty([step.caption.key]);
+        seen.add(step.caption.key);
+      }
+      const text = captionText(step.caption);
+      expect(text).not.toMatch(/\{\w+\}/);
+      expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
+    }
+    const keys = Object.keys(CAPTIONS).filter((key) => key.startsWith('iv.'));
     expect([...seen].sort()).toEqual(keys.sort());
   });
 });

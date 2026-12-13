@@ -228,6 +228,10 @@ export const SANDBOX_INPUTS = [
   'target-sum',
   /** The values of two nodes in a tree (lowest common ancestor's p and q). */
   'two-values',
+  /** Intervals such as `3-5, 1-4, 8-10` (merge intervals). */
+  'intervals',
+  /** Intervals, and one more to insert. */
+  'intervals-interval',
 ] as const;
 
 /** One sandbox tool: a structure to play with, e.g. the stack, or the bracket checker. */

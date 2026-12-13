@@ -170,6 +170,11 @@ import { meta as treeDfsPatterns } from './topics/tree-dfs-patterns/meta';
 import { quiz as treeDfsPatternsQuiz } from './topics/tree-dfs-patterns/quiz';
 import { reference as treeDfsPatternsReference } from './topics/tree-dfs-patterns/reference';
 import { sandbox as treeDfsPatternsSandbox } from './topics/tree-dfs-patterns/sandbox';
+import { lesson as mergeIntervalsLesson } from './topics/merge-intervals/lesson';
+import { meta as mergeIntervals } from './topics/merge-intervals/meta';
+import { quiz as mergeIntervalsQuiz } from './topics/merge-intervals/quiz';
+import { reference as mergeIntervalsReference } from './topics/merge-intervals/reference';
+import { sandbox as mergeIntervalsSandbox } from './topics/merge-intervals/sandbox';
 import { meta as listReversal } from './topics/list-reversal/meta';
 import { quiz as listReversalQuiz } from './topics/list-reversal/quiz';
 import { reference as listReversalReference } from './topics/list-reversal/reference';
@@ -244,6 +249,7 @@ export const TOPIC_IDS = [
   'modified-binary-search',
   'top-k-elements',
   'tree-dfs-patterns',
+  'merge-intervals',
 ] as const;
 
 export type TopicId = (typeof TOPIC_IDS)[number];
@@ -286,6 +292,7 @@ export const TOPIC_METAS: Record<TopicId, TopicMeta> = {
   'modified-binary-search': modifiedBinarySearch,
   'top-k-elements': topKElements,
   'tree-dfs-patterns': treeDfsPatterns,
+  'merge-intervals': mergeIntervals,
   'dynamic-programming': dynamicProgramming,
   recursion: recursion,
 };
@@ -331,6 +338,7 @@ export const TOPIC_LESSONS: Partial<Record<TopicId, LessonRecipe & LessonRecipeI
   'modified-binary-search': modifiedBinarySearchLesson,
   'top-k-elements': topKElementsLesson,
   'tree-dfs-patterns': treeDfsPatternsLesson,
+  'merge-intervals': mergeIntervalsLesson,
   'dynamic-programming': dynamicProgrammingLesson,
   recursion: recursionLesson,
 };
@@ -373,6 +381,7 @@ export const TOPIC_SANDBOXES: Partial<Record<TopicId, readonly SandboxConfig[]>>
   'modified-binary-search': modifiedBinarySearchSandbox,
   'top-k-elements': topKElementsSandbox,
   'tree-dfs-patterns': treeDfsPatternsSandbox,
+  'merge-intervals': mergeIntervalsSandbox,
   'dynamic-programming': dynamicProgrammingSandbox,
   recursion: recursionSandbox,
 };
@@ -415,6 +424,7 @@ export const TOPIC_QUIZZES: Partial<Record<TopicId, Quiz>> = {
   'modified-binary-search': modifiedBinarySearchQuiz,
   'top-k-elements': topKElementsQuiz,
   'tree-dfs-patterns': treeDfsPatternsQuiz,
+  'merge-intervals': mergeIntervalsQuiz,
   'dynamic-programming': dynamicProgrammingQuiz,
   recursion: recursionQuiz,
 };
@@ -457,6 +467,7 @@ export const TOPIC_REFERENCES: Partial<Record<TopicId, Reference>> = {
   'modified-binary-search': modifiedBinarySearchReference,
   'top-k-elements': topKElementsReference,
   'tree-dfs-patterns': treeDfsPatternsReference,
+  'merge-intervals': mergeIntervalsReference,
   'dynamic-programming': dynamicProgrammingReference,
   recursion: recursionReference,
 };

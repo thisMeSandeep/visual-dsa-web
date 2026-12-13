@@ -604,6 +604,12 @@
     --viz-dp-row-gap: 28px; /* between rows: an arrow from the row above */
     --viz-dp-arc: 16px; /* how far an arrow from further along the row dips below it */
 
+    /* Timeline: an interval is a bar over a number line, one lane each, lane names to the left */
+    --viz-timeline-width: 300px; /* the number line, whatever range it covers */
+    --viz-timeline-lane-height: 26px;
+    --viz-timeline-lane-gap: 6px;
+    --viz-timeline-name-width: 58px; /* room for a lane's name, such as "by start" */
+
     /* Analogy scenes (browser back button…) */
     --viz-scene-gap: 32px; /* between the parts of a scene, e.g. the browser and its back stack */
 
