@@ -236,6 +236,9 @@ export const SANDBOX_INPUTS = [
   'letters',
   /** A few different numbers and a sum to make from them (combinations that sum to a target). */
   'numbers-target',
+  /** One item by its letter, or two, in a union-find. */
+  'item',
+  'item-item',
 ] as const;
 
 /** One sandbox tool: a structure to play with, e.g. the stack, or the bracket checker. */

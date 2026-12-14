@@ -13,6 +13,11 @@ import type {
   TopicMeta,
 } from './schema';
 import { PATH_CATEGORIES } from './schema';
+import { lesson as unionFindLesson } from './topics/union-find/lesson';
+import { meta as unionFind } from './topics/union-find/meta';
+import { quiz as unionFindQuiz } from './topics/union-find/quiz';
+import { reference as unionFindReference } from './topics/union-find/reference';
+import { sandbox as unionFindSandbox } from './topics/union-find/sandbox';
 import { lesson as backtrackingLesson } from './topics/backtracking/lesson';
 import { meta as backtracking } from './topics/backtracking/meta';
 import { quiz as backtrackingQuiz } from './topics/backtracking/quiz';
@@ -262,6 +267,7 @@ export const TOPIC_IDS = [
   'merge-intervals',
   'grid-traversal',
   'backtracking',
+  'union-find',
 ] as const;
 
 export type TopicId = (typeof TOPIC_IDS)[number];
@@ -307,6 +313,7 @@ export const TOPIC_METAS: Record<TopicId, TopicMeta> = {
   'merge-intervals': mergeIntervals,
   'grid-traversal': gridTraversal,
   backtracking,
+  'union-find': unionFind,
   'dynamic-programming': dynamicProgramming,
   recursion: recursion,
 };
@@ -355,6 +362,7 @@ export const TOPIC_LESSONS: Partial<Record<TopicId, LessonRecipe & LessonRecipeI
   'merge-intervals': mergeIntervalsLesson,
   'grid-traversal': gridTraversalLesson,
   backtracking: backtrackingLesson,
+  'union-find': unionFindLesson,
   'dynamic-programming': dynamicProgrammingLesson,
   recursion: recursionLesson,
 };
@@ -400,6 +408,7 @@ export const TOPIC_SANDBOXES: Partial<Record<TopicId, readonly SandboxConfig[]>>
   'merge-intervals': mergeIntervalsSandbox,
   'grid-traversal': gridTraversalSandbox,
   backtracking: backtrackingSandbox,
+  'union-find': unionFindSandbox,
   'dynamic-programming': dynamicProgrammingSandbox,
   recursion: recursionSandbox,
 };
@@ -445,6 +454,7 @@ export const TOPIC_QUIZZES: Partial<Record<TopicId, Quiz>> = {
   'merge-intervals': mergeIntervalsQuiz,
   'grid-traversal': gridTraversalQuiz,
   backtracking: backtrackingQuiz,
+  'union-find': unionFindQuiz,
   'dynamic-programming': dynamicProgrammingQuiz,
   recursion: recursionQuiz,
 };
@@ -490,6 +500,7 @@ export const TOPIC_REFERENCES: Partial<Record<TopicId, Reference>> = {
   'merge-intervals': mergeIntervalsReference,
   'grid-traversal': gridTraversalReference,
   backtracking: backtrackingReference,
+  'union-find': unionFindReference,
   'dynamic-programming': dynamicProgrammingReference,
   recursion: recursionReference,
 };

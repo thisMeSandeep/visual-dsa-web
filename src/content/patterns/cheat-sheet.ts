@@ -185,6 +185,16 @@ export const cheatSheet = [
         cost: 'O(V + E)',
       },
       {
+        clue: 'Links **arrive one at a time**: are these joined yet? How many groups **now**?',
+        topicId: 'union-find',
+        cost: 'Nearly O(1) each',
+      },
+      {
+        clue: 'The **extra link** that closes a loop',
+        topicId: 'union-find',
+        cost: 'Nearly O(E)',
+      },
+      {
         clue: 'An order where some tasks **must come before** others',
         topicId: 'topological-sort',
         cost: 'O(V + E)',

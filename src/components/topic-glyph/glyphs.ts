@@ -271,6 +271,15 @@ export const GLYPHS = {
     'M19 16a2 2 0 1 1 0 4a2 2 0 1 1 0 -4z',
     'M7 6h10M5 8v8M7 18h10',
   ],
+  // Two items pointing up at their leader, and a second leader joining it.
+  'union-find': [
+    'M9 2.5a2.25 2.25 0 1 1 0 4.5a2.25 2.25 0 1 1 0 -4.5z',
+    'M4.5 16.5a2.25 2.25 0 1 1 0 4.5a2.25 2.25 0 1 1 0 -4.5z',
+    'M12.5 16.5a2.25 2.25 0 1 1 0 4.5a2.25 2.25 0 1 1 0 -4.5z',
+    'M19.5 9a2.25 2.25 0 1 1 0 4.5a2.25 2.25 0 1 1 0 -4.5z',
+    'M5.2 16.4L8.1 7.6M6 9.7L8.1 7.6L8.9 10.4',
+    'M11.8 16.4L9.8 7.6M17.4 10.1L11.6 6M14.4 6.2L11.6 6L12.9 8.5',
+  ],
   // A table's last cell, worked out from the cells above, to the left and up to the left.
   'dynamic-programming': [
     'M4 3h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1z',

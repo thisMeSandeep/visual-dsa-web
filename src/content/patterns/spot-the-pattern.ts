@@ -194,6 +194,23 @@ export const spotThePattern = {
       chapterId: 'spot-it',
     },
     {
+      id: 'islands-bridges',
+      kind: 'multiple-choice',
+      prompt:
+        'Bridges between islands are finished one at a time. Say on which day every island can first reach every other.',
+      options: [
+        { id: 'dijkstra', text: 'Dijkstra’s shortest path' },
+        { id: 'two-pointers', text: 'Two pointers over the days' },
+        { id: 'union-find', text: 'Union-find, until one group is left' },
+        { id: 'dp', text: 'Dynamic programming over the days' },
+      ],
+      answer: 'union-find',
+      explanation:
+        'Links that arrive over time, and a question about groups, are the clues. Each bridge that joins two groups leaves one fewer. The day the count gets to 1 is the answer.',
+      topicId: 'union-find',
+      chapterId: 'count-groups',
+    },
+    {
       id: 'reverse-middle',
       kind: 'multiple-choice',
       prompt:
@@ -358,6 +375,23 @@ export const spotThePattern = {
         '“The middle” of a list in one pass: move one pointer two steps for every step of the other, and when the fast one reaches the end, the slow one is halfway. A list can’t be walked from its far end. O(n) time, O(1) space.',
       topicId: 'fast-slow-pointers',
       chapterId: 'spot-it',
+    },
+    {
+      id: 'spare-cable',
+      kind: 'multiple-choice',
+      prompt:
+        'You get a list of the cables in a network, in the order they were laid. Find the first one that joined two machines that were already connected.',
+      options: [
+        { id: 'union-find', text: 'Union-find, reading the cables in order' },
+        { id: 'stack', text: 'A monotonic stack of the cables' },
+        { id: 'prefix', text: 'Prefix sums over the cables' },
+        { id: 'binary', text: 'Binary search on the machines' },
+      ],
+      answer: 'union-find',
+      explanation:
+        '“Already connected” means their ends have the same leader. Join the ends of each cable in turn, and stop at the first whose ends are in one group: it closes a loop. Nearly O(1) a cable.',
+      topicId: 'union-find',
+      chapterId: 'extra-edge',
     },
     {
       id: 'busy-stretches',
@@ -607,6 +641,23 @@ export const spotThePattern = {
       explanation:
         '“From the root down to a leaf” is the clue: follow one branch to its end before the next. Each call is given what its path still needs, and a leaf checks for an exact match. O(n).',
       topicId: 'tree-dfs-patterns',
+      chapterId: 'spot-it',
+    },
+    {
+      id: 'merge-accounts',
+      kind: 'multiple-choice',
+      prompt:
+        'Two customer accounts that share an email address belong to one person, and so do chains of them. Group the accounts by person.',
+      options: [
+        { id: 'sort', text: 'Sort the accounts by name' },
+        { id: 'window', text: 'A sliding window over the emails' },
+        { id: 'union-find', text: 'Union-find, joining accounts that share an email' },
+        { id: 'top-k', text: 'A heap of the most used emails' },
+      ],
+      answer: 'union-find',
+      explanation:
+        '“And so do chains of them” is the clue: if A matches B and B matches C, all three are one group. Join accounts as you meet a shared email, then collect them by leader.',
+      topicId: 'union-find',
       chapterId: 'spot-it',
     },
     {

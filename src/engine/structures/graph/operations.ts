@@ -5,7 +5,8 @@
  * Caption keys: the `graph.*` keys in content/captions.ts. Edits run no code, so they have no
  * code lines. traceGraph also runs the graph topics' operations: basics.ts (neighbours, degrees,
  * adjacency list and matrix, walks), search.ts (BFS, DFS, cycles, components), topo.ts
- * (topological sort), dijkstra.ts (shortest weighted paths) and mst.ts (minimum spanning trees).
+ * (topological sort), dijkstra.ts (shortest weighted paths) mst.ts (minimum spanning trees)
+ * and groups.ts (union-find).
  */
 import { config } from '@/config';
 
@@ -14,6 +15,7 @@ import type { Caption, Trace } from '../../core/types';
 import { adjacencyList, adjacencyMatrix, degrees, parts, showNeighbours, walk } from './basics';
 import { describeGraph } from './describe';
 import { cheapestPath, dijkstra, distanceTable } from './dijkstra';
+import { countGroups, extraEdge } from './groups';
 import { kruskal, prim } from './mst';
 import {
   edgeBetween,
@@ -269,7 +271,10 @@ export type GraphOperation =
   | { type: 'readPath'; from: string; to: string }
   // Minimum spanning trees (mst.ts)
   | { type: 'prim'; from: string }
-  | { type: 'kruskal' };
+  | { type: 'kruskal' }
+  // Union-find (groups.ts)
+  | { type: 'countGroups' }
+  | { type: 'extraEdge' };
 
 /** What an operation returns: an added node's label, a path, a cycle, a component count. */
 export type GraphResult = string | readonly string[] | number | undefined;
@@ -363,6 +368,10 @@ export function traceGraph(
           return prim(t, operation.from);
         case 'kruskal':
           return kruskal(t);
+        case 'countGroups':
+          return countGroups(t);
+        case 'extraEdge':
+          return extraEdge(t);
       }
     },
   );

@@ -9,6 +9,8 @@ export type GraphRow = Readonly<{
    * is the cell's second line, such as a priority queue entry's distance.
    */
   cells: readonly Readonly<{ id: string; value: string; detail?: string; state?: ElementState }>[];
+  /** For a stacked row: what's written under each cell, such as whose parent it holds. */
+  indexLabels?: readonly string[];
 }>;
 
 /**
@@ -86,6 +88,7 @@ export function graphToScene(model: GraphModel, annotations: GraphAnnotations = 
   );
   const label = (id: string) => model.nodes.find((node) => node.id === id)?.label ?? '?';
   const columns = table?.columns;
+  const numbered = rows.find((row) => row.indexLabels);
   return {
     renderer: 'graph',
     elements: [...nodes, ...edges, ...rowCells],
@@ -107,6 +110,9 @@ export function graphToScene(model: GraphModel, annotations: GraphAnnotations = 
         .join(', '),
       container: annotations.container ?? 'default',
       ...(rows.length > 0 ? { rows: rows.map((row) => row.label).join('|') } : {}),
+      ...(numbered
+        ? { indexed: numbered.label, indexLabels: numbered.indexLabels!.join('|') }
+        : {}),
       ...(table ? { table: table.rows.map((row) => row.label).join('|') } : {}),
       ...(columns && columns.length > 0 ? { columns: columns.join('|') } : {}),
       ...(table?.beside ? { tableSide: 'right' } : {}),

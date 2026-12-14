@@ -60,6 +60,18 @@ describe('sandbox fields', () => {
     expect(empty).toEqual({ ok: false, problems: { q: 'Type the value of a node in the tree.' } });
   });
 
+  it('reads one union-find item, or two', () => {
+    expect(fieldsFor('item')).toEqual(['itemA']);
+    expect(readFields('item-item', { itemA: ' b ', itemB: 'D' })).toEqual({
+      ok: true,
+      input: { a: 'B', b: 'D' },
+    });
+    expect(readFields('item-item', { itemA: 'AB', itemB: '' })).toEqual({
+      ok: false,
+      problems: { itemA: 'Type one letter, like A.', itemB: 'Type one letter, like A.' },
+    });
+  });
+
   it('reads letters, even none, and numbers with a target', () => {
     expect(readFields('letters', { letters: 'abc' })).toEqual({ ok: true, input: { word: 'ABC' } });
     expect(readFields('letters', { letters: '' })).toEqual({ ok: true, input: { word: '' } });

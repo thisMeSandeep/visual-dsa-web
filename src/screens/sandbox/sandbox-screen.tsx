@@ -96,8 +96,8 @@ const plainCaption = (text: string) =>
 
 /**
  * What a preset puts in the fields its primary action reads: an expression, a sort's numbers (and
- * a target or a range of indices), one word or two words, letters, a tree's target sum or two nodes,
- * or intervals (and one to insert).
+ * a target or a range of indices), one word or two words, letters, two
+ * union-find items, a tree's target sum or two nodes, or intervals (and one to insert).
  */
 function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
   const input = preset.input as
@@ -122,6 +122,13 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
     | undefined;
   if (primary?.input === 'words' && typeof input?.a === 'string' && typeof input.b === 'string') {
     return { words: `${input.a} ${input.b}` };
+  }
+  if (
+    primary?.input === 'item-item' &&
+    typeof input?.a === 'string' &&
+    typeof input.b === 'string'
+  ) {
+    return { itemA: input.a, itemB: input.b };
   }
   if (primary?.input === 'expression' && typeof input?.expression === 'string') {
     return { expression: input.expression };

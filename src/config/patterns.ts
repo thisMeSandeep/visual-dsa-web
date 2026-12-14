@@ -86,4 +86,10 @@ export const patterns = {
     /** The N-Queens board's side. 2 and 3 have no answer; 6 takes the most undoing. */
     board: { min: 1, max: 7 },
   },
+  unionFind: {
+    /** Items in the step-by-step forest: they start side by side, so they must fit a phone. */
+    maxItems: 8,
+    /** Levels under the leaders to keep room for, so joining two groups doesn't resize it. */
+    levelRoom: 2,
+  },
 } as const;

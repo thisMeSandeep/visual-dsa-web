@@ -1,3 +1,4 @@
+import { createForest, forestToScene, traceForest } from '@/engine/structures/union-find';
 import { describe, it, expect } from 'vitest';
 import {
   arrayCellId,
@@ -291,5 +292,35 @@ describe('layoutTree', () => {
       const hit = traceTreeDfs(tree, { type: 'pathSum', target: 12 }).trace.steps.at(-1)!;
       expect(tone(hit.scene, '1')).toBe('success-ink');
     });
+  });
+});
+
+describe('a forest', () => {
+  const joins = ['B', 'C', 'D', 'E'];
+  const models = joins.reduce(
+    (all, b) => [...all, traceForest(all.at(-1)!, { type: 'unionByRank', a: 'A', b }).model],
+    [createForest({ items: 'ABCDE', ranks: true })],
+  );
+  const layouts = models.map((model) => layoutTree(forestToScene(model), SIZES));
+
+  it('keeps one size as groups join', () => {
+    const [first, ...rest] = layouts;
+    for (const { width, height } of rest) {
+      expect({ width, height }).toEqual({ width: first!.width, height: first!.height });
+    }
+  });
+
+  it('puts an item under its parent, with an arrow up', () => {
+    const { drawables } = layouts[1]!;
+    const find = (id: string) => drawables.find((d) => d.id === id);
+    const [child, parent] = [find('item-B') as BoxDrawable, find('item-A') as BoxDrawable];
+    expect(child.y).toBeGreaterThan(parent.y);
+    const arrow = find('up-B');
+    expect(arrow).toMatchObject({ kind: 'line', arrow: true, y2: parent.y + parent.height });
+  });
+
+  it('writes the items under the parent row, not numbers', () => {
+    const under = layouts[0]!.drawables.filter((d) => d.id.startsWith('row-index-parent'));
+    expect(under.map((d) => (d.kind === 'text' ? d.text : ''))).toEqual([...'ABCDE']);
   });
 });

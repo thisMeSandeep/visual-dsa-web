@@ -13,7 +13,8 @@
  * Dijkstra's distances, or a hash map's keys and counts beside an array. Each comes from its meta key (labels
  * joined by |, top to bottom) and cells in `row` slots naming their row. Room is kept for
  * `reserved` cells per row, so the drawing doesn't resize as rows fill. Stacked rows named in
- * meta `indexed` number their cells underneath. Swapping cells pass each other on an arc. A cell's
+ * meta `indexed` number their cells underneath, or write meta `indexLabels` there instead (a parent
+ * array's items). Swapping cells pass each other on an arc. A cell's
  * detail (a priority queue entry's distance) is its second line.
  */
 import type { Scene, SceneElement } from '@/engine/core/types';
@@ -80,6 +81,7 @@ export function measureRows(
   const { inRow, step, cellsWidth, box } = rowCells(scene, sizes, labels, reserved);
   const h = sizes.nodeHeight;
   const indexed = new Set(split(meta.indexed));
+  const indexLabels = split(meta.indexLabels);
   const indexRoom = sizes.labelGap + sizes.fontIndex;
   const tops: number[] = [];
   let next = 0;
@@ -115,7 +117,7 @@ export function measureRows(
                 id: `row-index-${label}-${rowIndex(cell)}`,
                 x: cellX(rowIndex(cell)) + sizes.cellWidth / 2,
                 y: cellTop + h + sizes.labelGap + sizes.fontIndex / 2,
-                text: String(rowIndex(cell)),
+                text: indexLabels[rowIndex(cell)] ?? String(rowIndex(cell)),
                 font: 'index',
                 tone: 'muted',
                 align: 'center',

@@ -640,6 +640,49 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'bt.queens.none':
     'Every square in row 0 has been tried, so **{n} queens** can’t be placed on this board.',
 
+  // Union-find (docs/patterns.md PT-16; engine/structures/union-find, engine/structures/graph/groups.ts)
+  'uf.missing': 'There is no item **{item}** here. The items are {items}.',
+  'uf.find.up':
+    '**{item}**’s parent is **{parent}**, not itself, so {item} isn’t the leader. Go up.',
+  'uf.find.self':
+    '**{item}** is its own parent, so it’s the leader of its group. Nowhere to go up.',
+  'uf.find.root':
+    '**{leader}** is its own parent, so it’s the **leader** of {item}’s group. Finding it took {steps} up.',
+  'uf.compress':
+    'On the way back, point {list} straight at **{leader}**. The next find from {item} takes one step.',
+  'uf.compress.none':
+    '**Nothing to flatten**: no item on the way up from {item} was more than one step from the leader.',
+  'uf.union.leaders':
+    'Find both leaders first. {a}’s leader is **{leaderA}**, and {b}’s leader is **{leaderB}**.',
+  'uf.union.join':
+    'Different leaders, so two groups. Point **{join}** at **{keep}**, and they’re one. That leaves **{groups}**.',
+  'uf.union.same':
+    'Both have the leader **{leader}**, so {a} and {b} are **in one group already**. Nothing changes.',
+  'uf.union.self': 'That’s **{a}** twice, and an item is always in its own group. Nothing changes.',
+  'uf.rank.leaders':
+    'Find both leaders, and compare their ranks. {a}’s is **{leaderA}**, rank {rankA}. {b}’s is **{leaderB}**, rank {rankB}.',
+  'uf.rank.higher':
+    '**{keep}** has the higher rank, so it stays, and {join} goes under it. The tree gets no taller. That leaves **{groups}**.',
+  'uf.rank.tie':
+    'The ranks are equal, so either can stay. Point {join} at **{keep}**, and {keep}’s rank goes up to **{rank}**. That leaves **{groups}**.',
+  'uf.directed': 'Groups here need edges that go both ways. Make the edges two-way first.',
+  'uf.groups.start':
+    'Every vertex starts alone, as its own parent. That’s **{count}** groups. The small letter in each vertex is its leader.',
+  'uf.extra.start':
+    'Every vertex starts alone. Read the edges in order, and look for one that joins two vertices **already in one group**.',
+  'uf.groups.compress':
+    '**{edge}**: finding {item}’s leader went {path}. Point {list} straight at **{leader}**, so next time is shorter.',
+  'uf.groups.join':
+    '**{edge}**: the leaders are {leaderA} and {leaderB}, so it joins two groups. Point {join} at **{keep}**. That leaves **{groups}**.',
+  'uf.groups.same':
+    '**{edge}**: both ends have the leader {leaderA}, so they’re in one group already. Still **{groups}**.',
+  'uf.groups.done':
+    'Every edge has been read. That leaves **{groups}**, one for each leader: {leaders}.',
+  'uf.extra.found':
+    '**{edge}**: both ends have the leader {leaderA}, so a path joins them already. This edge closes a loop: it’s the **extra edge**.',
+  'uf.extra.none':
+    'Every edge joined two groups, so none of them closes a loop. There is **no extra edge**.',
+
   // In-place list reversal (docs/patterns.md PT-7)
   'rev.empty': 'The list is empty: there is nothing to reverse.',
   'rev.range-bad':

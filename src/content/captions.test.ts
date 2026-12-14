@@ -26,6 +26,7 @@ import {
   type TreeModel,
   type TreeOperation,
 } from '@/engine/structures/tree';
+import { createForest, traceForest } from '@/engine/structures/union-find';
 import type { Caption, Trace } from '@/engine/core/types';
 import {
   createRecursion,
@@ -492,6 +493,53 @@ describe('merge intervals captions', () => {
       expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
     }
     const keys = Object.keys(CAPTIONS).filter((key) => key.startsWith('iv.'));
+    expect([...seen].sort()).toEqual(keys.sort());
+  });
+});
+
+describe('union-find captions', () => {
+  it('fill every placeholder and fit the caption length', () => {
+    const items = 'ABCDEFGH';
+    const chain = createForest({ items, links: ['B-A', 'C-B', 'D-C', 'E-D', 'F-E', 'G-F'] });
+    const places = Object.fromEntries(
+      [...items].map((label, i) => [label, [(i % 4) / 3, i < 4 ? 0 : 1] as const]),
+    );
+    const graph = (edges: string[], directed = false) =>
+      createGraph({ nodes: places, edges, directed });
+    const graphs = [
+      graph(['A-B', 'C-D', 'B-D', 'E-F', 'G-H', 'F-H', 'D-H', 'A-H', 'C-G']),
+      graph(['A-B']),
+      graph(['A-B'], true),
+    ];
+    const traces: Trace<unknown>[] = [
+      ...(['find', 'findCompress'] as const).flatMap((type) =>
+        ['A', 'B', 'G', 'Z'].map((a) => traceForest(chain, { type, a }).trace),
+      ),
+      ...(['union', 'unionByRank'] as const).flatMap((type) =>
+        [
+          ['G', 'H'],
+          ['H', 'G'],
+          ['A', 'G'],
+          ['A', 'A'],
+        ].map(([a, b]) => traceForest(chain, { type, a: a!, b: b! }).trace),
+      ),
+      traceForest(createForest({ items }), { type: 'unionByRank', a: 'A', b: 'B' }).trace,
+      ...graphs.flatMap((model) => [
+        traceGraph(model, { type: 'countGroups' }).trace,
+        traceGraph(model, { type: 'extraEdge' }).trace,
+      ]),
+    ];
+    const seen = new Set<string>();
+    for (const step of traces.flatMap(({ steps }) => steps)) {
+      if ('key' in step.caption) {
+        expect(CAPTIONS).toHaveProperty([step.caption.key]);
+        seen.add(step.caption.key);
+      }
+      const text = captionText(step.caption);
+      expect(text).not.toMatch(/\{\w+\}/);
+      expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
+    }
+    const keys = Object.keys(CAPTIONS).filter((key) => key.startsWith('uf.'));
     expect([...seen].sort()).toEqual(keys.sort());
   });
 });

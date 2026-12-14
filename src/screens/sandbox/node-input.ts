@@ -29,3 +29,11 @@ export function parseNode(text: string): ParsedNode {
   }
   return { ok: true, node: parsed.data };
 }
+
+/** Checks a typed union-find item: one letter, in either case. The canvas says if it isn't there. */
+export function parseItem(text: string): ParsedNode {
+  const item = text.trim().toUpperCase();
+  return /^[A-Z]$/.test(item)
+    ? { ok: true, node: item }
+    : { ok: false, problem: `Type one letter, like ${first}.` };
+}

@@ -1,0 +1,61 @@
+// Union-find: items in groups. parent[x] points up, and a leader points at itself.
+
+class UnionFind(n)
+  parent = [0, 1, …, n - 1], rank = n zeros
+
+  // The simple way up: follow the parents until one points at itself.
+  function leader(x)
+    while parent[x] != x
+      x = parent[x] // @line find-walk
+    end while
+    return x // @line find-root
+  end function
+
+  // The same, then path compression: everything on the way points at the leader.
+  function find(x)
+    top = leader(x)
+    while parent[x] != top
+      next = parent[x]
+      parent[x] = top, x = next // @line find-compress
+    end while
+    return top
+  end function
+
+  // The simple join: b's leader goes under a's. Trees can grow tall.
+  function join(a, b)
+    a = leader(a), b = leader(b) // @line union-leaders
+    if a == b then return false // @line union-same
+    parent[b] = a // @line union-join
+    return true
+  end function
+
+  // Union by rank: the lower rank goes under the higher, so trees stay short.
+  function union(a, b)
+    a = find(a), b = find(b) // @line rank-leaders
+    if a == b then return false // @line rank-same
+    if rank[a] < rank[b] then swap a and b
+    parent[b] = a // @line rank-join
+    if rank[a] == rank[b] then rank[a] = rank[a] + 1 // @line rank-grow
+    return true
+  end function
+end class
+
+// Every edge that joins two groups leaves one fewer.
+function countGroups(n, edges)
+  sets = UnionFind(n), groups = n // @line groups-start
+  for each edge (a, b)
+    if not sets.union(a, b) then skip it // @line groups-same
+    groups = groups - 1 // @line groups-join
+  end for
+  return groups // @line groups-done
+end function
+
+// The first edge whose ends are in one group already closes a loop.
+function extraEdge(n, edges)
+  sets = UnionFind(n) // @line extra-start
+  for each edge (a, b)
+    if sets.union(a, b) then go on to the next // @line extra-join
+    return (a, b) // @line extra-found
+  end for
+  return nothing // @line extra-none
+end function

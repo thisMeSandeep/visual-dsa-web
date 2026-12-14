@@ -23,7 +23,8 @@
  * Room is kept so the drawing doesn't move as a scene fills: rows for `rowRoom` cells (the tree's
  * size by default), the table for `tableRoom` keys, and the tree for the depth of a complete tree
  * of `treeRoom` nodes (a heap that grows to k), so the rows under it don't move down, and beside
- * every node for a marker of `markerRoom` characters.
+ * every node for a marker of `markerRoom` characters. A forest (union-find's groups) keeps room
+ * for `rootRoom` nodes side by side and `levelRoom` levels under its roots.
  */
 import type { ElementState, Scene, SceneElement } from '@/engine/core/types';
 import type { ColorToken, VizSizes } from '@/theme';
@@ -110,7 +111,9 @@ export function layoutTree(scene: Scene, sizes: VizSizes): TreeLayout {
           ...[...places].map(([id, place]) => place.x + (widths.get(id) ?? 0) / 2),
           ...[...spots.values()].map(({ x, align }) => (align === 'left' ? x + markerWidth : 0)),
         );
-  const width = Math.max(treeWidth, rowsWidth);
+  const rootRoom = Number(meta.rootRoom ?? 0);
+  const rootsWidth = Math.max(0, rootRoom * (h + sizes.treeNodeGap) - sizes.treeNodeGap);
+  const width = Math.max(treeWidth, rowsWidth, rootsWidth);
   const treeLeft = (width - treeWidth) / 2;
   const rowsLeft = (width - rowsWidth) / 2;
 
@@ -240,6 +243,7 @@ export function layoutTree(scene: Scene, sizes: VizSizes): TreeLayout {
   const treeRoom = Number(meta.treeRoom ?? 0);
   const depth = Math.max(
     treeRoom > 0 ? Math.floor(Math.log2(treeRoom)) : 0,
+    Number(meta.levelRoom ?? 0),
     ...[...places.values()].map((place) => place.depth),
   );
   const tallestStack = Math.max(1, ...[...stacks.values()].map((stack) => stack.length));

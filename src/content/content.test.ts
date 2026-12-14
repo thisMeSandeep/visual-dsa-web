@@ -61,6 +61,7 @@ describe('registered content', () => {
       'merge-intervals',
       'grid-traversal',
       'backtracking',
+      'union-find',
     ]);
   });
 });

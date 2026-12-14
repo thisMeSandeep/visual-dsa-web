@@ -166,6 +166,13 @@ import {
   type GraphSpec,
 } from '../structures/graph';
 import {
+  createForest,
+  describeForest,
+  forestToScene,
+  traceForest,
+  type ForestModel,
+} from '../structures/union-find';
+import {
   createHeap,
   createHeapSort,
   createMergeLists,
@@ -1706,6 +1713,43 @@ const graph: StructureDefinition<GraphModel> = (() => {
       // Minimum spanning trees (G6)
       prim: (model, input, at) => traceGraph(model, { type: 'prim', from: start(input, at) }),
       kruskal: (model) => traceGraph(model, { type: 'kruskal' }),
+      // Union-find (docs/patterns.md PT-16)
+      countGroups: (model) => traceGraph(model, { type: 'countGroups' }),
+      extraEdge: (model) => traceGraph(model, { type: 'extraEdge' }),
+    },
+  };
+})();
+
+/** Union-find: items in groups, drawn as trees with their parent array under them. */
+const unionFind: StructureDefinition<ForestModel> = (() => {
+  const item = (input: unknown, at: string) => text(record(input, at), 'a', at);
+  const pair = (input: unknown, at: string) => ({
+    a: item(input, at),
+    b: text(record(input, at), 'b', at),
+  });
+  return {
+    /** { items: "ABCDEF", links?: ["B-A"] (B points at A), ranks?: true, levels?: number } */
+    create: (input, at) => {
+      const fields = record(input, at);
+      const levels = optionalWholeNumber(fields, 'levels', at);
+      return atSegment(at, () =>
+        createForest({
+          items: text(fields, 'items', at),
+          links: optionalTextList(fields, 'links', at),
+          ranks: fields.ranks === true,
+          ...(levels === undefined ? {} : { levels }),
+        }),
+      );
+    },
+    toScene: (model) => forestToScene(model),
+    describe: describeForest,
+    operations: {
+      find: (model, input, at) => traceForest(model, { type: 'find', a: item(input, at) }),
+      findCompress: (model, input, at) =>
+        traceForest(model, { type: 'findCompress', a: item(input, at) }),
+      union: (model, input, at) => traceForest(model, { type: 'union', ...pair(input, at) }),
+      unionByRank: (model, input, at) =>
+        traceForest(model, { type: 'unionByRank', ...pair(input, at) }),
     },
   };
 })();
@@ -1765,4 +1809,5 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   'circular-list': circularList as StructureDefinition<unknown>,
   deque: deque as StructureDefinition<unknown>,
   graph: graph as StructureDefinition<unknown>,
+  'union-find': unionFind as StructureDefinition<unknown>,
 };

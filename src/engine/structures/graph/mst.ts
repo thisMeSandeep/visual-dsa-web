@@ -7,7 +7,7 @@
  * ends are in the tree already. This is the "lazy" version: edges are checked when they come out.
  *
  * Kruskal's algorithm sorts every edge by weight (a row under the board) and takes them cheapest
- * first, skipping any edge whose ends are already joined. A union-find keeps track of which
+ * first, skipping any edge whose ends are already joined. A union-find (../union-find/sets.ts) keeps track of which
  * vertices are joined: each vertex's group is shown in a table beside the board. Groups merge by
  * size, the smaller joining the larger.
  *
@@ -16,6 +16,7 @@
  * kru-skip, kru-take, kru-done. Caption keys: the `mst.*` keys in content/captions.ts.
  */
 import type { ElementState } from '../../core/types';
+import { createSets, joinSets, leaderOf, leaders } from '../union-find/sets';
 import { emptyGraph, nodeNamed } from './basics';
 import { idsByLabel, labelList, labelOf, type GraphEdge, type GraphModel } from './model';
 import type { GraphTracer } from './operations';
@@ -188,48 +189,16 @@ export function prim(t: GraphTracer, from: string): number | undefined {
 
 /* Kruskal --------------------------------------------------------------------------------------- */
 
-/** Union-find over vertex ids: union by size, find without path compression (so it's visible). */
-class Groups {
-  private readonly parent = new Map<string, string>();
-  private readonly size = new Map<string, number>();
-
-  constructor(ids: readonly string[]) {
-    for (const id of ids) {
-      this.parent.set(id, id);
-      this.size.set(id, 1);
-    }
-  }
-
-  find(id: string): string {
-    let root = id;
-    while (this.parent.get(root) !== root) root = this.parent.get(root)!;
-    return root;
-  }
-
-  get count() {
-    return new Set([...this.parent.keys()].map((id) => this.find(id))).size;
-  }
-
-  /** Joins the two groups; returns [the group that stays, the one that joins it]. */
-  union(a: string, b: string, labelOf: (id: string) => string): [string, string] {
-    let keep = this.find(a);
-    let join = this.find(b);
-    const bigger = this.size.get(join)! - this.size.get(keep)!;
-    // The larger group stays; on a tie, the one with the earlier label.
-    if (bigger > 0 || (bigger === 0 && labelOf(join) < labelOf(keep))) [keep, join] = [join, keep];
-    this.parent.set(join, keep);
-    this.size.set(keep, this.size.get(keep)! + this.size.get(join)!);
-    return [keep, join];
-  }
-}
-
 /** Kruskal's algorithm. Returns the total weight of the edges taken, or undefined if it can't run. */
 export function kruskal(t: GraphTracer): number | undefined {
   if (refused(t)) return undefined;
   const picks = new Picks();
   const ids = idsByLabel(t.model);
-  const groups = new Groups(ids);
   const label = (id: string) => labelOf(t.model, id);
+  // Union by size, and finds that don't flatten anything, so each group is easy to follow. On a
+  // tie, the leader with the earlier label stays.
+  let groups = createSets(ids);
+  const groupOf = (id: string) => leaderOf(groups, id);
   const name = (edge: GraphEdge) => edgeName(t.model, edge);
   const order = [...t.model.edges].sort(
     (a, b) => a.weight - b.weight || name(a).localeCompare(name(b)),
@@ -274,7 +243,7 @@ export function kruskal(t: GraphTracer): number | undefined {
           cells: [
             {
               id: `group-${id}`,
-              value: label(groups.find(id)),
+              value: label(groupOf(id)),
               ...(changed.has(id)
                 ? { state: 'new' as const }
                 : current && (id === current.from || id === current.to)
@@ -297,8 +266,8 @@ export function kruskal(t: GraphTracer): number | undefined {
   for (const edge of order) {
     if (picks.chosen.length === n - 1) break;
     const [a, b] = [edge.from, edge.to].sort((x, y) => label(x).localeCompare(label(y)));
-    const ga = groups.find(a!);
-    const gb = groups.find(b!);
+    const ga = groupOf(a!);
+    const gb = groupOf(b!);
     t.count('reads', 2);
     t.count('comparisons');
     const params = {
@@ -318,10 +287,12 @@ export function kruskal(t: GraphTracer): number | undefined {
       });
       continue;
     }
-    const before = new Map(ids.map((id) => [id, groups.find(id)]));
-    const [keep, join] = groups.union(a!, b!, label);
+    const before = new Map(ids.map((id) => [id, groupOf(id)]));
+    const joined = joinSets(groups, a!, b!, 'size', (x, y) => label(y) < label(x))!;
+    const { keep, join } = joined;
+    groups = joined.sets;
     picks.chosen.push(edge);
-    const changed = new Set(ids.filter((id) => before.get(id) !== groups.find(id)));
+    const changed = new Set(ids.filter((id) => before.get(id) !== groupOf(id)));
     t.count('writes');
     t.step({
       line: 'kru-take',
@@ -336,7 +307,10 @@ export function kruskal(t: GraphTracer): number | undefined {
   if (picks.chosen.length < n - 1) {
     t.step({
       line: 'kru-done',
-      caption: { key: 'mst.kruskal.pieces', params: { groups: groups.count, total: picks.total } },
+      caption: {
+        key: 'mst.kruskal.pieces',
+        params: { groups: leaders(groups).length, total: picks.total },
+      },
       annotations: look(),
     });
     return picks.total;

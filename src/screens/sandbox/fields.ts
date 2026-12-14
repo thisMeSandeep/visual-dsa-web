@@ -11,7 +11,7 @@ import { parseExpression } from './expression-input';
 import { parseIndex, parseOptionalIndex } from './index-input';
 import { parseInterval, parseIntervals, randomIntervals } from './intervals-input';
 import { parseKey } from './key-input';
-import { parseNode } from './node-input';
+import { parseItem, parseNode } from './node-input';
 import { parseTarget, parseTreeNode, parseValue } from './value-input';
 import {
   parseChoiceNumbers,
@@ -53,6 +53,8 @@ export type FieldId =
   | 'words'
   | 'word'
   | 'letters'
+  | 'itemA'
+  | 'itemB'
   | 'choiceNumbers';
 
 /** A field's text read as operation input, or what's wrong with it. */
@@ -131,6 +133,20 @@ export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
     wide: true,
     read: as(parseChoiceNumbers, (parsed) => ({ values: parsed.values })),
     random: { label: 'Random numbers', fill: randomChoiceNumbers },
+  },
+  itemA: {
+    label: 'Item a',
+    placeholder: 'A',
+    inputMode: 'text',
+    wide: false,
+    read: as(parseItem, (parsed) => ({ a: parsed.node })),
+  },
+  itemB: {
+    label: 'Item b',
+    placeholder: 'B',
+    inputMode: 'text',
+    wide: false,
+    read: as(parseItem, (parsed) => ({ b: parsed.node })),
   },
   letters: {
     label: `Letters (up to ${choices.maxLetters})`,
@@ -342,6 +358,10 @@ export function fieldsFor(input: SandboxInput | undefined): readonly FieldId[] {
       return ['letters'];
     case 'numbers-target':
       return ['choiceNumbers', 'targetSum'];
+    case 'item':
+      return ['itemA'];
+    case 'item-item':
+      return ['itemA', 'itemB'];
     default: {
       const unhandled: never = input;
       throw new Error(`No dock fields for "${String(unhandled)}"`);

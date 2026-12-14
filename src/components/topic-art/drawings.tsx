@@ -1131,6 +1131,26 @@ const arrowEdge = (a: ArtNode, b: ArtNode) => {
   return `${edge(a, b)} ${head(tipX, tipY, a.x, a.y)}`;
 };
 
+/* Union-find: two groups pointing up at their leaders, and the second leader joining the first. */
+const SETS_ART = {
+  a: { x: 52, y: 16, text: 'A', accent: true },
+  b: { x: 28, y: 52, text: 'B' },
+  c: { x: 60, y: 52, text: 'C' },
+  d: { x: 112, y: 30, text: 'D', accent: true },
+  e: { x: 112, y: 66, text: 'E' },
+} satisfies Record<string, ArtNode>;
+const unionFind: Drawing = (p) => (
+  <g>
+    <path
+      d={`${arrowEdge(SETS_ART.b, SETS_ART.a)} ${arrowEdge(SETS_ART.c, SETS_ART.a)} ${arrowEdge(SETS_ART.e, SETS_ART.d)}`}
+      stroke={p.ink}
+    />
+    <path d={arrowEdge(SETS_ART.d, SETS_ART.a)} stroke={p.accent} />
+    {treeNodes(p, Object.values(SETS_ART))}
+    {label(p, 80, 90, 'D’s parent: A', p.accent)}
+  </g>
+);
+
 /* Topological sort: courses and their prerequisites; the two that can go first stand out. */
 const COURSES = {
   a: { x: 20, y: 24, text: 'A', accent: true },
@@ -1269,6 +1289,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'merge-intervals': mergeIntervals,
   'grid-traversal': gridTraversal,
   backtracking,
+  'union-find': unionFind,
   'dynamic-programming': dynamicProgramming,
   recursion,
 };
