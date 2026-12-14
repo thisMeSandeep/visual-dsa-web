@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
 
-import { cheatSheetMetadata } from '@/content/seo';
+import { JsonLd } from '@/components/json-ld';
+import { cheatSheetBreadcrumbs, cheatSheetMetadata } from '@/content/seo';
 import { CheatSheetScreen } from '@/screens/patterns/cheat-sheet-screen';
 
 export const metadata: Metadata = cheatSheetMetadata;
 
 export default function Page() {
-  return <CheatSheetScreen />;
+  return (
+    <>
+      <JsonLd data={cheatSheetBreadcrumbs()} />
+      <CheatSheetScreen />
+    </>
+  );
 }

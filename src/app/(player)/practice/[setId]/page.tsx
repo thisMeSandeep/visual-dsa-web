@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { JsonLd } from '@/components/json-ld';
 import { getPracticeSet, practiceSetStaticParams } from '@/content/practice-sets';
-import { practiceSetMetadata } from '@/content/seo';
+import { practiceSetBreadcrumbs, practiceSetMetadata } from '@/content/seo';
 import { SetQuizScreen } from '@/screens/practice/set-quiz-screen';
 
 export const dynamicParams = false;
@@ -18,5 +19,10 @@ export async function generateMetadata({
 export default async function Page({ params }: PageProps<'/practice/[setId]'>) {
   const set = getPracticeSet((await params).setId);
   if (!set) notFound();
-  return <SetQuizScreen set={set} />;
+  return (
+    <>
+      <JsonLd data={practiceSetBreadcrumbs(set)} />
+      <SetQuizScreen set={set} />
+    </>
+  );
 }

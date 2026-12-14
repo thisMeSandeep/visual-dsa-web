@@ -8,8 +8,14 @@ import type { Metadata } from 'next';
 import { config } from '@/config';
 
 import { PRACTICE_SETS, practiceSetHref } from './practice-sets';
-import { TOPICS } from './registry';
-import { CHEAT_SHEET_HREF, type PracticeSet, type TopicMeta } from './schema';
+import { PATTERN_TOPICS, TOPIC_QUIZZES, TOPICS } from './registry';
+import {
+  CATEGORY_HREFS,
+  CATEGORY_LABELS,
+  CHEAT_SHEET_HREF,
+  type PracticeSet,
+  type TopicMeta,
+} from './schema';
 
 const { site } = config;
 
@@ -95,23 +101,21 @@ export const homeMetadata = pageMetadata({
 });
 
 export const practiceMetadata = pageMetadata({
-  title: 'Practice',
-  description:
-    'A short quiz for every topic, a mixed quiz for spotting interview patterns, feedback on each answer, and a revise list of the questions you missed.',
+  title: 'Data structures and algorithms quizzes',
+  description: `Practice questions on ${TOPICS.length} topics, a mixed quiz for spotting interview patterns, feedback on each answer, and a list of the ones you missed. Free.`,
   path: '/practice',
 });
 
 export const patternsMetadata = pageMetadata({
-  title: 'Interview patterns',
-  description:
-    'The shapes most coding interview problems take, and the clues in a question that point to each. Animated lessons, sandboxes and quizzes, free.',
+  title: 'Coding interview patterns',
+  description: `The ${PATTERN_TOPICS.length} patterns behind most coding interview problems, and the clues in a question that point to each. Animated lessons, sandboxes and quizzes, free.`,
   path: '/patterns',
   image: shareImage(site.shareImage.patternsId, `Interview patterns on ${site.name}`),
 });
 
 /** The patterns' share card already shows the sheet's first rows, so this page uses it too. */
 export const cheatSheetMetadata = pageMetadata({
-  title: 'Interview patterns cheat sheet',
+  title: 'Coding interview patterns cheat sheet',
   description:
     'One table of the clues in a coding interview problem, the pattern each points to, and its usual time cost, for arrays, strings, linked lists, trees and graphs. Free.',
   path: CHEAT_SHEET_HREF,
@@ -154,7 +158,7 @@ export const topicMetadata = (topic: TopicMeta) =>
 
 export const lessonMetadata = (topic: TopicMeta) =>
   pageMetadata({
-    title: `${topic.title} lesson`,
+    title: `${topic.title} animated lesson`,
     description: `An animated, step-by-step lesson on ${topic.title}, in ${topic.chapters.length} chapters. ${topic.summary}`,
     path: `/topic/${topic.id}/learn`,
     image: topicImage(topic),
@@ -162,19 +166,21 @@ export const lessonMetadata = (topic: TopicMeta) =>
 
 export const sandboxMetadata = (topic: TopicMeta) =>
   pageMetadata({
-    title: `${topic.title} sandbox`,
-    description: `Try your own inputs on ${topic.title} and watch every step as it happens.`,
+    title: `${topic.title} visualiser`,
+    description: `An interactive ${topic.title} sandbox: try your own inputs, and step through what happens, forwards and back. Free, in your browser.`,
     path: `/topic/${topic.id}/play`,
     image: topicImage(topic),
   });
 
-export const quizMetadata = (topic: TopicMeta) =>
-  pageMetadata({
+export const quizMetadata = (topic: TopicMeta) => {
+  const count = TOPIC_QUIZZES[topic.id as keyof typeof TOPIC_QUIZZES]?.questions.length;
+  return pageMetadata({
     title: `${topic.title} quiz`,
-    description: `Test what you know about ${topic.title} with a short quiz, with feedback on every answer.`,
+    description: `${count === undefined ? 'Practice' : `${count} practice`} questions on ${topic.title}, with the answer explained after each one. Free.`,
     path: `/topic/${topic.id}/practice`,
     image: topicImage(topic),
   });
+};
 
 /** schema.org data for Home: the site, for search engines that show a site name. */
 export const siteJsonLd = () => ({
@@ -195,17 +201,72 @@ export const topicJsonLd = (topic: TopicMeta) => ({
   url: absoluteUrl(`/topic/${topic.id}`),
   image: absoluteUrl(topicImage(topic).url),
   learningResourceType: ['Interactive lesson', 'Quiz'],
-  educationalLevel: 'Beginner',
+  educationalLevel: topic.category === 'patterns' ? 'Intermediate' : 'Beginner',
   isAccessibleForFree: true,
   inLanguage: 'en',
   teaches: topic.title,
+  author: { '@type': 'Person', name: site.author.name, url: site.author.xUrl },
   isPartOf: { '@type': 'WebSite', name: site.name, url: absoluteUrl('/') },
 });
+
+/** schema.org data for the Interview patterns page: the topics it lists, in order. */
+export const patternsJsonLd = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: CATEGORY_LABELS.patterns,
+  description: patternsMetadata.description,
+  url: absoluteUrl(CATEGORY_HREFS.patterns),
+  isAccessibleForFree: true,
+  inLanguage: 'en',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: PATTERN_TOPICS.map((topic, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: topic.title,
+      url: absoluteUrl(`/topic/${topic.id}`),
+    })),
+  },
+});
+
+type Crumb = { name: string; path: string };
+const PATTERNS_CRUMB: Crumb = { name: CATEGORY_LABELS.patterns, path: CATEGORY_HREFS.patterns };
+const PRACTICE_CRUMB: Crumb = { name: 'Practice', path: '/practice' };
+
+/** Where a page sits on the site, which search results show in place of its URL. Home is added. */
+const breadcrumbs = (...crumbs: readonly Crumb[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: site.name, path: '/' }, ...crumbs].map(({ name, path }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name,
+    item: absoluteUrl(path),
+  })),
+});
+
+export const patternsBreadcrumbs = () => breadcrumbs(PATTERNS_CRUMB);
+export const cheatSheetBreadcrumbs = () =>
+  breadcrumbs(PATTERNS_CRUMB, { name: 'Cheat sheet', path: CHEAT_SHEET_HREF });
+export const practiceBreadcrumbs = () => breadcrumbs(PRACTICE_CRUMB);
+export const practiceSetBreadcrumbs = (set: PracticeSet) =>
+  breadcrumbs(PRACTICE_CRUMB, { name: set.title, path: practiceSetHref(set.id) });
+
+/** Only the patterns have a page of their own above their topics; the rest are listed on Home. */
+export const topicBreadcrumbs = (topic: TopicMeta) =>
+  breadcrumbs(...(topic.category === 'patterns' ? [PATTERNS_CRUMB] : []), {
+    name: topic.title,
+    path: `/topic/${topic.id}`,
+  });
 
 /** A JSON-LD object as script text, with `<` escaped so the data can never close the tag. */
 export const jsonLdText = (data: object) => JSON.stringify(data).replaceAll('<', '\\u003c');
 
-/** Every page a search engine should know about (the sitemap). */
+/**
+ * Every page a search engine should know about (the sitemap): each one that's indexed, so a topic's
+ * lesson, sandbox and quiz as well as its own page. No dates: search engines ignore them unless
+ * they're true for each page, and a build only knows when it ran.
+ */
 export const sitemapPaths = () => [
   '/',
   '/patterns',
@@ -213,4 +274,7 @@ export const sitemapPaths = () => [
   '/practice',
   ...Object.values(PRACTICE_SETS).map((set) => practiceSetHref(set.id)),
   ...TOPICS.map((topic) => `/topic/${topic.id}`),
+  ...TOPICS.flatMap((topic) =>
+    ['learn', 'play', 'practice'].map((page) => `/topic/${topic.id}/${page}`),
+  ),
 ];

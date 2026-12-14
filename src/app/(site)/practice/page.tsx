@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
 
-import { practiceMetadata } from '@/content/seo';
+import { JsonLd } from '@/components/json-ld';
+import { practiceBreadcrumbs, practiceMetadata } from '@/content/seo';
 import { PracticeScreen } from '@/screens/practice-hub/practice-screen';
 
 export const metadata: Metadata = practiceMetadata;
 
 export default function Page() {
-  return <PracticeScreen />;
+  return (
+    <>
+      <JsonLd data={practiceBreadcrumbs()} />
+      <PracticeScreen />
+    </>
+  );
 }

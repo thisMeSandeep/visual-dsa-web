@@ -3,16 +3,22 @@ import { describe, expect, it } from 'vitest';
 import { config } from '@/config';
 
 import { PRACTICE_SETS } from './practice-sets';
-import { TOPICS } from './registry';
+import { getTopicMeta, PATTERN_TOPICS, TOPICS } from './registry';
 import {
+  cheatSheetBreadcrumbs,
   cheatSheetMetadata,
   homeMetadata,
   jsonLdText,
   lessonMetadata,
   pageMetadata,
+  patternsJsonLd,
   patternsMetadata,
+  practiceMetadata,
   practiceSetMetadata,
+  quizMetadata,
+  sandboxMetadata,
   sitemapPaths,
+  topicBreadcrumbs,
   topicJsonLd,
   topicMetadata,
 } from './seo';
@@ -34,6 +40,29 @@ describe('page metadata', () => {
       ]);
     }
     expect(titles.size).toBe(TOPICS.length);
+  });
+
+  it('gives every page in the sitemap its own title, description and canonical URL', () => {
+    const pages = [
+      homeMetadata,
+      patternsMetadata,
+      cheatSheetMetadata,
+      practiceMetadata,
+      ...Object.values(PRACTICE_SETS).map(practiceSetMetadata),
+      ...TOPICS.flatMap((topic) =>
+        [topicMetadata, lessonMetadata, sandboxMetadata, quizMetadata].map((of) => of(topic)),
+      ),
+    ];
+    const canonical = pages.map((page) => page.alternates?.canonical);
+    expect([...canonical].sort()).toEqual([...sitemapPaths()].sort());
+    for (const page of pages) {
+      expect(page.description!.length).toBeLessThanOrEqual(DESCRIPTION_MAX);
+      expect(page.robots).toBeUndefined();
+    }
+    for (const field of ['title', 'description'] as const) {
+      const values = pages.map((page) => JSON.stringify(page[field]));
+      expect(new Set(values).size).toBe(pages.length);
+    }
   });
 
   it('gives the player pages their own canonical URL and the topic’s share image', () => {
@@ -81,7 +110,7 @@ describe('page metadata', () => {
 });
 
 describe('sitemap and structured data', () => {
-  it('lists Home, Practice, the practice sets and every topic page, and no dev pages', () => {
+  it('lists every indexed page once, and no dev, Settings or Revise page', () => {
     const paths = sitemapPaths();
     expect(paths).toEqual(
       expect.arrayContaining([
@@ -91,9 +120,13 @@ describe('sitemap and structured data', () => {
         '/practice',
         '/practice/spot-the-pattern',
         ...TOPICS.map((topic) => `/topic/${topic.id}`),
+        ...TOPICS.map((topic) => `/topic/${topic.id}/learn`),
+        ...TOPICS.map((topic) => `/topic/${topic.id}/play`),
+        ...TOPICS.map((topic) => `/topic/${topic.id}/practice`),
       ]),
     );
-    expect(paths.some((path) => path.startsWith('/dev'))).toBe(false);
+    expect(new Set(paths).size).toBe(paths.length);
+    expect(paths.some((path) => /^\/(dev|settings|revise)/.test(path))).toBe(false);
   });
 
   it('describes a topic as a free learning resource with full URLs', () => {
@@ -101,6 +134,39 @@ describe('sitemap and structured data', () => {
     const data = topicJsonLd(topic!);
     expect(data).toMatchObject({ '@type': 'LearningResource', isAccessibleForFree: true });
     expect(data.url.startsWith(config.site.url)).toBe(true);
+  });
+
+  it('lists the pattern topics in order on the patterns page', () => {
+    const { itemListElement } = patternsJsonLd().mainEntity;
+    expect(itemListElement.map(({ name }) => name)).toEqual(
+      PATTERN_TOPICS.map(({ title }) => title),
+    );
+    expect(itemListElement.map(({ position }) => position)).toEqual(
+      PATTERN_TOPICS.map((_, index) => index + 1),
+    );
+  });
+
+  it('says where a page sits, from Home down', () => {
+    const trail = (data: ReturnType<typeof topicBreadcrumbs>) =>
+      data.itemListElement.map(({ position, name, item }) => [
+        position,
+        name,
+        item.replace(config.site.url, ''),
+      ]);
+    expect(trail(topicBreadcrumbs(getTopicMeta('union-find')!))).toEqual([
+      [1, 'Visual DSA', '/'],
+      [2, 'Interview patterns', '/patterns'],
+      [3, 'Union-Find', '/topic/union-find'],
+    ]);
+    expect(trail(topicBreadcrumbs(getTopicMeta('stack')!))).toEqual([
+      [1, 'Visual DSA', '/'],
+      [2, 'Stack', '/topic/stack'],
+    ]);
+    expect(trail(cheatSheetBreadcrumbs()).at(-1)).toEqual([
+      3,
+      'Cheat sheet',
+      '/patterns/cheat-sheet',
+    ]);
   });
 
   it('escapes < so the data can never close its script tag', () => {
