@@ -1728,7 +1728,7 @@ const unionFind: StructureDefinition<ForestModel> = (() => {
     b: text(record(input, at), 'b', at),
   });
   return {
-    /** { items: "ABCDEF", links?: ["B-A"] (B points at A), ranks?: true, levels?: number } */
+    /** { items: "ABCDEF", links?: ["B-A"] (B points at A), ranks?: true, rankRoom?: true, levels?: number } */
     create: (input, at) => {
       const fields = record(input, at);
       const levels = optionalWholeNumber(fields, 'levels', at);
@@ -1737,6 +1737,7 @@ const unionFind: StructureDefinition<ForestModel> = (() => {
           items: text(fields, 'items', at),
           links: optionalTextList(fields, 'links', at),
           ranks: fields.ranks === true,
+          rankRoom: fields.rankRoom === true,
           ...(levels === undefined ? {} : { levels }),
         }),
       );

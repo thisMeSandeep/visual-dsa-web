@@ -12,7 +12,8 @@
  * deque, stack or prefix sums under an array; a table holds a graph's adjacency list or matrix,
  * Dijkstra's distances, or a hash map's keys and counts beside an array. Each comes from its meta key (labels
  * joined by |, top to bottom) and cells in `row` slots naming their row. Room is kept for
- * `reserved` cells per row, so the drawing doesn't resize as rows fill. Stacked rows named in
+ * `reserved` cells per row, so the drawing doesn't resize as rows fill, and for meta `spareRows`
+ * rows that come later (union-find's ranks). Stacked rows named in
  * meta `indexed` number their cells underneath, or write meta `indexLabels` there instead (a parent
  * array's items). Swapping cells pass each other on an arc. A cell's
  * detail (a priority queue entry's distance) is its second line.
@@ -90,6 +91,7 @@ export function measureRows(
     next +=
       sizes.fontLabel + sizes.labelGap + h + (indexed.has(label) ? indexRoom : 0) + sizes.levelGap;
   }
+  next += Number(meta.spareRows ?? 0) * (sizes.fontLabel + sizes.labelGap + h + sizes.levelGap);
   return {
     width: cellsWidth,
     height: next - sizes.levelGap,

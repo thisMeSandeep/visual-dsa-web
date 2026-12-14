@@ -159,6 +159,7 @@ export function layoutTree(scene: Scene, sizes: VizSizes): TreeLayout {
           y2: end.y,
           tone: EDGE_TONES[edge.state] ?? 'edge',
           arrow: edge.directed,
+          joins: { from: edge.from, to: edge.to },
         },
       ];
     });

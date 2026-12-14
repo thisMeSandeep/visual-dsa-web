@@ -17,6 +17,7 @@ import { useVizSizes } from '@/theme/use-viz-sizes';
 import { DrawableView } from './drawables';
 import { fitContent } from './fit';
 import { hitTest } from './hit-test';
+import { boxesById, lineStart } from './line-start';
 import { canvasTimings } from './timing';
 import { MOVE_EASE, seconds, TransformGroup } from './tween';
 import type { CanvasPress, Drawable, PressKind } from './types';
@@ -103,7 +104,9 @@ function Canvas({
   const svg = useRef<SVGSVGElement>(null);
   const reducedMotion = useReducedMotion();
   const timings = canvasTimings(speed, reducedMotion);
-  const present = usePresence(drawables, timings.exit);
+  const { present, previous } = usePresence(drawables, timings.exit);
+  const before = boxesById(previous);
+  const now = boxesById(drawables);
   const content = { width: contentWidth, height: contentHeight };
   const fit = fitContent(size, content);
   const contentKey = `${contentWidth}×${contentHeight}`;
@@ -223,7 +226,13 @@ function Canvas({
       >
         <TransformGroup transform={transform}>
           {present.map(({ item, exiting }) => (
-            <DrawableView key={item.id} drawable={item} exiting={exiting} context={context} />
+            <DrawableView
+              key={item.id}
+              drawable={item}
+              exiting={exiting}
+              context={context}
+              {...(item.kind === 'line' ? { start: lineStart(item, before, now) } : {})}
+            />
           ))}
         </TransformGroup>
       </svg>

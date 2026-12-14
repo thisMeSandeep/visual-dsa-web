@@ -2,7 +2,8 @@ import type { SandboxConfig } from '../../schema';
 
 /**
  * Union-Find Play mode (docs/patterns.md PT-16): join and find one step at a time, with and
- * without the two tricks, or run the two problems on a graph the learner draws.
+ * without the two tricks, or run the two problems on a graph the learner draws. `rankRoom` keeps
+ * the drawing still when the first union by rank adds the ranks.
  */
 const PLACES = {
   A: [0.06, 0.5],
@@ -29,13 +30,19 @@ export const sandbox = [
       {
         id: 'alone',
         label: 'All alone',
-        input: { items: 'ABCDEF', a: 'A', b: 'B' },
+        input: { items: 'ABCDEF', rankRoom: true, a: 'A', b: 'B' },
         hint: 'Pick two items and run **Union**. How many unions until there’s only one group?',
       },
       {
         id: 'chain',
         label: 'Long chain',
-        input: { items: 'ABCDEF', links: ['B-A', 'C-B', 'D-C', 'E-D'], a: 'E', b: 'F' },
+        input: {
+          items: 'ABCDEF',
+          links: ['B-A', 'C-B', 'D-C', 'E-D'],
+          rankRoom: true,
+          a: 'E',
+          b: 'F',
+        },
         hint: 'Run **Find a** from E and count the steps. Then run **Find + flatten**, and find it again.',
       },
       {
@@ -54,7 +61,7 @@ export const sandbox = [
       {
         id: 'eight',
         label: '8 items',
-        input: { items: 'ABCDEFGH', a: 'A', b: 'B' },
+        input: { items: 'ABCDEFGH', rankRoom: true, a: 'A', b: 'B' },
         hint: 'With **Union by rank**, what’s the tallest tree you can make from 8 items?',
       },
     ],

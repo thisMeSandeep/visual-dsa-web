@@ -2,66 +2,87 @@ import { useEffect, useRef, useState } from 'react';
 
 export type Presence<T> = { item: T; exiting: boolean };
 
+type Leaving<T> = { item: T; index: number };
+
 /**
  * Keeps items that just disappeared for `exitMs`, marked `exiting`, so they can fade out instead
  * of vanishing. An item that comes back before its exit finishes is simply present again.
- * Exiting items keep their last position in the list.
+ * Exiting items keep their last position in the list. `previous` is the list before this one, so
+ * something new can start from where things were.
+ *
+ * Who is leaving is worked out while rendering, not in an effect. An effect runs after React has
+ * already taken the item off the page, and putting it back makes a new element that starts
+ * invisible, so nothing would fade. `items` must therefore be a prop or memoized: a list built in
+ * the component that calls this would be new on every pass, and never settle.
  */
 export function usePresence<T extends { id: string }>(items: readonly T[], exitMs: number) {
-  const [exiting, setExiting] = useState<ReadonlyMap<string, { item: T; index: number }>>(
-    () => new Map(),
+  const [state, setState] = useState<{
+    items: readonly T[];
+    previous: readonly T[];
+    exiting: ReadonlyMap<string, Leaving<T>>;
+  }>(() => ({ items, previous: items, exiting: new Map() }));
+  const timers = useRef(
+    new Map<string, { entry: unknown; timer: ReturnType<typeof setTimeout> }>(),
   );
-  const previous = useRef<readonly T[]>(items);
-  const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
 
-  useEffect(() => {
-    const current = new Set(items.map((item) => item.id));
-    const removed = previous.current
-      .map((item, index) => ({ item, index }))
-      .filter(({ item }) => !current.has(item.id));
-    previous.current = items;
-
-    setExiting((before) => {
-      const returning = [...before.keys()].filter((id) => current.has(id));
-      // Same state object when nothing left or came back, so callers that pass a new array each
-      // render don't loop.
-      if (removed.length === 0 && returning.length === 0) return before;
-      const next = new Map(before);
-      for (const id of returning) next.delete(id);
-      for (const entry of removed) next.set(entry.item.id, entry);
-      return next;
+  if (items !== state.items) {
+    setState({
+      items,
+      previous: state.items,
+      exiting: nextExiting(state.items, items, state.exiting),
     });
+  }
 
-    for (const id of current) {
-      clearTimeout(timers.current.get(id));
-      timers.current.delete(id);
+  const { previous, exiting } = state;
+  useEffect(() => {
+    const running = timers.current;
+    for (const [id, { entry, timer }] of running) {
+      if (exiting.get(id) === entry) continue;
+      clearTimeout(timer);
+      running.delete(id);
     }
-    for (const { item } of removed) {
-      clearTimeout(timers.current.get(item.id));
-      timers.current.set(
-        item.id,
-        setTimeout(() => {
-          timers.current.delete(item.id);
-          setExiting((before) => {
-            const next = new Map(before);
-            next.delete(item.id);
-            return next;
-          });
-        }, exitMs),
-      );
+    for (const [id, entry] of exiting) {
+      if (running.has(id)) continue;
+      const timer = setTimeout(() => {
+        running.delete(id);
+        setState((before) => {
+          if (before.exiting.get(id) !== entry) return before;
+          const next = new Map(before.exiting);
+          next.delete(id);
+          return { ...before, exiting: next };
+        });
+      }, exitMs);
+      running.set(id, { entry, timer });
     }
-  }, [items, exitMs]);
+  }, [exiting, exitMs]);
 
   useEffect(() => {
-    const pending = timers.current;
-    return () => pending.forEach(clearTimeout);
+    const running = timers.current;
+    return () => {
+      for (const { timer } of running.values()) clearTimeout(timer);
+      running.clear();
+    };
   }, []);
 
   const present: Presence<T>[] = items.map((item) => ({ item, exiting: false }));
   for (const { item, index } of exiting.values()) {
-    if (!present.some((entry) => entry.item.id === item.id)) {
-      present.splice(Math.min(index, present.length), 0, { item, exiting: true });
-    }
+    present.splice(Math.min(index, present.length), 0, { item, exiting: true });
   }
-  return present;
+  return { present, previous };
+}
+
+/** Adds what `items` no longer has, and drops what came back. The same map when neither happened. */
+function nextExiting<T extends { id: string }>(
+  before: readonly T[],
+  items: readonly T[],
+  exiting: ReadonlyMap<string, Leaving<T>>,
+): ReadonlyMap<string, Leaving<T>> {
+  const current = new Set(items.map((item) => item.id));
+  const left = before.flatMap((item, index) => (current.has(item.id) ? [] : [{ item, index }]));
+  const returned = [...exiting.keys()].filter((id) => current.has(id));
+  if (left.length === 0 && returned.length === 0) return exiting;
+  const next = new Map(exiting);
+  for (const id of returned) next.delete(id);
+  for (const entry of left) next.set(entry.item.id, entry);
+  return next;
 }

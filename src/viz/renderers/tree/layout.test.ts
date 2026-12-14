@@ -319,6 +319,16 @@ describe('a forest', () => {
     expect(arrow).toMatchObject({ kind: 'line', arrow: true, y2: parent.y + parent.height });
   });
 
+  it('keeps room for the ranks, so the first union by rank moves nothing', () => {
+    const start = createForest({ items: 'ABCDE', rankRoom: true });
+    const { trace } = traceForest(start, { type: 'unionByRank', a: 'A', b: 'B' });
+    const [before, after] = [forestToScene(start), trace.steps[0]!.scene].map((scene) =>
+      layoutTree(scene, SIZES),
+    );
+    expect(after!.drawables.some(({ id }) => id === 'rank-A')).toBe(true);
+    expect([after!.width, after!.height]).toEqual([before!.width, before!.height]);
+  });
+
   it('writes the items under the parent row, not numbers', () => {
     const under = layouts[0]!.drawables.filter((d) => d.id.startsWith('row-index-parent'));
     expect(under.map((d) => (d.kind === 'text' ? d.text : ''))).toEqual([...'ABCDE']);

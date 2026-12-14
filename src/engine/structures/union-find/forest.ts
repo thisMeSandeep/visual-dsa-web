@@ -14,6 +14,8 @@ export type ForestModel = Readonly<{
   sets: DisjointSets;
   /** Draws the ranks, from the first union by rank on. */
   ranks: boolean;
+  /** Keeps room for the ranks before they're drawn, so the first union by rank moves nothing. */
+  rankRoom: boolean;
   /** Levels under the leaders to keep room for. It only grows. */
   levels: number;
 }>;
@@ -44,6 +46,8 @@ export type ForestSpec = {
   /** Groups to start with, as "B-A" for B pointing at A. */
   links?: readonly string[];
   ranks?: boolean;
+  /** Keeps room for the ranks until a union by rank draws them. */
+  rankRoom?: boolean;
   /** Keeps room for a tree this deep from the start. */
   levels?: number;
 };
@@ -53,6 +57,7 @@ export function createForest({
   items,
   links = [],
   ranks = false,
+  rankRoom = false,
   levels = levelRoom,
 }: ForestSpec): ForestModel {
   const ids = [...items];
@@ -83,14 +88,14 @@ export function createForest({
     size: Object.fromEntries(ids.map((id) => [id, members(id).length || 1])),
     rank: Object.fromEntries(ids.map((id) => [id, height(id)])),
   };
-  return { sets, ranks, levels: Math.max(levels, tallest(sets)) };
+  return { sets, ranks, rankRoom, levels: Math.max(levels, tallest(sets)) };
 }
 
 export const itemId = (item: string) => `item-${item}`;
 
 /** Forest → scene: nodes in `tree-node` slots, arrows from child to parent, and the rows. */
 export function forestToScene(
-  { sets, ranks, levels }: ForestModel,
+  { sets, ranks, rankRoom, levels }: ForestModel,
   { items = {}, arrows = {}, parents = {}, rank = {}, container }: ForestAnnotations = {},
 ): Scene {
   const { ids, parent } = sets;
@@ -143,6 +148,7 @@ export function forestToScene(
       indexed: PARENT_ROW,
       indexLabels: ids.join('|'),
       rowRoom: ids.length,
+      ...(rankRoom && !ranks ? { spareRows: 1 } : {}),
       rootRoom: ids.length,
       levelRoom: levels,
       container: container ?? 'default',

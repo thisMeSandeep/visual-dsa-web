@@ -11,6 +11,7 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 import { colorVar, type VizSizes } from '@/theme';
 
 import { boxPaint, STATE_PAINT } from '../state-style';
+import type { LineEnds } from './line-start';
 import { measureText } from './measure';
 import { mixPath, sameShape, splitPath } from './path-tween';
 import type { CanvasTimings } from './timing';
@@ -34,7 +35,13 @@ import type {
 
 export type DrawableContext = { sizes: VizSizes; timings: CanvasTimings };
 
-type Props<D> = { drawable: D; exiting: boolean; context: DrawableContext };
+type Props<D> = {
+  drawable: D;
+  exiting: boolean;
+  context: DrawableContext;
+  /** Where a line starts from when it's new (./line-start.ts). Only read as it mounts. */
+  start?: LineEnds;
+};
 
 /** Colour changes (and the theme switch) cross-fade over the highlight duration. */
 function paintTransition(timings: CanvasTimings): CSSProperties {
@@ -162,12 +169,12 @@ function Text({ drawable, exiting, context }: Props<TextDrawable>) {
 // eslint-disable-next-line @typescript-eslint/no-magic-numbers -- degrees to radians
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 
-function Line({ drawable, exiting, context }: Props<LineDrawable>) {
+function Line({ drawable, exiting, context, start }: Props<LineDrawable>) {
   const { sizes, timings } = context;
-  const x1 = useTween(drawable.x1, timings.move, MOVE_EASE);
-  const y1 = useTween(drawable.y1, timings.move, MOVE_EASE);
-  const x2 = useTween(drawable.x2, timings.move, MOVE_EASE);
-  const y2 = useTween(drawable.y2, timings.move, MOVE_EASE);
+  const x1 = useTween(drawable.x1, timings.move, MOVE_EASE, start?.x1);
+  const y1 = useTween(drawable.y1, timings.move, MOVE_EASE, start?.y1);
+  const x2 = useTween(drawable.x2, timings.move, MOVE_EASE, start?.x2);
+  const y2 = useTween(drawable.y2, timings.move, MOVE_EASE, start?.y2);
   const opacity = usePresence(exiting, timings);
   const size = sizes.arrowSize;
   const spread = toRadians(sizes.arrowAngle);

@@ -51,6 +51,11 @@ export type LineDrawable = {
   tone: ColorToken;
   /** Arrowhead at (x2, y2). */
   arrow: boolean;
+  /**
+   * The boxes at its two ends. A new line then appears where they were and moves with them
+   * (./line-start.ts), instead of waiting at its final place.
+   */
+  joins?: { from: string; to: string };
 };
 
 /** A fixed shape such as the stack's U-shaped container. Its outline doesn't animate. */
