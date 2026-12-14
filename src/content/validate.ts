@@ -168,11 +168,18 @@ export function validateSandboxes(sandboxes: Record<string, unknown>): ContentIs
           return [issue(error.at, error.reason)];
         }
       });
-      // The graph editor's edits are the graph structure's operations.
-      const wrongEditor =
-        tool.editor && tool.structure !== 'graph'
-          ? [issue('editor', `Only a graph can be edited on the canvas, not "${tool.structure}"`)]
-          : [];
+      // Each editor's edits are its structure's operations.
+      const canEdit =
+        !tool.editor ||
+        ('brushes' in tool.editor ? definition.operations.paint : tool.structure === 'graph');
+      const wrongEditor = canEdit
+        ? []
+        : [
+            issue(
+              'editor',
+              `Only a graph or a grid can be edited on the canvas, not "${tool.structure}"`,
+            ),
+          ];
       return [...unknownOperations, ...brokenPresets, ...wrongEditor];
     });
   });

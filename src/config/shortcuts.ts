@@ -21,6 +21,17 @@ export const shortcuts = {
     label: 'Delete',
     description: 'Delete the selected node or edge',
   },
+  /** The grid editor's, while the grid has focus; everywhere else these keys play and step. */
+  gridMove: {
+    keys: ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'],
+    label: '← ↑ ↓ →',
+    description: 'Move around the grid, once it has focus',
+  },
+  gridPaint: {
+    keys: [' ', 'Enter'],
+    label: 'Space',
+    description: 'Change the cell you’re on, in the grid',
+  },
   deselect: { keys: ['Escape'], label: 'Esc', description: 'Clear the selection' },
   help: { keys: ['?'], label: '?', description: 'Keyboard shortcuts' },
   answer: { keys: ['1', '2', '3', '4'], label: '1–4', description: 'Pick an answer' },

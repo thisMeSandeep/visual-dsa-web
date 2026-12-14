@@ -61,5 +61,7 @@ export const SIZES: VizSizes = {
   timelineLaneHeight: 26,
   timelineLaneGap: 6,
   timelineNameWidth: 58,
+  gridCell: 44,
+  gridGap: 4,
   sceneGap: 32,
 };

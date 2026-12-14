@@ -877,6 +877,44 @@ const mergeIntervals: Drawing = (p) => (
   </g>
 );
 
+/* Grid traversal: distances spreading from S round two walls, and the shortest path to G. */
+const GRID_ART = { size: 18, step: 20, left: 21, top: 11 };
+const GRID_ROWS = [
+  ['S', '1', '2', '#', '', ''],
+  ['1', '#', '3', '4', '5', ''],
+  ['2', '3', '4', '#', '6', '#'],
+  ['3', '4', '5', '#', '7', 'G'],
+];
+const GRID_PATH = ['0-0', '0-1', '0-2', '1-2', '1-3', '1-4', '2-4', '3-4', '3-5'];
+const gridTraversal: Drawing = (p) => (
+  <g>
+    {GRID_ROWS.flatMap((row, r) =>
+      row.map((text, c) => {
+        const x = GRID_ART.left + c * GRID_ART.step;
+        const y = GRID_ART.top + r * GRID_ART.step;
+        const wall = text === '#';
+        const color = GRID_PATH.includes(`${r}-${c}`) ? p.accent : p.ink;
+        return (
+          <g key={`${r}-${c}`}>
+            <rect
+              x={x}
+              y={y}
+              width={GRID_ART.size}
+              height={GRID_ART.size}
+              rx={3}
+              fill={wall ? p.muted : p.cell}
+              stroke={wall ? p.muted : color}
+            />
+            {wall || text === ''
+              ? null
+              : label(p, x + GRID_ART.size / 2, y + 12, text, color === p.accent ? color : p.muted)}
+          </g>
+        );
+      }),
+    )}
+  </g>
+);
+
 /* Binary search tree: searching for 7 goes down one path, left when smaller, right when larger. */
 const BST_ART = {
   root: { x: 80, y: 14, text: '8', accent: true },
@@ -1190,6 +1228,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'top-k-elements': topKElements,
   'tree-dfs-patterns': treeDfsPatterns,
   'merge-intervals': mergeIntervals,
+  'grid-traversal': gridTraversal,
   'dynamic-programming': dynamicProgramming,
   recursion,
 };

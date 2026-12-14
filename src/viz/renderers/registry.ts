@@ -14,6 +14,7 @@ import { CallStackRenderer } from './call-stack/renderer';
 import { DpTableRenderer } from './dp-table/renderer';
 import { GraphRenderer } from './graph/renderer';
 import { GrowthChartRenderer } from './growth-chart/renderer';
+import { GridRenderer } from './grid/renderer';
 import { HashTableRenderer } from './hash-table/renderer';
 import { LinkedListRenderer } from './linked-list/renderer';
 import { QueueRenderer } from './queue/renderer';
@@ -35,4 +36,5 @@ export const RENDERERS: Partial<Record<RendererId, ComponentType<RendererProps>>
   'call-stack': CallStackRenderer,
   'dp-table': DpTableRenderer,
   timeline: TimelineRenderer,
+  grid: GridRenderer,
 };

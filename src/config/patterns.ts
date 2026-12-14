@@ -64,4 +64,12 @@ export const patterns = {
     /** Random intervals: this many, each this long, so some overlap and some don't. */
     random: { count: 5, length: { min: 1, max: 5 } },
   },
+  grid: {
+    /**
+     * A grid's size. At most this many columns, so a cell stays big enough to tap on a phone; at
+     * least this many, because the queue under the grid is as wide as the grid.
+     */
+    rows: { min: 1, max: 6 },
+    cols: { min: 4, max: 7 },
+  },
 } as const;

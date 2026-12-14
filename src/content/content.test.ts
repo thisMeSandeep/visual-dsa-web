@@ -59,6 +59,7 @@ describe('registered content', () => {
       'top-k-elements',
       'tree-dfs-patterns',
       'merge-intervals',
+      'grid-traversal',
     ]);
   });
 });

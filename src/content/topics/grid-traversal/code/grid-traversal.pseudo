@@ -1,0 +1,70 @@
+// A grid is a graph: from each cell, look at the four beside it, and mark what you reach.
+// A cell is a row and a column. "." is open and "#" is blocked.
+
+directions = up (-1, 0), right (0, 1), down (1, 0), left (0, -1) // @line near-dirs
+
+// The open cells beside this one. Every problem below uses it.
+function neighbours(grid, cell)
+  result = empty list
+  for each (dr, dc) in directions
+    next = (cell.row + dr, cell.col + dc)
+    if next is off the grid then skip it // @line near-off
+    if next is blocked then skip it // @line near-blocked
+    add next to result // @line near-add
+  end for
+  return result // @line near-done
+end function
+
+// Flood fill: depth-first. What it needs: the cells seen so far.
+function fill(grid, cell, seen)
+  add cell to seen // @line fill-mark
+  for each next in neighbours(grid, cell)
+    if next is not in seen then fill(grid, next, seen) // @line fill-next
+  end for
+  return seen // @line fill-back
+end function
+
+// Count islands: a new fill for each piece of land not seen yet.
+function countIslands(grid)
+  seen = empty set, islands = 0 // @line isl-start
+  for each cell in grid
+    if cell is blocked or in seen then skip it // @line isl-skip
+    islands = islands + 1 // @line isl-new
+    fill(grid, cell, seen) // @line isl-fill
+  end for
+  return islands // @line isl-done
+end function
+
+// Fewest steps: breadth-first. What it needs: each cell's distance.
+function shortestPath(grid, start, goal)
+  distance = { start: 0 } // @line maze-start
+  queue = [start] // @line maze-start
+  while queue is not empty
+    cell = take from the front of queue // @line maze-take
+    if cell == goal then return distance[cell] // @line maze-found
+    for each next in neighbours(grid, cell)
+      if next has no distance yet then
+        distance[next] = distance[cell] + 1 // @line maze-add
+        add next to the back of queue // @line maze-add
+      end if
+    end for
+  end while
+  return -1 // @line maze-none
+end function
+
+// Spreading: breadth-first from every start at once, a minute per round.
+function minutesToSpread(grid, starts)
+  seen = set of starts, minutes = 0 // @line spread-start
+  queue = list of starts // @line spread-start
+  while queue is not empty
+    reached = empty list
+    for each cell in queue
+      for each next in neighbours(grid, cell)
+        if next is not in seen then add it to seen and reached // @line spread-add
+      end for
+    end for
+    if reached is not empty then minutes = minutes + 1 // @line spread-add
+    queue = reached
+  end while
+  return minutes, or -1 if an open cell is not in seen // @line spread-done
+end function

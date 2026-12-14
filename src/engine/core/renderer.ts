@@ -20,6 +20,7 @@ export const RENDERER_IDS = [
   // P2
   'forest',
   'dp-table',
+  /** Open and blocked cells by row and column. */
   'grid',
   'buckets',
   /** Intervals as bars over a number line. */

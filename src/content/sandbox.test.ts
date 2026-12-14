@@ -58,10 +58,12 @@ describe('sandbox validation', () => {
     ).toEqual(['1.operations.0.id: "brackets" has no "shuffle"']);
   });
 
-  it('reports a canvas editor on anything but a graph', () => {
-    expect(issues({ stack: [{ ...VALID, editor: { settings: false } }] })).toEqual([
-      '0.editor: Only a graph can be edited on the canvas, not "stack"',
-    ]);
+  it('reports a canvas editor on anything but a graph or a grid', () => {
+    for (const editor of [{ settings: false }, { brushes: ['wall' as const] }]) {
+      expect(issues({ stack: [{ ...VALID, editor }] })).toEqual([
+        '0.editor: Only a graph or a grid can be edited on the canvas, not "stack"',
+      ]);
+    }
   });
 
   it('reports a preset that does not build', () => {

@@ -32,12 +32,16 @@ import {
   type RecursiveFunction,
 } from '@/engine/foundations/recursion';
 import {
+  createGrid,
   createIntervals,
   createPointerArray,
   createWindowArray,
+  traceGrid,
   traceIntervals,
   tracePointers,
   traceWindow,
+  type GridOperation,
+  type GridProblem,
   type IntervalProblem,
   type PointerOperation,
   type WindowOperation,
@@ -483,6 +487,52 @@ describe('merge intervals captions', () => {
       expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
     }
     const keys = Object.keys(CAPTIONS).filter((key) => key.startsWith('iv.'));
+    expect([...seen].sort()).toEqual(keys.sort());
+  });
+});
+
+describe('grid traversal captions', () => {
+  it('fill every placeholder and fit the caption length', () => {
+    const cell = { row: 0, col: 2 };
+    const paint = (brush: 'wall' | 'start' | 'goal', row: number, col: number): GridOperation => ({
+      type: 'paint',
+      brush,
+      cell: { row, col },
+    });
+    const runs: [GridProblem, string[], GridOperation?][] = [
+      ['plain', ['...#', '.#..'], { type: 'links' }],
+      ['plain', ['...#', '....'], { type: 'neighbours', cell }],
+      ['fill', ['.S.#', '#...']],
+      ['islands', ['..#.', '.##.']],
+      ['islands', ['####']],
+      ['maze', ['S....', '.###.', '..#..', '#.G.#']],
+      ['maze', ['S.#G']],
+      ['spread', ['S..S', '....']],
+      ['spread', ['S.#.']],
+      ['spread', ['SS#S']],
+      ['spread', ['....']],
+      ['fill', ['S...'], paint('wall', 0, 1)],
+      ['fill', ['S...'], paint('wall', 0, 0)],
+      ['fill', ['S...'], paint('start', 0, 0)],
+      ['fill', ['S...'], paint('start', 0, 2)],
+      ['maze', ['S..G'], paint('goal', 0, 2)],
+      ['islands', ['#...'], paint('wall', 0, 0)],
+      ['spread', ['S...'], paint('start', 0, 0)],
+      ['spread', ['S...'], paint('start', 0, 1)],
+    ];
+    const seen = new Set<string>();
+    for (const [problem, rows, operation] of runs) {
+      for (const step of traceGrid(createGrid(problem, rows), operation).trace.steps) {
+        if ('key' in step.caption) {
+          expect(CAPTIONS).toHaveProperty([step.caption.key]);
+          seen.add(step.caption.key);
+        }
+        const text = captionText(step.caption);
+        expect(text).not.toMatch(/\{\w+\}/);
+        expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
+      }
+    }
+    const keys = Object.keys(CAPTIONS).filter((key) => key.startsWith('grid.'));
     expect([...seen].sort()).toEqual(keys.sort());
   });
 });

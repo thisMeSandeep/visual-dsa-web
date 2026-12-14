@@ -505,6 +505,73 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'iv.keep.done.all':
     'None of them overlap, so all **{kept}** stay. The sort sets the cost: **O(n log n)**.',
 
+  // Grid traversal (docs/patterns.md PT-14; engine/algorithms/patterns/grid-traversal.ts)
+  'grid.links.cells':
+    'Every open cell is a **vertex**. The solid ones are walls, so leave them out.',
+  'grid.links.edges':
+    'Join each open cell to the open ones **next to it**: up, right, down and left. Those are the **edges**.',
+
+  'grid.near.start':
+    'Where can you go from **{cell}**? Try the four directions in turn: up, right, down, left.',
+  'grid.near.off':
+    '**{dir}** would be {to}, which is **off the grid**. Skip it. Check this first, before reading the cell.',
+  'grid.near.wall': '**{dir}** is {to}, a wall. Skip it.',
+  'grid.near.open': '**{dir}** is {to}. It’s on the grid and it’s open, so it’s a **neighbour**.',
+  'grid.near.done':
+    '{cell} has **{neighbours}**. You never have to build the graph: work the neighbours out when you need them.',
+
+  'grid.fill.start':
+    'Fill the start, **{cell}**. Each cell gets a number: the order it was filled in.',
+  'grid.fill.visit': 'Go **{dir}** to {cell}. It’s open and not filled yet, so fill it.',
+  'grid.fill.back':
+    '**{from}** has nowhere new to go, so its call ends. Go back to **{cell}**, the last call with a direction left to try.',
+  'grid.fill.done':
+    'Every call has ended, with **{cells}** filled. Each cell is filled at most once, so this takes **O(rows × columns)** time.',
+
+  'grid.isl.start':
+    'Read the grid one row at a time, looking for **land** that hasn’t been counted yet.',
+  'grid.isl.new':
+    '**{cell}** is land, and it hasn’t been counted. It’s part of a new island: number **{island}**.',
+  'grid.isl.fill':
+    'Flood fill from {cell} marks the whole island, {cells}, so none of it is counted again.',
+  'grid.isl.skip': '**{cell}** is land too, but it’s already part of island {island}. Skip it.',
+  'grid.isl.done':
+    'Every cell has been read. Each fill was a new island, so there are **{islands}**. **O(rows × columns)** time.',
+  'grid.isl.none': 'Every cell is water, so there are **0** islands.',
+
+  'grid.maze.start':
+    'The start, **{cell}**, is 0 steps away. Write **0** in it, and put it in the **queue**.',
+  'grid.maze.visit':
+    'Take **{cell}** from the front. New next to it, and **{steps}** from the start: {list}. What’s new joins the back of the queue.',
+  'grid.maze.visit.none': 'Take **{cell}** from the front. Nothing next to it is new.',
+  'grid.maze.found':
+    'Take **{cell}** from the front. It’s the **goal**, and its number says it’s **{steps}** from the start.',
+  'grid.maze.path':
+    'For the path itself, walk back from the goal, each time to a neighbour whose number is **one lower**.',
+  'grid.maze.done':
+    'The shortest path is **{steps}**. Each cell joins the queue at most once, so this takes **O(rows × columns)** time.',
+  'grid.maze.none':
+    'The queue is empty, and the goal was never reached. There’s **no path**, so the code returns −1.',
+
+  'grid.spread.start':
+    'Put all **{starts}** starts in the queue before anything else. Each one is at minute **0**.',
+  'grid.spread.start.one': 'There’s only one start here. Put it in the queue, at minute **0**.',
+  'grid.spread.wave':
+    'Minute **{minute}**: everything in the queue spreads at once, and reaches {cells}. What’s new is the next queue.',
+  'grid.spread.done':
+    'Nothing new is left to reach. The last cells were reached at minute **{minute}**, so that’s the answer. **O(rows × columns)** time.',
+  'grid.spread.done.zero': 'Every open cell is a start, so it takes **0** minutes.',
+  'grid.spread.missed':
+    'The queue is empty, but no start can ever reach {cells}. The answer is **never**: the code returns −1.',
+  'grid.spread.none': 'There are no starts, so nothing spreads.',
+
+  'grid.edit.wall': '**{cell}** is now {what}.',
+  'grid.edit.moved': 'The {what} is now at **{cell}**.',
+  'grid.edit.already': 'The {what} is already at **{cell}**.',
+  'grid.edit.start.on': 'Added a start at **{cell}**.',
+  'grid.edit.start.off': 'Removed the start at **{cell}**.',
+  'grid.edit.taken': '**{cell}** is the {what}, so it has to stay open. Move the {what} first.',
+
   // In-place list reversal (docs/patterns.md PT-7)
   'rev.empty': 'The list is empty: there is nothing to reverse.',
   'rev.range-bad':

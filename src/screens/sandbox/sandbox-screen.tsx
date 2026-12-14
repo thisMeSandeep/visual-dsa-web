@@ -17,6 +17,7 @@ import { isTopicId, TOPIC_SANDBOXES } from '@/content/registry';
 import type { SandboxConfig, TopicMeta } from '@/content/schema';
 import { createRng } from '@/engine/core/rng';
 import { restingStep, STRUCTURES } from '@/engine/lesson/structures';
+import type { GridBrush, GridModel } from '@/engine/algorithms/patterns';
 import type { GraphModel, GraphOperation } from '@/engine/structures/graph';
 import {
   applyOperation,
@@ -59,6 +60,7 @@ import {
   withSelection,
 } from './graph-editor';
 import { IDLE, onPress, type EditorState } from './graph-editor-state';
+import { GridBrushes, useGridEditor } from './grid-editor';
 import { intervalsText, type Pair } from './intervals-input';
 import { SliderRow } from './slider-row';
 
@@ -74,6 +76,9 @@ const SANDBOX_SHORTCUTS: readonly ShortcutId[] = [
 ];
 /** The graph editor adds Delete and Esc for the selection. */
 const EDITOR_SHORTCUTS: readonly ShortcutId[] = [...SANDBOX_SHORTCUTS, 'remove', 'deselect'];
+const GRID_SHORTCUTS: readonly ShortcutId[] = [...SANDBOX_SHORTCUTS, 'gridMove', 'gridPaint'];
+/** No brushes: the tool's canvas isn't a grid. One array, so it's the same on every render. */
+const NO_BRUSHES: readonly GridBrush[] = [];
 const UNDONE = 'Undone: back to before the last change.';
 
 type Operation = SandboxConfig['operations'][number];
@@ -295,7 +300,9 @@ function Playground({
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [rng] = useState(() => createRng(Date.now()));
   // A graph tool's canvas is an editor (F-604): what's selected, and whether a move is pending.
-  const editable = sandbox.editor !== undefined;
+  const graphEditor = sandbox.editor && 'settings' in sandbox.editor ? sandbox.editor : undefined;
+  const brushes =
+    sandbox.editor && 'brushes' in sandbox.editor ? sandbox.editor.brushes : NO_BRUSHES;
   const [editor, setEditor] = useState<EditorState>(IDLE);
   const sizes = useVizSizes();
 
@@ -344,6 +351,7 @@ function Playground({
     if (!next) return;
     setPreset(next);
     setEditor(IDLE);
+    gridEditor.reset();
     setSession(loadPreset(session, build(next), restWith(next.hint)));
     setTexts((current) => ({ ...current, ...presetTexts(primary, next) }));
     setProblems({});
@@ -364,8 +372,18 @@ function Playground({
     setSession(applyOperation(session, result));
   };
   // The editor shows what's selected over the last step, and outlines the board.
-  const graph = editable ? (session.model as GraphModel) : undefined;
-  /** A press on the editor's canvas. Selecting a node also makes it the search's start. */
+  const graph = graphEditor ? (session.model as GraphModel) : undefined;
+  /** A grid's canvas is an editor too: a press changes a cell, with whichever brush is picked. */
+  const gridEditor = useGridEditor({
+    model: brushes.length > 0 ? (session.model as GridModel) : undefined,
+    brushes,
+    sizes,
+    paint: (input) => {
+      const result = definition.operations.paint!(session.model, input, 'sandbox');
+      setSession(applyOperation(session, result));
+    },
+  });
+  /** A press on the graph editor's canvas. Selecting a node also makes it the search's start. */
   const press = (event: CanvasPress) => {
     if (!graph || !sizes) return;
     const result = onPress(graph, editor, event, boardPoint(event, sizes));
@@ -412,7 +430,7 @@ function Playground({
   const scene =
     step && graph
       ? withBoard(selection ? withSelection(step.scene, selection.id) : step.scene)
-      : step?.scene;
+      : step && gridEditor.withCursor(step.scene);
   const sceneLabel = selection && scene ? definition.describe(scene) : (step?.a11y ?? '');
   const shownCaption = (graph && selectionPrompt(graph, editor)) || step?.caption;
   const caption = shownCaption ? captionText(shownCaption) : '';
@@ -452,14 +470,21 @@ function Playground({
               />
             ) : null}
           </div>
-          <div className="relative min-h-canvas-stacked min-w-0 flex-1 overflow-hidden rounded-xl bg-surface md:min-h-0">
+          <div
+            className="relative min-h-canvas-stacked min-w-0 flex-1 overflow-hidden rounded-xl bg-surface md:min-h-0"
+            {...gridEditor.frameProps}
+          >
             {scene ? (
               <Visualization
                 scene={scene}
                 speed={speed}
                 label={sceneLabel}
                 onRestart={resetAll}
-                {...(graph ? { onPress: press } : {})}
+                {...(graph
+                  ? { onPress: press }
+                  : brushes.length > 0
+                    ? { onPress: gridEditor.press }
+                    : {})}
               />
             ) : null}
           </div>
@@ -552,7 +577,16 @@ function Playground({
                 onChange={choosePreset}
               />
             </Group>
-            {graph && sandbox.editor?.settings ? (
+            {brushes.length > 1 ? (
+              <Group label="Draw">
+                <GridBrushes
+                  brushes={brushes}
+                  value={gridEditor.brush}
+                  onChange={gridEditor.setBrush}
+                />
+              </Group>
+            ) : null}
+            {graph && graphEditor?.settings ? (
               <Group label="Graph">
                 <GraphSettings model={graph} edit={edit} />
               </Group>
@@ -616,12 +650,14 @@ function Playground({
       </main>
       {/* Read after each step: what the caption says, then what the drawing shows. */}
       <p aria-live="polite" aria-atomic className="sr-only">
-        {step ? `${plainCaption(caption)} ${sceneLabel}` : ''}
+        {step ? gridEditor.announcement(plainCaption(caption), sceneLabel) : ''}
       </p>
       <ShortcutsDialog
         open={shortcutsOpen}
         onOpenChange={setShortcutsOpen}
-        available={graph ? EDITOR_SHORTCUTS : SANDBOX_SHORTCUTS}
+        available={
+          graph ? EDITOR_SHORTCUTS : brushes.length > 0 ? GRID_SHORTCUTS : SANDBOX_SHORTCUTS
+        }
       />
     </div>
   );

@@ -610,6 +610,10 @@
     --viz-timeline-lane-gap: 6px;
     --viz-timeline-name-width: 58px; /* room for a lane's name, such as "by start" */
 
+    /* Grid: square cells, close together, with row and column numbers along the edges */
+    --viz-grid-cell: 44px;
+    --viz-grid-gap: 4px;
+
     /* Analogy scenes (browser back button…) */
     --viz-scene-gap: 32px; /* between the parts of a scene, e.g. the browser and its back stack */
 

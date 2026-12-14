@@ -192,6 +192,27 @@ export const cheatSheet = [
     ],
   },
   {
+    id: 'grids',
+    title: 'Grids',
+    rows: [
+      {
+        clue: 'Everything **joined** to a cell, or **how many areas**',
+        topicId: 'grid-traversal',
+        cost: 'O(r · c)',
+      },
+      {
+        clue: '**Fewest steps** from cell to cell',
+        topicId: 'grid-traversal',
+        cost: 'O(r · c)',
+      },
+      {
+        clue: 'How long to **spread everywhere**, or how far to the **nearest**',
+        topicId: 'grid-traversal',
+        cost: 'O(r · c)',
+      },
+    ],
+  },
+  {
     id: 'choices',
     title: 'Weighing every choice',
     rows: [

@@ -175,6 +175,11 @@ import { meta as mergeIntervals } from './topics/merge-intervals/meta';
 import { quiz as mergeIntervalsQuiz } from './topics/merge-intervals/quiz';
 import { reference as mergeIntervalsReference } from './topics/merge-intervals/reference';
 import { sandbox as mergeIntervalsSandbox } from './topics/merge-intervals/sandbox';
+import { lesson as gridTraversalLesson } from './topics/grid-traversal/lesson';
+import { meta as gridTraversal } from './topics/grid-traversal/meta';
+import { quiz as gridTraversalQuiz } from './topics/grid-traversal/quiz';
+import { reference as gridTraversalReference } from './topics/grid-traversal/reference';
+import { sandbox as gridTraversalSandbox } from './topics/grid-traversal/sandbox';
 import { meta as listReversal } from './topics/list-reversal/meta';
 import { quiz as listReversalQuiz } from './topics/list-reversal/quiz';
 import { reference as listReversalReference } from './topics/list-reversal/reference';
@@ -250,6 +255,7 @@ export const TOPIC_IDS = [
   'top-k-elements',
   'tree-dfs-patterns',
   'merge-intervals',
+  'grid-traversal',
 ] as const;
 
 export type TopicId = (typeof TOPIC_IDS)[number];
@@ -293,6 +299,7 @@ export const TOPIC_METAS: Record<TopicId, TopicMeta> = {
   'top-k-elements': topKElements,
   'tree-dfs-patterns': treeDfsPatterns,
   'merge-intervals': mergeIntervals,
+  'grid-traversal': gridTraversal,
   'dynamic-programming': dynamicProgramming,
   recursion: recursion,
 };
@@ -339,6 +346,7 @@ export const TOPIC_LESSONS: Partial<Record<TopicId, LessonRecipe & LessonRecipeI
   'top-k-elements': topKElementsLesson,
   'tree-dfs-patterns': treeDfsPatternsLesson,
   'merge-intervals': mergeIntervalsLesson,
+  'grid-traversal': gridTraversalLesson,
   'dynamic-programming': dynamicProgrammingLesson,
   recursion: recursionLesson,
 };
@@ -382,6 +390,7 @@ export const TOPIC_SANDBOXES: Partial<Record<TopicId, readonly SandboxConfig[]>>
   'top-k-elements': topKElementsSandbox,
   'tree-dfs-patterns': treeDfsPatternsSandbox,
   'merge-intervals': mergeIntervalsSandbox,
+  'grid-traversal': gridTraversalSandbox,
   'dynamic-programming': dynamicProgrammingSandbox,
   recursion: recursionSandbox,
 };
@@ -425,6 +434,7 @@ export const TOPIC_QUIZZES: Partial<Record<TopicId, Quiz>> = {
   'top-k-elements': topKElementsQuiz,
   'tree-dfs-patterns': treeDfsPatternsQuiz,
   'merge-intervals': mergeIntervalsQuiz,
+  'grid-traversal': gridTraversalQuiz,
   'dynamic-programming': dynamicProgrammingQuiz,
   recursion: recursionQuiz,
 };
@@ -468,6 +478,7 @@ export const TOPIC_REFERENCES: Partial<Record<TopicId, Reference>> = {
   'top-k-elements': topKElementsReference,
   'tree-dfs-patterns': treeDfsPatternsReference,
   'merge-intervals': mergeIntervalsReference,
+  'grid-traversal': gridTraversalReference,
   'dynamic-programming': dynamicProgrammingReference,
   recursion: recursionReference,
 };

@@ -17,6 +17,7 @@ export const STATE_LABELS: Readonly<Record<ElementState, string>> = {
   sorted: 'Sorted',
   error: 'Error',
   dimmed: 'Faded',
+  blocked: 'Blocked',
 };
 
 /** The order states are listed in: "look here" first, then results, then the quiet ones. */
@@ -31,6 +32,7 @@ export const LEGEND_ORDER: readonly ElementState[] = [
   'sorted',
   'error',
   'dimmed',
+  'blocked',
 ];
 
 /** The legend sheet: states that look alike are explained together. */
@@ -70,6 +72,11 @@ export const LEGEND_GROUPS: readonly {
     states: ['dimmed'],
     title: 'Faded',
     meaning: 'Out of focus: removed, wasted, or left behind as a copy.',
+  },
+  {
+    states: ['blocked'],
+    title: 'Blocked',
+    meaning: 'Solid grey can’t be entered: a wall in a grid, or the water round an island.',
   },
   {
     states: ['default'],

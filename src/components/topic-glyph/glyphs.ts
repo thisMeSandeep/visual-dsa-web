@@ -160,6 +160,12 @@ export const GLYPHS = {
     'M9.5 9.5h11a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-11a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z',
     'M3.5 17h17a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-17a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z',
   ],
+  // A maze of cells with one way through it, from the top left to the bottom right.
+  'grid-traversal': [
+    'M3.5 2.5h17a1 1 0 0 1 1 1v17a1 1 0 0 1 -1 1h-17a1 1 0 0 1 -1 -1v-17a1 1 0 0 1 1 -1z',
+    'M8.8 2.5v12.7M15.2 21.5v-12.7',
+    'M5.7 6v12.3h6.3v-12.6h6.3v11.8M16.4 15.8l1.9 1.9l1.9 -1.9',
+  ],
   recursion: [
     'M3.5 2.5h17a1 1 0 0 1 1 1v17a1 1 0 0 1 -1 1h-17a1 1 0 0 1 -1 -1v-17a1 1 0 0 1 1 -1z',
     'M7.5 6.5h9a1 1 0 0 1 1 1v9a1 1 0 0 1 -1 1h-9a1 1 0 0 1 -1 -1v-9a1 1 0 0 1 1 -1z',

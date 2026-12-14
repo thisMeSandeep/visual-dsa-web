@@ -160,6 +160,23 @@ export const spotThePattern = {
       chapterId: 'spot-it',
     },
     {
+      id: 'recolour',
+      kind: 'multiple-choice',
+      prompt:
+        'In a pixel picture, clicking a pixel recolours it and every pixel of the same colour joined to it. Find the pixels to change.',
+      options: [
+        { id: 'fill', text: 'A flood fill from that pixel' },
+        { id: 'window', text: 'A sliding window along each row' },
+        { id: 'dijkstra', text: 'Dijkstra’s algorithm' },
+        { id: 'prefix', text: 'Prefix sums over the rows' },
+      ],
+      answer: 'fill',
+      explanation:
+        '“Joined to it” on a grid is the clue. From each pixel, try the four beside it, skip those of another colour or already marked, and carry on. Each pixel is visited once: O(rows × columns).',
+      topicId: 'grid-traversal',
+      chapterId: 'spot-it',
+    },
+    {
       id: 'rotated-search',
       kind: 'multiple-choice',
       prompt:
@@ -491,6 +508,23 @@ export const spotThePattern = {
       chapterId: 'spot-it',
     },
     {
+      id: 'forest-fire',
+      kind: 'multiple-choice',
+      prompt:
+        'On a map of squares, fires start in several places at once. Each minute, every fire spreads to the squares beside it. How long until the whole map is alight?',
+      options: [
+        { id: 'each', text: 'A depth-first search from each fire' },
+        { id: 'multi', text: 'One breadth-first search from all the fires' },
+        { id: 'intervals', text: 'Sort the fires, then merge overlaps' },
+        { id: 'dp', text: 'Dynamic programming' },
+      ],
+      answer: 'multi',
+      explanation:
+        '“Spreads each minute” from “several places at once” is the clue. Put every fire in the queue at minute 0, and each round of the search is one minute. O(rows × columns), however many fires there are.',
+      topicId: 'grid-traversal',
+      chapterId: 'spreading',
+    },
+    {
       id: 'find-peak',
       kind: 'multiple-choice',
       prompt:
@@ -624,6 +658,23 @@ export const spotThePattern = {
         '“The most that don’t clash” is the clue. The film that ends first leaves the most time for the rest, so keep it and repeat. Going by length can pick a short film that blocks two others.',
       topicId: 'merge-intervals',
       chapterId: 'spot-it',
+    },
+    {
+      id: 'largest-lake',
+      kind: 'multiple-choice',
+      prompt:
+        'A satellite photo is split into squares of land and water. Find how many squares the largest lake covers.',
+      options: [
+        { id: 'rectangle', text: 'A monotonic stack over each row' },
+        { id: 'top-k', text: 'A heap of the water squares' },
+        { id: 'fills', text: 'A flood fill from each unseen water square' },
+        { id: 'binary', text: 'Binary search on the size' },
+      ],
+      answer: 'fills',
+      explanation:
+        'A lake is an area of squares “joined side by side”, whatever its shape. Fill each one once, count its squares, and keep the biggest count. O(rows × columns). A stack only finds rectangles.',
+      topicId: 'grid-traversal',
+      chapterId: 'islands',
     },
     {
       id: 'insert-position',

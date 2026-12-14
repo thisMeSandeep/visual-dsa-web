@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TooltipProvider } from '@/components/tooltip';
@@ -6,6 +6,7 @@ import { getTopicMeta } from '@/content/registry';
 import type { Scene } from '@/engine/core/types';
 import type { CanvasPress } from '@/viz/canvas/types';
 import { boardToCanvas } from '@/viz/renderers/graph/layout';
+import { gridCellCentre } from '@/viz/renderers/grid/layout';
 import { SIZES } from '@/viz/sizes.fixture';
 
 import { SandboxScreen } from './sandbox-screen';
@@ -174,6 +175,89 @@ describe('SandboxScreen', () => {
       expect(screen.getByRole('region', { name: /Selected: Node/ })).toBeDefined();
       fireEvent.keyDown(window, { key: 'Escape' });
       expect(screen.queryByRole('region', { name: /Selected/ })).toBeNull();
+    });
+  });
+
+  describe('grid editor', () => {
+    const tap = (row: number, col: number, kind: CanvasPress['kind'] = 'tap') =>
+      act(() => canvas.onPress!({ kind, ...gridCellCentre({ row, col }, SIZES) }));
+    const cell = (row: number, col: number) =>
+      (canvas.scene?.elements ?? []).find((element) => element.id === `cell-${row}-${col}`) as
+        { value: string; state: string } | undefined;
+    const frame = () => screen.getByRole('application', { name: /Grid editor/ });
+    const key = (name: string) => fireEvent.keyDown(screen.getByRole('img'), { key: name });
+    const live = () => document.querySelector('[aria-live]')?.textContent;
+
+    it('turns cells into walls and back, and undoes and resets through the session', () => {
+      open('grid-traversal');
+      const size = Number(stat('Open cells'));
+      expect(cell(0, 0)?.state).toBe('default');
+      tap(0, 0);
+      expect(cell(0, 0)?.state).toBe('blocked');
+      expect(stat('Open cells')).toBe(String(size - 1));
+      // A held finger does the same as a tap.
+      tap(0, 0, 'long');
+      expect(stat('Open cells')).toBe(String(size));
+      tap(0, 0);
+      fireEvent.keyDown(window, { key: 'u' });
+      expect(stat('Open cells')).toBe(String(size));
+      tap(0, 0);
+      fireEvent.click(button('Reset'));
+      expect(cell(0, 0)?.state).toBe('default');
+    });
+
+    it('moves the start with its brush, and refuses a wall on it without an Undo', () => {
+      open('grid-traversal');
+      tap(0, 1);
+      expect(within(screen.getByRole('main')).getByText(/has to stay open/)).toBeDefined();
+      expect(button('Undo')).toHaveProperty('disabled', true);
+      fireEvent.click(screen.getByRole('radio', { name: 'Start' }));
+      tap(2, 0);
+      expect(cell(2, 0)?.value).toBe('S');
+      expect(cell(0, 1)?.value).toBe('');
+    });
+
+    it('clears a run’s numbers when the grid is edited', () => {
+      open('grid-traversal');
+      fireEvent.click(button('Flood fill'));
+      act(() => toEnd());
+      expect(stat('Filled')).toBe('11');
+      expect(cell(0, 1)?.value).toBe('1');
+      tap(3, 0);
+      expect(cell(0, 1)?.value).toBe('S');
+      expect(stat('Filled')).toBe('–');
+    });
+
+    it('draws from the keyboard, reading out each cell, without stepping the trace', () => {
+      open('grid-traversal');
+      fireEvent.click(button('Flood fill'));
+      act(() => toEnd());
+      key('ArrowRight');
+      // The first key shows the cursor where it is: on the start.
+      expect(canvas.scene?.meta?.cursor).toBe('0-1');
+      expect(live()).toBe('(0, 1), the start.');
+      key('ArrowRight');
+      key('ArrowRight');
+      expect(live()).toBe('(0, 3), a wall.');
+      expect(stat('Filled')).toBe('11');
+      key(' ');
+      expect(cell(0, 3)?.state).toBe('default');
+      expect(live()).toBe('(0, 3) is now open.');
+      fireEvent.blur(screen.getByRole('img'));
+      expect(canvas.scene?.meta?.cursor).toBeUndefined();
+      expect(frame()).toBeDefined();
+    });
+
+    it('has no brushes to pick when a grid only has walls, and no editor elsewhere', () => {
+      open('grid-traversal');
+      fireEvent.click(screen.getByRole('radio', { name: 'Islands' }));
+      expect(screen.queryByRole('radiogroup', { name: 'Draw' })).toBeNull();
+      tap(0, 2);
+      expect(cell(0, 2)?.state).toBe('default');
+      cleanup();
+      open('stack');
+      expect(screen.queryByRole('application')).toBeNull();
+      expect(canvas.onPress).toBeUndefined();
     });
   });
 });

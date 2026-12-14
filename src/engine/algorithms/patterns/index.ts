@@ -37,3 +37,16 @@ export {
   type Span,
 } from './interval-model';
 export { traceIntervals } from './merge-intervals';
+export {
+  cellNames,
+  cellText,
+  createGrid,
+  describeGrid,
+  gridToScene,
+  isOpen,
+  sameCell,
+  type Cell,
+  type GridModel,
+  type GridProblem,
+} from './grid-model';
+export { traceGrid, type GridBrush, type GridOperation } from './grid-traversal';

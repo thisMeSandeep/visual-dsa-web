@@ -167,6 +167,8 @@ export const VIZ_SIZE_VARS = {
   timelineLaneHeight: '--viz-timeline-lane-height',
   timelineLaneGap: '--viz-timeline-lane-gap',
   timelineNameWidth: '--viz-timeline-name-width',
+  gridCell: '--viz-grid-cell',
+  gridGap: '--viz-grid-gap',
   sceneGap: '--viz-scene-gap',
 } as const;
 

@@ -296,10 +296,17 @@ export const SandboxSchema = z.strictObject({
   /** The stat strip: values read from the scene's meta, e.g. size and capacity. */
   stats: z.array(z.strictObject({ label: TextSchema, key: z.string() })).min(1),
   /**
-   * The canvas is a graph editor (F-604): tap to add nodes, tap two to join them. Only for the
-   * `graph` structure. `settings` adds switches for one-way edges and weights.
+   * The canvas is an editor (F-604). With `settings`, a graph's: tap to add nodes, tap two to join
+   * them, and `true` adds switches for one-way edges and weights. Only for the `graph` structure.
+   * With `brushes`, a grid's: tap a cell to make it a wall, the start or the goal, whichever is
+   * picked (the first to begin with). Only for a structure with a `paint` operation.
    */
-  editor: z.strictObject({ settings: z.boolean() }).optional(),
+  editor: z
+    .union([
+      z.strictObject({ settings: z.boolean() }),
+      z.strictObject({ brushes: z.array(z.enum(['wall', 'start', 'goal'])).min(1) }),
+    ])
+    .optional(),
 });
 
 export type SandboxConfig = z.infer<typeof SandboxSchema>;

@@ -54,6 +54,8 @@ export const STATE_PAINT: Record<ElementState, StatePaint> = {
   sorted: SUCCESS,
   error: { ...DEFAULT, fill: 'danger-soft', stroke: 'danger', strokeWidth: 'active', dashed: true },
   dimmed: { ...DEFAULT, dimmed: true },
+  // Solid, so a wall never looks like a cell you could step into.
+  blocked: { ...DEFAULT, fill: 'line-input', stroke: 'line-input' },
 };
 
 /**

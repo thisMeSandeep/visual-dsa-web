@@ -27,6 +27,7 @@ import {
 import { config } from '@/config';
 
 import {
+  createGrid,
   createHashMapArray,
   createIntervals,
   createLoopList,
@@ -41,8 +42,10 @@ import {
   createStackArray,
   createPointerArray,
   createWindowArray,
+  describeGrid,
   describeIntervals,
   describePattern,
+  gridToScene,
   hashMapToScene,
   intervalsToScene,
   lettersOf,
@@ -50,6 +53,7 @@ import {
   prefixToScene,
   traceHashMap,
   traceFastSlow,
+  traceGrid,
   traceIntervals,
   traceMono,
   tracePeak,
@@ -57,6 +61,10 @@ import {
   traceReversal,
   traceRotated,
   traceShip,
+  type Cell,
+  type GridBrush,
+  type GridModel,
+  type GridProblem,
   type IntervalProblem,
   type IntervalsModel,
   type ShipModel,
@@ -800,6 +808,48 @@ function intervalStructure(
       ...(problem === 'merge'
         ? { sort: (model: IntervalsModel) => traceIntervals(model, 'sort') }
         : {}),
+    },
+  };
+}
+
+const GRID_BRUSHES: readonly GridBrush[] = ['wall', 'start', 'goal'];
+
+/**
+ * A grid, one structure per problem. `run` is the problem's operation; `paint` is the sandbox
+ * editor's change to one cell. A `plain` grid has nothing to solve: it shows the grid as a graph.
+ */
+function gridStructure(problem: GridProblem, run?: string): StructureDefinition<GridModel> {
+  const cellFrom = (input: Record<string, unknown>, at: string): Cell => ({
+    row: wholeNumber(input, 'row', at),
+    col: wholeNumber(input, 'col', at),
+  });
+  return {
+    /** { rows: string[] }, e.g. ['S.#', '..G']: . open, # blocked, S a start, G the goal. */
+    create: (input, at) => {
+      const rows = optionalTextList(record(input, at), 'rows', at);
+      return atSegment(at, () => createGrid(problem, rows));
+    },
+    toScene: (model) => gridToScene(model),
+    describe: describeGrid,
+    operations: {
+      ...(run === undefined
+        ? {
+            links: (model) => traceGrid(model, { type: 'links' }),
+            /** { row, col } */
+            neighbours: (model, input, at) => {
+              const cell = cellFrom(record(input, at), at);
+              return atSegment(at, () => traceGrid(model, { type: 'neighbours', cell }));
+            },
+          }
+        : { [run]: (model) => traceGrid(model) }),
+      /** { row, col, brush } */
+      paint: (model, input, at) => {
+        const fields = record(input, at);
+        const cell = cellFrom(fields, at);
+        const brush = GRID_BRUSHES.find((name) => name === fields.brush);
+        if (!brush) throw new CompileError(`"brush" is one of ${GRID_BRUSHES.join(', ')}`, at);
+        return atSegment(at, () => traceGrid(model, { type: 'paint', cell, brush }));
+      },
     },
   };
 }
@@ -1626,6 +1676,11 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   'insert-interval': intervalStructure('insert', 'insert') as StructureDefinition<unknown>,
   'meeting-rooms': intervalStructure('rooms', 'rooms') as StructureDefinition<unknown>,
   'most-intervals': intervalStructure('keep', 'keep') as StructureDefinition<unknown>,
+  grid: gridStructure('plain') as StructureDefinition<unknown>,
+  'flood-fill': gridStructure('fill', 'fill') as StructureDefinition<unknown>,
+  'count-islands': gridStructure('islands', 'count') as StructureDefinition<unknown>,
+  'maze-path': gridStructure('maze', 'path') as StructureDefinition<unknown>,
+  'grid-spread': gridStructure('spread', 'spread') as StructureDefinition<unknown>,
   'top-k': topK as StructureDefinition<unknown>,
   'merge-k-lists': mergeKLists as StructureDefinition<unknown>,
   ...Object.fromEntries(

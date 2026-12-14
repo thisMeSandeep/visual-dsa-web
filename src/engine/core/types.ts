@@ -22,7 +22,9 @@ export type ElementState =
   | 'found'
   | 'sorted'
   | 'error'
-  | 'dimmed';
+  | 'dimmed'
+  /** a grid cell nothing can go through: a wall, or the water round an island */
+  | 'blocked';
 
 /** Where an element sits. Renderers turn slots into positions. */
 export type Slot =
@@ -56,7 +58,7 @@ export type Slot =
   | { type: 'node' }
   /** characters of an input read left to right, e.g. the bracket checker's expression */
   | { type: 'input'; index: number }
-  /** a cell of a dynamic programming table, by row and column from the top left */
+  /** a cell of a grid or a dynamic programming table, by row and column from the top left */
   | { type: 'grid'; row: number; col: number }
   /** an interval's bar over a number line, from `start` to `end`, in lane `lane` (0 on top) */
   | { type: 'span'; start: number; end: number; lane: number };
