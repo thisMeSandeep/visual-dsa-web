@@ -217,6 +217,21 @@ export const cheatSheet = [
     title: 'Weighing every choice',
     rows: [
       {
+        clue: '**List all** the groups, or all that reach a total',
+        topicId: 'backtracking',
+        cost: 'O(n · 2ⁿ)',
+      },
+      {
+        clue: '**List all** the orders',
+        topicId: 'backtracking',
+        cost: 'O(n · n!)',
+      },
+      {
+        clue: '**Fill a board** or a plan without breaking a rule',
+        topicId: 'backtracking',
+        cost: 'Exponential',
+      },
+      {
         clue: '**Count the ways** to reach the end or a total',
         topicId: 'dynamic-programming',
         cost: 'O(n)',

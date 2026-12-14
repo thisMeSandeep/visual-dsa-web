@@ -60,6 +60,16 @@ describe('sandbox fields', () => {
     expect(empty).toEqual({ ok: false, problems: { q: 'Type the value of a node in the tree.' } });
   });
 
+  it('reads letters, even none, and numbers with a target', () => {
+    expect(readFields('letters', { letters: 'abc' })).toEqual({ ok: true, input: { word: 'ABC' } });
+    expect(readFields('letters', { letters: '' })).toEqual({ ok: true, input: { word: '' } });
+    expect(fieldsFor('numbers-target')).toEqual(['choiceNumbers', 'targetSum']);
+    expect(readFields('numbers-target', { choiceNumbers: '2 3 5', targetSum: '8' })).toEqual({
+      ok: true,
+      input: { values: ['2', '3', '5'], target: 8 },
+    });
+  });
+
   it('reads intervals, and one more to insert', () => {
     expect(fieldsFor('intervals')).toEqual(['intervals']);
     expect(readFields('intervals', { intervals: '3-5, 1-4' })).toEqual({

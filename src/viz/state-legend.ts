@@ -71,7 +71,7 @@ export const LEGEND_GROUPS: readonly {
   {
     states: ['dimmed'],
     title: 'Faded',
-    meaning: 'Out of focus: removed, wasted, or left behind as a copy.',
+    meaning: 'Out of focus: removed, wasted, ruled out, or left behind as a copy.',
   },
   {
     states: ['blocked'],

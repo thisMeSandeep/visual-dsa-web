@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { config } from '@/config';
 import { compileLesson } from '@/engine/lesson/compile';
 import { createGraph, traceGraph, type GraphOperation } from '@/engine/structures/graph';
 import {
@@ -32,12 +33,16 @@ import {
   type RecursiveFunction,
 } from '@/engine/foundations/recursion';
 import {
+  createChoices,
   createGrid,
   createIntervals,
   createPointerArray,
+  createQueens,
   createWindowArray,
+  traceChoices,
   traceGrid,
   traceIntervals,
+  traceQueens,
   tracePointers,
   traceWindow,
   type GridOperation,
@@ -487,6 +492,44 @@ describe('merge intervals captions', () => {
       expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
     }
     const keys = Object.keys(CAPTIONS).filter((key) => key.startsWith('iv.'));
+    expect([...seen].sort()).toEqual(keys.sort());
+  });
+});
+
+describe('backtracking captions', () => {
+  it('fill every placeholder and fit the caption length', () => {
+    const { board } = config.patterns.backtracking;
+    const letters = ['', 'A', 'AB', 'ABC', 'ABCD'].map((word) => [...word]);
+    const sums: [string[], number][] = [
+      [['6', '2', '5', '3'], 8],
+      [['1', '2', '3', '4'], 10],
+      [['17', '18', '19', '20'], 74],
+      [['9', '12'], 5],
+      [['1', '2'], 0],
+    ];
+    const traces: Trace<unknown>[] = [
+      ...letters.flatMap((items) => [
+        traceChoices(createChoices('subsets', items), 'walk').trace,
+        traceChoices(createChoices('subsets', items)).trace,
+        traceChoices(createChoices('permutations', items)).trace,
+      ]),
+      ...sums.map(([items, target]) => traceChoices(createChoices('sum', items, target)).trace),
+      ...Array.from(
+        { length: board.max - board.min + 1 },
+        (_, i) => traceQueens(createQueens(board.min + i)).trace,
+      ),
+    ];
+    const seen = new Set<string>();
+    for (const step of traces.flatMap(({ steps }) => steps)) {
+      if ('key' in step.caption) {
+        expect(CAPTIONS).toHaveProperty([step.caption.key]);
+        seen.add(step.caption.key);
+      }
+      const text = captionText(step.caption);
+      expect(text).not.toMatch(/\{\w+\}/);
+      expect(text.replaceAll('**', '').length).toBeLessThanOrEqual(180);
+    }
+    const keys = Object.keys(CAPTIONS).filter((key) => key.startsWith('bt.'));
     expect([...seen].sort()).toEqual(keys.sort());
   });
 });

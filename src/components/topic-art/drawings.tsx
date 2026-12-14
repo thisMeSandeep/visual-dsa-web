@@ -915,6 +915,45 @@ const gridTraversal: Drawing = (p) => (
   </g>
 );
 
+/* Backtracking: the subsets of A, B and C as a tree of choices, with the way to AC in accent. */
+const CHOICE_ART = [
+  { x: 72, y: 8, text: '{}', accent: true },
+  { x: 40, y: 32, text: 'A', accent: true, from: 0 },
+  { x: 98, y: 32, text: 'B', from: 0 },
+  { x: 134, y: 32, text: 'C', from: 0 },
+  { x: 22, y: 56, text: 'AB', from: 1 },
+  { x: 58, y: 56, text: 'AC', accent: true, from: 1 },
+  { x: 98, y: 56, text: 'BC', from: 2 },
+  { x: 22, y: 80, text: 'ABC', from: 4 },
+];
+const CHOICE_BOX = { width: 26, height: 14 };
+const backtracking: Drawing = (p) => (
+  <g>
+    {CHOICE_ART.map(({ x, y, text, accent, from }) => {
+      const parent = from === undefined ? undefined : CHOICE_ART[from];
+      const color = accent ? p.accent : p.ink;
+      return (
+        <g key={text}>
+          {parent ? (
+            <path d={`M ${parent.x} ${parent.y + CHOICE_BOX.height} L ${x} ${y}`} stroke={color} />
+          ) : null}
+          <rect
+            x={x - CHOICE_BOX.width / 2}
+            y={y}
+            width={CHOICE_BOX.width}
+            height={CHOICE_BOX.height}
+            rx={3}
+            fill={p.cell}
+            stroke={color}
+          />
+          {label(p, x, y + 10.5, text, color)}
+        </g>
+      );
+    })}
+    {label(p, 110, 91, 'path: A, C', p.accent)}
+  </g>
+);
+
 /* Binary search tree: searching for 7 goes down one path, left when smaller, right when larger. */
 const BST_ART = {
   root: { x: 80, y: 14, text: '8', accent: true },
@@ -1229,6 +1268,7 @@ export const DRAWINGS: Readonly<Record<string, Drawing>> = {
   'tree-dfs-patterns': treeDfsPatterns,
   'merge-intervals': mergeIntervals,
   'grid-traversal': gridTraversal,
+  backtracking,
   'dynamic-programming': dynamicProgramming,
   recursion,
 };

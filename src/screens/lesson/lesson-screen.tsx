@@ -261,7 +261,7 @@ function LessonPlayer({ topic, lesson }: { topic: TopicMeta; lesson: CompiledLes
             </div>
             {/* The chapter, then the step's caption, centred under the drawing it describes. Three
                 lines are kept for the caption, so the canvas doesn't resize between steps. */}
-            <div className="mx-auto flex max-w-prose flex-col items-center gap-1 px-2">
+            <div className="mx-auto flex w-full max-w-prose flex-col items-center gap-1 px-2">
               {chapter ? (
                 <ChapterLine
                   chapter={chapter}

@@ -96,8 +96,8 @@ const plainCaption = (text: string) =>
 
 /**
  * What a preset puts in the fields its primary action reads: an expression, a sort's numbers (and
- * a target or a range of indices), one word or two words, a tree's target sum or two nodes, or
- * intervals (and one to insert).
+ * a target or a range of indices), one word or two words, letters, a tree's target sum or two nodes,
+ * or intervals (and one to insert).
  */
 function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
   const input = preset.input as
@@ -139,9 +139,16 @@ function presetTexts(primary: Operation | undefined, preset: Preset): Texts {
   if (primary?.input === 'word' && typeof input?.word === 'string') {
     return { word: input.word };
   }
+  // No letters in the preset clears the field: none is a fine thing to choose from.
+  if (primary?.input === 'letters') {
+    return { letters: typeof input?.word === 'string' ? input.word : '' };
+  }
   /** A preset's number as a field's text, if it gave one. */
   const number = (field: FieldId, value: unknown): Texts =>
     typeof value === 'number' ? { [field]: String(value) } : {};
+  if (primary?.input === 'numbers-target' && Array.isArray(input?.values)) {
+    return { choiceNumbers: input.values.join(' '), ...number('targetSum', input.target) };
+  }
   if (primary?.input === 'weights-days' && Array.isArray(input?.weights)) {
     return { weights: input.weights.join(' '), ...number('days', input.days) };
   }

@@ -211,6 +211,23 @@ export const spotThePattern = {
       chapterId: 'spot-it',
     },
     {
+      id: 'pizza-toppings',
+      kind: 'multiple-choice',
+      prompt:
+        'A pizzeria has 8 toppings, and you can have any of them, or none. Print every pizza it could make.',
+      options: [
+        { id: 'backtracking', text: 'Backtracking over the toppings' },
+        { id: 'top-k', text: 'A heap of the toppings' },
+        { id: 'prefix', text: 'Prefix sums over the toppings' },
+        { id: 'dp', text: 'Dynamic programming, keeping one number per topping' },
+      ],
+      answer: 'backtracking',
+      explanation:
+        '“Print every” with a small input is the clue. Choose a topping, explore the pizzas that have it, then undo. Only adding toppings after the last one stops repeats: 2⁸ = 256 pizzas.',
+      topicId: 'backtracking',
+      chapterId: 'subsets',
+    },
+    {
       id: 'stair-ways',
       kind: 'multiple-choice',
       prompt: 'Count the ways to climb a staircase of n steps, taking 1 or 2 steps at a time.',
@@ -425,6 +442,23 @@ export const spotThePattern = {
       chapterId: 'spot-it',
     },
     {
+      id: 'exam-timetable',
+      kind: 'multiple-choice',
+      prompt:
+        'Put 9 exams into 4 time slots so that no student has two at once. Find any timetable that works, or say there is none.',
+      options: [
+        { id: 'sort', text: 'Sort the exams, then merge overlaps' },
+        { id: 'bfs', text: 'Breadth-first search for the fewest steps' },
+        { id: 'backtracking', text: 'Backtracking, checking each exam as it’s placed' },
+        { id: 'binary', text: 'Binary search on the number of exams' },
+      ],
+      answer: 'backtracking',
+      explanation:
+        'A plan to fill in, with a rule to keep, is the clue. Put an exam in a slot where it clashes with nothing, go on to the next exam, and undo when one has no slot left.',
+      topicId: 'backtracking',
+      chapterId: 'n-queens',
+    },
+    {
       id: 'sum-to-k',
       kind: 'multiple-choice',
       prompt: 'Count the subarrays whose numbers add up to k. Some numbers are negative.',
@@ -624,6 +658,23 @@ export const spotThePattern = {
         '“Shortest run” with “at least”, and only positive numbers, is a variable window: grow it until the sum reaches the target, then shrink it from the left while it still does. O(n).',
       topicId: 'sliding-window',
       chapterId: 'spot-it',
+    },
+    {
+      id: 'exact-change',
+      kind: 'multiple-choice',
+      prompt:
+        'You have 12 gift cards of different values. List every set of cards that adds up to exactly £50.',
+      options: [
+        { id: 'pointers', text: 'Two pointers from both ends' },
+        { id: 'window', text: 'A sliding window over the sorted cards' },
+        { id: 'map', text: 'A hash map of the values seen' },
+        { id: 'backtracking', text: 'Backtracking, stopping when a card is too big' },
+      ],
+      answer: 'backtracking',
+      explanation:
+        '“Every set” is the clue, and a set can have any number of cards. Two pointers and a hash map find pairs, and a window only finds cards next to each other. Sort the cards so you can stop early.',
+      topicId: 'backtracking',
+      chapterId: 'target-sum',
     },
     {
       id: 'shared-manager',

@@ -50,3 +50,18 @@ export {
   type GridProblem,
 } from './grid-model';
 export { traceGrid, type GridBrush, type GridOperation } from './grid-traversal';
+export { traceChoices } from './backtracking';
+export {
+  choicesToScene,
+  createChoices,
+  describeChoices,
+  type ChoiceModel,
+  type ChoiceProblem,
+} from './choice-tree';
+export {
+  createQueens,
+  describeQueens,
+  queensToScene,
+  traceQueens,
+  type QueensModel,
+} from './n-queens';

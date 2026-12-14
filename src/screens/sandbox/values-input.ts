@@ -9,6 +9,7 @@ const { minItems, randomCount } = config.structures.sorting;
 const { maxItems, valueRange } = config.engine;
 const prefixSums = config.patterns.prefixSums;
 const ship = config.patterns.modifiedBinarySearch;
+const { numbers: choices, randomRange: smallNumbers } = config.patterns.backtracking;
 const repeats = config.patterns.topK.randomRepeats;
 
 type Range = { readonly min: number; readonly max: number };
@@ -105,4 +106,27 @@ export function randomWeights(rng: Rng): string {
     weights[lighter]! -= 1;
   }
   return weights.join(' ');
+}
+
+const parseChoices = valuesParser({
+  range: choices.range,
+  minItems: 1,
+  maxItems: choices.max,
+  tooFew: 'Type some numbers first, like 2 3 5 6.',
+});
+
+/** Checks typed numbers to pick from for a target sum: a few whole numbers, each used once. */
+export function parseChoiceNumbers(text: string): ParsedValues {
+  const parsed = parseChoices(text);
+  if (parsed.ok && new Set(parsed.values).size < parsed.values.length) {
+    return { ok: false, problem: 'Use each number once, like 2 3 5 6.' };
+  }
+  return parsed;
+}
+
+/** Random small numbers to pick from, all different. */
+export function randomChoiceNumbers(rng: Rng): string {
+  const picked = new Set<number>();
+  while (picked.size < choices.max) picked.add(rng.int(smallNumbers.min, smallNumbers.max));
+  return [...picked].join(' ');
 }

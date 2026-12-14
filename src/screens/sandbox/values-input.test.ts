@@ -5,7 +5,9 @@ import { createRng } from '@/engine/core/rng';
 import {
   parseSignedValues,
   parseValues,
+  parseChoiceNumbers,
   parseWeights,
+  randomChoiceNumbers,
   randomRepeatedValues,
   randomSignedValues,
   randomValues,
@@ -126,6 +128,32 @@ describe('randomRepeatedValues', () => {
     expect(parsed.ok).toBe(true);
     if (parsed.ok) {
       expect(new Set(parsed.values).size).toBeLessThan(parsed.values.length);
+    }
+  });
+});
+
+describe('parseChoiceNumbers', () => {
+  const { numbers } = config.patterns.backtracking;
+
+  it('reads a few different numbers', () => {
+    expect(parseChoiceNumbers('6 2, 5 3')).toEqual({ ok: true, values: ['6', '2', '5', '3'] });
+  });
+
+  it('refuses a repeat, none, too many, or one out of range', () => {
+    expect(parseChoiceNumbers('2 3 2')).toEqual({
+      ok: false,
+      problem: 'Use each number once, like 2 3 5 6.',
+    });
+    expect(parseChoiceNumbers('')).toMatchObject({ ok: false });
+    expect(parseChoiceNumbers('1 2 3 4 5')).toMatchObject({ ok: false });
+    expect(parseChoiceNumbers('0')).toMatchObject({ ok: false });
+    expect(parseChoiceNumbers(String(numbers.range.max + 1))).toMatchObject({ ok: false });
+  });
+
+  it('accepts its own random numbers', () => {
+    for (let seed = 1; seed <= 100; seed++) {
+      const parsed = parseChoiceNumbers(randomChoiceNumbers(createRng(seed)));
+      expect(parsed.ok && parsed.values.length).toBe(numbers.max);
     }
   });
 });

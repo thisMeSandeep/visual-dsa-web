@@ -4,6 +4,7 @@ import { config } from '@/config';
 
 const { maxLength } = config.dynamicProgramming.lcs;
 const { maxWordLength } = config.patterns.hashMap;
+const { maxLetters } = config.patterns.backtracking;
 
 const WordSchema = z
   .string()
@@ -45,4 +46,24 @@ export function parseWord(text: string): ParsedWord {
     return { ok: false, problem: parsed.error.issues[0]?.message ?? 'Use one word.' };
   }
   return { ok: true, word: parsed.data.toUpperCase() };
+}
+
+const LettersSchema = z
+  .string()
+  .transform((text) => text.replaceAll(/[\s,]+/g, '').toUpperCase())
+  .pipe(
+    z
+      .string()
+      .regex(/^[A-Z]*$/, 'Use letters only, like ABC.')
+      .max(maxLetters, `At most ${maxLetters} letters, so the tree fits.`)
+      .refine((word) => new Set(word).size === word.length, 'Use each letter once, like ABC.'),
+  );
+
+/** Checks a few different letters to choose from (backtracking). None is fine too. */
+export function parseLetters(text: string): ParsedWord {
+  const parsed = LettersSchema.safeParse(text);
+  if (!parsed.success) {
+    return { ok: false, problem: parsed.error.issues[0]?.message ?? 'Use a few letters.' };
+  }
+  return { ok: true, word: parsed.data };
 }

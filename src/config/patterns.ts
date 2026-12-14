@@ -72,4 +72,18 @@ export const patterns = {
     rows: { min: 1, max: 6 },
     cols: { min: 4, max: 7 },
   },
+  backtracking: {
+    /**
+     * Most letters for subsets: 4 make 16 subsets, a tree 8 boxes wide. Orders grow faster: 3
+     * letters make a tree 6 wide, and 4 would make one 24 wide, too small to read on a phone.
+     */
+    maxLetters: 4,
+    maxOrderedLetters: 3,
+    /** Numbers to pick from for a target sum. Each box shows the numbers in its path. */
+    numbers: { max: 4, range: { min: 1, max: 20 } },
+    /** Random numbers: small ones, so a few of them reach the target. */
+    randomRange: { min: 1, max: 9 },
+    /** The N-Queens board's side. 2 and 3 have no answer; 6 takes the most undoing. */
+    board: { min: 1, max: 7 },
+  },
 } as const;

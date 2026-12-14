@@ -38,7 +38,7 @@ export type Slot =
   | { type: 'level'; level: number; index: number }
   /** a call-stack frame, 0 at the bottom */
   | { type: 'frame'; depth: number }
-  /** a node of a call tree at its column (leaves 0, 1, 2…; parents between) and depth */
+  /** a node of a call tree, or of a tree of choices, at its column (leaves 0, 1, 2…; parents between) and depth */
   | { type: 'tree'; column: number; depth: number }
   /**
    * a node of a tree the renderer lays out (tidy layout): its parent's id, none for the root, and

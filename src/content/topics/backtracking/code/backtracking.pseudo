@@ -1,0 +1,75 @@
+// Backtracking: choose, explore, undo. One path grows and shrinks as the search goes.
+
+// Every subset. Only items after the last one can come next, so none is made twice.
+function subsets(items)
+  answers = empty list, path = empty list
+  function explore(from)
+    add a copy of path to answers // @line sub-save
+    for i = from to last index of items
+      add items[i] to path // @line sub-choose
+      explore(i + 1) // @line sub-explore
+      remove the last item from path // @line sub-undo
+    end for
+  end function
+  explore(0)
+  return answers // @line sub-done
+end function
+
+// Every order. Any item not in the path can come next; a full path is an answer.
+function permutations(items)
+  answers = empty list, path = empty list // @line perm-start
+  function explore()
+    if path has every item then
+      add a copy of path to answers // @line perm-save
+      return
+    end if
+    for each item not in path
+      add item to path // @line perm-choose
+      explore()
+      remove item from path // @line perm-undo
+    end for
+  end function
+  explore()
+  return answers // @line perm-done
+end function
+
+// Numbers that add up to target, each used once. Too big a number ends the loop.
+function combinationSum(numbers, target)
+  sort numbers, answers = empty list, path = empty list // @line sum-start
+  function explore(from, left)
+    if left == 0 then
+      add a copy of path to answers // @line sum-save
+      return
+    end if
+    for i = from to last index of numbers
+      if numbers[i] > left then stop the loop // @line sum-cut
+      add numbers[i] to path // @line sum-choose
+      explore(i + 1, left - numbers[i])
+      remove the last number from path // @line sum-undo
+    end for
+  end function
+  explore(0, target)
+  return answers // @line sum-done
+end function
+
+// One queen per row, none attacking another. Stops at the first answer.
+function placeQueens(n)
+  queens = empty list // the column of the queen in each row // @line queen-start
+  function isSafe(row, col)
+    for each queen, with its row r and column c
+      if c == col or |c - col| == row - r then return false
+    end for
+    return true
+  end function
+  function explore(row)
+    if row == n then return true // @line queen-done
+    for col = 0 to n - 1
+      if not isSafe(row, col) then skip it // @line queen-safe
+      add col to queens // @line queen-place
+      if explore(row + 1) then return true
+      remove the last column from queens // @line queen-undo
+    end for
+    return false // @line queen-none
+  end function
+  if explore(0) then return queens, else nothing
+end function

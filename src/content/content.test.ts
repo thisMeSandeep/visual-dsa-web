@@ -60,6 +60,7 @@ describe('registered content', () => {
       'tree-dfs-patterns',
       'merge-intervals',
       'grid-traversal',
+      'backtracking',
     ]);
   });
 });

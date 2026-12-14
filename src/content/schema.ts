@@ -232,6 +232,10 @@ export const SANDBOX_INPUTS = [
   'intervals',
   /** Intervals, and one more to insert. */
   'intervals-interval',
+  /** A few different letters, or none, e.g. the ones to make subsets of. */
+  'letters',
+  /** A few different numbers and a sum to make from them (combinations that sum to a target). */
+  'numbers-target',
 ] as const;
 
 /** One sandbox tool: a structure to play with, e.g. the stack, or the bracket checker. */

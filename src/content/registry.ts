@@ -13,6 +13,11 @@ import type {
   TopicMeta,
 } from './schema';
 import { PATH_CATEGORIES } from './schema';
+import { lesson as backtrackingLesson } from './topics/backtracking/lesson';
+import { meta as backtracking } from './topics/backtracking/meta';
+import { quiz as backtrackingQuiz } from './topics/backtracking/quiz';
+import { reference as backtrackingReference } from './topics/backtracking/reference';
+import { sandbox as backtrackingSandbox } from './topics/backtracking/sandbox';
 import { lesson as arrayLesson } from './topics/array/lesson';
 import { meta as array } from './topics/array/meta';
 import { reference as arrayReference } from './topics/array/reference';
@@ -256,6 +261,7 @@ export const TOPIC_IDS = [
   'tree-dfs-patterns',
   'merge-intervals',
   'grid-traversal',
+  'backtracking',
 ] as const;
 
 export type TopicId = (typeof TOPIC_IDS)[number];
@@ -300,6 +306,7 @@ export const TOPIC_METAS: Record<TopicId, TopicMeta> = {
   'tree-dfs-patterns': treeDfsPatterns,
   'merge-intervals': mergeIntervals,
   'grid-traversal': gridTraversal,
+  backtracking,
   'dynamic-programming': dynamicProgramming,
   recursion: recursion,
 };
@@ -347,6 +354,7 @@ export const TOPIC_LESSONS: Partial<Record<TopicId, LessonRecipe & LessonRecipeI
   'tree-dfs-patterns': treeDfsPatternsLesson,
   'merge-intervals': mergeIntervalsLesson,
   'grid-traversal': gridTraversalLesson,
+  backtracking: backtrackingLesson,
   'dynamic-programming': dynamicProgrammingLesson,
   recursion: recursionLesson,
 };
@@ -391,6 +399,7 @@ export const TOPIC_SANDBOXES: Partial<Record<TopicId, readonly SandboxConfig[]>>
   'tree-dfs-patterns': treeDfsPatternsSandbox,
   'merge-intervals': mergeIntervalsSandbox,
   'grid-traversal': gridTraversalSandbox,
+  backtracking: backtrackingSandbox,
   'dynamic-programming': dynamicProgrammingSandbox,
   recursion: recursionSandbox,
 };
@@ -435,6 +444,7 @@ export const TOPIC_QUIZZES: Partial<Record<TopicId, Quiz>> = {
   'tree-dfs-patterns': treeDfsPatternsQuiz,
   'merge-intervals': mergeIntervalsQuiz,
   'grid-traversal': gridTraversalQuiz,
+  backtracking: backtrackingQuiz,
   'dynamic-programming': dynamicProgrammingQuiz,
   recursion: recursionQuiz,
 };
@@ -479,6 +489,7 @@ export const TOPIC_REFERENCES: Partial<Record<TopicId, Reference>> = {
   'tree-dfs-patterns': treeDfsPatternsReference,
   'merge-intervals': mergeIntervalsReference,
   'grid-traversal': gridTraversalReference,
+  backtracking: backtrackingReference,
   'dynamic-programming': dynamicProgrammingReference,
   recursion: recursionReference,
 };

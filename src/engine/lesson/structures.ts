@@ -27,7 +27,18 @@ import {
 import { config } from '@/config';
 
 import {
+  choicesToScene,
+  createChoices,
   createGrid,
+  createQueens,
+  describeChoices,
+  describeQueens,
+  queensToScene,
+  traceChoices,
+  traceQueens,
+  type ChoiceModel,
+  type ChoiceProblem,
+  type QueensModel,
   createHashMapArray,
   createIntervals,
   createLoopList,
@@ -853,6 +864,55 @@ function gridStructure(problem: GridProblem, run?: string): StructureDefinition<
     },
   };
 }
+
+/**
+ * A tree of choices, one structure per problem. Its items are the sandbox's typed letters (`word`)
+ * or numbers (`values`, with a `target`); `run` takes them too, and runs on those.
+ */
+function choiceStructure(problem: ChoiceProblem, run: string): StructureDefinition<ChoiceModel> {
+  const create = (input: unknown, at: string) => {
+    const fields = record(input, at);
+    const items =
+      problem === 'sum'
+        ? optionalTextList(fields, 'values', at)
+        : [...(fields.word === undefined || fields.word === '' ? '' : text(fields, 'word', at))];
+    const target = optionalWholeNumber(fields, 'target', at);
+    return atSegment(at, () => createChoices(problem, items, target, fields.shown === true));
+  };
+  return {
+    /** { word?: string } or { values?: string[], target: number }; shown?: true for the whole tree */
+    create,
+    toScene: (model) => choicesToScene(model),
+    describe: describeChoices,
+    operations: {
+      [run]: (model, input, at) =>
+        traceChoices(Object.keys(record(input, at)).length === 0 ? model : create(input, at)),
+      // Subsets can also show every choose and undo on its own.
+      ...(problem === 'subsets'
+        ? { walk: (model: ChoiceModel) => traceChoices(model, 'walk') }
+        : {}),
+    },
+  };
+}
+
+/** N-Queens: a board. `n` (the sandbox's slider) places the queens on a board of another size. */
+const nQueens: StructureDefinition<QueensModel> = {
+  /** { n: number } */
+  create: (input, at) => {
+    const n = wholeNumber(record(input, at), 'n', at);
+    return atSegment(at, () => createQueens(n));
+  },
+  toScene: (model) => queensToScene(model),
+  describe: describeQueens,
+  operations: {
+    place: (model) => traceQueens(model),
+    /** { n: number } */
+    n: (_model, input, at) => {
+      const n = wholeNumber(record(input, at), 'n', at);
+      return traceQueens(atSegment(at, () => createQueens(n)));
+    },
+  },
+};
 
 /**
  * Top K elements: numbers and k, with an empty min-heap. Each operation also takes the sandbox's
@@ -1681,6 +1741,10 @@ export const STRUCTURES: Readonly<Record<string, StructureDefinition<unknown>>> 
   'count-islands': gridStructure('islands', 'count') as StructureDefinition<unknown>,
   'maze-path': gridStructure('maze', 'path') as StructureDefinition<unknown>,
   'grid-spread': gridStructure('spread', 'spread') as StructureDefinition<unknown>,
+  subsets: choiceStructure('subsets', 'find') as StructureDefinition<unknown>,
+  permutations: choiceStructure('permutations', 'find') as StructureDefinition<unknown>,
+  'combination-sum': choiceStructure('sum', 'find') as StructureDefinition<unknown>,
+  'n-queens': nQueens as StructureDefinition<unknown>,
   'top-k': topK as StructureDefinition<unknown>,
   'merge-k-lists': mergeKLists as StructureDefinition<unknown>,
   ...Object.fromEntries(

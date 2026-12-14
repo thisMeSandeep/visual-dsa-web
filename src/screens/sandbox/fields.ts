@@ -14,15 +14,17 @@ import { parseKey } from './key-input';
 import { parseNode } from './node-input';
 import { parseTarget, parseTreeNode, parseValue } from './value-input';
 import {
+  parseChoiceNumbers,
   parseSignedValues,
   parseValues,
   parseWeights,
+  randomChoiceNumbers,
   randomRepeatedValues,
   randomSignedValues,
   randomValues,
   randomWeights,
 } from './values-input';
-import { parseWord, parseWords } from './words-input';
+import { parseLetters, parseWord, parseWords } from './words-input';
 
 export type SandboxInput = (typeof SANDBOX_INPUTS)[number];
 
@@ -49,7 +51,9 @@ export type FieldId =
   | 'intervals'
   | 'newInterval'
   | 'words'
-  | 'word';
+  | 'word'
+  | 'letters'
+  | 'choiceNumbers';
 
 /** A field's text read as operation input, or what's wrong with it. */
 export type FieldRead =
@@ -72,6 +76,7 @@ export type FieldSpec = {
 const { min, max } = config.engine.valueRange;
 const signed = config.patterns.prefixSums.valueRange;
 const ship = config.patterns.modifiedBinarySearch;
+const choices = config.patterns.backtracking;
 
 const as =
   <Parsed extends { ok: boolean; problem?: string }>(
@@ -118,6 +123,21 @@ export const FIELDS: Readonly<Record<FieldId, FieldSpec>> = {
     wide: true,
     read: as(parseWeights, (parsed) => ({ weights: parsed.values })),
     random: { label: 'Random weights', fill: randomWeights },
+  },
+  choiceNumbers: {
+    label: `Numbers (up to ${choices.numbers.max})`,
+    placeholder: '2 3 5 6',
+    inputMode: 'text',
+    wide: true,
+    read: as(parseChoiceNumbers, (parsed) => ({ values: parsed.values })),
+    random: { label: 'Random numbers', fill: randomChoiceNumbers },
+  },
+  letters: {
+    label: `Letters (up to ${choices.maxLetters})`,
+    placeholder: 'ABC',
+    inputMode: 'text',
+    wide: true,
+    read: as(parseLetters, (parsed) => ({ word: parsed.word })),
   },
   intervals: {
     label: 'Intervals',
@@ -318,6 +338,10 @@ export function fieldsFor(input: SandboxInput | undefined): readonly FieldId[] {
       return ['intervals'];
     case 'intervals-interval':
       return ['intervals', 'newInterval'];
+    case 'letters':
+      return ['letters'];
+    case 'numbers-target':
+      return ['choiceNumbers', 'targetSum'];
     default: {
       const unhandled: never = input;
       throw new Error(`No dock fields for "${String(unhandled)}"`);

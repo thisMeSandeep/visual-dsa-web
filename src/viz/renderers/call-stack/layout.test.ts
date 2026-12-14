@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { createChoices, traceChoices } from '@/engine/algorithms/patterns';
 import { createRecursion, traceRecursion } from '@/engine/foundations/recursion';
 
 import type { BoxDrawable, Drawable, LineDrawable } from '../../canvas/types';
@@ -42,5 +43,47 @@ describe('layoutCallStack', () => {
     const { trace } = traceRecursion(createRecursion(3), { type: 'broken' });
     const { drawables } = layoutCallStack(trace.steps.at(-1)!.scene, SIZES);
     expect(byId(drawables, 'stack-ground')).toMatchObject({ tone: 'danger' });
+  });
+
+  describe('a choice tree', () => {
+    const { trace } = traceChoices(createChoices('sum', ['2', '3', '5', '6'], 8));
+    const layouts = trace.steps.map((step) => layoutCallStack(step.scene, SIZES));
+
+    it('is drawn on its own, with no call stack, and the path under it', () => {
+      const { drawables } = layouts[2]!;
+      expect(byId(drawables, 'stack-label')).toBeUndefined();
+      expect(byId(drawables, 'stack-ground')).toBeUndefined();
+      expect(byId(drawables, 'tree-label')).toMatchObject({ text: 'choices', x: 0 });
+      const lowest = Math.max(
+        ...drawables.flatMap((d) =>
+          d.kind === 'box' && d.id.startsWith('choice') ? [d.y + d.height] : [],
+        ),
+      );
+      expect(byId<BoxDrawable>(drawables, 'path-0-2')!.y).toBeGreaterThan(lowest);
+    });
+
+    it('keeps one size from the first step to the last', () => {
+      const [first, ...rest] = layouts;
+      for (const { width, height } of rest) {
+        expect({ width, height }).toEqual({ width: first!.width, height: first!.height });
+      }
+    });
+
+    it('makes every box wide enough for the longest path', () => {
+      const boxes = layouts
+        .at(-1)!
+        .drawables.filter((d): d is BoxDrawable => d.kind === 'box' && d.id.startsWith('choice'));
+      expect(new Set(boxes.map(({ width }) => width)).size).toBe(1);
+      const text = '2+3+5'.length * SIZES.fontValue * SIZES.monoAdvance;
+      expect(boxes[0]!.width).toBeGreaterThan(text);
+    });
+
+    it('draws the way to the current path in orange', () => {
+      const { drawables } = layouts[2]!;
+      expect(byId(drawables, 'edge-choice-2')).toMatchObject({ tone: 'signal' });
+      expect(byId(layouts.at(-1)!.drawables, 'edge-choice-2')).toMatchObject({
+        tone: 'line-strong',
+      });
+    });
   });
 });

@@ -572,6 +572,74 @@ export const CAPTIONS: Readonly<Record<string, string>> = {
   'grid.edit.start.off': 'Removed the start at **{cell}**.',
   'grid.edit.taken': '**{cell}** is the {what}, so it has to stay open. Move the {what} first.',
 
+  // Backtracking (docs/patterns.md PT-15; engine/algorithms/patterns/backtracking.ts, n-queens.ts)
+  'bt.walk.start':
+    'Start with an empty path, written **{}**. The letters to choose from are {items}.',
+  'bt.walk.choose':
+    '**Choose** {item}: add it to the path. Then **explore** from **{path}**: what can come next?',
+  'bt.walk.choose.last':
+    '**Choose** {item}: the path is now **{path}**. No letter comes after {item}, so there’s nothing left to explore.',
+  'bt.walk.undo':
+    '**Undo**: take {item} off the path. It’s **{path}** again, just as it was before.',
+  'bt.walk.done':
+    'Every choice has been tried, and the path is empty again. It went through **{paths}**, using one list.',
+
+  'bt.back':
+    'There’s nothing more to add to **{from}**. Undo back to **{to}**, the last path with a choice left.',
+
+  'bt.sub.start': 'Start with an empty path. That’s a subset too, so save it: **{}**.',
+  'bt.sub.choose':
+    'Choose **{item}**: the path is now **{path}**. Every path is a subset, so save a copy.',
+  'bt.sub.done':
+    'Every path has been tried: **{answers}**. Copying one takes up to n steps, so this is **O(n · 2ⁿ)** time.',
+
+  'bt.perm.start': 'Start with an empty path. Any of {items} can come first.',
+  'bt.perm.empty': 'There are no letters, so the only order is the empty one.',
+  'bt.perm.choose':
+    'Choose **{item}**, the next letter that isn’t in the path yet. The path is now **{path}**.',
+  'bt.perm.full':
+    'Choose **{item}**. Every letter is used, so **{path}** is an answer: save a copy.',
+  'bt.perm.done':
+    'Every order has been tried: {product} = **{answers}**. Copying one takes n steps, so this is **O(n · n!)** time.',
+  'bt.perm.many':
+    '{letters} letters have **{orders} orders**, too many to draw. Use {max} letters or fewer.',
+
+  'bt.sum.start':
+    'Nothing is chosen yet, so all of **{target}** is left to make. The numbers, smallest first: {items}.',
+  'bt.sum.zero':
+    'The target is 0, and an empty path already adds up to it. Save it: it’s the only answer.',
+  'bt.sum.choose': 'Choose **{item}**. The path adds up to {total}, so **{left}** is left to make.',
+  'bt.sum.found':
+    'Choose **{item}**. The path adds up to **{total}**, so it’s an answer: save a copy.',
+  'bt.sum.cut':
+    'Next is **{item}**, but only {left} is left to make. It’s too big, and so is every number after it. **Stop here.**',
+  'bt.sum.cut.last':
+    'Next is **{item}**, but only {left} is left to make. It’s too big, so **don’t explore it**.',
+  'bt.sum.done':
+    'Every path has been tried or cut: **{answers}**, found in {calls}. Trying every subset would take {all}.',
+  'bt.sum.done.all':
+    'Every path has been tried: **{answers}**, found in {calls}. Nothing was ever too big, so nothing was cut.',
+  'bt.sum.none':
+    'Every path has been tried or cut, and none adds up to **{target}**. The list of answers is empty.',
+
+  'bt.queens.start':
+    'Put one queen in each row, from the top down. A **×** will mark each square that a queen attacks.',
+  'bt.queens.place':
+    'Row {row}: **{cell}** is the first square that no queen attacks. Place a queen there.',
+  'bt.queens.place.next':
+    'Row {row}: **{cell}** is the next square that no queen attacks. Place a queen there.',
+  'bt.queens.stuck':
+    'Every square in row {row} is attacked, so the queens above it can’t all be right. **Go back.**',
+  'bt.queens.undo':
+    'Undo: take the queen off **{cell}**, and try a square further along row {row}.',
+  'bt.queens.undo.more':
+    'The last row with another safe square is row {row}. Undo back to it: take the queen off **{cell}**, and try further along.',
+  'bt.queens.done':
+    'Every row has a queen, and none attacks another. It took **{placed}** placements, out of {all} ways to put one in each row.',
+  'bt.queens.done.one': 'One queen on one square has nothing to attack, so it’s done.',
+  'bt.queens.none':
+    'Every square in row 0 has been tried, so **{n} queens** can’t be placed on this board.',
+
   // In-place list reversal (docs/patterns.md PT-7)
   'rev.empty': 'The list is empty: there is nothing to reverse.',
   'rev.range-bad':

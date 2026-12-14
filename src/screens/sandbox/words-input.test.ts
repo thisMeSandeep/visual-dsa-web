@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { config } from '@/config';
-import { parseWord, parseWords } from './words-input';
+import { parseLetters, parseWord, parseWords } from './words-input';
 
 describe('parseWords', () => {
   it('reads two words in capitals, split by spaces or a comma', () => {
@@ -38,6 +38,24 @@ describe('parseWord', () => {
     expect(parseWord('A'.repeat(maxWordLength + 1))).toEqual({
       ok: false,
       problem: `At most ${maxWordLength} letters, so every letter fits.`,
+    });
+  });
+});
+
+describe('parseLetters', () => {
+  it('reads letters in capitals, however they’re spaced, or none', () => {
+    expect(parseLetters('abc')).toEqual({ ok: true, word: 'ABC' });
+    expect(parseLetters(' a, b  c ')).toEqual({ ok: true, word: 'ABC' });
+    expect(parseLetters('  ')).toEqual({ ok: true, word: '' });
+  });
+
+  it('explains a digit, a repeat or too many', () => {
+    expect(parseLetters('A1')).toEqual({ ok: false, problem: 'Use letters only, like ABC.' });
+    expect(parseLetters('aBA')).toEqual({ ok: false, problem: 'Use each letter once, like ABC.' });
+    const { maxLetters } = config.patterns.backtracking;
+    expect(parseLetters('ABCDEFGH'.slice(0, maxLetters + 1))).toEqual({
+      ok: false,
+      problem: `At most ${maxLetters} letters, so the tree fits.`,
     });
   });
 });
